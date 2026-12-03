@@ -1,0 +1,6 @@
+mc_v44fix chip /tmp/chip_v44fix.bin hud=1 hit=1 luta=1
+mc_v44fix inicio
+mc_v44fix LUTA 3521
+mc_v44fix MENU-ABRIU n=281 PREV=138 PLOW=0
+mc_v44fix m000 n=320 MENU=1 HUD=1 HIT=0 PREV=121 PLOW=0 estado=000a
+mc_v44fix FIM shots=1 n=320 MENU=1 estado=000a

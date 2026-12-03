@@ -1,0 +1,12 @@
+md2_v44fix chip /tmp/chip_v44fix.bin 524288B
+md2_v44fix inicio
+md2_v44fix LUTA 3457
+md2_v44fix FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+md2_v44fix RES 00 luta=900/900 quadros_host=899 saltos=[41,41,41] MED=41 DEC=0/900 PREV=0 PLOW=0 CAR 0/0 0/0/0/0/0/0
+md2_v44fix FASE 10(soHUD) HUD=1 HIT=0 SKIPPAL=0 SKIPDRAW=0
+md2_v44fix RES 10 luta=900/900 quadros_host=900 saltos=[44,45,45] MED=45 DEC=0/900 PREV=113 PLOW=0 CAR 0/0 0/0/0/0/0/0
+md2_v44fix FASE 01(soHIT) HUD=0 HIT=1 SKIPPAL=0 SKIPDRAW=0
+md2_v44fix RES 01 luta=900/900 quadros_host=900 saltos=[47,45,46] MED=46 DEC=0/900 PREV=0 PLOW=136 CAR 0/0 0/0/0/0/0/0
+md2_v44fix FASE 11(junto) HUD=1 HIT=1 SKIPPAL=0 SKIPDRAW=0
+md2_v44fix RES 11 luta=900/900 quadros_host=900 saltos=[54,54,54] MED=54 DEC=0/900 PREV=113 PLOW=136 CAR 0/0 0/0/0/0/0/0
+md2_v44fix FIM

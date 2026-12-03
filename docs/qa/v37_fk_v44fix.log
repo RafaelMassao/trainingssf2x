@@ -1,0 +1,4 @@
+fk_v44fix chip /tmp/chip_v44fix.bin
+fk_v44fix inicio
+fk_v44fix LUTA 3457
+fk_v44fix FIM shots=140 HUD=1 HIT=0 estado=000a

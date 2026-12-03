@@ -1,0 +1,5 @@
+mp3_v44fix chip /tmp/chip_v44fix.bin hud=1 hit=0 luta=1
+mp3_v44fix inicio
+mp3_v44fix LUTA 3521
+mp3_v44fix MENU-ABRIU n=281
+mp3_v44fix FIM shots=0 n=281

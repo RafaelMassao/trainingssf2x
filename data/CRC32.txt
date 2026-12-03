@@ -1,4 +1,5 @@
 # Checksums das ROMs da entrega (os binarios NAO vao para o repositorio)
+248E997A  md5=0aaeaa9e9bcd96141db49c424e7d1bd6   524288  delivery/v44_rom10_menu_espelhado/ssf2xjdi_training.10
 51D96FAA  md5=d255b326fb5a8d6b5bc8d0672e2b7548   524288  delivery/v42_rom10_painel_espelhado/ssf2xjdi_training.10
 CBD630E9  md5=b604b5053592274375702b2d1c132d11   524288  delivery/v42_rom10_painel_espelhado/sfxjd.03c
 F7CD4133  md5=ffc3a1f7ad4b4e25164df91c1db26454   524288  delivery/v42_rom10_painel_espelhado/sfxjd.04a

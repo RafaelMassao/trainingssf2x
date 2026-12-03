@@ -1,6 +1,13 @@
 [
   {
     "arquivo": "ssf2xjdi_training.10",
+    "local": "delivery/v44_rom10_menu_espelhado/ssf2xjdi_training.10",
+    "bytes": 524288,
+    "crc32": "248E997A",
+    "md5": "0aaeaa9e9bcd96141db49c424e7d1bd6"
+  },
+  {
+    "arquivo": "ssf2xjdi_training.10",
     "local": "delivery/v42_rom10_painel_espelhado/ssf2xjdi_training.10",
     "bytes": 524288,
     "crc32": "51D96FAA",

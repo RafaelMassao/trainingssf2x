@@ -1,0 +1,12 @@
+st_v44fix chip /tmp/chip_v44fix.bin
+st_v44fix inicio
+st_v44fix LUTA 3457
+st_v44fix n=360 tick=3139108900 estado=000a HUD=1 HIT=0 MENU=1 PREV=124 PLOW=136 fora=0
+st_v44fix n=960 tick=330498084 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st_v44fix n=1560 tick=1800732708 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st_v44fix n=2160 tick=3287285796 estado=000a HUD=1 HIT=0 MENU=1 PREV=121 PLOW=0 fora=0
+st_v44fix n=2760 tick=461242404 estado=000a HUD=1 HIT=0 MENU=1 PREV=124 PLOW=136 fora=0
+st_v44fix n=3360 tick=1930821668 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st_v44fix n=3960 tick=3417636900 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st_v44fix FIM n=4000 maxstuck=0 fora=0 timeovers=7 tick=4091543588 estado=000a
+st_v44fix >>> VIVO <<<

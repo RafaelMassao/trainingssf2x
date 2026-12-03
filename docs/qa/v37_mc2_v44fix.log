@@ -1,0 +1,12 @@
+mc2_v44fix chip /tmp/chip_v44fix.bin hud=1 hit=1 luta=1
+mc2_v44fix inicio
+mc2_v44fix LUTA 3521
+mc2_v44fix MENU-ABRIU n=281 PREV=138 PLOW=0
+mc2_v44fix m000 n=320 MENU=1 HUD=1 HIT=0 PREV=121 PLOW=0 estado=000a
+mc2_v44fix m020 n=340 MENU=1 HUD=1 HIT=0 PREV=138 PLOW=0 estado=000a
+mc2_v44fix m040 n=360 MENU=1 HUD=1 HIT=0 PREV=138 PLOW=0 estado=000a
+mc2_v44fix m060 n=380 MENU=1 HUD=1 HIT=0 PREV=121 PLOW=0 estado=000a
+mc2_v44fix m080 n=400 MENU=1 HUD=1 HIT=0 PREV=121 PLOW=0 estado=000a
+mc2_v44fix m100 n=420 MENU=1 HUD=1 HIT=0 PREV=138 PLOW=0 estado=000a
+mc2_v44fix m120 n=440 MENU=1 HUD=1 HIT=0 PREV=121 PLOW=0 estado=000a
+mc2_v44fix FIM shots=140 n=459 MENU=1 estado=000a

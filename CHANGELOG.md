@@ -206,9 +206,67 @@ Massao pediu: os 75 registros fixos do painel (tarja, moldura, divisórias, 53 e
   `/tmp/v21_hud.keep.inc`, não havia backup limpo — daí a regra de versionar cópia antes de
   experimento arriscado e de validar reversão por CRC, não por leitura visual.
 
+## V44 — menu de treino espelhado nos dois bancos (entrega atual)
+
+**ROM10 `248E997A`** (md5 `0aaeaa9e9bcd96141db49c424e7d1bd6`, 524 288 B) em
+`delivery/v44_rom10_menu_espelhado/`. ROM3 `CBD630E9` e ROM4 `F7CD4133` inalteradas.
+
+**Pedido**: "quem ainda flicka é o menu de treino (aquele do Start)".
+
+**Causa medida.** O motor troca o banco de objetos exibido durante a IRQ — está escrito no
+código nativo do wrapper (linha 271 do `.s`): *"The game swaps object banks during IRQ; keep
+the overlay in both"*. `emit_char` (texto/números) obedece e escreve nos dois bancos; o
+`WREC2` usado por `gh_v34_menu_bg_v34` (fundo quadriculado + moldura) escrevia em **um só**.
+Prova quantitativa (`reversal_impl/mame_v44_mprobe.lua`, que varre o banco espelhado em
+0x709368 procurando o primeiro registro do fundo, `0xe0700040 / 0xf2700109`):
+presente em **0 de 240 quadros** na V42 e em **133 de 140** na V44. Complementos:
+`v44_shift.py` mostrou que no quadro ruim o palco e o HUD são pixel-idênticos (erro 0, sem
+deslocamento) — só a área da caixa muda; e a sonda de estágio (`mame_v44_mstage.lua`) provou
+que a rotina do fundo roda em 140/140 quadros, ou seja, não era caminho de desenho faltando.
+
+**Concerto.** Macro `WREC2M` (mesmo corpo do `WREC2` + 2 `move.l` no banco de `%a3` e
+`addq` paralelo), aplicada nos 5 laços de `gh_v34_menu_bg_v34` (fundo, linha de cima, linha
+de baixo, lateral esquerda, lateral direita). `%a3 = %a1 + 0x8000` inicializado na entrada.
+Custo: +68 bytes de payload e ~26 ciclos por registro **somente com o menu aberto**; as
+barras (`WREC2` nas linhas 371/479) não foram tocadas.
+
+**Medição (`tools/v44_menu_ok2.py`, régua de caneta sólida com N detectado por quadro).**
+
+| cenário | V42 | V44 |
+|---|---|---|
+| menu parado, aba TREINO, 140 quadros | topo 8/140, rodapé 8/140, laterais 8/140, cabeçalho 8/140 | **0/140 em todas as regiões** |
+| menu + P1/P2 batendo de verdade | topo 8/140, rodapé 8/140 | **topo 0/140, rodapé 0/140** |
+| menu + P1/P2 + flag de caixas reafirmado | — | 1/140 (apenas o quadro em que o menu abre) |
+
+**Regressão completa na candidata:** MED 41/45/46/54 — **idêntico ao controle V42 medido na
+mesma sessão** (o 41/44/46/53 gravado na V42 era variância de execução, não número fixo);
+`v43_flick.py` painel 0/140; stress 4000 quadros com soco real `VIVO fora=0 maxstuck=0
+timeovers=7`; repro `resets=0 stuck=0 PREV=113`; caixas `PLOW 82–88`; dark `SHA=ffff`
+(sempre); ghost `mame_v21_ghost43.lua` com log byte a byte igual ao da V42.
+
+**Artefatos de bancada derrubados nesta rodada (ficam documentados para não repetir):**
+1. O `tools/v40_build.sh` roda o python dentro de um pipe (`| tail`), então **falha do
+   montador não interrompe o script** e ele entrega a ROM antiga com aparência de sucesso —
+   aconteceu duas vezes (o chip "v44fix" chegou a ser o V39). Toda build agora confere
+   `grep -c "Error|Traceback"` no log antes de usar o chip.
+2. `tools/v44_menu_ok.py` pedia `N` fixo: em combate o cinto aperta botões e a **aba muda**
+   (TREINO = 4 linhas ⇒ N=5; DUMMY/MISC = 3 linhas ⇒ N=4), o que fazia o rodapé parecer
+   ausente em 96/140 quadros. A V44 tem 80 registros (N=4) e 91 (N=5) exatamente por isso.
+3. Marcador de sonda colocado no *fall-through* do rótulo do teto (`wg\@:`) marca "perda"
+   em todo registro: o `clip=PERDEU` dos 140/140 quadros era a sonda, não o hack.
+4. Campos de input do `ssf2xjr1d` no MAME 0.264 são espalhados: B1..B3 dos dois jogadores em
+   `IN0`, B4/B5/B6 do P1 em `IN1`, **B6 do P2 em `IN2`** — daí os `nil` nos cintos; resolvido
+   com lookup por nome em todas as portas (`qa/v37/ports.txt` é o dump).
+5. No 68000 mínimo, `addi.l #imediato,%aN` não existe (montador: *operands mismatch*);
+   espelho de banco usa `adda.l`.
+
+**Pendência observada, não alterada:** ao abrir o menu o flag de caixas vai a 0
+(`tools/v37_boxes.inc:415` é o único `clr.b GH_V37_HIT_ON`), então menu e caixas ligadas não
+coexistem nesse momento — comportamento idêntico ao da V42, deixado como está.
+
 ## Próximos passos (backlog, não implementado)
 
-- **V44 (candidata)**: menos **registros** por quadro, nunca menos reemissão — moldura com
+- **V45 (candidata)**: menos **registros** por quadro, nunca menos reemissão — moldura com
   blocos `nx=2/ny=2` (22 → ~17 registros), traços das caixas com `nx=2`, menos pastilhas nas
   barras. Alvo do pool das caixas: `PLOW` 136 → menor, porque a fase 01 (46) é o maior
   consumidor depois do 11.

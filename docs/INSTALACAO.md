@@ -4,12 +4,12 @@
 
 | EPROM | Arquivo | Slot na placa | CRC32 | Quando precisa regravar |
 |---|---|---|---|---|
-| ROM10 | `ssf2xjdi_training.10` | **10** | **`51D96FAA`** (V42) | sempre: é onde mora todo o modo de treino |
+| ROM10 | `ssf2xjdi_training.10` | **10** | **`248E997A`** (V44) | sempre: é onde mora todo o modo de treino |
 | ROM3 | `sfxjd.03c` | 3 | `CBD630E9` | só uma vez (contém o hook em `0x782A0`) |
 | ROM4 | `sfxjd.04a` | 4 | `F7CD4133` | **nunca** — é a original |
 
 Tamanho do arquivo: 524 288 bytes = EPROM **27C512** (512 KiB, 32 pinos), que é o que o slot 10
-da conversão aceita. A V42 **não exige** tocar em 3 e 4 se elas já são dessas CRCs: grave só a 10.
+da conversão aceita. A V44 **não exige** tocar em 3 e 4 se elas já são dessas CRCs: grave só a 10.
 
 Checksums completas (inclusive md5 do chip em ordem de CPU) em `data/CRC32.txt`. **Os binários não
 estão neste repositório** — veja `AVISO-SOBRE-ROMS.md`.
@@ -58,6 +58,7 @@ mame ssf2xjr1d -rompath "<pasta-do-set>;<dependencia_sem_som>" \
 |---|---|---|
 | Menu preto na placa, HUD ok | fonte escolhida não existia na placa | usar a **fonte branca do sistema** (`avalaunch_v5_verified_helpers.s`) |
 | HUD pisca só na parte nova | painel espelhando em banco único | V42: painel sempre nos dois bancos |
+| Menu do Start pisca (caixa preta some, texto fica) | fundo/moldura do menu escritos em banco único; o jogo troca o banco na IRQ | V44: `WREC2M` espelha os 5 laços do fundo do menu |
 | Tela escurecendo aos poucos | tabela de assinatura em RAM do jogo (`0xFF8100..`) | sombra movida para `0xFF7C00..` |
 | Jogo reinicia com HUD off + HITBOX on | caminho do trim/estado | corrigido antes da V39; `mame_v40_repro.lua` mede `resets=0` |
 | Lento com HUD + HITBOX juntos | orçamento do quadro (113 + 136 registros) | em aberto: reduzir **registros** (V44), nunca pular reemissão |

@@ -1,0 +1,65 @@
+mp_v44luta chip /tmp/chip_v44probe.bin hud=1 hit=0 luta=1
+mp_v44luta inicio
+mp_v44luta LUTA 3521
+mp_v44luta MENU-ABRIU n=281
+mp_v44luta m000 n=281 fundo=SIM clip=ok PREV=138 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m001 n=282 fundo=SIM clip=ok PREV=138 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m002 n=283 fundo=SIM clip=ok PREV=138 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m003 n=284 fundo=SIM clip=ok PREV=138 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m004 n=285 fundo=SIM clip=ok PREV=138 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m005 n=286 fundo=SIM clip=ok PREV=138 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m006 n=287 fundo=SIM clip=ok PREV=138 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m007 n=288 fundo=SIM clip=ok PREV=138 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m008 n=289 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m009 n=290 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m010 n=291 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m011 n=292 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m012 n=293 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m013 n=294 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m014 n=295 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m015 n=296 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m016 n=297 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m017 n=298 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m018 n=299 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m019 n=300 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m020 n=301 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m021 n=302 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m022 n=303 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m023 n=304 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m024 n=305 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m025 n=306 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m026 n=307 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m027 n=308 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m028 n=309 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m029 n=310 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m030 n=311 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m031 n=312 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m032 n=313 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m033 n=314 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m034 n=315 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m035 n=316 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m036 n=317 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m037 n=318 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m038 n=319 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m039 n=320 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m040 n=321 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m041 n=322 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m042 n=323 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m043 n=324 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m044 n=325 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m045 n=326 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m046 n=327 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m047 n=328 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m048 n=329 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m049 n=330 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m050 n=331 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m051 n=332 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m052 n=333 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m053 n=334 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m054 n=335 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m055 n=336 fundo=SIM clip=ok PREV=121 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m056 n=337 fundo=SIM clip=ok PREV=138 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m057 n=338 fundo=SIM clip=ok PREV=138 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m058 n=339 fundo=SIM clip=ok PREV=138 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta m059 n=340 fundo=SIM clip=ok PREV=138 PLOW=  0 borda_B= -1 borda_A= -1 MENU=1 HIT=0
+mp_v44luta FIM shots=60 n=340

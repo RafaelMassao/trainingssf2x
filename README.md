@@ -16,12 +16,13 @@ código de máquina: sessão Manus (dec/2025 – dez/2026).
 
 | Item | Valor |
 |---|---|
-| ROM10 (slot 10) | **V42** — CRC32 `51D96FAA`, 524 288 bytes |
+| ROM10 (slot 10) | **V44** — CRC32 `248E997A`, 524 288 bytes |
 | ROM3 | `sfxjd.03c` — CRC32 `CBD630E9` (só o hook em `0x782A0` → `jmp 0x382794`) |
 | ROM4 | `sfxjd.04a` — CRC32 `F7CD4133` (intacta, original) |
 | Emulador de referência | MAME **0.264**, set `ssf2xjr1d` |
-| Flicker do HUD/menu | **0 quadros ruins em 140** |
-| Custo (mediana do pulo, 00/10/01/11) | **41 / 44 / 46 / 53** quadros |
+| Flicker do HUD | **0 quadros ruins em 140** (desde a V42) |
+| Flicker do menu de treino | **0 quadros ruins em 140** (V44: fundo/moldura espelhados nos dois bancos) |
+| Custo (mediana do pulo, 00/10/01/11) | **41 / 45 / 46 / 54** quadros — idêntico à V42 medida na mesma sessão |
 | Stress 4000 quadros batendo de verdade | **VIVO** (`maxstuck=0`, `fora=0`, 7 TIME OVERs) |
 
 Instruções de gravação e instalação no kit: **[docs/INSTALACAO.md](docs/INSTALACAO.md)**.

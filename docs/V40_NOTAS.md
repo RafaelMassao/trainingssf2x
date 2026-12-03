@@ -1193,3 +1193,34 @@ Conserto no cinto de stress (`reversal_impl/mame_v40_stress.lua:70/71`):
 - **Stress da ENTREGA com soco de verdade** (`qa/v37/st_v42full.log`, chip = /tmp/chip_v43rev.bin
   = V42): `FIM n=4000 maxstuck=0 fora=0 timeovers=7 estado=000a` -> **VIVO**, zero resets,
   zero travamentos, 7 TIME OVERs forcados (transicoes de round/vidas) sem quebrar o HUD.
+
+---
+
+## PARTE 26 (03/12, 04h40) — V44: o flicker do MENU era banco de objetos, e acabou
+
+**Regra confirmada pela terceira vez:** tudo que a gente desenha vai nos DOIS bancos, todo
+quadro. O painel (V42) e as caixas (MIR=1) já iam; o fundo/moldura do menu iam em um só —
+por isso só o menu flickava. Ver `V44_NOTAS.md` para os medidores e `CHANGELOG.md ## V44`
+para a tabela antes/depois.
+
+Números da entrega: ROM10 **248E997A** / md5 `0aaeaa9e9bcd96141db49c424e7d1bd6`,
++68 bytes de payload, hook seguem 0x382794, MED **41/45/46/54** igual ao controle V42
+medido na mesma hora, stress VIVO (fora=0), repro resets=0, caixas PLOW 82-88,
+painel flick 0/140, ghost identico a V42, menu parado 0/140 e menu em luta 0/140
+(topo/rodape/cabecalho).
+
+O que NOVA entrada de bancada vale ouro e nao deve se perder:
+- `tools/v40_build.sh` **nao falha** se o python falhar (pipe com `| tail`). Sempre conferir
+  `grep -c "Error|Traceback"` no log da build antes de acreditar em qualquer CRC.
+- `tools/v44_menu_ok2.py` e `tools/v44_shift.py` + `tools/v44_corr.py` sao as reguas do menu.
+  Em combate a aba TROCA sozinha (os cintos apertam botao), entao regua com N fixo mente:
+  80 registros = N4 (DUMMY/MISC), 91 = N5 (TREINO).
+- `addi.l #0x8000,%a3` nao existe no 68000; use `adda.l`.
+- Dump de campos de input em `reversal_impl/qa/v37/ports.txt` (B6 do P2 esta em IN2!).
+- Sondas: `GH_V44_*` em 0xff7d10/11/12/14 (area livre medida) com `tools/v44_probe2.py`;
+  o chip delas esta em /tmp/chip_v44probe2.bin (CRC 84DD9123) e NAO e entrega.
+- Fontes limpos desta versao: `/tmp/v21_hud_v44fix.inc` (com o WREC2M, sem sondas) e
+  `/tmp/v21_hud_v42.inc` (V42) e `/tmp/v21_hud_v44probe.inc` (com sondas da rodada 1).
+
+Pendencia que ficou registrada (nao mexi): abrir o menu zera `GH_V37_HIT_ON`
+(`tools/v37_boxes.inc:415`), entao caixas + menu aberto nao convivem. Igual desde a V42.

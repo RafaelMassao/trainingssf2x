@@ -1,0 +1,12 @@
+mc_v42 chip /tmp/chip_v42.bin hud=1 hit=1 luta=1
+mc_v42 inicio
+mc_v42 LUTA 3521
+mc_v42 MENU-ABRIU n=281 PREV=138 PLOW=0
+mc_v42 m000 n=320 MENU=1 HUD=1 HIT=0 PREV=121 PLOW=0 estado=000a
+mc_v42 m020 n=341 MENU=1 HUD=1 HIT=0 PREV=138 PLOW=0 estado=000a
+mc_v42 m040 n=362 MENU=1 HUD=1 HIT=0 PREV=121 PLOW=0 estado=000a
+mc_v42 m060 n=382 MENU=1 HUD=1 HIT=0 PREV=121 PLOW=0 estado=000a
+mc_v42 m080 n=404 MENU=1 HUD=1 HIT=0 PREV=121 PLOW=0 estado=000a
+mc_v42 m100 n=424 MENU=1 HUD=1 HIT=0 PREV=138 PLOW=0 estado=000a
+mc_v42 m120 n=445 MENU=1 HUD=1 HIT=0 PREV=121 PLOW=0 estado=000a
+mc_v42 FIM shots=140 n=465 MENU=1 estado=000a

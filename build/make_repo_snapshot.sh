@@ -11,6 +11,13 @@ SRC=/home/ubuntu/work/ssf2x_analysis
 DST=${1:-$SRC/repo_trainingssf2x}
 cd "$SRC"
 
+# A arvore e regenerada do zero, mas O .git precisa sobreviver (senão cada snapshot
+# apaga a historia e vira um repositorio novo).  Guardamos fora e devolvemos no fim.
+if [ -d "$DST/.git" ]; then
+  rm -rf /tmp/repo_git_keep
+  mv "$DST/.git" /tmp/repo_git_keep
+  echo ".git preservado em /tmp/repo_git_keep"
+fi
 rm -rf "$DST"
 mkdir -p "$DST"/{src/asm/modules,src/asm/lineage,src/asm/helpers,build,test/mame,test/measure,docs/qa,docs/evidence,data,scripts}
 
@@ -50,7 +57,11 @@ find reversal_impl/qa -maxdepth 2 -name "*.py" -exec cp {} "$DST/test/measure/" 
 # ---- 5. documentacao -------------------------------------------------------
 cp *.md "$DST/docs/"
 cp reversal_impl/*.md "$DST/docs/"
-cp reversal_base/*.md reversal_base/*.json "$DST/docs/" 2>/dev/null || true
+cp reversal_base/*.md "$DST/docs/" 2>/dev/null || true
+# CATALOGO_REVERSAL.json fica FORA: e derivado do script de treino de terceiro (POF).
+for j in BASE_PLACA_CONFIRMADA.json CONTRATO_CONFIGURACAO.json LAYOUT_MENU_PROPOSTO.json; do
+  cp "reversal_base/$j" "$DST/docs/" 2>/dev/null || true
+done
 cp reversal_feasibility/*.md "$DST/docs/" 2>/dev/null || true
 cp user_training_reference/SSF2X_HEALTH_DIZZY_REVIEW.md "$DST/docs/" 2>/dev/null || true
 cp hit_reaction_analysis/*.md "$DST/docs/" 2>/dev/null || true
@@ -71,13 +82,21 @@ for f in vid/v43_painel_p01_v42topo.png vid/v43_painel_p06_v42topo.png \
          reversal_impl/qa/v37/pb_v43/p02.png reversal_impl/qa/v37/dk_v43/*.png; do
   [ -f "$f" ] && cp "$f" "$DST/docs/evidence/$(echo "$f" | tr '/' '_')" 2>/dev/null || true
 done
+# evidencia do flicker do menu (mesmo indice de quadro, antes e depois do espelho)
+for f in reversal_impl/qa/v37/mf_v42_quadros_ruins.png \
+         reversal_impl/qa/v37/mf_v42/m001.png reversal_impl/qa/v37/mf2_v44fix/m001.png \
+         reversal_impl/qa/v37/mf2_v44fix_montagem.png reversal_impl/qa/v37/mc2_v44fix_montagem.png \
+         reversal_impl/qa/v37/ms_R1_91.png reversal_impl/qa/v37/ms_R1_80.png; do
+  [ -f "$f" ] && cp "$f" "$DST/docs/evidence/$(basename "$f")" 2>/dev/null || true
+done
 
 # ---- 7. manifest de checksums (substitui enviar a ROM) --------------------
 python3 - "$DST" <<'PY'
 import zlib, hashlib, pathlib, sys, json
 dst = pathlib.Path(sys.argv[1])
 root = pathlib.Path('/home/ubuntu/work/ssf2x_analysis')
-roms = ['delivery/v42_rom10_painel_espelhado/ssf2xjdi_training.10',
+roms = ['delivery/v44_rom10_menu_espelhado/ssf2xjdi_training.10',
+        'delivery/v42_rom10_painel_espelhado/ssf2xjdi_training.10',
         'delivery/v42_rom10_painel_espelhado/sfxjd.03c',
         'delivery/v42_rom10_painel_espelhado/sfxjd.04a',
         'delivery/avalaunch_v11_reversal_pilot/ssf2xjdi_training.10',
@@ -101,6 +120,21 @@ print('roms catalogadas:', len(out))
 PY
 
 cp tools/make_repo_snapshot.sh "$DST/scripts/" 2>/dev/null || true
+# README/CHANGELOG vivem na raiz do laboratorio (a arvore e regenerada do zero a cada
+# snapshot; sem esta copia eles seriam destruidos junto).
+cp "$SRC/README.md" "$SRC/CHANGELOG.md" "$DST/" 2>/dev/null || true
+rm -f "$DST/docs/CHANGELOG.md"   # docs/README.md e o INDICE, vem de docs_publicas
+# manuais que moram SO no repositorio (ARQUITETURA/INSTALACAO/VALIDACAO/BUILD/ROADMAP...)
+for f in docs_publicas/*.md; do
+  [ -f "$f" ] && cp "$f" "$DST/docs/$(basename "$f")"
+done
+[ -f /tmp/repo_git_keep ] || [ -d /tmp/repo_git_keep ] && mv /tmp/repo_git_keep "$DST/.git"
+# instrucao de instalacao de cada entrega (sem binario de ROM)
+# instrucao de instalacao de cada entrega (sem binario de ROM)
+mkdir -p "$DST/docs/delivery"
+for d in delivery/*/; do
+  [ -f "$d/README.md" ] && cp "$d/README.md" "$DST/docs/delivery/$(basename "$d").md"
+done
 echo "=== arvore montada ==="
 du -sh "$DST"
 find "$DST" -type f | wc -l

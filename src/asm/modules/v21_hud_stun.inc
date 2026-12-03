@@ -194,6 +194,38 @@
 wf\@:
 .endm
 
+/* V44 - WREC2M: mesmo corpo do WREC2, mas grava o registro no banco apontado por
+ * %a1 E no banco apontado por %a3 (= %a1 + 0x8000).  Motivo medido: o jogo troca o
+ * banco de objetos exibido na IRQ (comentario nativo em emit_char, linha 271 do
+ * .s: "The game swaps object banks during IRQ; keep the overlay in both"), entao
+ * qualquer coisa escrita num banco sò aparece em alguns quadros.  A sonda
+ * reversal_impl/mame_v44_mprobe.lua mediu o fundo do menu presente no banco
+ * espelhado em 0 de 240 quadros (menuEmB=0), enquanto o painel -- que ja espelha --
+ * nunca flickou.  Custo: +2 move.l e +1 addq por registro (~26 ciclos), so com o
+ * menu aberto.  %a3 precisa ser inicializado pelo chamador. */
+.macro  WREC2M
+        .if GH_V40_PCUT
+        cmpa.l  #(OBJ_FIRST + 8 * GH_V40_PCUT),%a1
+        .else
+        cmpa.l  #OBJ_END,%a1
+        .endif
+        bcc.s   wg\@
+        move.l  %d0,%d3
+        swap    %d3                      /* x para a metade alta              */
+        ori.l   #0xe0000000,%d3          /* prioridade 7                      */
+        move.w  %d1,%d3                  /* y na metade baixa                 */
+        move.l  %d3,(%a1)
+        move.l  %d3,(%a3)                /* V44: espelho no outro banco        */
+        move.l  %d2,%d3
+        swap    %d3
+        move.w  %a4,%d3                  /* attr                              */
+        move.l  %d3,4(%a1)
+        move.l  %d3,4(%a3)
+        addq.l  #8,%a1
+        addq.l  #8,%a3
+wg\@:
+.endm
+
 
 /* ---------------------------------------------------------------------------
  * 1) STUN = NUNCA com barra viva.  Substitui o corpo de .stun_never dentro de
@@ -1015,6 +1047,8 @@ gh_v30_scan:
 
 gh_v34_menu_bg_v34:
         movem.l %d0-%d7/%a0/%a2-%a4,-(%sp)
+        movea.l %a1,%a3
+        adda.l   #0x8000,%a3   /* V44: cursor do banco espelhado  */
         moveq   #5,%d6                  /* aba TREINO: 4 linhas visiveis */
         tst.b   MENU_TAB
         beq.s   .gh_v34_rows
@@ -1037,7 +1071,7 @@ gh_v34_menu_bg_v34:
         move.l  #V34_BG_X0,%d0
         moveq   #8,%d5
 .gh_v34_col:
-        WREC2
+        WREC2M
         addi.w  #32,%d0
         dbra    %d5,.gh_v34_col
         addi.w  #16,%d1
@@ -1049,7 +1083,7 @@ gh_v34_menu_bg_v34:
         move.l  #V34_FR_W1,%d0
         moveq   #V34_FR_SEG,%d5
 .gh_v34_top:
-        WREC2
+        WREC2M
         addi.w  #16,%d0
         dbra    %d5,.gh_v34_top
         /* ---- 3) moldura horizontal de baixo: mesmo x, obj y = 49 + 16N ---- */
@@ -1059,7 +1093,7 @@ gh_v34_menu_bg_v34:
         move.l  #V34_FR_W1,%d0
         moveq   #V34_FR_SEG,%d5
 .gh_v34_bot:
-        WREC2
+        WREC2M
         addi.w  #16,%d0
         dbra    %d5,.gh_v34_bot
         /* ---- 4) laterais: N azulejos de 0xF2A8 em cada lado ---- */
@@ -1069,7 +1103,7 @@ gh_v34_menu_bg_v34:
         move.w  #V34_BG_Y0,%d1
         move.l  #V34_FR_XL,%d0
 .gh_v34_left:
-        WREC2
+        WREC2M
         addi.w  #16,%d1
         dbra    %d5,.gh_v34_left
         move.w  %d7,%d5
@@ -1077,7 +1111,7 @@ gh_v34_menu_bg_v34:
         move.w  #V34_BG_Y0,%d1
         move.l  #V34_FR_XR,%d0
 .gh_v34_right:
-        WREC2
+        WREC2M
         addi.w  #16,%d1
         dbra    %d5,.gh_v34_right
         movem.l (%sp)+,%d0-%d7/%a0/%a2-%a4
