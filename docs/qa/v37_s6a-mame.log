@@ -1,0 +1,16 @@
+bash: export: `500': not a valid identifier
+bash: export: `/usr/games/mame': not a valid identifier
+bash: export: `-rompath': not a valid identifier
+bash: export: `roms;dependencia_HLE_SEM_SOM_NAO_GRAVAR': not a valid identifier
+bash: export: `-cfg_directory': not a valid identifier
+bash: export: `-nvram_directory': not a valid identifier
+bash: export: `-autoboot_script': not a valid identifier
+bash: export: `../reversal_impl/mame_v40_engine3.lua': not a valid identifier
+bash: export: `-autoboot_delay': not a valid identifier
+bash: export: `0': not a valid identifier
+bash: export: `-nothrottle': not a valid identifier
+bash: export: `-video': not a valid identifier
+bash: export: `-sound': not a valid identifier
+bash: export: `-skip_gameinfo': not a valid identifier
+bash: export: `-seconds_to_run': not a valid identifier
+bash: export: `250': not a valid identifier

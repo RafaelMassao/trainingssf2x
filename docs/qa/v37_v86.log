@@ -1,0 +1,13 @@
+v86 inicio /tmp/chip_mir1.bin
+v86 LUTA 3457
+v86 n=50 PREV=0 PLOW=0 hit=0
+v86 n=100 PREV=0 PLOW=136 hit=1
+v86 n=150 PREV=0 PLOW=136 hit=1
+v86 n=200 PREV=0 PLOW=136 hit=1
+v86 n=250 PREV=0 PLOW=136 hit=1
+v86 n=300 PREV=0 PLOW=136 hit=1
+v86 n=350 PREV=0 PLOW=136 hit=1
+v86 n=400 PREV=0 PLOW=136 hit=1
+v86 n=450 PREV=0 PLOW=136 hit=1
+v86 n=500 PREV=0 PLOW=136 hit=1
+v86 FIM shots=100

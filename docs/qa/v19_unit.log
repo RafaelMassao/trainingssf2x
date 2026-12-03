@@ -1,0 +1,8 @@
+V19UNIT trecho=634 bytes
+V19UNIT 1_iguais                 runs=3 hits=3 esperado=3/3 OK
+V19UNIT 2_pressao_sumida         runs=3 hits=2 esperado=3/2 OK
+V19UNIT 3_fase_compensada        runs=3 hits=3 esperado=3/3 OK
+V19UNIT 4_tolerancia_2           runs=3 hits=3 esperado=3/3 OK
+V19UNIT 5_deslocamento_8_sem_fase runs=3 hits=0 esperado=3/0 OK
+V19UNIT 6_pressao_curta          runs=0 hits=0 esperado=0/0 OK
+V19UNIT VEREDITO true

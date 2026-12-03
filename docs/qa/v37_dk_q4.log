@@ -1,0 +1,11 @@
+dk_q4 chip /tmp/chip_q4b.bin
+dk_q4 inicio
+dk_q4 LUTA 3454 SHA[ffff ffff ffff ffff ffff ffff ffff ffff]
+dk_q4 n=300 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_q4 n=600 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_q4 n=900 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_q4 n=1200 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_q4 n=1800 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_q4 n=2100 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_q4 n=2400 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_q4 FIM n=2400 estado=000a

@@ -1,0 +1,5 @@
+st_t1 chip /tmp/chip_t1.bin
+st_t1 inicio
+st_t1 LUTA 3457
+st_t1 FIM n=4001 maxstuck=0 fora=0 timeovers=0 tick=4108517408 estado=000a
+st_t1 >>> VIVO <<<

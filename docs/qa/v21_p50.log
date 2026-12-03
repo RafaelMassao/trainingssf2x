@@ -1,0 +1,10 @@
+P50 inicio
+P50 LUTA frame=3457
+P50 foto 1 medidor=0 janela=0 estado=000A
+P50 foto 2 medidor=22 janela=90 estado=000A
+P50 pulso frame=3600 estado=000A
+P50 foto 3 medidor=34 janela=128 estado=000A
+P50 pulso frame=4200 estado=000A
+P50 pulso frame=4800 estado=000A
+P50 fim: estado=000A frame=5200
+P50 FIM

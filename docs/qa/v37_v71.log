@@ -1,0 +1,15 @@
+v71 inicio
+v71 LUTA 3457
+v71 ABE 00 nada HUD=0 HIT=0
+v71 FECH 00 nada        quadros=240 repetidas=149 (62.08%) tick-saltos=1 ANDOU-COM-TABELA-IGUAL=139 parado=17
+v71 ABE 10 so HUD HUD=1 HIT=0
+v71 FECH 10 so HUD      quadros=240 repetidas=135 (56.25%) tick-saltos=0 ANDOU-COM-TABELA-IGUAL=127 parado=16
+v71 ABE 01 so HITBOX HUD=0 HIT=1
+v71 FECH 01 so HITBOX   quadros=240 repetidas=165 (68.75%) tick-saltos=0 ANDOU-COM-TABELA-IGUAL=157 parado=21
+v71 ABE 11 HUD+HITBOX HUD=1 HIT=1
+v71 FECH 11 HUD+HITBOX  quadros=240 repetidas=118 (49.17%) tick-saltos=0 ANDOU-COM-TABELA-IGUAL=78 parado=58
+v71 ABE 11 de novo HUD=1 HIT=1
+v71 FECH 11 de novo     quadros=240 repetidas=99 (41.25%) tick-saltos=0 ANDOU-COM-TABELA-IGUAL=64 parado=62
+v71 ABE 00 control HUD=0 HIT=0
+v71 FECH 00 control     quadros=240 repetidas=149 (62.08%) tick-saltos=0 ANDOU-COM-TABELA-IGUAL=141 parado=16
+v71 FIM

@@ -1,0 +1,32 @@
+v60 inicio
+v60 LUTA 3457
+v60 NAV hit-on tab=2 sel=1 quero <>0
+v60 NAV apertou hit-on t=176 (HUD=1 HIT=0)
+v60 fecha A
+v60 t=300 A:baseline   lut=000A open=0 tab=2 sel=1 HUD=1 HIT=1 PREV=113 PLOW=136 SENT=A5 SP=FFFFFF22
+v60 t=300 CORES baseline       azulejos=136  attr0011=68 attr0012=36 attr0013=32
+v60 SHOT baseline t=300
+v60 NAV hud-off tab=2 sel=0 quero 0
+v60 NAV ja estava certo hud-off t=486
+v60 fecha B
+v60 t=600 B:fechado    lut=000A open=0 tab=2 sel=0 HUD=1 HIT=1 PREV=113 PLOW=136 SENT=A5 SP=FFFFFF22
+v60 t=680 CORES hud0-lutando   azulejos=150  attr000F=14 attr0011=68 attr0012=36 attr0013=32
+v60 SHOT hud0 t=680
+v60 t=680 B:680        lut=000A open=0 tab=2 sel=0 HUD=1 HIT=1 PREV=114 PLOW=134 SENT=A5 SP=FFFFFF22
+v60 t=760 CORES hud0-lutando2  azulejos=150  attr000F=14 attr0011=68 attr0012=36 attr0013=32
+v60 SHOT hud0b t=760
+v60 t=820 B:estavel    lut=000A open=0 tab=2 sel=0 HUD=1 HIT=1 PREV=113 PLOW=136 SENT=A5 SP=FFFFFF22
+v60 NAV hit-off tab=2 sel=1 quero 0
+v60 NAV ja estava certo hit-off t=966
+v60 fecha C
+v60 t=1090 CORES hit-off        azulejos=150  attr0011=68 attr0012=36 attr0013=46
+v60 t=1090 C:desligou   lut=000A open=0 tab=2 sel=1 HUD=1 HIT=1 PREV=113 PLOW=136 SENT=A5 SP=FFFFFF22
+v60 SHOT off t=1090
+v60 NAV hit-on-2 tab=2 sel=1 quero <>0
+v60 fecha D
+v60 POKE throw campos do P2 t=1250 HIT=1
+v60 t=1251 CORES amarelo+1      azulejos=164  attr0011=76 attr0012=36 attr0013=28 attr0016=24
+v60 t=1254 CORES amarelo+4      azulejos=164  attr0011=68 attr0012=36 attr0013=28 attr0016=32
+v60 t=1260 CORES amarelo+10     azulejos=164  attr0011=68 attr0012=36 attr0013=28 attr0016=32
+v60 t=1260 C:fim        lut=000A open=0 tab=2 sel=1 HUD=1 HIT=1 PREV=114 PLOW=144 SENT=A5 SP=FFFFFF22
+v60 FIM

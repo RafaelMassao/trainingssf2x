@@ -1,0 +1,25 @@
+ALSA lib seq_hw.c:528:(snd_seq_hw_open) open /dev/snd/seq failed: No such file or directory
+sfxjd.03c WRONG CHECKSUMS:
+    EXPECTED: CRC(316de996) SHA1(4036539a554a9ccd8b5fc364dfc4c97f3d5efa96)
+       FOUND: CRC(cbd630e9) SHA1(2b6f9ab298a45b901a1f987f8643c5c66972e59b)
+sfxjd.04a WRONG CHECKSUMS:
+    EXPECTED: CRC(9bf3bb2e) SHA1(4bdc6fa585cc67d3b6695f390c95c518cba2bea6)
+       FOUND: CRC(f7cd4133) SHA1(7a409cb7ad8b2a69c68084184763dbfd8c49d173)
+sfxd.09 WRONG CHECKSUMS:
+    EXPECTED: CRC(0b3a6196) SHA1(a0480ac878e82ef6ec0f64dbbd621f10bc7906ea)
+       FOUND: CRC(642fae3f) SHA1(746df99b826b9837bba267104132161153c1daff)
+dl-1425.bin WRONG CHECKSUMS:
+    EXPECTED: CRC(d6cf5ef5) SHA1(555f50fe5cdf127619da7d854c03f4a244a0c501)
+       FOUND: CRC(6ebed2ee) SHA1(ebdd38b69cd5b9f2d00d273c981e16960fbbb4f7)
+WARNING: the machine might not run correctly.
+V19HK4b LUTA f=3459 x1=552 x2=728
+V19HK4b gancho_ROM4=OFF bytes=3639
+V19HK4b Q0_aproxima  vb=240   EPISODIOS_HK=0   duracoes=[] media=0.0 frames_ON=0     P2_ataque=0    P1_hitstun=0    st=0 len=0 err=0
+V19HK4b Q1_grava     vb=480   EPISODIOS_HK=25  duracoes=[9,8,6,8,9,8,8,6,7,7,6,6] media=7.3 frames_ON=128   P2_ataque=7    P1_hitstun=3    st=1 len=467 err=0
+V19HK4b Q2_toca_OFF  vb=480   EPISODIOS_HK=31  duracoes=[6,6,6,6,6] media=6.0 frames_ON=120   P2_ataque=6    P1_hitstun=5    st=2 len=469 err=0
+V19HK4b gancho_ROM4=ON bytes=4ef9
+V19HK4b Q3_entre     vb=200   EPISODIOS_HK=0   duracoes=[] media=0.0 frames_ON=0     P2_ataque=0    P1_hitstun=0    st=0 len=469 err=0
+V19HK4b Q4_toca_ON   vb=500   EPISODIOS_HK=0   duracoes=[] media=0.0 frames_ON=0     P2_ataque=0    P1_hitstun=0    st=0 len=0 err=0
+V19HK4b Q5_parado    vb=200   EPISODIOS_HK=0   duracoes=[] media=0.0 frames_ON=0     P2_ataque=0    P1_hitstun=0    st=0 len=0 err=0
+V19HK4b FIM
+Average speed: 817.61% (92 seconds)

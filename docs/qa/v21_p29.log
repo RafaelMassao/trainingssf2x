@@ -1,0 +1,25 @@
+P29 inicio
+P29 LUTA frame=3457
+P29 NOVO MAX AD=13 t=85 ab=79 [FF88A9=00 FF88AA=00 FF88AB=4F FF88AC=00 FF88AD=0D FF88AE=00 FF88AF=00 FF88B0=00 FF88B1=00 FF88B2=00 FF88B3=00]
+P29 ZEROU t=154 de=13 drops=1 hits=5 sh=0
+P29 NOVO MAX AD=25 t=194 ab=115 [FF88A9=00 FF88AA=00 FF88AB=73 FF88AC=00 FF88AD=19 FF88AE=00 FF88AF=00 FF88B0=00 FF88B1=00 FF88B2=00 FF88B3=00]
+P29 t=200 hits=7 drops=1 AB=109 AD=25 maxAB=115 maxAD=25 shadow=2 maxShadow=3 dbghit=3 st=0E
+P29 ZEROU t=269 de=25 drops=1 hits=10 sh=0
+P29 t=400 hits=15 drops=1 AB=0 AD=0 maxAB=115 maxAD=25 shadow=0 maxShadow=3 dbghit=4 st=0E
+P29 ZEROU t=560 de=13 drops=1 hits=21 sh=0
+P29 ZEROU t=671 de=11 drops=1 hits=25 sh=0
+P29 ZEROU t=746 de=13 drops=1 hits=28 sh=0
+P29 t=800 hits=31 drops=1 AB=22 AD=13 maxAB=115 maxAD=25 shadow=0 maxShadow=3 dbghit=9 st=00
+P29 ZEROU t=820 de=13 drops=1 hits=32 sh=0
+P29 ZEROU t=932 de=13 drops=1 hits=35 sh=0
+P29 t=1000 hits=38 drops=1 AB=5 AD=13 maxAB=115 maxAD=25 shadow=0 maxShadow=3 dbghit=11 st=00
+P29 ZEROU t=1004 de=13 drops=1 hits=38 sh=0
+P29 NOVO MAX AD=31 t=1157 ab=93 [FF88A9=00 FF88AA=00 FF88AB=5D FF88AC=00 FF88AD=1F FF88AE=00 FF88AF=56 FF88B0=00 FF88B1=00 FF88B2=00 FF88B3=00]
+P29 ALTA ad=31 ab=93 t=1157 st=0E
+P29 ZEROU t=1231 de=31 drops=1 hits=47 sh=0
+P29 t=1400 hits=54 drops=1 AB=0 AD=0 maxAB=115 maxAD=31 shadow=0 maxShadow=3 dbghit=15 st=00
+P29 t=1600 hits=62 drops=1 AB=32 AD=29 maxAB=116 maxAD=31 shadow=0 maxShadow=3 dbghit=18 st=00
+P29 ZEROU t=1601 de=29 drops=1 hits=62 sh=0
+P29 ZEROU t=1894 de=15 drops=1 hits=71 sh=0
+P29 t=2000 hits=77 drops=1 AB=15 AD=19 maxAB=116 maxAD=31 shadow=0 maxShadow=3 dbghit=23 st=00
+P29 FIM hits=77 drops=1 maxAB=116 maxAD=31 maxShadow=3 dbghit=23

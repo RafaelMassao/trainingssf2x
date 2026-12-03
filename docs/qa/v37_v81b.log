@@ -1,0 +1,55 @@
+v81b inicio
+v81b LUTA 3457
+v81b POKE hud=1 hit=1
+v81b q60 a1=000000 bit15=0 PREV=113 PLOW=0 tick=143 hud=1 hit=1 menu=0
+v81b q61 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=144 hud=1 hit=1 menu=0
+v81b q62 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=145 hud=1 hit=1 menu=0
+v81b q63 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=146 hud=1 hit=1 menu=0
+v81b q64 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=147 hud=1 hit=1 menu=0
+v81b q65 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=148 hud=1 hit=1 menu=0
+v81b q66 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=149 hud=1 hit=1 menu=0
+v81b q67 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=150 hud=1 hit=1 menu=0
+v81b q68 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=151 hud=1 hit=1 menu=0
+v81b q69 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=152 hud=1 hit=1 menu=0
+v81b q70 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=153 hud=1 hit=1 menu=0
+v81b q71 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=154 hud=1 hit=1 menu=0
+v81b q72 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=155 hud=1 hit=1 menu=0
+v81b q73 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=156 hud=1 hit=1 menu=0
+v81b q74 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=157 hud=1 hit=1 menu=0
+v81b q75 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=158 hud=1 hit=1 menu=0
+v81b q76 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=159 hud=1 hit=1 menu=0
+v81b q77 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=160 hud=1 hit=1 menu=0
+v81b q78 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=161 hud=1 hit=1 menu=0
+v81b q79 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=162 hud=1 hit=1 menu=0
+v81b q80 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=163 hud=1 hit=1 menu=0
+v81b q81 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=164 hud=1 hit=1 menu=0
+v81b q82 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=165 hud=1 hit=1 menu=0
+v81b q83 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=166 hud=1 hit=1 menu=0
+v81b q84 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=167 hud=1 hit=1 menu=0
+v81b q85 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=168 hud=1 hit=1 menu=0
+v81b q86 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=169 hud=1 hit=1 menu=0
+v81b q87 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=170 hud=1 hit=1 menu=0
+v81b q88 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=171 hud=1 hit=1 menu=0
+v81b q89 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=172 hud=1 hit=1 menu=0
+v81b q90 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=173 hud=1 hit=1 menu=0
+v81b q91 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=174 hud=1 hit=1 menu=0
+v81b q92 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=175 hud=1 hit=1 menu=0
+v81b q93 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=176 hud=1 hit=1 menu=0
+v81b q94 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=177 hud=1 hit=1 menu=0
+v81b q95 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=178 hud=1 hit=1 menu=0
+v81b q96 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=179 hud=1 hit=1 menu=0
+v81b q97 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=180 hud=1 hit=1 menu=0
+v81b q98 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=181 hud=1 hit=1 menu=0
+v81b q99 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=182 hud=1 hit=1 menu=0
+v81b q100 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=183 hud=1 hit=1 menu=0
+v81b q101 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=184 hud=1 hit=1 menu=0
+v81b q102 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=185 hud=1 hit=1 menu=0
+v81b q103 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=186 hud=1 hit=1 menu=0
+v81b q104 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=187 hud=1 hit=1 menu=0
+v81b q105 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=188 hud=1 hit=1 menu=0
+v81b q106 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=189 hud=1 hit=1 menu=0
+v81b q107 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=190 hud=1 hit=1 menu=0
+v81b q108 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=191 hud=1 hit=1 menu=0
+v81b q109 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=192 hud=1 hit=1 menu=0
+v81b q110 a1=7016F0 bit15=0 PREV=113 PLOW=136 tick=193 hud=1 hit=1 menu=0
+v81b RESUMO bit15=0 vezes=51

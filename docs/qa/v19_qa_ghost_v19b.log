@@ -1,0 +1,42 @@
+===== ghost rec
+rc=0 [rec]
+V18G rec f=5219 rel=1761 pos=809/910 buf=00/00 mir=00/00 exp=00 face=1 x2=815 x1=512 ban=1 err=0
+V18G rec f=5249 rel=1791 pos=839/910 buf=00/04 mir=00/04 exp=00 face=1 x2=772 x1=512 ban=1 err=0
+V18G rec f=5279 rel=1821 pos=869/910 buf=00/00 mir=00/00 exp=00 face=1 x2=729 x1=512 ban=1 err=0
+V18G rec f=5309 rel=1851 pos=899/910 buf=00/00 mir=00/00 exp=00 face=1 x2=729 x1=512 ban=1 err=0
+V18G rec STOP f=5320 rel=1862 pos=910 len=910 wraps=0
+V18G rec f=5460 rel=2002 pos=20/910 buf=00/00 mir=00/00 exp=00 face=1 x2=686 x1=512 ban=1 err=0
+V18G rec f=5490 rel=2032 pos=50/910 buf=00/00 mir=00/00 exp=00 face=1 x2=686 x1=512 ban=1 err=0
+V18G rec f=5520 rel=2062 pos=80/910 buf=00/00 mir=00/00 exp=00 face=1 x2=686 x1=512 ban=1 err=0
+V18G rec f=5550 rel=2092 pos=110/910 buf=02/00 mir=01/00 exp=01 face=1 x2=691 x1=512 ban=1 err=0
+V18G rec VEREDITO PASS origem=P1 amostras=909 gravacao_fiel=1.00 tocada_fiel=1.00 len=910 wraps=1 flips=0 banner=1 err=0 fase_dir=180 fase_mp=50 fase_hk=18 push_P1 rec=0 play=0 move_P2 rec=175 play=129 stop=true stall=0
+V18G rec DETALHE amostras_tocadas=1029 bruto=0.00 sh=0 hk=9/12 lk=9/9 bordas_fora=6/6 PRESSOES hk=3/3 lk=3/3
+V18G rec NEUTRO idle=542 idle_ruim=0 x2_direita=70 x2_esquerda=0
+===== ghost loop
+rc=0 [loop]
+V18G loop f=5129 rel=1671 pos=719/910 buf=00/00 mir=00/00 exp=00 face=1 x2=815 x1=512 ban=1 err=0
+V18G loop f=5159 rel=1701 pos=749/910 buf=00/00 mir=00/00 exp=00 face=1 x2=815 x1=512 ban=1 err=0
+V18G loop f=5189 rel=1731 pos=779/910 buf=00/00 mir=00/00 exp=00 face=1 x2=815 x1=512 ban=1 err=0
+V18G loop f=5219 rel=1761 pos=809/910 buf=00/00 mir=00/00 exp=00 face=1 x2=815 x1=512 ban=1 err=0
+V18G loop f=5249 rel=1791 pos=839/910 buf=00/04 mir=00/04 exp=00 face=1 x2=772 x1=512 ban=1 err=0
+V18G loop f=5279 rel=1821 pos=869/910 buf=00/00 mir=00/00 exp=00 face=1 x2=729 x1=512 ban=1 err=0
+V18G loop f=5309 rel=1851 pos=899/910 buf=00/00 mir=00/00 exp=00 face=1 x2=729 x1=512 ban=1 err=0
+V18G loop f=5340 rel=1882 pos=20/910 buf=00/00 mir=00/00 exp=00 face=1 x2=686 x1=512 ban=1 err=0
+V18G loop STOP f=5359 rel=1901 pos=39 len=910 wraps=1
+V18G loop VEREDITO PASS origem=P1 amostras=909 gravacao_fiel=1.00 tocada_fiel=1.00 len=910 wraps=1 flips=0 banner=1 err=0 fase_dir=180 fase_mp=50 fase_hk=18 push_P1 rec=0 play=0 move_P2 rec=177 play=129 stop=true stall=0
+V18G loop DETALHE amostras_tocadas=948 bruto=0.00 sh=0 hk=9/12 lk=9/9 bordas_fora=6/6 PRESSOES hk=3/3 lk=3/3
+V18G loop NEUTRO idle=542 idle_ruim=0 x2_direita=73 x2_esquerda=1
+===== ghost cross
+rc=0 [cross]
+V18G cross f=5129 rel=1671 pos=719/910 buf=00/00 mir=00/00 exp=00 face=1 x2=903 x1=677 ban=1 err=0
+V18G cross f=5159 rel=1701 pos=749/910 buf=00/00 mir=00/00 exp=00 face=1 x2=903 x1=677 ban=1 err=0
+V18G cross f=5189 rel=1731 pos=779/910 buf=00/00 mir=00/00 exp=00 face=1 x2=903 x1=677 ban=1 err=0
+V18G cross f=5219 rel=1761 pos=809/910 buf=00/00 mir=00/00 exp=00 face=1 x2=903 x1=677 ban=1 err=0
+V18G cross f=5249 rel=1791 pos=839/910 buf=00/04 mir=00/04 exp=00 face=1 x2=860 x1=677 ban=1 err=0
+V18G cross f=5279 rel=1821 pos=869/910 buf=00/00 mir=00/00 exp=00 face=1 x2=860 x1=677 ban=1 err=0
+V18G cross f=5309 rel=1851 pos=899/910 buf=00/00 mir=00/00 exp=00 face=1 x2=817 x1=677 ban=1 err=0
+V18G cross f=5340 rel=1882 pos=20/910 buf=00/00 mir=00/00 exp=00 face=1 x2=774 x1=599 ban=1 err=0
+V18G cross STOP f=5359 rel=1901 pos=39 len=910 wraps=1
+V18G cross VEREDITO PASS origem=P1 amostras=909 gravacao_fiel=1.00 tocada_fiel=1.00 len=910 wraps=1 flips=1 banner=1 err=0 fase_dir=180 fase_mp=50 fase_hk=18 push_P1 rec=0 play=165 move_P2 rec=177 play=217 stop=true stall=0
+V18G cross DETALHE amostras_tocadas=948 bruto=0.00 sh=0 hk=10/12 lk=9/9 bordas_fora=6/6 PRESSOES hk=3/3 lk=3/3
+V18G cross NEUTRO idle=542 idle_ruim=0 x2_direita=73 x2_esquerda=1

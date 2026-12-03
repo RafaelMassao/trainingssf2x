@@ -1,0 +1,38 @@
+v66 inicio
+v66 LUTA 3457
+v66 NAV hit-on -> aba 2 linha 1
+v66 NAV hit-on apertou direita t=182 (antes HUD=1 HIT=0)
+v66 fecha 1
+v66 t=300 1:hit-on       lut=000A open=0 tab=2 sel=1 HUD=1 HIT=1 EST=1 BANK=0 PLOW=136 DBG=0 C=14/10/10 PREV=113
+v66 t=300 TRACOS 1:hit-on         bancoA=0 bancoB(exibido)=136  attr0011=68 attr0012=36 attr0013=32
+v66 SHOT 1-hit-on t=300 -> /home/ubuntu/work/ssf2x_analysis/reversal_impl/qa/v37/v66-1-hit-on.png
+v66 NAV hud-off -> aba 2 linha 0
+v66 NAV hud-off apertou direita t=508 (antes HUD=1 HIT=1)
+v66 fecha 2
+v66 t=700 2:hud0-hit1    lut=000A open=0 tab=2 sel=0 HUD=0 HIT=1 EST=1 BANK=0 PLOW=136 DBG=0 C=14/10/10 PREV=0
+v66 t=700 TRACOS 2:hud0-hit1      bancoA=0 bancoB(exibido)=136  attr0011=68 attr0012=36 attr0013=32
+v66 SHOT 2-hud0-hit1 t=700 -> /home/ubuntu/work/ssf2x_analysis/reversal_impl/qa/v37/v66-2-hud0-hit1.png
+v66 NAV hit-off -> aba 2 linha 1
+v66 NAV hit-off apertou direita t=908 (antes HUD=0 HIT=1)
+v66 fecha 3 (HITBOX desligada)
+v66 t=1030 3:logo-fechou  lut=000A open=0 tab=2 sel=1 HUD=0 HIT=0 EST=0 BANK=0 PLOW=0 DBG=0 C=14/10/10 PREV=0
+v66 t=1032 TRACOS 3:+2             bancoA=0 bancoB(exibido)=0  
+v66 SHOT 3-off-mais2 t=1032 -> /home/ubuntu/work/ssf2x_analysis/reversal_impl/qa/v37/v66-3-off-mais2.png
+v66 t=1034 TRACOS 3:+4             bancoA=0 bancoB(exibido)=0  
+v66 SHOT 3-off-mais4 t=1034 -> /home/ubuntu/work/ssf2x_analysis/reversal_impl/qa/v37/v66-3-off-mais4.png
+v66 t=1038 TRACOS 3:+8             bancoA=0 bancoB(exibido)=0  
+v66 SHOT 3-off-mais8 t=1038 -> /home/ubuntu/work/ssf2x_analysis/reversal_impl/qa/v37/v66-3-off-mais8.png
+v66 t=1046 TRACOS 3:+16            bancoA=0 bancoB(exibido)=0  
+v66 SHOT 3-off-mais16 t=1046 -> /home/ubuntu/work/ssf2x_analysis/reversal_impl/qa/v37/v66-3-off-mais16.png
+v66 t=1120 3:lutando      lut=000A open=0 tab=2 sel=1 HUD=0 HIT=0 EST=0 BANK=0 PLOW=0 DBG=0 C=14/10/10 PREV=0
+v66 t=1120 TRACOS 3:lutando        bancoA=0 bancoB(exibido)=0  
+v66 SHOT 3-lutando t=1120 -> /home/ubuntu/work/ssf2x_analysis/reversal_impl/qa/v37/v66-3-lutando.png
+v66 NAV hit-on-de-novo -> aba 2 linha 1
+v66 NAV hit-on-de-novo apertou direita t=1311 (antes HUD=0 HIT=0)
+v66 fecha 4
+v66 t=1500 4:religada     lut=000A open=0 tab=2 sel=1 HUD=0 HIT=1 EST=1 BANK=0 PLOW=136 DBG=0 C=14/10/10 PREV=0
+v66 t=1500 TRACOS 4:religada       bancoA=0 bancoB(exibido)=136  attr0011=68 attr0012=36 attr0013=32
+v66 SHOT 4-religada t=1500 -> /home/ubuntu/work/ssf2x_analysis/reversal_impl/qa/v37/v66-4-religada.png
+v66 t=1560 fim            lut=000A open=0 tab=2 sel=1 HUD=0 HIT=1 EST=1 BANK=0 PLOW=136 DBG=0 C=14/10/10 PREV=0
+v66 t=1560 TRACOS fim              bancoA=0 bancoB(exibido)=136  attr0011=68 attr0012=36 attr0013=32
+v66 FIM

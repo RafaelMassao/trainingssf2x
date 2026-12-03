@@ -1,0 +1,4 @@
+01_s7 inicio
+01_s7 FASE 01 LUTA 3457 chip /tmp/chip_s7.bin
+01_s7 VIDA fase=01 frames=600 estado=000a tick_parou_ha=0 Y1_distintos=1 Y2_distintos=1 X1=[512,512] LIM=702000 SIGC=000000 PREV=0 CH_P2=0a
+01_s7 >>> VIVO <<<

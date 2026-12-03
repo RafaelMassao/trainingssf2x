@@ -1,0 +1,21 @@
+P109 v37fin chip /tmp/chip_E62508A0.bin
+P109 inicio
+P109 LUTA 3457 modo=2
+P109 R1-neutro inicio period=45 poke0e=0 p2atk=0 st=0 met=0 win=0
+CH t=60   R1-neutro    st=0   f123=0 win=0   met=0   diz=0 hp2=32767
+CH t=64   R1-neutro    st=0   f123=0 win=0   met=0   diz=0 hp2=32763
+CH t=65   R1-neutro    st=14  f123=1 win=0   met=0   diz=1 hp2=32763
+CH t=146  R1-neutro    st=14  f123=0 win=0   met=0   diz=1 hp2=32763
+CH t=199  R1-neutro    st=14  f123=0 win=0   met=0   diz=1 hp2=32759
+P109 R2-reak inicio period=14 poke0e=1 p2atk=0 st=14 met=0 win=0
+CH t=229  R2-reak      st=14  f123=1 win=0   met=0   diz=2 hp2=32755
+CH t=307  R2-reak      st=14  f123=0 win=0   met=0   diz=2 hp2=32755
+CH t=354  R2-reak      st=14  f123=0 win=0   met=0   diz=2 hp2=32749
+P109 R3-atacando inicio period=14 poke0e=0 p2atk=1 st=14 met=0 win=0
+CH t=390  R3-atacando  st=14  f123=1 win=0   met=0   diz=3 hp2=32745
+CH t=462  R3-atacando  st=14  f123=0 win=0   met=0   diz=3 hp2=32745
+CH t=507  R3-atacando  st=14  f123=0 win=0   met=0   diz=3 hp2=32741
+CH t=531  R3-atacando  st=0   f123=0 win=0   met=0   diz=3 hp2=32741
+CH t=535  R3-atacando  st=10  f123=0 win=0   met=0   diz=3 hp2=32737
+CH t=536  R3-atacando  st=14  f123=1 win=0   met=0   diz=4 hp2=32737
+P109 FIM

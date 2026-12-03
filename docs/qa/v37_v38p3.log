@@ -1,0 +1,11 @@
+v38p3 chip 524288 B
+v38p3 .1
+v38p3 .2
+v38p3 .3
+v38p3 inicio
+v38p3 t=600 st=0000 cont=0000
+v38p3 t=1200 st=0000 cont=0000
+v38p3 t=1800 st=0000 cont=0000
+v38p3 t=2400 st=0000 cont=0000
+v38p3 t=3000 st=0000 cont=0000
+v38p3 t=3600 st=0000 cont=0000

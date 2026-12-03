@@ -1,0 +1,53 @@
+P40 inicio
+P40 LUTA x1=552 x2=728 limite=30 idx=0
+P40 PERTO t=104 dx=0
+P40 A  t= 104 med=  0 link=  0 lim=30 idx=0 st=00 dz=00 hits=0
+P40 .. A  t=180 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=270 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=360 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=450 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=540 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=810 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=900 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=990 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=1080 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=1170 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=1260 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=1530 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=1620 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=1710 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=1800 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=1890 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=1980 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=2250 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=2340 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=2430 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=2520 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=2610 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=2700 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=2970 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=3060 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=3150 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=3240 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. A  t=3330 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 PERTO t=3507 dx=59
+P40 A:fim med=0 link=0
+P40 .. B  t=3690 med=0 link=0 lim=30 idx=0 st=0E dz=00 perto=true hitsROM=0
+P40 .. B  t=3780 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. B  t=3870 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. B  t=3960 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. B  t=4050 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. B  t=4140 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. B  t=4230 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 .. B  t=4320 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=0
+P40 PERTO t=4618 dx=59
+P40 .. B  t=4680 med=0 link=0 lim=30 idx=0 st=00 dz=00 perto=true hitsROM=2
+P40 PERTO t=4728 dx=60
+P40 .. B  t=4770 med=0 link=0 lim=30 idx=0 st=0A dz=00 perto=true hitsROM=2
+P40 PERTO t=4913 dx=56
+P40 .. B  t=4950 med=0 link=0 lim=30 idx=0 st=0A dz=00 perto=true hitsROM=3
+P40 .. B  t=5040 med=0 link=0 lim=30 idx=0 st=0A dz=00 perto=true hitsROM=3
+P40 PERTO t=5392 dx=59
+P40 .. B  t=5400 med=0 link=0 lim=30 idx=0 st=04 dz=00 perto=true hitsROM=7
+P40 .. B  t=5490 med=0 link=0 lim=30 idx=0 st=0A dz=00 perto=true hitsROM=7
+P40 TIMEOUT

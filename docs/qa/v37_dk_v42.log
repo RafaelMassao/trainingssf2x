@@ -1,0 +1,11 @@
+dk_v42 chip /tmp/chip_v42.bin
+dk_v42 inicio
+dk_v42 LUTA 3454 SHA[ffff ffff ffff ffff ffff ffff ffff ffff]
+dk_v42 n=300 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v42 n=600 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v42 n=900 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v42 n=1200 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v42 n=1800 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v42 n=2100 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v42 n=2400 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v42 FIM n=2400 estado=000a

@@ -1,0 +1,21 @@
+v38pc chip 524288 B
+v38pc inicio
+v38pc LUTA 3457
+v38pc livres: 127,126,125,124,123,122 (usadas: 8,10,12,13,16,21,25,26,27,28,33,39,42,44,57)
+v38pc shot sem-tinta
+v38pc linha 127 = vermelho
+v38pc linha 126 = verde
+v38pc linha 125 = azul
+v38pc linha 124 = amarelo
+v38pc linha 123 = branco
+v38pc linha 122 = cinza-escuro
+v38pc cobre L=127 pal[0]=FF00 reg=E040,0028,F273,007F  reg2=E040,0039,F2A8,007F
+v38pc cobre L=126 pal[0]=F0F0 reg=E060,0028,F273,007E  reg2=E060,0039,F2A8,007E
+v38pc cobre L=125 pal[0]=F00F reg=E080,0028,F273,007D  reg2=E080,0039,F2A8,007D
+v38pc cobre L=124 pal[0]=FFF0 reg=E0A0,0028,F273,007C  reg2=E0A0,0039,F2A8,007C
+v38pc cobre L=123 pal[0]=FFFF reg=E0C0,0028,F273,007B  reg2=E0C0,0039,F2A8,007B
+v38pc cobre L=122 pal[0]=F222 reg=E0E0,0028,F273,007A  reg2=E0E0,0039,F2A8,007A
+v38pc PREV=0
+v38pc shot com-tinta
+v38pc shot depois
+v38pc FIM

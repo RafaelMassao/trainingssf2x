@@ -1,0 +1,16 @@
+v90a chip /tmp/chip_odd.bin 524288B
+v90a inicio
+v90a LUTA 3457
+v90a FASE 00(nada) HUD=0 HIT=0
+v90a RES 00 luta=900/900 quadros_host=899 saltos=[41,40,41] MED=41 cham/q=0.00 azul/q=0.0 PREV=0 PLOW=0
+v90a FASE 01(soHIT) HUD=0 HIT=1
+v90a RES 01 luta=900/900 quadros_host=900 saltos=[44,44,44] MED=44 cham/q=0.00 azul/q=0.0 PREV=0 PLOW=136
+v90a FASE 01(soHIT) HUD=0 HIT=1
+v90a RES 01 luta=900/900 quadros_host=900 saltos=[43,43,42] MED=43 cham/q=0.00 azul/q=0.0 PREV=0 PLOW=136
+v90a FASE 11(junto) HUD=1 HIT=1
+v90a RES 11 luta=900/900 quadros_host=900 saltos=[48,50,50] MED=50 cham/q=0.00 azul/q=0.0 PREV=144 PLOW=136
+v90a FASE 11(junto) HUD=1 HIT=1
+v90a RES 11 luta=900/900 quadros_host=900 saltos=[48,49,49] MED=49 cham/q=0.00 azul/q=0.0 PREV=144 PLOW=136
+v90a FASE 00(nada) HUD=0 HIT=0
+v90a RES 00 luta=900/900 quadros_host=900 saltos=[40,40,41] MED=40 cham/q=0.00 azul/q=0.0 PREV=0 PLOW=0
+v90a FIM

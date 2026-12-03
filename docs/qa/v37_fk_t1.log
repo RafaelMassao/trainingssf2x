@@ -1,0 +1,4 @@
+fk_t1 chip /tmp/chip_t1.bin
+fk_t1 inicio
+fk_t1 LUTA 3457
+fk_t1 FIM shots=140 HUD=1 HIT=0 estado=000a

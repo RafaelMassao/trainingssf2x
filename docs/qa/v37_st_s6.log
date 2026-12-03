@@ -1,0 +1,5 @@
+st_s6 chip /tmp/chip_s6.bin
+st_s6 inicio
+st_s6 LUTA 3457
+st_s6 FIM n=4001 maxstuck=0 fora=0 timeovers=0 tick=4110286880 estado=000a
+st_s6 >>> VIVO <<<

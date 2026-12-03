@@ -1,0 +1,7 @@
+fl_s6 chip /tmp/chip_s6.bin 524288B
+fl_s6 inicio
+fl_s6 campos IN0: P1 Button 1|P1 Button 2|P1 Button 3|P1 Down|P1 Left|P1 Right|P1 Up|P2 Button 1|P2 Button 2|P2 Button 3|P2 Down|P2 Left|P2 Right|P2 Up
+fl_s6 LUTA 3457
+fl_s6 n=40 PREV=113 PLOW=0 hit=0 hud=0 CAR=0/1
+fl_s6 n=80 PREV=113 PLOW=0 hit=200 hud=136 CAR=1/1
+fl_s6 FIM n=111

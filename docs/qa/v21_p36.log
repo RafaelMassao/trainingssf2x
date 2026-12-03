@@ -1,0 +1,8 @@
+P36 inicio
+P36 LUTA frame=3457 hud=1 modo=0
+P36 FOTO vazio t=60 med=0 link=0 sombra=0/0 st=00 dz=00
+P36 FOTO normal t=700 med=0 link=0 sombra=0/0 st=00 dz=00
+P36 modo NUNCA
+P36 FOTO nunca t=1400 med=0 link=0 sombra=0/0 st=00 dz=00
+P36 FOTO forcado t=1460 med=26 link=65 sombra=26/66 st=00 dz=00
+P36 FIM

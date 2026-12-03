@@ -1,0 +1,16 @@
+v87 inicio /tmp/chip_mir0.bin
+v87 LUTA 3457
+v87 ETAPA espera n=0
+v87 ETAPA ligada n=60
+v87 ligada PREV=113 PLOW=136 hit=1 hud=1
+v87 ETAPA hit-off n=200
+v87 hit-off PREV=113 PLOW=0 hit=0 hud=1
+v87 ETAPA hit-on n=300
+v87 hit-on PREV=113 PLOW=136 hit=1 hud=1
+v87 ETAPA pos-menu n=520
+v87 pos-menu PREV=113 PLOW=144 hit=1 hud=1
+v87 ETAPA hud-off n=620
+v87 hud-off PREV=0 PLOW=136 hit=1 hud=0
+v87 ETAPA volta n=720
+v87 volta PREV=113 PLOW=136 hit=1 hud=1
+v87 FIM cham=0 azul=0

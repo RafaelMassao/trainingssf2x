@@ -1,0 +1,5 @@
+st_ix chip /tmp/chip_x.bin
+st_ix inicio
+st_ix LUTA 3457
+st_ix FIM n=4001 maxstuck=0 fora=0 timeovers=0 tick=4096524320 estado=000a
+st_ix >>> VIVO <<<

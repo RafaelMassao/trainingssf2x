@@ -1,0 +1,20 @@
+fc_v39final chip /tmp/chip_v39final.bin 524288B
+fc_v39final inicio
+fc_v39final LUTA 3457
+fc_v39final FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+fc_v39final RES 00 luta=600/600 quadros_host=599 saltos=[41,41] MED=41 DEC=0/600 PREV=0 PLOW=0 CAR 0/0 0/0/0/0/0/0
+fc_v39final FASE 10(soHUD) HUD=1 HIT=0 SKIPPAL=0 SKIPDRAW=0
+fc_v39final RES 10 luta=600/600 quadros_host=600 saltos=[44,44] MED=44 DEC=0/600 PREV=113 PLOW=0 CAR 0/0 0/0/0/0/0/0
+fc_v39final FASE 01(soHIT) HUD=0 HIT=1 SKIPPAL=0 SKIPDRAW=0
+fc_v39final RES 01 luta=600/600 quadros_host=600 saltos=[50,50] MED=50 DEC=0/600 PREV=0 PLOW=136 CAR 0/0 0/0/0/0/0/0
+fc_v39final FASE 11(junto) HUD=1 HIT=1 SKIPPAL=0 SKIPDRAW=0
+fc_v39final RES 11 luta=600/600 quadros_host=600 saltos=[60,60] MED=60 DEC=0/600 PREV=113 PLOW=136 CAR 0/0 0/0/0/0/0/0
+fc_v39final FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+fc_v39final RES 00 luta=600/600 quadros_host=600 saltos=[40,41] MED=40 DEC=0/600 PREV=0 PLOW=0 CAR 0/0 0/0/0/0/0/0
+fc_v39final FASE 10(soHUD) HUD=1 HIT=0 SKIPPAL=0 SKIPDRAW=0
+fc_v39final RES 10 luta=600/600 quadros_host=600 saltos=[44,46] MED=44 DEC=0/600 PREV=113 PLOW=0 CAR 0/0 0/0/0/0/0/0
+fc_v39final FASE 01(soHIT) HUD=0 HIT=1 SKIPPAL=0 SKIPDRAW=0
+fc_v39final RES 01 luta=600/600 quadros_host=600 saltos=[49,50] MED=49 DEC=0/600 PREV=0 PLOW=136 CAR 0/0 0/0/0/0/0/0
+fc_v39final FASE 11(junto) HUD=1 HIT=1 SKIPPAL=0 SKIPDRAW=0
+fc_v39final RES 11 luta=600/600 quadros_host=600 saltos=[60,60] MED=60 DEC=0/600 PREV=113 PLOW=136 CAR 0/0 0/0/0/0/0/0
+fc_v39final FIM

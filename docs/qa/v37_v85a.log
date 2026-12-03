@@ -1,0 +1,44 @@
+v85a inicio
+v85a LUTA 3457
+v85a ETAPA boot n=0
+v85a ETAPA ligada n=60
+v85a   ligada q=61 A=0 B=0 PREV=113 PLOW=136 hit=1
+v85a   ligada q=101 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a   ligada q=141 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a   ligada q=181 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a   ligada q=221 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a FIM-ligada quadros=199 A: min=0 max=0  B: min=0 max=136  PREV=113 PLOW=136
+v85a ETAPA hit-off n=260
+v85a   hit-off q=260 A=0 B=136 PREV=113 PLOW=136 hit=0
+v85a   hit-off q=300 A=0 B=136 PREV=113 PLOW=0 hit=0
+v85a   hit-off q=340 A=0 B=136 PREV=113 PLOW=0 hit=0
+v85a FIM-hit-off quadros=120 A: min=0 max=0  B: min=0 max=136  PREV=113 PLOW=0
+v85a ETAPA hit-on n=380
+v85a   hit-on q=380 A=0 B=136 PREV=113 PLOW=0 hit=1
+v85a   hit-on q=420 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a   hit-on q=460 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a   hit-on q=500 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a   hit-on q=540 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a   hit-on q=581 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a   hit-on q=621 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a   hit-on q=661 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a FIM-hit-on quadros=299 A: min=0 max=0  B: min=136 max=136  PREV=113 PLOW=136
+v85a ETAPA menu-aberto n=680
+v85a   menu-aberto q=680 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a   menu-aberto q=720 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a   menu-aberto q=760 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a FIM-menu-aberto quadros=120 A: min=0 max=0  B: min=136 max=136  PREV=113 PLOW=136
+v85a ETAPA menu-fechado n=800
+v85a   menu-fechado q=800 A=0 B=136 PREV=113 PLOW=136 hit=1
+v85a   menu-fechado q=840 A=0 B=148 PREV=114 PLOW=128 hit=1
+v85a   menu-fechado q=880 A=0 B=152 PREV=113 PLOW=136 hit=1
+v85a   menu-fechado q=920 A=0 B=152 PREV=113 PLOW=136 hit=1
+v85a   menu-fechado q=960 A=0 B=152 PREV=113 PLOW=136 hit=1
+v85a FIM-menu-fechado quadros=180 A: min=0 max=0  B: min=136 max=164  PREV=113 PLOW=136
+v85a ETAPA final n=980
+v85a   final q=980 A=0 B=152 PREV=113 PLOW=136 hit=1
+v85a   final q=1020 A=0 B=152 PREV=113 PLOW=136 hit=1
+v85a   final q=1060 A=0 B=152 PREV=113 PLOW=136 hit=1
+v85a   final q=1100 A=0 B=152 PREV=113 PLOW=136 hit=1
+v85a FIM-final quadros=121 A: min=0 max=0  B: min=148 max=152  PREV=113 PLOW=136
+v85a FIM

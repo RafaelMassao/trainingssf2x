@@ -1,0 +1,74 @@
+### MENU
+rc=0
+V17M LUTA f=3446 ncand=7 steps=193
+V17M OBS aba_dummy              open=1 tab=1 sel=0 mode=0 golpe=2 forca=2 strnow=2 fmode=0 pool=7F ncand=7
+V17M OBS fixo_depois_9_downs    open=1 tab=1 sel=6 mode=1 golpe=2 forca=2 strnow=2 fmode=0 pool=7F ncand=7
+V17M CHECK item2_FIXO_sem_volta = OK  sel=6 esperado=6 (7 linhas, sem voltar ao 0)
+V17M OBS aleat_depois_12_downs  open=1 tab=1 sel=7 mode=2 golpe=2 forca=2 strnow=2 fmode=0 pool=7F ncand=7
+V17M CHECK item2_ALEAT_sem_volta = OK  sel=7 esperado=7 (8 linhas, sem voltar ao 0)
+V17M OBS golpe_inicio           open=1 tab=1 sel=4 mode=2 golpe=2 forca=2 strnow=2 fmode=0 pool=7F ncand=7
+V17M CHECK item3_GOLPE_volta_iguais = OK  frente[2,3,4,5] tras[4,3,2]
+V17M FORCA_FIXO golpe=0: 0 ->2 ->4 ->0  (tras ->4) forca_efetiva=2
+V17M FORCA_FIXO golpe=1: 0 ->2 ->4 ->0  (tras ->4) forca_efetiva=2
+V17M FORCA_FIXO golpe=2: 0 ->2 ->4 ->0  (tras ->4) forca_efetiva=2
+V17M FORCA_FIXO golpe=3: 0 ->2 ->4 ->0  (tras ->4) forca_efetiva=0
+V17M FORCA_FIXO golpe=4: 0 ->2 ->4 ->0  (tras ->4) forca_efetiva=0
+V17M FORCA_FIXO golpe=5: 0 ->2 ->4 ->0  (tras ->4) forca_efetiva=0
+V17M FORCA_FIXO golpe=6: 0 ->2 ->4 ->0  (tras ->4) forca_efetiva=2
+V17M CHECK item4_FORCA_tres_opcoes = OK  candidatas_fora_do_padrao=0 de 7
+V17M CHECK item3_FORCA_volta_iguais = OK  tras_devolve_o_mesmo_valor_em_todas_as_7
+V17M CHECK item3_ALEAT_FORCA_volta = OK  aleat->1,2,1,0
+V17M CHECK item5_LOOP_sim_nao_fixo = OK  flags->1,1,0,0 sel_depois_down=6
+V17M CHECK item5_LOOP_sim_nao_aleat = OK  flags->1,1,0,0 sel_depois_down=7
+V17M CHECK regressao_USAR_toggle = OK  pool 7F -> 3F
+V17M CHECK regressao_USAR_devolve = OK  pool=7F esperado=7F
+V17M VEREDITO 10/10 checks OK
+V17M  item2_FIXO_sem_volta       OK  sel=6 esperado=6 (7 linhas, sem voltar ao 0)
+V17M  item2_ALEAT_sem_volta      OK  sel=7 esperado=7 (8 linhas, sem voltar ao 0)
+V17M  item3_GOLPE_volta_iguais   OK  frente[2,3,4,5] tras[4,3,2]
+V17M  item4_FORCA_tres_opcoes    OK  candidatas_fora_do_padrao=0 de 7
+V17M  item3_FORCA_volta_iguais   OK  tras_devolve_o_mesmo_valor_em_todas_as_7
+V17M  item3_ALEAT_FORCA_volta    OK  aleat->1,2,1,0
+V17M  item5_LOOP_sim_nao_fixo    OK  flags->1,1,0,0 sel_depois_down=6
+V17M  item5_LOOP_sim_nao_aleat   OK  flags->1,1,0,0 sel_depois_down=7
+V17M  regressao_USAR_toggle      OK  pool 7F -> 3F
+V17M  regressao_USAR_devolve     OK  pool=7F esperado=7F
+### KICK
+rc=0
+V18K play f=3872 rel=428 st=2 pos=46/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3827 seen=3826
+V18K play f=3873 rel=429 st=2 pos=48/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3828 seen=3828
+V18K play f=3874 rel=430 st=2 pos=48/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3829 seen=3828
+V18K play f=3875 rel=431 st=2 pos=50/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3830 seen=3830
+V18K play f=3876 rel=432 st=2 pos=50/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3831 seen=3830
+V18K play f=3877 rel=433 st=2 pos=51/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3832 seen=3831
+V18K play f=3878 rel=434 st=2 pos=53/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3833 seen=3833
+V18K play f=3879 rel=435 st=2 pos=53/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3834 seen=3833
+V18K play f=3880 rel=436 st=2 pos=54/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3835 seen=3834
+V18K play f=3881 rel=437 st=2 pos=56/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3836 seen=3836
+V18K play f=3882 rel=438 st=2 pos=56/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3837 seen=3836
+V18K play f=3883 rel=439 st=2 pos=57/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3838 seen=3837
+V18K play f=3884 rel=440 st=2 pos=59/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3839 seen=3839
+V18K play f=3885 rel=441 st=2 pos=59/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3840 seen=3839
+V18K play f=3886 rel=442 st=2 pos=60/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3841 seen=3840
+V18K play f=3887 rel=443 st=2 pos=62/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3842 seen=3842
+V18K play f=3888 rel=444 st=2 pos=62/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3843 seen=3842
+V18K play f=3889 rel=445 st=2 pos=63/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3844 seen=3843
+V18K play f=3890 rel=446 st=2 pos=65/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3845 seen=3845
+V18K play f=3891 rel=447 st=2 pos=65/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3846 seen=3845
+V18K play f=3892 rel=448 st=2 pos=66/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3847 seen=3846
+V18K play f=3893 rel=449 st=2 pos=68/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3848 seen=3848
+V18K play f=3894 rel=450 st=2 pos=68/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3849 seen=3848
+V18K FIM len=180
+V18K play f=3915 rel=471 st=2 pos=90/180 buf=03/01 set=FC00/0020/4000 raw=FFFF/FFFF/FFFF mir=03/00 seq=3870 seen=3870
+### THRF fa 1
+V18Y fa f=4946 rel=1500 g=000A st2=00/02 x2=939 st1=14/02 x1=693 | rm=2 gp=6 fc=4 fmode=1 | id=255 str=4 kind=1 arm=0 epis=0 win=0 cnt=0 injw=BDFF armst=00 apply=119 fired=0 exp=5
+V18Y FIM fa frames=1501 agarrao_pressao=95 fired=0 apply=119 exp=5 trav=1
+Average speed: 823.66% (82 seconds)
+### THRF fa 2
+V18Y fa f=4946 rel=1500 g=000A st2=00/02 x2=939 st1=14/02 x1=693 | rm=2 gp=6 fc=4 fmode=1 | id=255 str=4 kind=1 arm=0 epis=0 win=0 cnt=0 injw=BDFF armst=00 apply=119 fired=0 exp=5
+V18Y FIM fa frames=1501 agarrao_pressao=95 fired=0 apply=119 exp=5 trav=1
+Average speed: 790.72% (82 seconds)
+### THRF ok
+V18Y FIM ok frames=1501 agarrao_pressao=75 fired=0 apply=92 exp=5 trav=0
+Average speed: 808.98% (82 seconds)
+CHECK_DONE

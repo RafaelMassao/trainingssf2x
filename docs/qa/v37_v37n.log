@@ -1,0 +1,43 @@
+v37n chip carregado (524288 B)
+v37n inicio
+v37n LUTA 3457
+v37n t=40 antes-de-abrir OPEN=0 tab=0 sel=0 focus=0 HIT=0 rec=0 ini=0 cut=0 mir=0 | banco B: hairV=3 xadrez=46
+   glifos: y40[G.STRAIGHT~STRAIGHT~   ] y4C[G.UPPER~UPPER~DASH~   ] y58[HEADBUTT~SUPER~/]
+   SHOT fechado
+v37n t=120 aba0 OPEN=1 tab=0 sel=0 focus=0 HIT=0 rec=49 ini=32 cut=66 mir=0 | banco B: hairV=9
+   glifos: y46[>TREINO~DUMMY~MISC] y58[>~VIDA~SIM] y64[SUP~SIM] y70[VIDA~SIM] y7C[SUP~SIM]
+   SHOT aba0-treino
+v37n t=150 aba1 OPEN=1 tab=1 sel=0 focus=0 HIT=0 rec=49 ini=32 cut=66 mir=0 | banco B: hairH=36 hairV=8 xadrez=36
+   glifos: y46[TREINO~>DUMMY~MISC] y58[>~STUN~NORMAL] y64[POS~MEIO] y70[DIR~LIVRE]
+   SHOT aba1-dummy
+v37n t=180 aba2 OPEN=1 tab=2 sel=0 focus=0 HIT=0 rec=49 ini=32 cut=66 mir=0 | banco B: hairH=36 hairV=8 xadrez=36
+   glifos: y46[TREINO~DUMMY~>MISC] y58[>~HUD~LIGADO] y64[HITBOX~DESLIGADO]
+   SHOT aba2-misc
+v37n t=205 cursor-hitbox OPEN=1 tab=2 sel=1 focus=0 HIT=0 rec=49 ini=32 cut=66 mir=0 | banco B: hairH=36 hairV=8 xadrez=36
+   glifos: y46[TREINO~DUMMY~>MISC] y58[HUD~LIGADO] y64[>~HITBOX~DESLIGADO]
+   SHOT cursor-hitbox
+v37n t=235 liga OPEN=1 tab=2 sel=1 focus=0 HIT=1 rec=49 ini=32 cut=66 mir=0 | banco B: 
+   glifos: y46[EINO~DUMMY~>MISC] y58[HUD~LIGADO] y64[>~HITBOX~LIGADO]
+   SHOT liga
+v37n t=265 desliga OPEN=1 tab=2 sel=1 focus=0 HIT=0 rec=49 ini=32 cut=66 mir=0 | banco B: hairH=36 hairV=8 xadrez=36
+   glifos: y46[TREINO~DUMMY~>MISC] y58[HUD~LIGADO] y64[>~HITBOX~DESLIGADO]
+   SHOT desliga
+v37n t=295 liga2 OPEN=1 tab=2 sel=1 focus=0 HIT=1 rec=49 ini=32 cut=66 mir=0 | banco B: hairH=36 hairV=8 xadrez=36
+   glifos: y46[TREINO~DUMMY~>MISC] y58[HUD~LIGADO] y64[>~HITBOX~LIGADO]
+v37n t=320 teto-down OPEN=1 tab=2 sel=1 focus=0 HIT=1 rec=49 ini=32 cut=66 mir=0 | banco B: hairH=36 hairV=8 xadrez=36
+   glifos: y46[TREINO~DUMMY~>MISC] y58[HUD~LIGADO] y64[>~HITBOX~LIGADO]
+v37n t=345 cursor-hud OPEN=1 tab=2 sel=0 focus=0 HIT=1 rec=49 ini=32 cut=66 mir=0 | banco B: hairH=36 hairV=8 xadrez=36
+   glifos: y46[TREINO~DUMMY~>MISC] y58[>~HUD~LIGADO] y64[HITBOX~LIGADO]
+   SHOT cursor-hud
+v37n t=370 teto-up OPEN=1 tab=2 sel=0 focus=0 HIT=1 rec=49 ini=32 cut=66 mir=0 | banco B: hairH=36 hairV=8 xadrez=36
+   glifos: y46[TREINO~DUMMY~>MISC] y58[HUD~LIGADO] y64[HITBOX~LIGADO]
+v37n t=395 hud-toggle OPEN=1 tab=0 sel=0 focus=0 HIT=1 rec=49 ini=32 cut=66 mir=0 | banco B: hairH=36 hairV=10 xadrez=45
+   glifos: y46[>TREINO~DUMMY~MISC] y58[VIDA~SIM] y64[SUP~SIM] y70[VIDA~SIM] y7C[SUP~SIM]
+v37n t=425 fechado-pos-menu OPEN=0 tab=0 sel=0 focus=0 HIT=1 rec=49 ini=32 cut=66 mir=0 | banco B: hairH=12 hairV=27 xadrez=46
+   glifos: y40[G.STRAIGHT~STRAIGHT~   ] y4C[G.UPPER~UPPER~DASH~   ] y58[HEADBUTT~SUPER~/]
+   SHOT pos-menu
+v37n t=440 luta-caixas OPEN=0 tab=0 sel=0 focus=0 HIT=1 rec=49 ini=32 cut=66 mir=0 | banco B: hairH=12 hairV=27 xadrez=46
+   glifos: y40[G.STRAIGHT~STRAIGHT~   ] y4C[G.UPPER~UPPER~DASH~   ] y58[HEADBUTT~SUPER~/]
+   SHOT luta-caixas
+v37n persist HIT=1 open=0
+v37n FIM

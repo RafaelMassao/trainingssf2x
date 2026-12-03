@@ -1,0 +1,6 @@
+P39 inicio
+P39 LUTA frame=3457
+P39 p01 med=6 link=30 sombra=6/30 lim=30
+P39 p02 med=17 link=80 sombra=17/80 lim=30
+P39 p03 med=30 link=118 sombra=30/118 lim=30
+P39 FIM

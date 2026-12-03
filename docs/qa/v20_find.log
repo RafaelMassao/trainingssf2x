@@ -1,0 +1,25 @@
+V20V inicio
+V20V g1 f+14 st=00 diffs=0 
+V20V g1 f+30 st=00 diffs=0 
+V20V g2 f+14 st=00 diffs=0 
+V20V g2 f+30 st=00 diffs=0 
+V20V g3 f+14 st=00 diffs=0 
+V20V g3 f+30 st=00 diffs=0 
+V20V g4 f+14 st=00 diffs=0 
+V20V g4 f+30 st=00 diffs=0 
+V20V g5 f+14 st=00 diffs=2 +054:FF>00 +055:D8>00
+V20V g5 f+30 st=00 diffs=2 +054:FF>00 +055:D8>00
+V20V g6 f+14 st=00 diffs=0 
+V20V g6 f+30 st=00 diffs=0 
+V20V g7 f+14 st=00 diffs=0 
+V20V g7 f+30 st=00 diffs=0 
+V20V g8 f+14 st=00 diffs=0 
+V20V g8 f+30 st=00 diffs=2 +054:FF>00 +055:D8>00
+V20V g9 f+14 st=00 diffs=0 
+V20V g9 f+30 st=00 diffs=0 
+V20V g10 f+14 st=00 diffs=0 
+V20V g10 f+30 st=00 diffs=0 
+V20V g11 f+14 st=00 diffs=0 
+V20V g11 f+30 st=00 diffs=0 
+V20V g12 f+14 st=00 diffs=2 +054:FF>00 +055:D8>00
+V20V g12 f+30 st=00 diffs=2 +054:FF>00 +055:D8>00

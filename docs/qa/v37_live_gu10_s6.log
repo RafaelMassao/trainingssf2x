@@ -1,0 +1,5 @@
+gu10_s6 inicio
+gu10_s6 FASE 10 LUTA 3460 chip /tmp/chip_s6.bin
+gu10_s6 VIDA fase=10 frames=600 estado=000a tick_parou_ha=0 Y1_distintos=1 Y2_distintos=1 X1=[512,512] LIM=000000 SIGC=000000 SENT=beef7777 PREV=113 CH_P2=0a
+gu10_s6 >>> VIVO <<<
+gu10_s6 SNAPSHOT true nil

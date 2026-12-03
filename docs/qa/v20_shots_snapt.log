@@ -1,0 +1,4 @@
+poke ok
+screen=sol.screen_device*: 0xaaab05a1b4a8 rows=224
+snapshot 3600 ok=true err=nil
+snapshot 3620 ok=true err=nil

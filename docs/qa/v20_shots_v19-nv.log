@@ -1,0 +1,100 @@
+V20H ROM10 pokeada: /home/ubuntu/work/ssf2x_analysis/windows_v19_build/SSF2X_TREINO_V19_KIT_COMPLETO/chips/ssf2xjdi_training.10 (524288 bytes)
+V20H sonda do HUD V20 iniciada tag=v19
+V20H ..t=200 global=0000 chars=00/00 mode=1 hud=1 gh=0
+V20H ..t=400 global=0000 chars=00/00 mode=1 hud=1 gh=0
+V20H ..t=600 global=0000 chars=00/00 mode=1 hud=1 gh=0
+V20H ..t=800 global=0000 chars=00/00 mode=1 hud=1 gh=0
+V20H ..t=1000 global=0000 chars=00/00 mode=1 hud=1 gh=0
+V20H ..t=1200 global=0000 chars=00/00 mode=1 hud=1 gh=0
+V20H ..t=1400 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=1600 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=1800 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=2000 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=2200 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=2400 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=2600 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=2800 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=3000 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=3200 global=0004 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=3400 global=0008 chars=0A/0A mode=1 hud=1 gh=0
+V20H LUTA comecou no frame 3458 (v19)
+V20H ..t=3600 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H ..t=3800 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H A4       t=3860 P1 m=  0 l=  0 | P2 m= 12 l= 10 | sombra m=  0 l=  0 | st2=00 f123=00 mode=0 hud=1 gh=0 len=0
+V20H A8       t=3996 P1 m=  0 l=  0 | P2 m= 13 l=  8 | sombra m=  0 l=  0 | st2=00 f123=00 mode=0 hud=1 gh=0 len=0
+V20H ..t=4000 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H A12      t=4132 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=0E f123=01 mode=0 hud=1 gh=0 len=0
+V20H DIZZY depois de 12 golpes t=674 P1 m=0 l=0 P2 m=0 l=0
+V20H A-dizzy  t=4132 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=0E f123=01 mode=0 hud=1 gh=0 len=0
+V20H ..t=4200 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H A16      t=4268 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H ..t=4400 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H A20      t=4404 P1 m=  0 l=  0 | P2 m= 11 l= 49 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H A24      t=4540 P1 m=  0 l=  0 | P2 m= 15 l= 48 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H ..t=4600 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H foto A-vivo t=1200
+V20H A28      t=4676 P1 m=  0 l=  0 | P2 m= 11 l= 48 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H ..t=4800 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H A32      t=4812 P1 m=  0 l=  0 | P2 m= 26 l= 49 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H A36      t=4948 P1 m=  0 l=  0 | P2 m= 11 l= 49 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H ..t=5000 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H A40      t=5084 P1 m=  0 l=  0 | P2 m= 13 l= 49 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H ..t=5200 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H A44      t=5220 P1 m=  0 l=  0 | P2 m= 15 l= 49 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H A48      t=5356 P1 m=  0 l=  0 | P2 m= 14 l= 49 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H ..t=5400 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H A52      t=5492 P1 m=  0 l=  0 | P2 m= 14 l= 48 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H ..t=5600 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H A56      t=5628 P1 m=  0 l=  0 | P2 m= 11 l= 49 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H A60      t=5764 P1 m=  0 l=  0 | P2 m= 14 l= 49 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H ..t=5800 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H A64      t=5900 P1 m=  0 l=  0 | P2 m= 14 l= 49 | sombra m=  0 l=  0 | st2=0E f123=00 mode=0 hud=1 gh=0 len=0
+V20H ..t=6000 global=000A chars=0A/0A mode=0 hud=1 gh=0
+V20H modo STUN=NUNCA
+V20H B-inicio t=6158 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=0 len=0
+V20H ..t=6200 global=000A chars=0A/0A mode=1 hud=1 gh=0
+V20H B68      t=6326 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=0 len=0
+V20H ..t=6400 global=000A chars=0A/0A mode=1 hud=1 gh=0
+V20H B72      t=6462 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=0 len=0
+V20H B76      t=6598 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=0 len=0
+V20H ..t=6600 global=000A chars=0A/0A mode=1 hud=1 gh=0
+V20H B80      t=6734 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=0 len=0
+V20H ..t=6800 global=000A chars=0A/0A mode=1 hud=1 gh=0
+V20H foto B-nunca t=3400
+V20H B84      t=6870 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=0 len=0
+V20H ..t=7000 global=000A chars=0A/0A mode=1 hud=1 gh=0
+V20H B88      t=7006 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=0 len=0
+V20H B92      t=7142 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=0 len=0
+V20H ..t=7200 global=000A chars=0A/0A mode=1 hud=1 gh=0
+V20H B96      t=7278 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=0 len=0
+V20H ..t=7400 global=000A chars=0A/0A mode=1 hud=1 gh=0
+V20H B-depois t=7558 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=0 len=0
+V20H ..t=7600 global=000A chars=0A/0A mode=1 hud=1 gh=0
+V20H HUD desligado
+V20H C-hud-off t=7758 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=0 gh=0 len=0
+V20H ..t=7800 global=000A chars=0A/0A mode=1 hud=0 gh=0
+V20H ..t=8000 global=000A chars=0A/0A mode=1 hud=0 gh=1
+V20H foto C-gravando-sem-hud t=4600
+V20H C-gravando t=8062 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=0 gh=1 len=187
+V20H ..t=8200 global=000A chars=0A/0A mode=1 hud=0 gh=1
+V20H ..t=8400 global=000A chars=0A/0A mode=1 hud=1 gh=1
+V20H foto D-gravando-com-hud t=5100
+V20H D-hud-on t=8562 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=1 len=687
+V20H ..t=8600 global=000A chars=0A/0A mode=1 hud=1 gh=1
+V20H ..t=8800 global=000A chars=0A/0A mode=1 hud=1 gh=1
+V20H ..t=9000 global=000A chars=0A/0A mode=1 hud=1 gh=2
+V20H ..t=9200 global=000A chars=0A/0A mode=1 hud=1 gh=2
+V20H foto E-tocando-com-hud t=5800
+V20H E-tocando t=9262 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=2 len=984
+V20H ..t=9400 global=000A chars=0A/0A mode=1 hud=1 gh=2
+V20H ..t=9600 global=000A chars=0A/0A mode=1 hud=0 gh=2
+V20H foto F-tocando-sem-hud t=6200
+V20H ..t=9800 global=000A chars=0A/0A mode=1 hud=0 gh=2
+V20H sem boxer
+V20H ..t=10000 global=000A chars=00/00 mode=1 hud=1 gh=2
+V20H foto G-sem-boxer t=6700
+V20H G-nobox  t=10162 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 f123=00 mode=1 hud=1 gh=2 len=984
+V20H ..t=10200 global=000A chars=00/00 mode=1 hud=1 gh=2
+V20H ..t=10400 global=000A chars=00/00 mode=1 hud=1 gh=2
+
+V20H FIM golpes=98 dizzy_apos=12

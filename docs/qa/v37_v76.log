@@ -1,0 +1,15 @@
+v76 inicio
+v76 LUTA 3457
+v76 FASE 00 nada HUD=0 HIT=0 x=552
+v76 RES 00 nada px-andados=418 quadros-andando=200 tick=199  -> px/quadro=2.0900 px/tick=2.1005
+v76 FASE 11 junto HUD=1 HIT=1 x=930
+v76 RES 11 junto px-andados=2 quadros-andando=20 tick=199  -> px/quadro=0.0100 px/tick=0.0101
+v76 FASE 01 so HITBOX HUD=0 HIT=1 x=945
+v76 RES 01 so HITBOX px-andados=2 quadros-andando=3 tick=199  -> px/quadro=0.0100 px/tick=0.0101
+v76 FASE 10 so HUD HUD=1 HIT=0 x=945
+v76 RES 10 so HUD px-andados=2 quadros-andando=13 tick=199  -> px/quadro=0.0100 px/tick=0.0101
+v76 FASE 11 de novo HUD=1 HIT=1 x=945
+v76 RES 11 de novo px-andados=2 quadros-andando=17 tick=199  -> px/quadro=0.0100 px/tick=0.0101
+v76 FASE 00 de novo HUD=0 HIT=0 x=945
+v76 RES 00 de novo px-andados=2 quadros-andando=9 tick=199  -> px/quadro=0.0100 px/tick=0.0101
+v76 FIM

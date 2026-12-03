@@ -1,0 +1,7 @@
+aw5 chip /tmp/chip_s7z.bin 524288B
+aw5 inicio
+aw5 LUTA 3457
+aw5 FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+aw5 SEM LUTA HA 3000q
+aw5 RES 00 luta=9/700 quadros_host=3001 saltos=[] MED=-1 DEC=0/9 PREV=0 PLOW=0 CAR 0/0 0/0/0/0/0/0
+aw5 ABORT

@@ -1,0 +1,7 @@
+aw8 chip /tmp/chip_s7z.bin 524288B
+aw8 inicio
+aw8 LUTA 3457
+aw8 FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+aw8 SEM LUTA HA 3000q
+aw8 RES 00 luta=5/700 quadros_host=3001 saltos=[] MED=-1 DEC=0/5 PREV=0 PLOW=0 CAR 0/0 0/0/0/0/0/0
+aw8 ABORT

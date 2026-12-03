@@ -1,0 +1,49 @@
+V19G LUTA 3459
+V19G VAR=0 W1_sem_ghost   vblank=700  timer_drops=31  VBlank/drop=22.58 airs=[36,36] st=0 pos=0
+V19G VAR=0 W2_gravando    vblank=700  timer_drops=26  VBlank/drop=26.92 airs=[] st=1 pos=690
+V19G VAR=0 W3_tocando     vblank=700  timer_drops=27  VBlank/drop=25.93 airs=[44,44,44] st=2 pos=4
+V19G variante=0
+V19G sitios rom3=4ef9 rom4=4ef9 payload=4a39/4a39/4a39
+V19G VAR=0 W4_variante    vblank=900  timer_drops=33  VBlank/drop=27.27 airs=[44,44,44,44] st=2 pos=211
+V19G FIM
+V19G LUTA 3459
+V19G VAR=1 W1_sem_ghost   vblank=700  timer_drops=31  VBlank/drop=22.58 airs=[36,36] st=0 pos=0
+V19G VAR=1 W2_gravando    vblank=700  timer_drops=26  VBlank/drop=26.92 airs=[] st=1 pos=690
+V19G VAR=1 W3_tocando     vblank=700  timer_drops=27  VBlank/drop=25.93 airs=[44,44,44] st=2 pos=4
+V19G variante=1
+V19G sitios rom3=4ef9 rom4=4ef9 payload=4a39/4a39/4a39
+V19G VAR=1 W4_variante    vblank=900  timer_drops=33  VBlank/drop=27.27 airs=[44,44,44,44] st=2 pos=211
+V19G FIM
+V19G LUTA 3459
+V19G VAR=2 W1_sem_ghost   vblank=700  timer_drops=31  VBlank/drop=22.58 airs=[36,36] st=0 pos=0
+V19G VAR=2 W2_gravando    vblank=700  timer_drops=26  VBlank/drop=26.92 airs=[] st=1 pos=690
+V19G VAR=2 W3_tocando     vblank=700  timer_drops=27  VBlank/drop=25.93 airs=[44,44,44] st=2 pos=4
+V19G variante=2
+V19G sitios rom3=4ef9 rom4=4ef9 payload=4a39/4a39/4a39
+V19G VAR=2 W4_variante    vblank=900  timer_drops=33  VBlank/drop=27.27 airs=[44,44,44,44] st=2 pos=240
+V19G FIM
+V19G LUTA 3459
+V19G VAR=3 W1_sem_ghost   vblank=700  timer_drops=31  VBlank/drop=22.58 airs=[36,36] st=0 pos=0
+V19G VAR=3 W2_gravando    vblank=700  timer_drops=26  VBlank/drop=26.92 airs=[] st=1 pos=690
+V19G VAR=3 W3_tocando     vblank=700  timer_drops=27  VBlank/drop=25.93 airs=[44,44,44] st=2 pos=4
+V19G variante=3
+V19G sitios rom3=4ef9 rom4=4ef9 payload=4a39/4a39/4a39
+V19G VAR=3 W4_variante    vblank=900  timer_drops=39  VBlank/drop=23.08 airs=[37,36,37,37] st=2 pos=4
+V19G FIM
+V19G LUTA 3459
+V19G VAR=4 W1_sem_ghost   vblank=700  timer_drops=31  VBlank/drop=22.58 airs=[36,36] st=0 pos=0
+V19G VAR=4 W2_gravando    vblank=700  timer_drops=26  VBlank/drop=26.92 airs=[] st=1 pos=690
+V19G VAR=4 W3_tocando     vblank=700  timer_drops=27  VBlank/drop=25.93 airs=[44,44,44] st=2 pos=4
+V19G variante=4
+V19G sitios rom3=4ef9 rom4=4ef9 payload=4a39/4a39/4a39
+V19G VAR=4 W4_variante    vblank=900  timer_drops=33  VBlank/drop=27.27 airs=[44,44,44,44] st=2 pos=211
+V19G FIM
+V19G LUTA 3459
+V19G VAR=5 W1_sem_ghost   vblank=700  timer_drops=31  VBlank/drop=22.58 airs=[36,36] st=0 pos=0
+V19G VAR=5 W2_gravando    vblank=700  timer_drops=26  VBlank/drop=26.92 airs=[] st=1 pos=690
+V19G VAR=5 W3_tocando     vblank=700  timer_drops=27  VBlank/drop=25.93 airs=[44,44,44] st=2 pos=4
+V19G variante=5
+V19G sitios rom3=4ef9 rom4=4ef9 payload=4a39/4a39/4a39
+V19G VAR=5 W4_variante    vblank=900  timer_drops=33  VBlank/drop=27.27 airs=[44,44,44,44] st=2 pos=211
+V19G FIM
+GATE_DONE

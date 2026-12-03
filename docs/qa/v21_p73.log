@@ -1,0 +1,10 @@
+P73 UNDER=381E12 TXTSITE=38189E
+P73 inicio
+P73 LUTA 3458
+P73 bloco 0A0..0BF magenta
+P73 foto magenta
+P73 bandas + fonte 0x0A2
+P73 foto bandas
+P73 fonte 0x01A0 (bit 8 ligado)
+P73 leitura 0A1=000F 0A2=0FFF 1A3=0000
+P73 FIM

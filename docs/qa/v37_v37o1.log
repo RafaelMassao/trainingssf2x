@@ -1,0 +1,17 @@
+v37o1 chip 524288 B
+v37o1 inicio
+v37o1 LUTA em 3457
+v37o1 t=0 hit=1 prev=0 nossos=0 sujos=0 timer=39208 hp=144/144
+v37o1 t=60 hit=1 prev=155 nossos=43 sujos=153 timer=38927 hp=32767/32767
+v37o1 t=120 hit=1 prev=149 nossos=39 sujos=149 timer=38939 hp=32767/32767
+v37o1 STALE t=180 nossos=43 esperado=3 hit=0 prev=155
+v37o1 t=180 hit=0 prev=155 nossos=43 sujos=153 timer=38952 hp=32767/32767
+v37o1 t=240 hit=0 prev=113 nossos=3 sujos=113 timer=39178 hp=32767/32767
+v37o1 t=300 hit=0 prev=113 nossos=3 sujos=113 timer=39188 hp=32767/32767
+v37o1 t=360 hit=1 prev=149 nossos=39 sujos=149 timer=39201 hp=32767/32767
+v37o1 t=420 hit=1 prev=155 nossos=43 sujos=153 timer=38917 hp=32767/32767
+v37o1 STALE t=480 nossos=39 esperado=3 hit=0 prev=149
+v37o1 t=480 hit=0 prev=149 nossos=39 sujos=149 timer=38931 hp=32767/32767
+v37o1 t=540 hit=0 prev=113 nossos=3 sujos=113 timer=38943 hp=32767/32767
+v37o1 t=600 hit=0 prev=113 nossos=3 sujos=113 timer=39172 hp=32767/32767
+v37o1 FIM dumps=207 ok=207 stale=2 ptrbad=0 resets=0 prev_medio=130.8 prev_max=163 (antes: 179 todo quadro)

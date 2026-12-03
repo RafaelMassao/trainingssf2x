@@ -1,0 +1,19 @@
+rpp_v43 chip /tmp/chip_v43.bin 524288B
+rpp_v43 inicio
+rpp_v43 LUTA 3457 HUD=1 HIT=1
+rpp_v43 snap A_80 true nil
+rpp_v43 snap A_81 true nil
+rpp_v43 >>> HUD DESLIGADO n=320 (HITBOX continua ligada)
+rpp_v43 snap B_541 true nil
+rpp_v43 snap B_542 true nil
+rpp_v43 snap B_544 true nil
+rpp_v43 snap B_545 true nil
+rpp_v43 snap B_546 true nil
+rpp_v43 snap B_547 true nil
+rpp_v43 >>> HUD RELIGADO n=720
+rpp_v43 snap C_940 true nil
+rpp_v43 snap C_941 true nil
+rpp_v43 snap C_942 true nil
+rpp_v43 snap C_943 true nil
+rpp_v43 FIM tick=3407937568 stuck=0 resets=0 estado=000a PREV=113 PLOW=0 HUD=1 HIT=0
+rpp_v43 >>> VIVO <<<

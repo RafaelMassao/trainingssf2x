@@ -1,0 +1,9 @@
+cyk0 chip /tmp/chip_k0.bin 524288B
+cyk0 inicio
+cyk0 LUTA 4418 cfun=true
+cyk0 RES 00 n=501 CYCmed=-1 CYCmax=-1 janelas=0 jump_ok=0 jump_med=-1 y=[40,115]
+cyk0 RES 11 n=501 CYCmed=-1 CYCmax=-1 janelas=0 jump_ok=0 jump_med=-1 y=[40,40]
+cyk0 SEM LUTA HA 3000q
+cyk0 RES 11 n=375 CYCmed=-1 CYCmax=-1 janelas=0 jump_ok=0 jump_med=-1 y=[40,40]
+cyk0 RES 00 n=501 CYCmed=-1 CYCmax=-1 janelas=0 jump_ok=0 jump_med=-1 y=[40,120]
+cyk0 FIM

@@ -1,0 +1,13 @@
+V2S ROM10 pokeada (524288 bytes)
+V2S sonda iniciada tag=v23spd
+V2S LUTA no frame 3457
+V2S fase vivo      abs=3577 rel=120 gh=0 hud=1 len=0 tm=0
+V2S fase gravando  abs=4217 rel=760 gh=0 hud=1 len=0 tm=0
+V2S fase tocando   abs=5017 rel=1560 gh=0 hud=1 len=0 tm=0
+V2S fase parado    abs=5817 rel=2360 gh=0 hud=1 len=0 tm=0
+V2S FIM
+V2S vivo      SEM AMOSTRA
+V2S gravando  SEM AMOSTRA
+V2S tocando   SEM AMOSTRA
+V2S parado    SEM AMOSTRA
+V2S amostras_descartadas=1

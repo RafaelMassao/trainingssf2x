@@ -1,0 +1,125 @@
+===== ghost rec =====
+V18G rec f=5219 rel=1761 pos=809/910 buf=00/00 mir=00/00 exp=00 face=1 x2=815 x1=512 ban=1 err=0
+V18G rec f=5249 rel=1791 pos=839/910 buf=00/04 mir=00/04 exp=00 face=1 x2=772 x1=512 ban=1 err=0
+V18G rec f=5279 rel=1821 pos=869/910 buf=00/00 mir=00/00 exp=00 face=1 x2=729 x1=512 ban=1 err=0
+V18G rec f=5309 rel=1851 pos=899/910 buf=00/00 mir=00/00 exp=00 face=1 x2=729 x1=512 ban=1 err=0
+V18G rec f=5460 rel=2002 pos=20/910 buf=00/00 mir=00/00 exp=00 face=1 x2=686 x1=512 ban=1 err=0
+V18G rec f=5490 rel=2032 pos=50/910 buf=00/00 mir=00/00 exp=00 face=1 x2=686 x1=512 ban=1 err=0
+V18G rec f=5520 rel=2062 pos=80/910 buf=00/00 mir=00/00 exp=00 face=1 x2=686 x1=512 ban=1 err=0
+V18G rec f=5550 rel=2092 pos=110/910 buf=02/00 mir=01/00 exp=01 face=1 x2=691 x1=512 ban=1 err=0
+V18G rec VEREDITO FAIL origem=P1 amostras=909 gravacao_fiel=1.00 tocada_fiel=1.00 len=910 wraps=1 flips=0 banner=1 err=0 fase_dir=180 fase_mp=50 fase_hk=18 push_P1 rec=0 play=0 move_P2 rec=175 play=129 stop=true stall=0
+V18G rec NEUTRO idle=542 idle_ruim=0 x2_direita=70 x2_esquerda=0
+===== ghost loop =====
+V18G loop f=5129 rel=1671 pos=719/910 buf=00/00 mir=00/00 exp=00 face=1 x2=815 x1=512 ban=1 err=0
+V18G loop f=5159 rel=1701 pos=749/910 buf=00/00 mir=00/00 exp=00 face=1 x2=815 x1=512 ban=1 err=0
+V18G loop f=5189 rel=1731 pos=779/910 buf=00/00 mir=00/00 exp=00 face=1 x2=815 x1=512 ban=1 err=0
+V18G loop f=5219 rel=1761 pos=809/910 buf=00/00 mir=00/00 exp=00 face=1 x2=815 x1=512 ban=1 err=0
+V18G loop f=5249 rel=1791 pos=839/910 buf=00/04 mir=00/04 exp=00 face=1 x2=772 x1=512 ban=1 err=0
+V18G loop f=5279 rel=1821 pos=869/910 buf=00/00 mir=00/00 exp=00 face=1 x2=729 x1=512 ban=1 err=0
+V18G loop f=5309 rel=1851 pos=899/910 buf=00/00 mir=00/00 exp=00 face=1 x2=729 x1=512 ban=1 err=0
+V18G loop f=5340 rel=1882 pos=20/910 buf=00/00 mir=00/00 exp=00 face=1 x2=686 x1=512 ban=1 err=0
+V18G loop VEREDITO FAIL origem=P1 amostras=909 gravacao_fiel=1.00 tocada_fiel=1.00 len=910 wraps=1 flips=0 banner=1 err=0 fase_dir=180 fase_mp=50 fase_hk=18 push_P1 rec=0 play=0 move_P2 rec=177 play=129 stop=true stall=0
+V18G loop NEUTRO idle=542 idle_ruim=0 x2_direita=73 x2_esquerda=1
+===== ghost cross =====
+V18G cross f=5129 rel=1671 pos=719/910 buf=00/00 mir=00/00 exp=00 face=1 x2=903 x1=677 ban=1 err=0
+V18G cross f=5159 rel=1701 pos=749/910 buf=00/00 mir=00/00 exp=00 face=1 x2=903 x1=677 ban=1 err=0
+V18G cross f=5189 rel=1731 pos=779/910 buf=00/00 mir=00/00 exp=00 face=1 x2=903 x1=677 ban=1 err=0
+V18G cross f=5219 rel=1761 pos=809/910 buf=00/00 mir=00/00 exp=00 face=1 x2=903 x1=677 ban=1 err=0
+V18G cross f=5249 rel=1791 pos=839/910 buf=00/04 mir=00/04 exp=00 face=1 x2=860 x1=677 ban=1 err=0
+V18G cross f=5279 rel=1821 pos=869/910 buf=00/00 mir=00/00 exp=00 face=1 x2=860 x1=677 ban=1 err=0
+V18G cross f=5309 rel=1851 pos=899/910 buf=00/00 mir=00/00 exp=00 face=1 x2=817 x1=677 ban=1 err=0
+V18G cross f=5340 rel=1882 pos=20/910 buf=00/00 mir=00/00 exp=00 face=1 x2=774 x1=599 ban=1 err=0
+V18G cross VEREDITO FAIL origem=P1 amostras=909 gravacao_fiel=1.00 tocada_fiel=1.00 len=910 wraps=1 flips=1 banner=1 err=0 fase_dir=180 fase_mp=50 fase_hk=18 push_P1 rec=0 play=165 move_P2 rec=177 play=217 stop=true stall=0
+V18G cross NEUTRO idle=542 idle_ruim=0 x2_direita=73 x2_esquerda=1
+===== v18i aceitacao do fluxo de ficha (7 cenarios + 2 sessoes longas) =====
+--- S1 (noloop) fichas_planejadas=6 perdidas=0 flags=0 err=0
+    gravacao: len=191 base=0 dur=192
+    tocada: f=3759..3951 base=0 len=192 posmax=191 terminou sozinha
+    tocada: f=4097..4278 base=0 len=192 posmax=180 parou por ficha
+    tocada: f=4617..4809 base=0 len=192 posmax=191 terminou sozinha
+--- S2 (noloop) fichas_planejadas=5 perdidas=0 flags=0 err=0
+    gravacao: len=211 base=0 dur=212
+    tocada: f=3779..3991 base=0 len=212 posmax=211 terminou sozinha
+    tocada: f=4137..4318 base=0 len=212 posmax=180 parou por ficha
+--- S3 (noloop) fichas_planejadas=5 perdidas=0 flags=0 err=0
+    gravacao: len=191 base=0 dur=192
+    tocada: f=3759..3951 base=0 len=192 posmax=191 terminou sozinha
+    tocada: f=4097..4278 base=0 len=192 posmax=180 parou por ficha
+--- S4 (noloop) fichas_planejadas=7 perdidas=0 flags=0 err=0
+    gravacao: len=171 base=0 dur=172
+    gravacao: len=36 base=4664 dur=37
+    tocada: f=3739..3911 base=0 len=172 posmax=171 terminou sozinha
+    tocada: f=4204..4376 base=0 len=172 posmax=171 terminou sozinha
+    tocada: f=4637..4809 base=0 len=172 posmax=171 terminou sozinha
+    DESFAZER: gravacao curta len=36; anterior len=171 base=0; tocou len=172 base=0 -> True
+--- S5 (noloop) fichas_planejadas=12 perdidas=0 flags=0 err=0
+    gravacao: len=171 base=0 dur=172
+    gravacao: len=191 base=4664 dur=192
+    gravacao: len=154 base=0 dur=155
+    tocada: f=3739..3911 base=0 len=172 posmax=171 terminou sozinha
+    tocada: f=4237..4358 base=0 len=172 posmax=120 parou por ficha
+    tocada: f=4759..4951 base=4664 len=192 posmax=191 terminou sozinha
+    tocada: f=5259..5414 base=0 len=155 posmax=154 terminou sozinha
+    REBOTE (re-borda de 4 frames): abriu_gravacao=0 tocou=1 -> True
+--- S6 (loop) fichas_planejadas=6 perdidas=0 flags=1 err=0
+    gravacao: len=191 base=0 dur=192
+    tocada: f=3759..4158 base=0 len=192 posmax=191 parou por ficha
+    tocada: f=4357..4758 base=0 len=192 posmax=191 parou por ficha
+--- S7 (loop) fichas_planejadas=6 perdidas=0 flags=1 err=0
+    gravacao: len=171 base=0 dur=172
+    tocada: f=3739..4158 base=0 len=172 posmax=171 parou por ficha
+    tocada: f=4267..4358 base=0 len=172 posmax=90 parou por ficha
+--- S8 (noloop) fichas_planejadas=25 perdidas=0 flags=0 err=0
+    gravacao: len=221 base=0 dur=222
+    gravacao: len=231 base=4664 dur=232
+    gravacao: len=181 base=0 dur=182
+    gravacao: len=201 base=4664 dur=202
+    gravacao: len=221 base=0 dur=222
+    tocada: f=3789..4011 base=0 len=222 posmax=221 terminou sozinha
+    tocada: f=4107..4329 base=0 len=222 posmax=221 terminou sozinha
+    tocada: f=4417..4639 base=0 len=222 posmax=221 terminou sozinha
+    tocada: f=4899..5128 base=4664 len=232 posmax=228 parou por ficha
+    tocada: f=5517..5749 base=4664 len=232 posmax=231 terminou sozinha
+    tocada: f=5949..6131 base=0 len=182 posmax=181 terminou sozinha
+    tocada: f=6257..6439 base=0 len=182 posmax=181 terminou sozinha
+    tocada: f=6567..6749 base=0 len=182 posmax=181 terminou sozinha
+    tocada: f=7019..7221 base=4664 len=202 posmax=201 terminou sozinha
+    tocada: f=7337..7539 base=4664 len=202 posmax=201 terminou sozinha
+    tocada: f=7647..7849 base=4664 len=202 posmax=201 terminou sozinha
+    tocada: f=8119..8341 base=0 len=222 posmax=221 terminou sozinha
+    tocada: f=8437..8659 base=0 len=222 posmax=221 terminou sozinha
+    tocada: f=8747..8958 base=0 len=222 posmax=210 em andamento
+--- S9 (loop) fichas_planejadas=16 perdidas=0 flags=1 err=0
+    gravacao: len=221 base=0 dur=222
+    gravacao: len=219 base=4664 dur=220
+    gravacao: len=219 base=0 dur=220
+    gravacao: len=269 base=4664 dur=270
+    tocada: f=3789..4358 base=0 len=222 posmax=221 parou por ficha
+    tocada: f=4709..5258 base=4664 len=220 posmax=219 parou por ficha
+    tocada: f=5609..6158 base=0 len=220 posmax=219 parou por ficha
+    tocada: f=6559..7058 base=4664 len=270 posmax=269 parou por ficha
+V18I ACEITACAO VEREDITO true
+  LOOP=NAO  gravacoes=8 distintas=5 tocadas=14 terminaram_sozinhas=10 toques_perdidos=0 err=0
+  REBOTE=True  DESFAZER=True
+  LOOP=SIM  gravacoes=2 tocadas=4 paradas_por_ficha=4 wraps=6 toques_perdidos=0
+  SESSAO_LONGA sem loop (S8, numa execucao so): gravacoes=5 metades=[0, 4664, 0, 4664, 0] tocadas=14 terminaram_sozinhas=12 toques_perdidos=0
+  SESSAO_LONGA em loop (S9, numa execucao so): gravacoes=4 metades=[0, 4664, 0, 4664] tocadas=4 wraps=7 paradas_por_ficha=4 toques_perdidos=0
+  SESSAO_LONGA VEREDITO=True (5 replays seguidos alternando metade do buffer e 4 replays em loop, sem reset no meio)
+===== nobox =====
+NOBOX REC f=3918 rel=470 state=1 len=427 banner=1 err=0
+NOBOX PLAY f=4048 rel=600 state=2 len=478 pos=78 banner=1 err=0
+NOBOX VEREDITO PASS ids=00/04 boxer_em_campo=false banner=1 len=478 err=0 estado=2
+===== cycle2 =====
+V18CY OK   SNAP M1   f=4394  rel=936   state=2 len=222   pos=193   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4349  menu=1 x1=296 x2=600 lut=0a
+V18CY OK   SNAP M2   f=4478  rel=1020  state=2 len=222   pos=10    err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4433  menu=0 x1=296 x2=600 lut=0a
+V18CY OK   SNAP C0   f=4522  rel=1064  state=0 len=222   pos=41    err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4477  menu=0 x1=296 x2=600 lut=0a
+V18CY OK   SNAP C1   f=4576  rel=1118  state=1 len=15    pos=14    err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4531  menu=0 x1=296 x2=600 lut=0a
+V18CY OK   SNAP C2   f=4696  rel=1238  state=1 len=135   pos=134   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4651  menu=0 x1=296 x2=600 lut=0a
+V18CY OK   SNAP C3   f=4740  rel=1282  state=2 len=166   pos=12    err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4695  menu=0 x1=296 x2=600 lut=0a
+V18CY OK   SNAP D0   f=4834  rel=1376  state=2 len=166   pos=87    err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4789  menu=1 x1=296 x2=600 lut=0a
+V18CY OK   SNAP D1   f=4908  rel=1450  state=2 len=166   pos=116   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4863  menu=0 x1=296 x2=600 lut=0a
+V18CY OK   SNAP D2   f=4954  rel=1496  state=0 len=166   pos=147   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4909  menu=0 x1=296 x2=600 lut=0a
+V18CY OK   SNAP D3   f=5008  rel=1550  state=1 len=15    pos=14    err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4963  menu=0 x1=296 x2=600 lut=0a
+V18CY OK   SNAP D4   f=5103  rel=1645  state=1 len=110   pos=109   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=5058  menu=0 x1=296 x2=600 lut=0a
+V18CY OK   SNAP END  f=5253  rel=1795  state=2 len=141   pos=118   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=5208  menu=0 x1=296 x2=600 lut=0a
+V18CY RESUMO pass=21 fail=0 seq=5228 estado=2 len=141 pos=138 err=0

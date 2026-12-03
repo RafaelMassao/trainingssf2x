@@ -1,0 +1,6 @@
+abcontrole chip /tmp/chip_s6.bin 524288B
+abcontrole inicio
+abcontrole LUTA 3454
+abcontrole FASE 00000(?) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+abcontrole RES 00000 luta=700/700 quadros_host=699 saltos=[39,38] MED=38 DEC=0/700 PREV=0 PLOW=0 CAR 0/0 0/0/0/0/0/0
+abcontrole FIM

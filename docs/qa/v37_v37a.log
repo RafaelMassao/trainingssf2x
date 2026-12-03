@@ -1,0 +1,53 @@
+V37 chip carregado (524288 B) hook=48E7 gate=3039
+V37 inicio
+V37 LUTA 3457
+V37 off: rec=0 ini=0 cut=0 mir_ok=0 mir(L=0 R=0 T=0 B=0) hit=0 open=0 tab=0 estado=000A sl=408 st=0
+   P1 char=10 pos=(512,40) flip=1 anim=16348E hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=83 R=125 T=112 B=200
+   P2 char=10 pos=(640,40) flip=0 anim=16348E hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=211 R=253 T=112 B=200
+   tracos[0..800): H=0 V=0
+   SHOT off
+V37 liga-stand: rec=4 ini=113 cut=0 mir_ok=1 mir(L=83 R=125 T=112 B=200) hit=1 open=0 tab=0 estado=000A sl=408 st=0
+   P1 char=10 pos=(512,40) flip=1 anim=163476 hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=83 R=125 T=112 B=200
+   P2 char=10 pos=(640,40) flip=0 anim=163476 hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=211 R=253 T=112 B=200
+   tracos[113..800): H=0 V=0
+   SHOT stand
+V37 stand2: rec=4 ini=113 cut=0 mir_ok=1 mir(L=83 R=125 T=112 B=200) hit=1 open=0 tab=0 estado=000A sl=408 st=0
+   P1 char=10 pos=(512,40) flip=1 anim=16345E hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=83 R=125 T=112 B=200
+   P2 char=10 pos=(640,40) flip=0 anim=16345E hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=211 R=253 T=112 B=200
+   tracos[113..800): H=0 V=0
+   SOC0 forte P1
+V37 soco1: rec=4 ini=113 cut=0 mir_ok=1 mir(L=83 R=125 T=112 B=200) hit=1 open=0 tab=0 estado=000A sl=408 st=0
+   P1 char=10 pos=(512,40) flip=1 anim=160C06 hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=83 R=125 T=112 B=200
+   P2 char=10 pos=(640,40) flip=0 anim=1634A6 hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=211 R=253 T=112 B=200
+   tracos[113..800): H=0 V=0
+   SHOT soco1
+V37 soco2: rec=4 ini=113 cut=0 mir_ok=1 mir(L=83 R=125 T=112 B=200) hit=1 open=0 tab=0 estado=000A sl=408 st=0
+   P1 char=10 pos=(512,40) flip=1 anim=16345E hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=83 R=125 T=112 B=200
+   P2 char=10 pos=(640,40) flip=0 anim=163446 hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=211 R=253 T=112 B=200
+   tracos[113..800): H=0 V=0
+   SHOT soco2
+V37 soco3: rec=4 ini=113 cut=0 mir_ok=1 mir(L=83 R=125 T=112 B=200) hit=1 open=0 tab=0 estado=000A sl=408 st=0
+   P1 char=10 pos=(512,40) flip=1 anim=1634A6 hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=83 R=125 T=112 B=200
+   P2 char=10 pos=(640,40) flip=0 anim=16348E hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=211 R=253 T=112 B=200
+   tracos[113..800): H=0 V=0
+   SHOT soco3
+V37 depois: rec=4 ini=113 cut=0 mir_ok=1 mir(L=83 R=125 T=112 B=200) hit=1 open=0 tab=0 estado=000A sl=408 st=0
+   P1 char=10 pos=(512,40) flip=1 anim=16342E hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=83 R=125 T=112 B=200
+   P2 char=10 pos=(640,40) flip=0 anim=1634A6 hbox=19C76E
+     EMP id=1 p=19CCFC vx=0 vy=43 rx=21 ry=44 -> L=211 R=253 T=112 B=200
+   tracos[113..800): H=0 V=0
+   SHOT depois
+V37 FIM

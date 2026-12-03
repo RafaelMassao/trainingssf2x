@@ -1,0 +1,12 @@
+V20S ROM10 pokeada (524288 bytes)
+V20S LUTA no frame 4442
+V20S boot tm=152 delta=52 gh=0 len=0 pos=0
+V20S fase vivo no frame 4502 (gh=0 hud=1 len=0)
+V20S vivo tm=152 delta=34 gh=0 len=0 pos=0
+V20S vivo tm=151 delta=32 gh=0 len=0 pos=0
+V20S fase gravando no frame 4592 (gh=0 hud=1 len=0)
+V20S fase tocando no frame 5382 (gh=0 hud=1 len=0)
+V20S fase parado no frame 6182 (gh=0 hud=1 len=0)
+V20S FIM
+V20S boot      n= 1 media=52.00 min=52 max=52
+V20S vivo      n= 2 media=33.00 min=32 max=34

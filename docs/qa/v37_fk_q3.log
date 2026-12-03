@@ -1,0 +1,4 @@
+fk_q3 chip /tmp/chip_q3.bin
+fk_q3 inicio
+fk_q3 LUTA 3457
+fk_q3 FIM shots=140 HUD=1 HIT=0 estado=000a

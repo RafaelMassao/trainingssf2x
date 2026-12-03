@@ -1,0 +1,14 @@
+v38pb2 chip 524288 B
+v38pb2 inicio
+v38pb2 LUTA 3457 usadas=8,10,12,13,16,21,25,27,30,33,39,42,44,57
+v38pb2 despejou antes
+v38pb2 shot sem-tinta
+v38pb2 pintou linha 0 (verde)=F0F0
+v38pb2 pintou linha 1 (magenta)=FF0F
+v38pb2 pintou linha 2 (ciano)=F0FF
+v38pb2 pintou linha 3 (amarelo)=FFF0
+v38pb2 pintou linha 4 (laranja)=FF80
+v38pb2 pintou linha 5 (azul)=F00F
+v38pb2 shot com-tinta
+v38pb2 despejou depois
+v38pb2 FIM

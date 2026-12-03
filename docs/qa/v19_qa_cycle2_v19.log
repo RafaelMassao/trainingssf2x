@@ -1,0 +1,31 @@
+rc=0
+V18CY OK   SNAP M1   f=4394  rel=936   state=2 len=222   pos=193   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4349  menu=1 x1=296 x2=600 lut=0a
+V18CY OK   SNAP M2   f=4478  rel=1020  state=2 len=222   pos=10    err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4433  menu=0 x1=296 x2=600 lut=0a
+V18CY PULSE f=4508 rel=1050 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4509 rel=1051 in2=efff ctimer=0 estado_luta=00
+V18CY OK   SNAP C0   f=4522  rel=1064  state=0 len=222   pos=41    err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4477  menu=0 x1=296 x2=600 lut=0a
+V18CY PULSE f=4552 rel=1094 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4553 rel=1095 in2=efff ctimer=75 estado_luta=00
+V18CY PULSE f=4560 rel=1102 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4561 rel=1103 in2=efff ctimer=0 estado_luta=00
+V18CY OK   SNAP C1   f=4576  rel=1118  state=1 len=15    pos=14    err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4531  menu=0 x1=296 x2=600 lut=0a
+V18CY OK   SNAP C2   f=4696  rel=1238  state=1 len=135   pos=134   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4651  menu=0 x1=296 x2=600 lut=0a
+V18CY PULSE f=4726 rel=1268 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4727 rel=1269 in2=efff ctimer=0 estado_luta=00
+V18CY OK   SNAP C3   f=4740  rel=1282  state=2 len=166   pos=12    err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4695  menu=0 x1=296 x2=600 lut=0a
+V18CY OK   SNAP D0   f=4834  rel=1376  state=2 len=166   pos=87    err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4789  menu=1 x1=296 x2=600 lut=0a
+V18CY OK   SNAP D1   f=4908  rel=1450  state=2 len=166   pos=116   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4863  menu=0 x1=296 x2=600 lut=0a
+V18CY PULSE f=4938 rel=1480 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4939 rel=1481 in2=efff ctimer=0 estado_luta=00
+V18CY OK   SNAP D2   f=4954  rel=1496  state=0 len=166   pos=147   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4909  menu=0 x1=296 x2=600 lut=0a
+V18CY PULSE f=4984 rel=1526 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4985 rel=1527 in2=efff ctimer=75 estado_luta=00
+V18CY PULSE f=4992 rel=1534 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4993 rel=1535 in2=efff ctimer=0 estado_luta=00
+V18CY OK   SNAP D3   f=5008  rel=1550  state=1 len=15    pos=14    err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4963  menu=0 x1=296 x2=600 lut=0a
+V18CY OK   SNAP D4   f=5103  rel=1645  state=1 len=110   pos=109   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=5058  menu=0 x1=296 x2=600 lut=0a
+V18CY PULSE f=5133 rel=1675 in2=ffff estado_luta=00
+V18CY PULSE+3 f=5134 rel=1676 in2=efff ctimer=0 estado_luta=00
+V18CY OK   SNAP END  f=5253  rel=1795  state=2 len=141   pos=118   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=5208  menu=0 x1=296 x2=600 lut=0a
+V18CY RESUMO pass=21 fail=0 seq=5228 estado=2 len=141 pos=138 err=0
+V18CY RESULTADO PASS

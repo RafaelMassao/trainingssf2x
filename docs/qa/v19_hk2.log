@@ -1,0 +1,10 @@
+V19HK2 rom4_bytes=3639 0080 4020 (esperado 3639 0080 4020 = original)
+V19HK2 LUTA f=3458 x1=552 x2=728 hp1=0 hp2=0
+V19HK2 COLA rel=56 x1=571 x2=640 d=69
+V19HK2 K1_aproxima    vblank=56    hp1=0->127 quedas=1   HKespelhado=0     estado=0 len=0 pos=0 seq=3469 err=0
+V19HK2 K2_controle_p1_parado vblank=264   hp1=127->127 quedas=0   HKespelhado=0     estado=0 len=0 pos=0 seq=3733 err=0
+V19HK2 K3_grava_hk    vblank=920   hp1=127->127 quedas=0   HKespelhado=324   estado=1 len=907 pos=906 seq=4653 err=0
+V19HK2 K4_pos_gravacao vblank=80    hp1=127->127 quedas=0   HKespelhado=19    estado=2 len=909 pos=77 seq=4733 err=0
+V19HK2 K5_tocando_loop vblank=880   hp1=127->127 quedas=0   HKespelhado=2     estado=0 len=909 pos=79 seq=5613 err=0
+V19HK2 K6_parou       vblank=700   hp1=127->127 quedas=0   HKespelhado=232   estado=2 len=909 pos=620 seq=6313 err=0
+V19HK2 FIM

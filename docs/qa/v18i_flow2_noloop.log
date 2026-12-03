@@ -1,0 +1,88 @@
+ALSA lib seq_hw.c:528:(snd_seq_hw_open) open /dev/snd/seq failed: No such file or directory
+sfxjd.03c WRONG CHECKSUMS:
+    EXPECTED: CRC(316de996) SHA1(4036539a554a9ccd8b5fc364dfc4c97f3d5efa96)
+       FOUND: CRC(6e31903b) SHA1(0e492c0529d077bcd728c74ca1e75724bc05d746)
+sfxjd.04a WRONG CHECKSUMS:
+    EXPECTED: CRC(9bf3bb2e) SHA1(4bdc6fa585cc67d3b6695f390c95c518cba2bea6)
+       FOUND: CRC(f7cd4133) SHA1(7a409cb7ad8b2a69c68084184763dbfd8c49d173)
+sfxd.09 WRONG CHECKSUMS:
+    EXPECTED: CRC(0b3a6196) SHA1(a0480ac878e82ef6ec0f64dbbd621f10bc7906ea)
+       FOUND: CRC(642fae3f) SHA1(746df99b826b9837bba267104132161153c1daff)
+dl-1425.bin WRONG CHECKSUMS:
+    EXPECTED: CRC(d6cf5ef5) SHA1(555f50fe5cdf127619da7d854c03f4a244a0c501)
+       FOUND: CRC(6ebed2ee) SHA1(ebdd38b69cd5b9f2d00d273c981e16960fbbb4f7)
+WARNING: the machine might not run correctly.
+V18I2 LUTA f=3402 vida=144/144
+V18I2 PLANO mode=noloop f0=3402 flags=0
+V18I2 PLANO montado: 119 eventos, primeiro=3502 ultimo=12002
+V18I2 ESPIDAO f=3500 gsm=000a tmr=153 dizzy=0 state=0 len=0 base=0
+V18I2 EVT coin3502           f=3502 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT coin3532           f=3532 porta_ago=ffff reg=ffff state=0 ctimer=55 dbnc=0
+V18I2 EVT coin3702           f=3702 porta_ago=ffff reg=ffff state=1 ctimer=0 dbnc=0
+V18I2 EVT coin3962           f=3962 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=4000 gsm=000a tmr=152 dizzy=0 state=0 len=170 base=0
+V18I2 EVT coin4222           f=4222 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT coin4482           f=4482 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=4500 gsm=000a tmr=152 dizzy=0 state=0 len=170 base=0
+V18I2 EVT coin4802           f=4802 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT coin4832           f=4832 porta_ago=ffff reg=ffff state=0 ctimer=55 dbnc=0
+V18I2 ESPIDAO f=5000 gsm=000a tmr=153 dizzy=0 state=1 len=167 base=4664
+V18I2 EVT coin5022           f=5022 porta_ago=ffff reg=ffff state=1 ctimer=0 dbnc=0
+V18I2 EVT coin5302           f=5302 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=5500 gsm=000a tmr=152 dizzy=0 state=2 len=190 base=4664
+V18I2 EVT coin5562           f=5562 porta_ago=ffff reg=ffff state=2 ctimer=0 dbnc=0
+V18I2 EVT coin5822           f=5822 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=6000 gsm=000a tmr=152 dizzy=0 state=2 len=190 base=4664
+V18I2 EVT coin6102           f=6102 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT coin6132           f=6132 porta_ago=ffff reg=ffff state=0 ctimer=55 dbnc=0
+V18I2 EVT coin6302           f=6302 porta_ago=ffff reg=ffff state=1 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=6500 gsm=000a tmr=153 dizzy=0 state=0 len=170 base=0
+V18I2 EVT coin6562           f=6562 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT coin6822           f=6822 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=7000 gsm=000a tmr=152 dizzy=0 state=2 len=170 base=0
+V18I2 EVT coin7082           f=7082 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT bounce.a           f=7402 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT bounce.b           f=7404 porta_ago=efff reg=efff state=0 ctimer=75 dbnc=3
+V18I2 ESPIDAO f=7500 gsm=000a tmr=153 dizzy=0 state=2 len=170 base=0
+V18I2 EVT coin7702           f=7702 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT coin7802           f=7802 porta_ago=ffff reg=ffff state=2 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=8000 gsm=000a tmr=152 dizzy=0 state=0 len=170 base=0
+V18I2 EVT fast.a             f=8162 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT fast.b             f=8170 porta_ago=ffff reg=ffff state=0 ctimer=71 dbnc=0
+V18I2 EVT coin8322           f=8322 porta_ago=ffff reg=ffff state=1 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=8500 gsm=000a tmr=152 dizzy=0 state=0 len=152 base=4664
+V18I2 EVT coin8582           f=8582 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT coin8702           f=8702 porta_ago=ffff reg=ffff state=2 ctimer=0 dbnc=0
+V18I2 EVT coin8732           f=8732 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT coin8812           f=8812 porta_ago=ffff reg=ffff state=0 ctimer=5 dbnc=0
+V18I2 ESPIDAO f=9000 gsm=000a tmr=153 dizzy=0 state=1 len=187 base=0
+V18I2 EVT coin9002           f=9002 porta_ago=ffff reg=ffff state=1 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=9500 gsm=000a tmr=153 dizzy=0 state=0 len=190 base=0
+V18I2 EVT coin9502           f=9502 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT coin9532           f=9532 porta_ago=ffff reg=ffff state=0 ctimer=55 dbnc=0
+V18I2 EVT coin9722           f=9722 porta_ago=ffff reg=ffff state=1 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=10000 gsm=000a tmr=152 dizzy=0 state=0 len=190 base=4664
+V18I2 EVT coin10002          f=10002 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT coin10262          f=10262 porta_ago=ffff reg=ffff state=2 ctimer=0 dbnc=0
+V18I2 EVT coin10402          f=10402 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 EVT coin10432          f=10432 porta_ago=ffff reg=ffff state=0 ctimer=55 dbnc=0
+V18I2 ESPIDAO f=10500 gsm=000a tmr=153 dizzy=0 state=1 len=67 base=0
+V18I2 EVT coin10662          f=10662 porta_ago=ffff reg=ffff state=1 ctimer=0 dbnc=0
+V18I2 EVT coin10952          f=10952 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=11000 gsm=000a tmr=153 dizzy=0 state=0 len=230 base=0
+V18I2 EVT coin11212          f=11212 porta_ago=ffff reg=ffff state=2 ctimer=0 dbnc=0
+V18I2 EVT coin11472          f=11472 porta_ago=ffff reg=ffff state=0 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=11500 gsm=000a tmr=152 dizzy=0 state=0 len=230 base=0
+V18I2 EVT coin11732          f=11732 porta_ago=ffff reg=ffff state=2 ctimer=0 dbnc=0
+V18I2 ESPIDAO f=12000 gsm=000a tmr=153 dizzy=0 state=0 len=230 base=0
+V18I2 FIM state=0 len=230 pos=175 base=0 xplen=0 dbnc=0 flags=0 err=0 seq=11957 magic=4748
+V18I2 FILA eventos=119 executados=119
+V18I2 EVENTO FALHOU fim f=12002: mame_v18i_flow2.lua:144: attempt to use a closed file
+V18I2 ESPIDAO f=12500 gsm=000a tmr=152 dizzy=0 state=0 len=230 base=0
+V18I2 ESPIDAO f=13000 gsm=000a tmr=152 dizzy=0 state=0 len=230 base=0
+V18I2 ESPIDAO f=13500 gsm=000a tmr=153 dizzy=0 state=0 len=230 base=0
+V18I2 ESPIDAO f=14000 gsm=000a tmr=152 dizzy=0 state=0 len=230 base=0
+V18I2 ESPIDAO f=14500 gsm=000a tmr=153 dizzy=0 state=0 len=230 base=0
+V18I2 ESPIDAO f=15000 gsm=000a tmr=152 dizzy=0 state=0 len=230 base=0
+V18I2 ESPIDAO f=15500 gsm=000a tmr=153 dizzy=0 state=0 len=230 base=0
+Average speed: 769.44% (259 seconds)

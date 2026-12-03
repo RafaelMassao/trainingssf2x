@@ -1,0 +1,16 @@
+g1b inicio /tmp/chip_g1.bin
+g1b LUTA 3457
+g1b ETAPA espera n=0
+g1b ETAPA ligada n=60
+g1b ligada PREV=113 PLOW=128 hit=1 hud=1
+g1b ETAPA hit-off n=200
+g1b hit-off PREV=113 PLOW=0 hit=0 hud=1
+g1b ETAPA hit-on n=300
+g1b hit-on PREV=113 PLOW=136 hit=1 hud=1
+g1b ETAPA pos-menu n=520
+g1b pos-menu PREV=113 PLOW=144 hit=1 hud=1
+g1b ETAPA hud-off n=620
+g1b hud-off PREV=0 PLOW=136 hit=1 hud=0
+g1b ETAPA volta n=720
+g1b volta PREV=113 PLOW=136 hit=1 hud=1
+g1b FIM cham=0 azul=0

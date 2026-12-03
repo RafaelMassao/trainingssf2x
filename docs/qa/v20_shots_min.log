@@ -1,0 +1,37 @@
+LOADED tag=min
+POKED 524288 bytes; 0xff8008=0000
+FRAME 100 estado=0000 banner=00 gh=00
+FRAME 200 estado=0000 banner=00 gh=00
+FRAME 300 estado=0000 banner=00 gh=00
+FRAME 400 estado=0000 banner=00 gh=00
+FRAME 500 estado=0000 banner=00 gh=00
+FRAME 600 estado=0000 banner=00 gh=00
+FRAME 700 estado=0000 banner=00 gh=00
+FRAME 800 estado=0000 banner=00 gh=00
+FRAME 900 estado=0000 banner=00 gh=00
+FRAME 1000 estado=0000 banner=00 gh=00
+FRAME 1100 estado=0002 banner=00 gh=00
+FRAME 1200 estado=0002 banner=00 gh=00
+FRAME 1300 estado=0002 banner=00 gh=00
+FRAME 1400 estado=0002 banner=00 gh=00
+FRAME 1500 estado=0002 banner=00 gh=00
+FRAME 1600 estado=0002 banner=00 gh=00
+FRAME 1700 estado=0002 banner=00 gh=00
+FRAME 1800 estado=0002 banner=00 gh=00
+FRAME 1900 estado=0002 banner=00 gh=00
+FRAME 2000 estado=0002 banner=00 gh=00
+FRAME 2100 estado=0002 banner=00 gh=00
+FRAME 2200 estado=0002 banner=00 gh=00
+FRAME 2300 estado=0002 banner=00 gh=00
+FRAME 2400 estado=0002 banner=00 gh=00
+FRAME 2500 estado=0002 banner=00 gh=00
+FRAME 2600 estado=0002 banner=00 gh=00
+FRAME 2700 estado=0002 banner=00 gh=00
+FRAME 2800 estado=0002 banner=00 gh=00
+FRAME 2900 estado=0002 banner=00 gh=00
+FRAME 3000 estado=0002 banner=00 gh=00
+FRAME 3100 estado=0000 banner=00 gh=00
+FRAME 3200 estado=0000 banner=00 gh=00
+FRAME 3300 estado=0000 banner=00 gh=00
+FRAME 3400 estado=0004 banner=00 gh=00
+FRAME 3500 estado=0006 banner=00 gh=00

@@ -1,0 +1,41 @@
+V0 V19BIS LUTA 3459
+V0 V19BIS variante=0
+V0 V19BIS VAR=0 airs=[36,36,44,44,44,44,44,44,44]
+V0 V19BIS FIM state=2 len=313 pos=188
+-- variante 0 concluida
+V2 V19BIS LUTA 3459
+V2 V19BIS variante=2
+V2 V19BIS VAR=2 airs=[36,36,44,44,44,44,44,44,44]
+V2 V19BIS FIM state=2 len=313 pos=164
+-- variante 2 concluida
+V4 V19BIS LUTA 3459
+V4 V19BIS variante=4
+V4 V19BIS VAR=4 airs=[36,36,44,44,44,44,44,44,44]
+V4 V19BIS FIM state=2 len=313 pos=188
+-- variante 4 concluida
+V3 V19BIS LUTA 3459
+V3 V19BIS variante=3
+V3 V19BIS VAR=3 airs=[36,36,44,44,44,44,44,44,44]
+V3 V19BIS FIM state=2 len=313 pos=188
+-- variante 3 concluida
+V1 V19BIS LUTA 3459
+V1 V19BIS variante=1
+V1 V19BIS VAR=1 airs=[36,36,44,44,44,44,44,44,44]
+V1 V19BIS FIM state=2 len=313 pos=165
+-- variante 1 concluida
+V7 V19BIS LUTA 3459
+V7 V19BIS variante=7
+V7 V19BIS VAR=7 airs=[36,36,44,44,44,44,44,44,44]
+V7 V19BIS FIM state=2 len=313 pos=188
+-- variante 7 concluida
+V5 V19BIS LUTA 3459
+V5 V19BIS variante=5
+V5 V19BIS VAR=5 airs=[36,36,44,44,44,44,44,44,44]
+V5 V19BIS FIM state=2 len=313 pos=189
+-- variante 5 concluida
+V6 V19BIS LUTA 3459
+V6 V19BIS variante=6
+V6 V19BIS VAR=6 airs=[36,36,44,44,44,44,44,44,44]
+V6 V19BIS FIM state=2 len=313 pos=164
+-- variante 6 concluida
+BISECT_DONE

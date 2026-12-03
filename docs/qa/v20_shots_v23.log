@@ -1,0 +1,106 @@
+V22 ROM10 pokeada: /home/ubuntu/work/ssf2x_analysis/delivery/avalaunch_v11_reversal_pilot/ssf2xjdi_training.10 (524288 bytes)
+V22 sonda iniciada tag=v23
+V22 LUTA no frame 3457
+V22 A-inicio    abs=3457 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 mode=0 hud=1 gh=0 len=0
+V22 A8          abs=3995 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 mode=1 hud=1 gh=0 len=0
+V22 A16         abs=4267 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 mode=1 hud=1 gh=0 len=0
+V22 A24         abs=4539 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 mode=1 hud=1 gh=0 len=0
+V22 foto A-vivo                 abs=4657 gh=0 hud=1 ban=0 len=0 pos=0 m1=0 l1=0 m2=0 l2=0 sm=0 sl=0
+V22 quadro Ax0            abs=4667 gh=0 hud=1 len=0 pos=0 seq=1106 bnr=0 str=0 off=0 lw=178/178
+V22 quadro Ax1            abs=4668 gh=0 hud=1 len=0 pos=0 seq=1107 bnr=0 str=0 off=0 lw=178/178
+V22 quadro Ax2            abs=4669 gh=0 hud=1 len=0 pos=0 seq=1108 bnr=0 str=0 off=0 lw=178/178
+V22 quadro Ax3            abs=4670 gh=0 hud=1 len=0 pos=0 seq=1109 bnr=0 str=0 off=0 lw=178/178
+V22 quadro Ax4            abs=4671 gh=0 hud=1 len=0 pos=0 seq=1110 bnr=0 str=0 off=0 lw=178/178
+V22 quadro Ax5            abs=4672 gh=0 hud=1 len=0 pos=0 seq=1111 bnr=0 str=0 off=0 lw=178/178
+V22 quadro Ax6            abs=4673 gh=0 hud=1 len=0 pos=0 seq=1112 bnr=0 str=0 off=0 lw=178/178
+V22 quadro Ax7            abs=4674 gh=0 hud=1 len=0 pos=0 seq=1113 bnr=0 str=0 off=0 lw=178/149
+V22 quadro Ax8            abs=4675 gh=0 hud=1 len=0 pos=0 seq=1114 bnr=0 str=0 off=0 lw=149/149
+V22 quadro Ax9            abs=4676 gh=0 hud=1 len=0 pos=0 seq=1115 bnr=0 str=0 off=0 lw=149/149
+V22 quadro Ax10           abs=4677 gh=0 hud=1 len=0 pos=0 seq=1116 bnr=0 str=0 off=0 lw=149/149
+V22 quadro Ax11           abs=4678 gh=0 hud=1 len=0 pos=0 seq=1117 bnr=0 str=0 off=0 lw=149/162
+V22 foto A-forcado              abs=4678 gh=0 hud=1 ban=0 len=0 pos=0 m1=9 l1=30 m2=18 l2=66 sm=0 sl=0
+V22 A32         abs=4811 P1 m=  9 l= 30 | P2 m= 18 l= 66 | sombra m=  0 l=  0 | st2=00 mode=1 hud=1 gh=0 len=0
+V22 A40         abs=5083 P1 m=  9 l= 30 | P2 m= 18 l= 66 | sombra m=  0 l=  0 | st2=00 mode=1 hud=1 gh=0 len=0
+V22 A48         abs=5355 P1 m=  9 l= 30 | P2 m= 18 l= 66 | sombra m=  0 l=  0 | st2=00 mode=1 hud=1 gh=0 len=0
+V22 A56         abs=5627 P1 m=  9 l= 30 | P2 m= 18 l= 66 | sombra m=  0 l=  0 | st2=00 mode=1 hud=1 gh=0 len=0
+V22 A64         abs=5899 P1 m=  9 l= 30 | P2 m= 18 l= 66 | sombra m=  0 l=  0 | st2=00 mode=1 hud=1 gh=0 len=0
+V22 B-inicio    abs=6157 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 mode=1 hud=1 gh=0 len=0
+V22 foto B-nunca                abs=6855 gh=0 hud=1 ban=0 len=0 pos=0 m1=0 l1=0 m2=0 l2=0 sm=0 sl=0
+V22 quadro Bx0            abs=6857 gh=0 hud=1 len=0 pos=0 seq=3296 bnr=0 str=0 off=0 lw=384/384
+V22 quadro Bx1            abs=6858 gh=0 hud=1 len=0 pos=0 seq=3297 bnr=0 str=0 off=0 lw=384/384
+V22 quadro Bx2            abs=6859 gh=0 hud=1 len=0 pos=0 seq=3298 bnr=0 str=0 off=0 lw=384/384
+V22 quadro Bx3            abs=6860 gh=0 hud=1 len=0 pos=0 seq=3299 bnr=0 str=0 off=0 lw=384/384
+V22 quadro Bx4            abs=6861 gh=0 hud=1 len=0 pos=0 seq=3300 bnr=0 str=0 off=0 lw=384/384
+V22 quadro Bx5            abs=6862 gh=0 hud=1 len=0 pos=0 seq=3301 bnr=0 str=0 off=0 lw=384/384
+V22 quadro Bx6            abs=6863 gh=0 hud=1 len=0 pos=0 seq=3302 bnr=0 str=0 off=0 lw=384/384
+V22 quadro Bx7            abs=6864 gh=0 hud=1 len=0 pos=0 seq=3303 bnr=0 str=0 off=0 lw=384/384
+V22 C-hud-off   abs=7457 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 mode=1 hud=0 gh=0 len=0
+V22 foto C-gravando-sem-hud     abs=8057 gh=0 hud=0 ban=0 len=0 pos=0 m1=0 l1=0 m2=0 l2=0 sm=0 sl=0
+V22 quadro Cx0            abs=8067 gh=0 hud=0 len=0 pos=0 seq=4506 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Cx1            abs=8068 gh=0 hud=0 len=0 pos=0 seq=4507 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Cx2            abs=8069 gh=0 hud=0 len=0 pos=0 seq=4508 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Cx3            abs=8070 gh=0 hud=0 len=0 pos=0 seq=4509 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Cx4            abs=8071 gh=0 hud=0 len=0 pos=0 seq=4510 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Cx5            abs=8072 gh=0 hud=0 len=0 pos=0 seq=4511 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Cx6            abs=8073 gh=0 hud=0 len=0 pos=0 seq=4512 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Cx7            abs=8074 gh=0 hud=0 len=0 pos=0 seq=4513 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Cx8            abs=8075 gh=0 hud=0 len=0 pos=0 seq=4514 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Cx9            abs=8076 gh=0 hud=0 len=0 pos=0 seq=4515 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Cx10           abs=8077 gh=0 hud=0 len=0 pos=0 seq=4516 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Cx11           abs=8078 gh=0 hud=0 len=0 pos=0 seq=4517 bnr=0 str=0 off=10 lw=360/360
+V22 D-hud-on    abs=8457 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 mode=1 hud=1 gh=0 len=0
+V22 foto D-gravando-com-hud     abs=8757 gh=0 hud=1 ban=0 len=0 pos=0 m1=0 l1=0 m2=0 l2=0 sm=0 sl=0
+V22 quadro Dx0            abs=8767 gh=0 hud=1 len=0 pos=0 seq=5206 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx1            abs=8768 gh=0 hud=1 len=0 pos=0 seq=5207 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx2            abs=8769 gh=0 hud=1 len=0 pos=0 seq=5208 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx3            abs=8770 gh=0 hud=1 len=0 pos=0 seq=5209 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx4            abs=8771 gh=0 hud=1 len=0 pos=0 seq=5210 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx5            abs=8772 gh=0 hud=1 len=0 pos=0 seq=5211 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx6            abs=8773 gh=0 hud=1 len=0 pos=0 seq=5212 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx7            abs=8774 gh=0 hud=1 len=0 pos=0 seq=5213 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx8            abs=8775 gh=0 hud=1 len=0 pos=0 seq=5214 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx9            abs=8776 gh=0 hud=1 len=0 pos=0 seq=5215 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx10           abs=8777 gh=0 hud=1 len=0 pos=0 seq=5216 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx11           abs=8778 gh=0 hud=1 len=0 pos=0 seq=5217 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx12           abs=8779 gh=0 hud=1 len=0 pos=0 seq=5218 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx13           abs=8780 gh=0 hud=1 len=0 pos=0 seq=5219 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx14           abs=8781 gh=0 hud=1 len=0 pos=0 seq=5220 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Dx15           abs=8782 gh=0 hud=1 len=0 pos=0 seq=5221 bnr=0 str=0 off=10 lw=360/360
+V22 foto E-tocando-com-hud      abs=9857 gh=0 hud=1 ban=0 len=0 pos=0 m1=0 l1=0 m2=0 l2=0 sm=0 sl=0
+V22 quadro Ex0            abs=9867 gh=0 hud=1 len=0 pos=0 seq=6306 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex1            abs=9868 gh=0 hud=1 len=0 pos=0 seq=6307 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex2            abs=9869 gh=0 hud=1 len=0 pos=0 seq=6308 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex3            abs=9870 gh=0 hud=1 len=0 pos=0 seq=6309 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex4            abs=9871 gh=0 hud=1 len=0 pos=0 seq=6310 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex5            abs=9872 gh=0 hud=1 len=0 pos=0 seq=6311 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex6            abs=9873 gh=0 hud=1 len=0 pos=0 seq=6312 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex7            abs=9874 gh=0 hud=1 len=0 pos=0 seq=6313 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex8            abs=9875 gh=0 hud=1 len=0 pos=0 seq=6314 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex9            abs=9876 gh=0 hud=1 len=0 pos=0 seq=6315 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex10           abs=9877 gh=0 hud=1 len=0 pos=0 seq=6316 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex11           abs=9878 gh=0 hud=1 len=0 pos=0 seq=6317 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex12           abs=9879 gh=0 hud=1 len=0 pos=0 seq=6318 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex13           abs=9880 gh=0 hud=1 len=0 pos=0 seq=6319 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex14           abs=9881 gh=0 hud=1 len=0 pos=0 seq=6320 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Ex15           abs=9882 gh=0 hud=1 len=0 pos=0 seq=6321 bnr=0 str=0 off=10 lw=360/360
+V22 foto F-tocando-sem-hud      abs=10757 gh=0 hud=0 ban=0 len=0 pos=0 m1=0 l1=0 m2=0 l2=0 sm=0 sl=0
+V22 quadro Fx0            abs=10767 gh=0 hud=0 len=0 pos=0 seq=7206 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Fx1            abs=10768 gh=0 hud=0 len=0 pos=0 seq=7207 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Fx2            abs=10769 gh=0 hud=0 len=0 pos=0 seq=7208 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Fx3            abs=10770 gh=0 hud=0 len=0 pos=0 seq=7209 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Fx4            abs=10771 gh=0 hud=0 len=0 pos=0 seq=7210 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Fx5            abs=10772 gh=0 hud=0 len=0 pos=0 seq=7211 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Fx6            abs=10773 gh=0 hud=0 len=0 pos=0 seq=7212 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Fx7            abs=10774 gh=0 hud=0 len=0 pos=0 seq=7213 bnr=0 str=0 off=10 lw=360/360
+V22 sem boxer
+V22 G-nobox     abs=11457 P1 m=  0 l=  0 | P2 m=  0 l=  0 | sombra m=  0 l=  0 | st2=00 mode=1 hud=1 gh=0 len=0
+V22 foto G-sem-boxer            abs=11757 gh=0 hud=1 ban=0 len=0 pos=0 m1=0 l1=0 m2=0 l2=0 sm=0 sl=0
+V22 quadro Gx0            abs=11767 gh=0 hud=1 len=0 pos=0 seq=8206 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Gx1            abs=11768 gh=0 hud=1 len=0 pos=0 seq=8207 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Gx2            abs=11769 gh=0 hud=1 len=0 pos=0 seq=8208 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Gx3            abs=11770 gh=0 hud=1 len=0 pos=0 seq=8209 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Gx4            abs=11771 gh=0 hud=1 len=0 pos=0 seq=8210 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Gx5            abs=11772 gh=0 hud=1 len=0 pos=0 seq=8211 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Gx6            abs=11773 gh=0 hud=1 len=0 pos=0 seq=8212 bnr=0 str=0 off=10 lw=360/360
+V22 quadro Gx7            abs=11774 gh=0 hud=1 len=0 pos=0 seq=8213 bnr=0 str=0 off=10 lw=360/360
+V22 MAXIMOS v23 connects=0 golpes=65: p1l=30 p1m=9 p2l=98 p2m=18 sl=66 sm=21

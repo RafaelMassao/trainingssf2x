@@ -1,0 +1,37 @@
+v62 inicio
+v62 LUTA 3457
+v62 NAV hit-on -> aba 2 linha 1
+v62 NAV hit-on apertou direita t=182 (antes HUD=1 HIT=0)
+v62 fecha A
+v62 t=320 A:baseline   lut=000A open=0 tab=2 sel=1 HUD=1 HIT=1 PREV=113 PLOW=136 SENT=A5 SP=000000
+v62 t=320 CORES A:baseline     azulejos=136  attr0011=68 attr0012=36 attr0013=32
+v62 SHOT A-hud1 t=320
+v62 NAV hud-off -> aba 2 linha 0
+v62 NAV hud-off apertou direita t=508 (antes HUD=1 HIT=1)
+v62 fecha B
+v62 t=650 B:fechado    lut=000A open=0 tab=2 sel=0 HUD=0 HIT=1 PREV=0 PLOW=136 SENT=A5 SP=000000
+v62 t=720 CORES B:hud0-lutando azulejos=136  attr0011=68 attr0012=36 attr0013=32
+v62 SHOT B-hud0 t=720
+v62 t=720 B:720        lut=000A open=0 tab=2 sel=0 HUD=0 HIT=1 PREV=0 PLOW=136 SENT=A5 SP=000000
+v62 t=800 CORES B:hud0-2       azulejos=136  attr0011=68 attr0012=36 attr0013=32
+v62 SHOT B-hud0b t=800
+v62 t=880 B:estavel    lut=000A open=0 tab=2 sel=0 HUD=0 HIT=1 PREV=0 PLOW=148 SENT=A5 SP=000000
+v62 POKE throw do P2 t=980 HIT=1 HUD=0
+v62 t=981 CORES C:am+1         azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v62 t=984 CORES C:am+4         azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v62 t=990 CORES C:am+10        azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v62 t=1000 CORES C:am+20        azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v62 t=1009 CORES C:am+29        azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v62 SHOT C-am29 t=1009
+v62 t=1014 CORES C:am+34        azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v62 ZERO campos t=1020
+v62 t=1025 CORES C:am+45        azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v62 SHOT C-am45 t=1025
+v62 t=1025 CORES C:pos-zero+45  azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v62 SHOT C-pos45 t=1025
+v62 t=1035 CORES C:pos-zero+55  azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v62 SHOT C-pos55 t=1035
+v62 t=1055 CORES C:pos-zero+75  azulejos=136  attr0011=68 attr0012=36 attr0013=32
+v62 SHOT C-pos75 t=1055
+v62 t=1070 C:fim        lut=000A open=0 tab=2 sel=0 HUD=0 HIT=1 PREV=0 PLOW=136 SENT=A5 SP=000000
+v62 FIM

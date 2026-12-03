@@ -1,0 +1,13 @@
+P52 mk=true mp=true
+P52 inicio
+P52 LUTA frame=3457
+P52 t=300 estado=000A medidor=25 janela=100 hits=0
+P52 t=600 estado=000A medidor=25 janela=100 hits=0
+P52 t=900 estado=000A medidor=25 janela=100 hits=0
+P52 t=1200 estado=000A medidor=25 janela=100 hits=0
+P52 t=1500 estado=000A medidor=25 janela=100 hits=0
+P52 t=1800 estado=000A medidor=25 janela=100 hits=0
+P52 t=2100 estado=000A medidor=25 janela=100 hits=0
+P52 t=2400 estado=000A medidor=25 janela=100 hits=0
+P52 SOAK OK: 2500 quadros em luta, estado=000A
+P52 FIM

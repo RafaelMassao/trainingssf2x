@@ -1,0 +1,30 @@
+v61 inicio
+v61 LUTA 3457
+v61 NAV hit-on -> aba 2 linha 1
+v61 NAV hit-on apertou direita t=182 (antes HUD=1 HIT=0)
+v61 fecha A
+v61 t=320 A:baseline   lut=000A open=0 tab=2 sel=1 HUD=1 HIT=1 PREV=113 PLOW=136 SENT=A5 SP=000000
+v61 t=320 CORES A:baseline     azulejos=136  attr0011=68 attr0012=36 attr0013=32
+v61 SHOT A-hud1 t=320
+v61 NAV hud-off -> aba 2 linha 0
+v61 NAV hud-off apertou direita t=508 (antes HUD=1 HIT=1)
+v61 fecha B
+v61 t=650 B:fechado    lut=000A open=0 tab=2 sel=0 HUD=0 HIT=1 PREV=0 PLOW=136 SENT=A5 SP=000000
+v61 t=720 CORES B:hud0-lutando azulejos=136  attr0011=68 attr0012=36 attr0013=32
+v61 SHOT B-hud0 t=720
+v61 t=720 B:720        lut=000A open=0 tab=2 sel=0 HUD=0 HIT=1 PREV=0 PLOW=136 SENT=A5 SP=000000
+v61 t=800 CORES B:hud0-2       azulejos=136  attr0011=68 attr0012=36 attr0013=32
+v61 SHOT B-hud0b t=800
+v61 t=880 B:estavel    lut=000A open=0 tab=2 sel=0 HUD=0 HIT=1 PREV=0 PLOW=148 SENT=A5 SP=000000
+v61 POKE throw do P2 t=980 HIT=1 HUD=0
+v61 t=981 CORES C:am+1         azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v61 t=984 CORES C:am+4         azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v61 t=990 CORES C:am+10        azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v61 t=1000 CORES C:am+20        azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v61 t=1009 CORES C:am+29        azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v61 SHOT C-am29 t=1009
+v61 t=1014 CORES C:am+34        azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v61 t=1025 CORES C:am+45        azulejos=160  attr0011=68 attr0012=36 attr0013=32 attr0016=24
+v61 SHOT C-am45 t=1025
+v61 t=1060 C:fim        lut=000A open=0 tab=2 sel=0 HUD=0 HIT=1 PREV=0 PLOW=160 SENT=A5 SP=000000
+v61 FIM

@@ -1,0 +1,5 @@
+st_v39 chip /tmp/chip_v39final.bin
+st_v39 inicio
+st_v39 LUTA 3457
+st_v39 FIM n=4001 maxstuck=0 fora=0 timeovers=0 tick=4095344672 estado=000a
+st_v39 >>> VIVO <<<

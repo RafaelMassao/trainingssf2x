@@ -1,0 +1,6 @@
+P45 inicio
+P45 PARTIDA-REAL tent=14 f=1819 x1=512 x2=636 lim=30
+P45 SAIU-DO-ROUND fase=stun u=104 maxMed=0 dizzy=0
+P45 gh u=0 st=0 flags=00 banner=0 len=0 pos=0 seq=0 face=0 err=0 x1=0 x2=0
+P45 SAIU-DO-ROUND fase=ghost u=1 maxMed=0 dizzy=0
+P45 FIM

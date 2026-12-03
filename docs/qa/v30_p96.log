@@ -1,0 +1,53 @@
+P96 chip recarregado (524288 B)
+P96 inicio
+P96 LUTA 3457 limite=30
+P96 t31 forcado=0 sombra=0 janela=0 lim=30
+P96 FOTO balde=1 medidor=5 lim=30
+P96 t71 forcado=5 sombra=4 janela=0 lim=30
+P96 FOTO balde=2 medidor=10 lim=30
+P96 t111 forcado=10 sombra=9 janela=0 lim=30
+P96 FOTO balde=3 medidor=15 lim=30
+P96 t151 forcado=15 sombra=14 janela=0 lim=30
+P96 FOTO balde=4 medidor=20 lim=30
+P96 t191 forcado=20 sombra=19 janela=0 lim=30
+P96 FOTO balde=5 medidor=25 lim=30
+P96 t231 forcado=25 sombra=24 janela=0 lim=30
+P96 t271 forcado=30 sombra=29 janela=0 lim=30
+P96 t311 forcado=35 sombra=34 janela=0 lim=30
+P96 zera janela
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 FOTO balde=0 medidor=0 lim=30
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 apos zero: sombra=0 janela=0
+P96 FOTO balde=0 medidor=4 lim=30
+P96 FOTO balde=1 medidor=6 lim=30
+P96 t560 REAL medidor=0 janela=0 sombra=0 hits=0
+P96 FOTO balde=2 medidor=11 lim=30
+P96 t660 REAL medidor=11 janela=4 sombra=11 hits=0
+P96 t760 REAL medidor=0 janela=0 sombra=0 hits=0
+P96 t860 REAL medidor=0 janela=0 sombra=0 hits=0
+P96 t960 REAL medidor=0 janela=0 sombra=0 hits=0
+P96 t1060 REAL medidor=0 janela=0 sombra=0 hits=0
+P96 t1160 REAL medidor=0 janela=0 sombra=0 hits=0
+P96 t1260 REAL medidor=0 janela=0 sombra=0 hits=0
+P96 t1360 REAL medidor=0 janela=0 sombra=0 hits=0
+P96 t1460 REAL medidor=0 janela=0 sombra=0 hits=0
+P96 FIM resets=0 fotos=9

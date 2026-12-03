@@ -1,0 +1,9 @@
+stn0 chip /tmp/chip_s2.bin 524288B
+stn0 inicio
+stn0 campos IN0: P1 Button 1|P1 Button 2|P1 Button 3|P1 Down|P1 Left|P1 Right|P1 Up|P2 Button 1|P2 Button 2|P2 Button 3|P2 Down|P2 Left|P2 Right|P2 Up
+stn0 LUTA 3457
+stn0 n=40 PREV=113 PLOW=0 hit=0 hud=1
+stn0 n=80 PREV=113 PLOW=136 hit=1 hud=1
+stn0 n=120 PREV=113 PLOW=128 hit=1 hud=1
+stn0 n=160 PREV=113 PLOW=136 hit=1 hud=1
+stn0 FIM n=171

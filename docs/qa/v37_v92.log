@@ -1,0 +1,16 @@
+v92 inicio /tmp/chip_f1.bin
+v92 LUTA 3457
+v92 ETAPA espera n=0
+v92 ETAPA ligada n=60
+v92 ligada PREV=113 PLOW=128 hit=1 hud=1
+v92 ETAPA hit-off n=200
+v92 hit-off PREV=113 PLOW=0 hit=0 hud=1
+v92 ETAPA hit-on n=300
+v92 hit-on PREV=113 PLOW=136 hit=1 hud=1
+v92 ETAPA pos-menu n=520
+v92 pos-menu PREV=113 PLOW=144 hit=1 hud=1
+v92 ETAPA hud-off n=620
+v92 hud-off PREV=0 PLOW=136 hit=1 hud=0
+v92 ETAPA volta n=720
+v92 volta PREV=113 PLOW=136 hit=1 hud=1
+v92 FIM cham=0 azul=0

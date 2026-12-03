@@ -1,0 +1,59 @@
+{
+  "status": "SPECIFICATION_ONLY_NO_IMPLEMENTATION",
+  "default": {
+    "mode": "OFF",
+    "event": "SEMPRE",
+    "selected_action_keys": [],
+    "once_armed": false,
+    "charge_policy": null
+  },
+  "mode_values": [
+    "OFF",
+    "FIXO",
+    "ALEAT"
+  ],
+  "event_values": [
+    "SEMPRE",
+    "QUEDA",
+    "EMPE",
+    "UMA"
+  ],
+  "charge_policy_candidates_not_approved": [
+    "FORCADO",
+    "CARGA_REAL"
+  ],
+  "initial_allowed_action_kinds": [
+    "SPECIAL",
+    "NONE"
+  ],
+  "future_action_kinds": [
+    "THROW",
+    "CUSTOM"
+  ],
+  "fixed_selection_rule": "No máximo uma entrada marcada em FIXO; B1 substitui a seleção anterior",
+  "random_selection_rule": "Sorteio entre entradas expandidas marcadas; escolha fixada por episódio, sem reroll por frame",
+  "native_equivalence_rule": "Não apresentar duas entradas de mesmo ID/força como execuções distintas antes de comprovar diferença de backend",
+  "once_rule": "Especial iniciado ou NADA resolvido consome UMA; falha/flag escrita não consome; ARMAR permite nova oportunidade",
+  "character_change_rule": "Cancelar pendente, limpar seleção incompatível e voltar OFF ao mudar ID ou NewOld",
+  "ram": {
+    "proposed_logical_bytes_min": 64,
+    "proposed_logical_bytes_reserved_max": 96,
+    "physical_address": null,
+    "physical_address_proven": false,
+    "selection_mask_bytes": 4,
+    "private_rng_bytes_proposed": 2
+  },
+  "custom_future_contract": {
+    "frame_unit": "native engine tick, not video frame",
+    "recorded_controls": "Only P2 directions and attack buttons; no Coin/Start/system controls",
+    "max_record_frames": null,
+    "buffer_address": null,
+    "backend_implemented": false
+  },
+  "throw_future_contract": {
+    "uses_native_special_flag": false,
+    "needs_previous_input_edge_control": true,
+    "facing_policy": "relative to P2 current facing",
+    "backend_implemented": false
+  }
+}

@@ -1,0 +1,9 @@
+avis chip /tmp/chip_s7.bin 524288B
+avis inicio
+avis campos IN0: P1 Button 1|P1 Button 2|P1 Button 3|P1 Down|P1 Left|P1 Right|P1 Up|P2 Button 1|P2 Button 2|P2 Button 3|P2 Down|P2 Left|P2 Right|P2 Up
+avis LUTA 3457
+avis n=40 PREV=179 PLOW=0 hit=0 hud=0 CAR=0/1
+avis n=80 PREV=179 PLOW=0 hit=0 hud=0 CAR=1/1
+avis n=120 PREV=179 PLOW=0 hit=0 hud=0 CAR=1/1
+avis n=160 PREV=179 PLOW=0 hit=0 hud=0 CAR=1/1
+avis FIM n=181

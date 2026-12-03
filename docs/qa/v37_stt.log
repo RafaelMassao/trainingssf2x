@@ -1,0 +1,6 @@
+stt chip /tmp/chip_s1.bin 524288B
+stt inicio
+stt LUTA 3457
+stt n=40 PREV=113 PLOW=0 hit=0 hud=1
+stt n=80 PREV=113 PLOW=136 hit=1 hud=1
+stt FIM n=101

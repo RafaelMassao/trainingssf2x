@@ -1,0 +1,16 @@
+V20Y chip carregada
+V20Y inicio
+V20Y LUTA frame=3458 hud=1 dizzy=1
+V20Y g0 aplicado
+V20Y shot op-g0-a.png true 
+V20Y shot op-g0-b.png true 
+V20Y g1 aplicado
+V20Y shot op-g1-a.png true 
+V20Y shot op-g1-b.png true 
+V20Y g2 aplicado
+V20Y shot op-g2-a.png true 
+V20Y shot op-g2-b.png true 
+V20Y restaurado
+V20Y shot op-base-a.png true 
+V20Y shot op-base-b.png true 
+V20Y FIM

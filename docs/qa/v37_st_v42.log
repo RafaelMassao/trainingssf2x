@@ -1,0 +1,5 @@
+st_v42 chip /tmp/chip_v42.bin
+st_v42 inicio
+st_v42 LUTA 3457
+st_v42 FIM n=4001 maxstuck=0 fora=0 timeovers=0 tick=4108124192 estado=000a
+st_v42 >>> VIVO <<<

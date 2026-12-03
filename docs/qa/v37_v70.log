@@ -1,0 +1,15 @@
+v70 inicio
+v70 LUTA 3457
+v70 ABE 00 nada HUD=0 HIT=0
+v70 FECH 00 nada quadros=300 tick/quadro=0.9967 soma=299 min=0 max=1 quadros-com-tick-0=1 lut-fora=0 hist(0..3)=1/299/0/0
+v70 ABE 10 so HUD HUD=1 HIT=0
+v70 FECH 10 so HUD quadros=300 tick/quadro=1.0000 soma=300 min=1 max=1 quadros-com-tick-0=0 lut-fora=0 hist(0..3)=0/300/0/0
+v70 ABE 01 so HITBOX HUD=0 HIT=1
+v70 FECH 01 so HITBOX quadros=300 tick/quadro=1.0000 soma=300 min=1 max=1 quadros-com-tick-0=0 lut-fora=0 hist(0..3)=0/300/0/0
+v70 ABE 11 HUD+HITBOX HUD=1 HIT=1
+v70 FECH 11 HUD+HITBOX quadros=300 tick/quadro=1.0000 soma=300 min=1 max=1 quadros-com-tick-0=0 lut-fora=0 hist(0..3)=0/300/0/0
+v70 ABE 00 volta HUD=0 HIT=0
+v70 FECH 00 volta quadros=300 tick/quadro=1.0000 soma=300 min=1 max=1 quadros-com-tick-0=0 lut-fora=0 hist(0..3)=0/300/0/0
+v70 ABE 11 de novo HUD=1 HIT=1
+v70 FECH 11 de novo quadros=300 tick/quadro=1.0000 soma=300 min=1 max=1 quadros-com-tick-0=0 lut-fora=0 hist(0..3)=0/300/0/0
+v70 FIM

@@ -1,0 +1,16 @@
+v88c chip /tmp/chip_v40b2.bin 524288B
+v88c inicio
+v88c LUTA 3457
+v88c FASE 00(nada) HUD=0 HIT=0
+v88c RES 00 luta=900/900 quadros_host=899 saltos=[40,41,41] MED=41 cham/q=0.00 azul/q=0.0 PREV=0 PLOW=0
+v88c FASE 10(soHUD) HUD=1 HIT=0
+v88c RES 10 luta=900/900 quadros_host=900 saltos=[47,46,44] MED=46 cham/q=0.00 azul/q=0.0 PREV=113 PLOW=0
+v88c FASE 11(junto) HUD=1 HIT=1
+v88c RES 11 luta=900/900 quadros_host=900 saltos=[60,60,60] MED=60 cham/q=0.00 azul/q=0.0 PREV=113 PLOW=136
+v88c FASE 11(junto) HUD=1 HIT=1
+v88c RES 11 luta=900/900 quadros_host=900 saltos=[60,61,60] MED=60 cham/q=0.00 azul/q=0.0 PREV=113 PLOW=136
+v88c FASE 01(soHIT) HUD=0 HIT=1
+v88c RES 01 luta=900/900 quadros_host=900 saltos=[46,48,46] MED=46 cham/q=0.00 azul/q=0.0 PREV=0 PLOW=136
+v88c FASE 00(nada) HUD=0 HIT=0
+v88c RES 00 luta=900/900 quadros_host=900 saltos=[40,41,40] MED=40 cham/q=0.00 azul/q=0.0 PREV=0 PLOW=0
+v88c FIM

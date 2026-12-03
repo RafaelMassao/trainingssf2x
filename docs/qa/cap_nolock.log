@@ -1,0 +1,37 @@
+ALSA lib seq_hw.c:528:(snd_seq_hw_open) open /dev/snd/seq failed: No such file or directory
+sfxjd.03c WRONG CHECKSUMS:
+    EXPECTED: CRC(316de996) SHA1(4036539a554a9ccd8b5fc364dfc4c97f3d5efa96)
+       FOUND: CRC(6956863b) SHA1(ecaf1ec101b6535cb9608040bde2ffa833cf08c5)
+sfxjd.04a WRONG CHECKSUMS:
+    EXPECTED: CRC(9bf3bb2e) SHA1(4bdc6fa585cc67d3b6695f390c95c518cba2bea6)
+       FOUND: CRC(9d58118e) SHA1(b62969886000f0f3ba4210a43b086066531aa57c)
+sfxd.09 WRONG CHECKSUMS:
+    EXPECTED: CRC(0b3a6196) SHA1(a0480ac878e82ef6ec0f64dbbd621f10bc7906ea)
+       FOUND: CRC(642fae3f) SHA1(746df99b826b9837bba267104132161153c1daff)
+dl-1425.bin WRONG CHECKSUMS:
+    EXPECTED: CRC(d6cf5ef5) SHA1(555f50fe5cdf127619da7d854c03f4a244a0c501)
+       FOUND: CRC(6ebed2ee) SHA1(ebdd38b69cd5b9f2d00d273c981e16960fbbb4f7)
+WARNING: the machine might not run correctly.
+CAP LUTA f=3399 bordas_no_boot=0
+CAP PASSO 01 f=3527 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 02 f=3647 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 03 f=3767 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 04 f=3887 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 05 f=4007 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 06 f=4127 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 07 f=4247 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 08 f=4367 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 09 f=4487 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 10 f=4607 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 11 f=4727 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 12 f=4847 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 13 f=4967 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 14 f=5087 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 15 f=5207 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 16 f=5327 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 17 f=5447 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 18 f=5567 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 19 f=5687 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 20 f=5807 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+CAP PASSO 21 f=5927 reg_no_aperto=ffff bordas_antes=0 gh_coin=1 ctimer=75 dbnc=12 state=0
+Average speed: 818.46% (99 seconds)

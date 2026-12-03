@@ -1,0 +1,10 @@
+V20Q ROM10 bytes=524288 hook_rom3=0x4ef9
+V20Q inicio
+V20Q LUTA frame=3459 hud_on=1 menu=0
+V20Q poke 0x701368=0x1234 read_direct=0x0000 read=0x0000
+V20Q obj 700000 total_assinaturas=0
+V20Q video 900000 total_assinaturas=0
+V20Q ram ffffff total_assinaturas=0
+V20Q baixos 600000 total_assinaturas=0
+V20Q slots 600..760 com word0<>0 = 0
+V20Q FIM

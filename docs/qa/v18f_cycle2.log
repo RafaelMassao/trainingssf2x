@@ -1,0 +1,31 @@
+rc=0
+V18CY PULSE f=4440 rel=982 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4441 rel=983 in2=efff ctimer=45 estado_luta=00
+V18CY OK   SNAP C0b  f=4454  rel=996   state=0 len=212   pos=179   err=0 ctimer=37  coinlvl=0 magic=4748 flags=1 seq=4409  menu=0 x1=296 x2=600 lut=0a
+V18CY PULSE f=4484 rel=1026 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4485 rel=1027 in2=ffff ctimer=6 estado_luta=00
+V18CY PULSE f=4506 rel=1048 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4507 rel=1049 in2=ffff ctimer=0 estado_luta=00
+V18CY SKIP SNAP C1   f=4522  rel=1064  state=0 len=212   pos=179   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4477  menu=0 x1=296 x2=600 lut=0a  (sonda: 2 pulso(s) de ficha perdidos)
+V18CY SKIP SNAP C2   f=4642  rel=1184  state=0 len=212   pos=179   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4597  menu=0 x1=442 x2=540 lut=0a  (sonda: 2 pulso(s) de ficha perdidos)
+V18CY PULSE f=4662 rel=1204 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4663 rel=1205 in2=ffff ctimer=0 estado_luta=00
+V18CY SKIP SNAP C3   f=4676  rel=1218  state=0 len=212   pos=179   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4631  menu=0 x1=442 x2=540 lut=0a  (sonda: 3 pulso(s) de ficha perdidos)
+V18CY OK   SNAP D0   f=4770  rel=1312  state=0 len=212   pos=179   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4725  menu=1 x1=442 x2=540 lut=0a
+V18CY OK   SNAP D1   f=4844  rel=1386  state=0 len=212   pos=179   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4799  menu=0 x1=442 x2=540 lut=0a
+V18CY PULSE f=4864 rel=1406 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4865 rel=1407 in2=ffff ctimer=0 estado_luta=00
+V18CY PULSE f=4888 rel=1430 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4889 rel=1431 in2=ffff ctimer=0 estado_luta=00
+V18CY OK   SNAP D2   f=4904  rel=1446  state=0 len=212   pos=179   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4859  menu=0 x1=442 x2=540 lut=0a
+V18CY PULSE f=4934 rel=1476 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4935 rel=1477 in2=ffff ctimer=0 estado_luta=00
+V18CY PULSE f=4956 rel=1498 in2=ffff estado_luta=00
+V18CY PULSE+3 f=4957 rel=1499 in2=ffff ctimer=0 estado_luta=00
+V18CY SKIP SNAP D3   f=4972  rel=1514  state=0 len=212   pos=179   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=4927  menu=0 x1=442 x2=540 lut=0a  (sonda: 7 pulso(s) de ficha perdidos)
+V18CY SKIP SNAP D4   f=5067  rel=1609  state=0 len=212   pos=179   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=5022  menu=0 x1=412 x2=510 lut=0a  (sonda: 7 pulso(s) de ficha perdidos)
+V18CY PULSE f=5087 rel=1629 in2=ffff estado_luta=00
+V18CY PULSE+3 f=5088 rel=1630 in2=ffff ctimer=0 estado_luta=00
+V18CY SKIP SNAP END  f=5207  rel=1749  state=0 len=212   pos=179   err=0 ctimer=0   coinlvl=0 magic=4748 flags=1 seq=5162  menu=0 x1=412 x2=510 lut=0a  (sonda: 8 pulso(s) de ficha perdidos)
+V18CY RESUMO pass=15 fail=1 seq=5182 estado=0 len=212 pos=179 err=0
+V18CY RESULTADO FAIL

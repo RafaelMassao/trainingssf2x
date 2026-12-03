@@ -1,0 +1,16 @@
+g2b inicio /tmp/chip_g2.bin
+g2b LUTA 3457
+g2b ETAPA espera n=0
+g2b ETAPA ligada n=60
+g2b ligada PREV=113 PLOW=128 hit=1 hud=1
+g2b ETAPA hit-off n=200
+g2b hit-off PREV=113 PLOW=0 hit=0 hud=1
+g2b ETAPA hit-on n=300
+g2b hit-on PREV=113 PLOW=136 hit=1 hud=1
+g2b ETAPA pos-menu n=520
+g2b pos-menu PREV=113 PLOW=144 hit=1 hud=1
+g2b ETAPA hud-off n=620
+g2b hud-off PREV=0 PLOW=136 hit=1 hud=0
+g2b ETAPA volta n=720
+g2b volta PREV=113 PLOW=136 hit=1 hud=1
+g2b FIM cham=0 azul=0

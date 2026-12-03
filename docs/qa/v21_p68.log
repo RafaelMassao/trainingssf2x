@@ -1,0 +1,8 @@
+P68 sites txt=38189E off=384700 med=38462C jan=38464E
+P68 inicio
+P68 LUTA 3457
+P68 dump1 ok
+P68 estaveis=510 pretas_estaveis=369 escolhas=081 088 089 08A 08B 08C
+P68 escritas: txt=081 med=088 jan=089 off=384700
+P68 VAL 081: 00FF 00FF 00FF 00FF | VAL 088: 00FF 00FF 00FF 00FF | VAL 089: 0FF0 0FF0 0FF0 0FF0
+P68 FIM

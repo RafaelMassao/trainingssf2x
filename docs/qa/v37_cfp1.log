@@ -1,0 +1,5 @@
+cfp1 chip /tmp/chip_p1.bin
+cfp1 inicio
+cfp1 LUTA 3447 HUD=0 HIT=1 (1P vs CPU)
+cfp1 FIM n=6001 BREAD=9 COLL=0 CMAX=701368 estado=000a
+cfp1 migalhas fora do normal (esperado so 9): 0:1

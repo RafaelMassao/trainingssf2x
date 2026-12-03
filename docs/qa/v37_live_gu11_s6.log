@@ -1,0 +1,5 @@
+gu11_s6 inicio
+gu11_s6 FASE 11 LUTA 3460 chip /tmp/chip_s6.bin
+gu11_s6 VIDA fase=11 frames=600 estado=000a tick_parou_ha=0 Y1_distintos=1 Y2_distintos=1 X1=[512,512] LIM=702000 SIGC=000000 SENT=beef7777 PREV=113 CH_P2=0a
+gu11_s6 >>> VIVO <<<
+gu11_s6 SNAPSHOT true nil

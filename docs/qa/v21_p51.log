@@ -1,0 +1,16 @@
+P51 move.l #ATTR_M,%d6 em NAO | #ATTR_L,%d7 em NAO
+P51 inicio
+P51 LUTA frame=3457
+P51 lote=1 attr_m=0000
+P51 lote=2 attr_m=0001
+P51 lote=3 attr_m=0002
+P51 lote=4 attr_m=0003
+P51 lote=5 attr_m=0004
+P51 lote=6 attr_m=0005
+P51 lote=7 attr_m=0006
+P51 lote=8 attr_m=0007
+P51 lote=9 attr_m=0008
+P51 lote=10 attr_m=000A
+P51 lote=11 attr_m=000B
+P51 lote=12 attr_m=000C
+P51 FIM

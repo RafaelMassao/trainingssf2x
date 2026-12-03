@@ -1,0 +1,38 @@
+P79 chip V22 recarregado
+P79 site tile 38446E imm=F270
+P79 site tile 38447A imm=F264
+P79 --- imediatos move.w #imm,dN proximos (base %06X) ---
+P79   384410 op=323C imm=0058
+P79   38446E op=343C imm=F270
+P79   38447A op=343C imm=F264
+P79 tile F264 -> E7A4 em 1 sites
+P79 inicio
+P79 LUTA 3457
+P79 foto barras
+P79 medidor i= 0 sx= 264 sy=  48 w2=E7A4 w3=0000
+P79 medidor i= 1 sx= 272 sy=  48 w2=E7A4 w3=0000
+P79 medidor i= 2 sx= 280 sy=  48 w2=E7A4 w3=0000
+P79 medidor i= 3 sx= 288 sy=  48 w2=E7A4 w3=0000
+P79 medidor i= 4 sx= 296 sy=  48 w2=E7A4 w3=0000
+P79 medidor i= 5 sx= 304 sy=  48 w2=E7A4 w3=0000
+P79 medidor i= 6 sx= 312 sy=  48 w2=E7A4 w3=0000
+P79 medidor i= 7 sx= 320 sy=  48 w2=E7A4 w3=0000
+P79 medidor i= 8 sx= 328 sy=  48 w2=E7A4 w3=0000
+P79 medidor i= 9 sx= 336 sy=  48 w2=F270 w3=0009
+P79 medidor i=10 sx= 344 sy=  48 w2=F270 w3=0009
+P79 medidor i=11 sx= 352 sy=  48 w2=F270 w3=0009
+P79 medidor i=12 sx= 264 sy=  60 w2=E7A4 w3=0007
+P79 cronom  i= 0 sx= 264 sy=  60 w2=E7A4 w3=0007
+P79 cronom  i= 1 sx= 272 sy=  60 w2=E7A4 w3=0007
+P79 cronom  i= 2 sx= 280 sy=  60 w2=E7A4 w3=0007
+P79 cronom  i= 3 sx= 288 sy=  60 w2=E7A4 w3=0007
+P79 cronom  i= 4 sx= 296 sy=  60 w2=E7A4 w3=0007
+P79 cronom  i= 5 sx= 304 sy=  60 w2=F270 w3=0009
+P79 cronom  i= 6 sx= 312 sy=  60 w2=F270 w3=0009
+P79 cronom  i= 7 sx= 320 sy=  60 w2=F270 w3=0009
+P79 cronom  i= 8 sx= 328 sy=  60 w2=F270 w3=0009
+P79 cronom  i= 9 sx= 336 sy=  60 w2=F270 w3=0009
+P79 cronom  i=10 sx= 344 sy=  60 w2=F270 w3=0009
+P79 cronom  i=11 sx= 352 sy=  60 w2=F270 w3=0009
+P79 cronom  i=12 sx= 264 sy=  72 w2=8002 w3=0008
+P79 FIM

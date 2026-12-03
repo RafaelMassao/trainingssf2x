@@ -1,0 +1,24 @@
+P81 chip V25 recarregado
+P81 IN0 campo: P2 Left
+P81 IN0 campo: P2 Right
+P81 IN0 campo: P1 Up
+P81 IN0 campo: P2 Button 3
+P81 IN0 campo: P2 Button 2
+P81 IN0 campo: P1 Button 2
+P81 IN0 campo: P2 Button 1
+P81 IN0 campo: P1 Button 1
+P81 IN0 campo: P1 Right
+P81 IN0 campo: P2 Up
+P81 IN0 campo: P1 Button 3
+P81 IN0 campo: P2 Down
+P81 IN0 campo: P1 Left
+P81 IN0 campo: P1 Down
+P81 punch=ok kick=ok
+P81 inicio
+P81 LUTA 3457
+P81 soak t=320 golpes vistos pela sombra=0 medidor=0 janela=0 bad=0
+P81 soak t=620 golpes vistos pela sombra=0 medidor=0 janela=0 bad=0
+P81 soak t=920 golpes vistos pela sombra=0 medidor=0 janela=0 bad=0
+P81 soak t=1220 golpes vistos pela sombra=0 medidor=0 janela=0 bad=0
+P81 soak t=1520 golpes vistos pela sombra=0 medidor=0 janela=0 bad=0
+P81 FIM soak: amostras=1500 fora-do-estado=0

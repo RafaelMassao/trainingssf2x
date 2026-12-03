@@ -1,0 +1,7 @@
+V20C ROM10=524288B hook_rom3=0x4EF9
+V20C inicio
+V20C GH_STATE=1 LEN=250
+V20C patch sem_pulo=true OBJ_END=0x7015F0 (branch=0x4E71 4E71 emit=0x007015F0)
+V20C patch sem_pulo=true OBJ_END=0x701700 (branch=0x4E71 4E71 emit=0x00701700)
+V20C patch sem_pulo=false OBJ_END=0x7015F0 (branch=0x6600 02EC emit=0x007015F0)
+V20C FIM

@@ -1,0 +1,24 @@
+P27 inicio
+P27 LUTA frame=3457
+P27 shot base
+LOTE h0 code=F270 attrs=0..9
+P27 shot h0
+LOTE h1 code=F270 attrs=0..9
+P27 shot h1
+LOTE q0 code=F25C attrs=0..9
+P27 shot q0
+LOTE q1 code=F25C attrs=0..9
+P27 shot q1
+LOTE d0 code=802D attrs=0..9
+P27 shot d0
+LOTE u0 code=805F attrs=0..9
+P27 shot u0
+P27 tiles fim
+P27 HUD off
+P27 t=600 hits=12 MAX w1=0 w2=0 ab=00 st=00
+P27 t=900 hits=27 MAX w1=0 w2=0 ab=00 st=00
+P27 t=1200 hits=42 MAX w1=0 w2=0 ab=00 st=00
+P27 t=1500 hits=57 MAX w1=0 w2=0 ab=00 st=00
+P27 t=1800 hits=72 MAX w1=0 w2=0 ab=00 st=00
+P27 t=2100 hits=87 MAX w1=0 w2=0 ab=00 st=00
+P27 FIM hits=92 MAX_w1=0 MAX_w2=0 zeros=0

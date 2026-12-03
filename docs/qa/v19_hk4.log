@@ -1,0 +1,16 @@
+V19HK4 LUTA f=3458 x1=552 x2=728 hp1=0 hp2=0
+V19HK4 gancho_ROM4=OFF bytes=3639 0080 4020
+V19HK4 P0_aproxima   vb=260   hp1=0->127  hp2=0->127  P1_HIT=0    P1_hurt=0     P2_KICKST=0    HKinj=0     d=0->37   st=0 len=0 err=0
+V19HK4 P0_aproxima   estados_P1[00:259] estados_P2[00:259]
+V19HK4 P1_controle_parado vb=680   hp1=127->127  hp2=127->127  P1_HIT=0    P1_hurt=7     P2_KICKST=0    HKinj=209   d=0->188  st=1 len=667 err=0
+V19HK4 P1_controle_parado estados_P1[00:472 0e:208] estados_P2[00:177 0a:503]
+V19HK4 P2_toca_OFF   vb=620   hp1=127->127  hp2=127->127  P1_HIT=0    P1_hurt=7     P2_KICKST=0    HKinj=198   d=0->153  st=2 len=669 err=0
+V19HK4 P2_toca_OFF   estados_P1[00:194 0e:426] estados_P2[00:175 0a:445]
+V19HK4 gancho_ROM4=ON bytes=4ef9 0038 3e52
+V19HK4 P3_entre      vb=200   hp1=127->127  hp2=127->127  P1_HIT=0    P1_hurt=0     P2_KICKST=0    HKinj=0     d=0->37   st=0 len=669 err=0
+V19HK4 P3_entre      estados_P1[00:110 0e:90] estados_P2[00:200]
+V19HK4 P4_toca_ON    vb=640   hp1=127->127  hp2=127->127  P1_HIT=0    P1_hurt=1     P2_KICKST=0    HKinj=232   d=0->-129 st=2 len=669 err=0
+V19HK4 P4_toca_ON    estados_P1[00:275 08:225 0e:35 14:105] estados_P2[00:272 0a:368]
+V19HK4 P5_parado     vb=240   hp1=127->127  hp2=127->127  P1_HIT=0    P1_hurt=0     P2_KICKST=0    HKinj=0     d=0->-133 st=0 len=669 err=0
+V19HK4 P5_parado     estados_P1[00:240] estados_P2[00:240]
+V19HK4 FIM

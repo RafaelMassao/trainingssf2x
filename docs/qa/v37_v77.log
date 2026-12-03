@@ -1,0 +1,19 @@
+v77 inicio
+v77 LUTA 3457
+v77 FASE 00 nada HUD=0 HIT=0 x=552
+v77 RES 00 nada px=320 mov=147/150 tick=149 PREV=0 PLOW=0 px/tick=2.1476
+v77 FASE 11 junto HUD=1 HIT=1 x=552
+v77 RES 11 junto px=259 mov=100/150 tick=149 PREV=28928 PLOW=136 px/tick=1.7383
+v77 FASE 00 de novo HUD=0 HIT=0 x=552
+v77 RES 00 de novo px=265 mov=83/150 tick=149 PREV=0 PLOW=0 px/tick=1.7785
+v77 FASE 11 de novo HUD=1 HIT=1 x=552
+v77 RES 11 de novo px=265 mov=77/150 tick=149 PREV=28928 PLOW=136 px/tick=1.7785
+v77 FASE 01 so HIT HUD=0 HIT=1 x=552
+v77 RES 01 so HIT px=265 mov=77/150 tick=149 PREV=0 PLOW=136 px/tick=1.7785
+v77 FASE 10 so HUD HUD=1 HIT=0 x=552
+v77 RES 10 so HUD px=265 mov=71/150 tick=149 PREV=28928 PLOW=136 px/tick=1.7785
+v77 FASE 11 mais uma HUD=1 HIT=1 x=552
+v77 RES 11 mais uma px=265 mov=80/150 tick=149 PREV=28928 PLOW=136 px/tick=1.7785
+v77 FASE 00 mais uma HUD=0 HIT=0 x=552
+v77 RES 00 mais uma px=265 mov=64/150 tick=149 PREV=0 PLOW=0 px/tick=1.7785
+v77 FIM

@@ -1,0 +1,6 @@
+abff8500 chip /tmp/chip_s6.bin 524288B
+abff8500 inicio
+abff8500 LUTA 3446
+abff8500 FASE 00000(?) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+abff8500 RES 00000 luta=700/700 quadros_host=699 saltos=[37,36] MED=36 DEC=0/700 PREV=0 PLOW=0 CAR 0/0 0/0/0/0/0/0
+abff8500 FIM

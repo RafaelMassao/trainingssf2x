@@ -1,0 +1,10 @@
+P82 chip (chip atual da entrega) recarregado
+P82 inicio
+P82 LUTA 3457
+P82 t=220 sombra=0 medidor=18 janela=10 estado=000A
+P82 t=420 sombra=0 medidor=0 janela=0 estado=000A
+P82 t=620 sombra=0 medidor=0 janela=0 estado=000A
+P82 t=820 sombra=0 medidor=0 janela=0 estado=000A
+P82 t=1020 sombra=0 medidor=0 janela=0 estado=000A
+P82 t=1220 sombra=0 medidor=0 janela=0 estado=000A
+P82 FIM: hits sombra=0 max medidor=18 max janela=103 bad=0

@@ -1,0 +1,15 @@
+v78 inicio
+v78 LUTA 3457
+v78 FASE 00 nada HUD=0 HIT=0 timer=192/192
+v78 RES 00 nada luta=900/900 quadros_host=899 dec=[0,0] VB/dec=9000000.00,9000000.00 saltos=[40,39,39] PREV=0 PLOW=0
+v78 FASE 11 junto HUD=1 HIT=1 timer=207/201
+v78 RES 11 junto luta=900/900 quadros_host=900 dec=[0,0] VB/dec=9000000.00,9000000.00 saltos=[59,59,59] PREV=113 PLOW=136
+v78 FASE 01 so HIT HUD=0 HIT=1 timer=207/201
+v78 RES 01 so HIT luta=900/900 quadros_host=900 dec=[0,0] VB/dec=9000000.00,9000000.00 saltos=[47,47,49] PREV=0 PLOW=136
+v78 FASE 10 so HUD HUD=1 HIT=0 timer=207/201
+v78 RES 10 so HUD luta=900/900 quadros_host=900 dec=[0,0] VB/dec=9000000.00,9000000.00 saltos=[44,44,43] PREV=113 PLOW=136
+v78 FASE 11 de novo HUD=1 HIT=1 timer=207/201
+v78 RES 11 de novo luta=900/900 quadros_host=900 dec=[0,0] VB/dec=9000000.00,9000000.00 saltos=[59,59,60] PREV=113 PLOW=136
+v78 FASE 00 de novo HUD=0 HIT=0 timer=207/201
+v78 RES 00 de novo luta=900/900 quadros_host=900 dec=[0,0] VB/dec=9000000.00,9000000.00 saltos=[40,40,40] PREV=0 PLOW=0
+v78 FIM

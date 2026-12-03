@@ -1,0 +1,12 @@
+k1 chip /tmp/chip_k1.bin 524288B
+k1 inicio
+k1 LUTA 3457 cfun=false
+k1 FASE 00 HUD=0 HIT=0
+k1 RES 00 n=1500 FPS=453.322 jump_ok=26 jump_med=40 y=[40,118]
+k1 FASE 11 HUD=1 HIT=1
+k1 RES 11 n=1500 FPS=532.531 jump_ok=26 jump_med=21 y=[86,86]
+k1 FASE 11 HUD=1 HIT=1
+k1 RES 11 n=1500 FPS=546.034 jump_ok=26 jump_med=21 y=[86,86]
+k1 FASE 00 HUD=0 HIT=0
+k1 RES 00 n=1500 FPS=487.281 jump_ok=23 jump_med=39 y=[40,118]
+k1 FIM

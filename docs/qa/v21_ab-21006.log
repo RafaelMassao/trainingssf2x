@@ -1,0 +1,20 @@
+P33 inicio
+P33 LUTA x1=552 x2=728
+P33 MAX MED=8 link=60 t=60 st=0E dx=76
+P33 PERTO t=97 dx=63 x1=631 x2=694
+P33 MAX MED=10 link=59 t=166 st=0E dx=42
+P33 t=300 med=6 link=27 maxMed=10 maxLink=60 perto=true st=00 dz=00 dbghit=0
+P33 t=600 med=0 link=0 maxMed=10 maxLink=60 perto=true st=00 dz=00 dbghit=0
+P33 t=900 med=8 link=8 maxMed=10 maxLink=60 perto=true st=00 dz=00 dbghit=0
+P33 MAX MED=11 link=60 t=1014 st=0E dx=42
+P33 t=1200 med=0 link=0 maxMed=11 maxLink=60 perto=true st=00 dz=00 dbghit=0
+P33 MAX MED=16 link=60 t=1438 st=0E dx=42
+P33 t=1800 med=0 link=0 maxMed=16 maxLink=60 perto=true st=00 dz=00 dbghit=0
+P33 MAX MED=18 link=61 t=1967 st=0E dx=42
+P33 t=2100 med=7 link=32 maxMed=18 maxLink=61 perto=true st=0E dz=00 dbghit=0
+P33 t=2400 med=5 link=50 maxMed=18 maxLink=61 perto=true st=0E dz=00 dbghit=0
+P33 MAX MED=21 link=61 t=2603 st=0E dx=42
+P33 MAX MED=29 link=62 t=2656 st=0E dx=42
+P33 t=2700 med=29 link=13 maxMed=29 maxLink=62 perto=true st=00 dz=00 dbghit=0
+P33 t=3000 med=9 link=30 maxMed=29 maxLink=62 perto=true st=0E dz=00 dbghit=0
+P33 t=3600 med=7 link=11 maxMed=29 maxLink=62 perto=true st=00 dz=00 dbghit=0

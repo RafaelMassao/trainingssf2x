@@ -1,0 +1,32 @@
+v37prec5 chip carregado (524288 B) hook=48E7 btn=P1 Button 1 chars=10/10
+v37prec5 LUTA 3457
+v37prec5 CALIB d=60
+v37prec5 d=60 Mmax=53 hit=21 ativos=42 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id4 vx-13 rx12 | d_real=60
+v37prec5 CALIB C=113 (Mmax=53 em d=60) -> varredura M de +6 a -6
+v37prec5 TRAZ M=+6 d=107
+v37prec5 d=107 Mmax=6 hit=20 ativos=39 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id4 vx-13 rx12 | d_real=107
+v37prec5 TRAZ M=+5 d=108
+v37prec5 d=108 Mmax=5 hit=21 ativos=42 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id4 vx-13 rx12 | d_real=108
+v37prec5 TRAZ M=+4 d=109
+v37prec5 d=109 Mmax=4 hit=20 ativos=39 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id4 vx-13 rx12 | d_real=109
+v37prec5 TRAZ M=+3 d=110
+v37prec5 d=110 Mmax=3 hit=21 ativos=42 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id4 vx-13 rx12 | d_real=110
+v37prec5 TRAZ M=+2 d=111
+v37prec5 d=111 Mmax=2 hit=21 ativos=42 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id4 vx-13 rx12 | d_real=111
+v37prec5 TRAZ M=+1 d=112
+v37prec5 d=112 Mmax=1 hit=21 ativos=39 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id4 vx-13 rx12 | d_real=112
+v37prec5 TRAZ M=+0 d=113
+v37prec5 d=113 Mmax=0 hit=21 ativos=39 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id4 vx-13 rx12 | d_real=113
+v37prec5 TRAZ M=-1 d=114
+v37prec5 d=114 Mmax=-1 hit=0 ativos=6 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id1 vx-12 rx13 | d_real=114
+v37prec5 TRAZ M=-2 d=115
+v37prec5 d=115 Mmax=-2 hit=0 ativos=6 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id1 vx-12 rx13 | d_real=115
+v37prec5 TRAZ M=-3 d=116
+v37prec5 d=116 Mmax=-3 hit=0 ativos=9 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id1 vx-12 rx13 | d_real=116
+v37prec5 TRAZ M=-4 d=117
+v37prec5 d=117 Mmax=-4 hit=0 ativos=6 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id1 vx-12 rx13 | d_real=117
+v37prec5 TRAZ M=-5 d=118
+v37prec5 d=118 Mmax=-5 hit=0 ativos=9 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id1 vx-12 rx13 | d_real=118
+v37prec5 TRAZ M=-6 d=119
+v37prec5 d=119 Mmax=-6 hit=0 ativos=6 flip=1/0 | at=HIT id1 vx49 rx39 | vl=V1 id1 vx-12 rx13 | d_real=119
+v37prec5 FIM

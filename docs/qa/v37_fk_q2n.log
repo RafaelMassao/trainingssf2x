@@ -1,0 +1,4 @@
+fk_q2n chip /tmp/chip_q2.bin
+fk_q2n inicio
+fk_q2n LUTA 3457
+fk_q2n FIM shots=140 HUD=1 HIT=0 estado=000a

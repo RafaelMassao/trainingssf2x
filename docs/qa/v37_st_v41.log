@@ -1,0 +1,5 @@
+st_v41 chip /tmp/chip_v41.bin
+st_v41 inicio
+st_v41 LUTA 3457
+st_v41 FIM n=4001 maxstuck=0 fora=0 timeovers=0 tick=4096262176 estado=000a
+st_v41 >>> VIVO <<<

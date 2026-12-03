@@ -1,0 +1,16 @@
+v91 inicio /tmp/chip_f2h.bin
+v91 LUTA 3457
+v91 ETAPA espera n=0
+v91 ETAPA ligada n=60
+v91 ligada PREV=113 PLOW=98 hit=1 hud=1
+v91 ETAPA hit-off n=200
+v91 hit-off PREV=113 PLOW=0 hit=0 hud=1
+v91 ETAPA hit-on n=300
+v91 hit-on PREV=113 PLOW=100 hit=1 hud=1
+v91 ETAPA pos-menu n=520
+v91 pos-menu PREV=113 PLOW=106 hit=1 hud=1
+v91 ETAPA hud-off n=620
+v91 hud-off PREV=0 PLOW=100 hit=1 hud=0
+v91 ETAPA volta n=720
+v91 volta PREV=113 PLOW=100 hit=1 hud=1
+v91 FIM cham=0 azul=0

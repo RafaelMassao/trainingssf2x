@@ -1,0 +1,14 @@
+P44 inicio
+P44 boot f=200 st=0000 okSt=0 quiet=199 x1=0 x2=0 GHst=0 seq=155 tent=0
+P44 boot f=400 st=0000 okSt=0 quiet=399 x1=0 x2=0 GHst=0 seq=355 tent=0
+P44 boot f=600 st=0000 okSt=0 quiet=599 x1=0 x2=0 GHst=0 seq=555 tent=0
+P44 boot f=800 st=0000 okSt=0 quiet=799 x1=0 x2=0 GHst=0 seq=755 tent=0
+P44 boot f=1000 st=0000 okSt=0 quiet=999 x1=0 x2=0 GHst=0 seq=955 tent=1
+P44 boot f=1200 st=0000 okSt=0 quiet=1199 x1=0 x2=0 GHst=0 seq=1155 tent=4
+P44 boot f=1400 st=0000 okSt=0 quiet=1399 x1=0 x2=0 GHst=0 seq=1355 tent=7
+P44 boot f=1600 st=0004 okSt=0 quiet=1599 x1=0 x2=0 GHst=0 seq=1555 tent=11
+P44 boot f=1800 st=000A okSt=26 quiet=24 x1=512 x2=633 GHst=0 seq=1755 tent=14
+P44 PARTIDA-REAL tentativas=14 frame=1816 x1=512 x2=633 limite=30
+P44 PERTO t=104 dx=0
+P44 STUN-ACABOU maxMed=0 idx=0 dizzy=0 -> testando ghost
+P44 TIMEOUT

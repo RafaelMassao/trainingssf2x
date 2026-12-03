@@ -1,0 +1,135 @@
+P83 chip V25 recarregado
+P83 inicio
+P83 LUTA 3457
+P83 ===== estado HUD (menu fechado) =====
+P83 slots: WHITE act=1 slot=26 | GREEN act=0 slot=13 | DRAW_WORD=001A | MENU_OPEN=0 | HUD_ON=1
+P83 linha 26: p0(204,136,289) p1(255,238,493) p2(238,493,459) p3(238,204,425) p4(221,459,391) p5(255,527,272) p6(255,408,0) p7(204,0,0) p8(255,527,527) p9(255,527,527) p10(255,527,527) p11(255,527,527) p12(255,527,527) p13(255,527,527) p14(255,527,527) p15(204,0,170)
+P83 linha 13: p0(204,136,289) p1(255,238,493) p2(238,493,459) p3(238,204,425) p4(221,459,391) p5(255,527,272) p6(255,408,0) p7(204,0,136) p8(255,459,136) p9(255,476,85) p10(255,493,34) p11(255,510,17) p12(255,510,374) p13(255,527,170) p14(255,527,527) p15(204,0,0)
+P83 linha 8: p0(221,204,204) p1(255,510,442) p2(255,357,119) p3(255,68,102) p4(238,323,68) p5(238,34,34) p6(221,153,0) p7(255,527,527) p8(238,357,493) p9(255,527,476) p10(255,374,102) p11(255,493,51) p12(255,306,0) p13(238,408,0) p14(255,102,204) p15(204,0,170)
+P83 HUD: 64 registros de fonte
+P83   i010 sx= 32 sy= 48 code=8047 attr=0008 col=8 nx=1 ny=1
+P83   i011 sx= 48 sy= 48 code=8053 attr=0008 col=8 nx=1 ny=1
+P83   i012 sx= 56 sy= 48 code=8054 attr=0008 col=8 nx=1 ny=1
+P83   i013 sx= 64 sy= 48 code=8052 attr=0008 col=8 nx=1 ny=1
+P83   i014 sx= 72 sy= 48 code=8041 attr=0008 col=8 nx=1 ny=1
+P83   i015 sx= 80 sy= 48 code=8049 attr=0008 col=8 nx=1 ny=1
+P83   i016 sx= 88 sy= 48 code=8047 attr=0008 col=8 nx=1 ny=1
+P83   i017 sx= 96 sy= 48 code=8048 attr=0008 col=8 nx=1 ny=1
+P83   i018 sx=104 sy= 48 code=8054 attr=0008 col=8 nx=1 ny=1
+P83   i019 sx= 32 sy= 60 code=8047 attr=0008 col=8 nx=1 ny=1
+P83   i020 sx= 48 sy= 60 code=8055 attr=0008 col=8 nx=1 ny=1
+P83   i021 sx= 56 sy= 60 code=8050 attr=0008 col=8 nx=1 ny=1
+P83   i022 sx= 64 sy= 60 code=8050 attr=0008 col=8 nx=1 ny=1
+P83   i023 sx= 72 sy= 60 code=8045 attr=0008 col=8 nx=1 ny=1
+P83   i024 sx= 80 sy= 60 code=8052 attr=0008 col=8 nx=1 ny=1
+P83   i025 sx= 32 sy= 72 code=8042 attr=0008 col=8 nx=1 ny=1
+P83   i026 sx= 48 sy= 72 code=8048 attr=0008 col=8 nx=1 ny=1
+P83   i027 sx= 56 sy= 72 code=8045 attr=0008 col=8 nx=1 ny=1
+P83   i028 sx= 64 sy= 72 code=8041 attr=0008 col=8 nx=1 ny=1
+P83   i029 sx= 72 sy= 72 code=8044 attr=0008 col=8 nx=1 ny=1
+P83   i030 sx= 80 sy= 72 code=8042 attr=0008 col=8 nx=1 ny=1
+P83   i031 sx= 88 sy= 72 code=8055 attr=0008 col=8 nx=1 ny=1
+P83   i032 sx= 96 sy= 72 code=8054 attr=0008 col=8 nx=1 ny=1
+P83   i033 sx=104 sy= 72 code=8054 attr=0008 col=8 nx=1 ny=1
+P83   i034 sx=136 sy= 48 code=8053 attr=0008 col=8 nx=1 ny=1
+P83   i035 sx=144 sy= 48 code=8054 attr=0008 col=8 nx=1 ny=1
+P83   i036 sx=152 sy= 48 code=8052 attr=0008 col=8 nx=1 ny=1
+P83   i037 sx=160 sy= 48 code=8041 attr=0008 col=8 nx=1 ny=1
+P83   i038 sx=168 sy= 48 code=8049 attr=0008 col=8 nx=1 ny=1
+P83   i039 sx=176 sy= 48 code=8047 attr=0008 col=8 nx=1 ny=1
+P83   i040 sx=184 sy= 48 code=8048 attr=0008 col=8 nx=1 ny=1
+P83   i041 sx=192 sy= 48 code=8054 attr=0008 col=8 nx=1 ny=1
+P83   i042 sx=136 sy= 60 code=8055 attr=0008 col=8 nx=1 ny=1
+P83   i043 sx=144 sy= 60 code=8050 attr=0008 col=8 nx=1 ny=1
+P83   i044 sx=152 sy= 60 code=8050 attr=0008 col=8 nx=1 ny=1
+P83   i045 sx=160 sy= 60 code=8045 attr=0008 col=8 nx=1 ny=1
+P83   i046 sx=168 sy= 60 code=8052 attr=0008 col=8 nx=1 ny=1
+P83   i047 sx=184 sy= 60 code=8044 attr=0008 col=8 nx=1 ny=1
+P83   i048 sx=192 sy= 60 code=8041 attr=0008 col=8 nx=1 ny=1
+P83   i049 sx=200 sy= 60 code=8053 attr=0008 col=8 nx=1 ny=1
+P83   i050 sx=208 sy= 60 code=8048 attr=0008 col=8 nx=1 ny=1
+P83   i051 sx=136 sy= 72 code=8043 attr=0008 col=8 nx=1 ny=1
+P83   i052 sx=144 sy= 72 code=8052 attr=0008 col=8 nx=1 ny=1
+P83   i053 sx=152 sy= 72 code=8041 attr=0008 col=8 nx=1 ny=1
+P83   i054 sx=160 sy= 72 code=805A attr=0008 col=8 nx=1 ny=1
+P83   i055 sx=168 sy= 72 code=8059 attr=0008 col=8 nx=1 ny=1
+P83   i056 sx=184 sy= 72 code=8042 attr=0008 col=8 nx=1 ny=1
+P83   i057 sx=192 sy= 72 code=8055 attr=0008 col=8 nx=1 ny=1
+P83   i058 sx=200 sy= 72 code=8046 attr=0008 col=8 nx=1 ny=1
+P83   i059 sx=208 sy= 72 code=8046 attr=0008 col=8 nx=1 ny=1
+P83   i060 sx=216 sy= 72 code=8041 attr=0008 col=8 nx=1 ny=1
+P83   i061 sx=224 sy= 72 code=804C attr=0008 col=8 nx=1 ny=1
+P83   i062 sx=232 sy= 72 code=804F attr=0008 col=8 nx=1 ny=1
+P83   i063 sx=120 sy= 48 code=8002 attr=0008 col=8 nx=1 ny=1
+P83   i064 sx=120 sy= 60 code=8002 attr=0008 col=8 nx=1 ny=1
+P83   i065 sx=120 sy= 72 code=8000 attr=0008 col=8 nx=1 ny=1
+P83   i066 sx=248 sy= 48 code=8002 attr=0008 col=8 nx=1 ny=1
+P83   i067 sx=248 sy= 60 code=8002 attr=0008 col=8 nx=1 ny=1
+P83   i068 sx=248 sy= 72 code=8002 attr=0008 col=8 nx=1 ny=1
+P83   i093 sx=264 sy= 72 code=8000 attr=0008 col=8 nx=1 ny=1
+P83   i094 sx=272 sy= 72 code=802F attr=0008 col=8 nx=1 ny=1
+P83   i095 sx=280 sy= 72 code=8003 attr=0008 col=8 nx=1 ny=1
+P83   i096 sx=288 sy= 72 code=8000 attr=0008 col=8 nx=1 ny=1
+P83   i097 sx=312 sy= 72 code=8000 attr=0008 col=8 nx=1 ny=1
+P83 HUD: attrs distintos = 0008x64
+P83 t=190 MENU_OPEN=0
+P83 ===== estado MENU aberto =====
+P83 slots: WHITE act=1 slot=26 | GREEN act=1 slot=28 | DRAW_WORD=001A | MENU_OPEN=1 | HUD_ON=1
+P83 linha 26: p0(204,136,289) p1(255,238,493) p2(238,493,459) p3(238,204,425) p4(221,459,391) p5(255,527,272) p6(255,408,0) p7(204,0,0) p8(255,527,527) p9(255,527,527) p10(255,527,527) p11(255,527,527) p12(255,527,527) p13(255,527,527) p14(255,527,527) p15(204,0,170)
+P83 linha 28: p0(204,136,289) p1(255,238,493) p2(238,493,459) p3(238,204,425) p4(221,459,391) p5(255,527,272) p6(255,408,0) p7(204,0,0) p8(204,391,306) p9(221,119,340) p10(221,391,374) p11(238,119,408) p12(238,391,442) p13(255,119,476) p14(255,391,510) p15(204,0,170)
+P83 linha 8: p0(221,204,204) p1(255,510,442) p2(255,357,119) p3(255,68,102) p4(238,323,68) p5(238,34,34) p6(221,153,0) p7(255,527,527) p8(238,357,493) p9(255,527,476) p10(255,374,102) p11(255,493,51) p12(255,306,0) p13(238,408,0) p14(255,102,204) p15(204,0,170)
+P83 MENU: 52 registros de fonte
+P83   i027 sx= 56 sy= 48 code=8054 attr=001C col=28 nx=1 ny=1
+P83   i028 sx= 64 sy= 48 code=8052 attr=001C col=28 nx=1 ny=1
+P83   i029 sx= 72 sy= 48 code=8045 attr=001C col=28 nx=1 ny=1
+P83   i030 sx= 80 sy= 48 code=8049 attr=001C col=28 nx=1 ny=1
+P83   i031 sx= 88 sy= 48 code=804E attr=001C col=28 nx=1 ny=1
+P83   i032 sx= 96 sy= 48 code=804F attr=001C col=28 nx=1 ny=1
+P83   i033 sx=152 sy= 48 code=8044 attr=001A col=26 nx=1 ny=1
+P83   i034 sx=160 sy= 48 code=8055 attr=001A col=26 nx=1 ny=1
+P83   i035 sx=168 sy= 48 code=804D attr=001A col=26 nx=1 ny=1
+P83   i036 sx=176 sy= 48 code=804D attr=001A col=26 nx=1 ny=1
+P83   i037 sx=184 sy= 48 code=8059 attr=001A col=26 nx=1 ny=1
+P83   i038 sx=240 sy= 48 code=8042 attr=001A col=26 nx=1 ny=1
+P83   i039 sx=248 sy= 48 code=804F attr=001A col=26 nx=1 ny=1
+P83   i040 sx=256 sy= 48 code=8058 attr=001A col=26 nx=1 ny=1
+P83   i041 sx=264 sy= 48 code=8045 attr=001A col=26 nx=1 ny=1
+P83   i042 sx=272 sy= 48 code=8052 attr=001A col=26 nx=1 ny=1
+P83   i043 sx= 48 sy= 48 code=803E attr=001C col=28 nx=1 ny=1
+P83   i044 sx= 48 sy= 72 code=803E attr=001C col=28 nx=1 ny=1
+P83   i045 sx= 64 sy= 72 code=8056 attr=001C col=28 nx=1 ny=1
+P83   i046 sx= 72 sy= 72 code=8049 attr=001C col=28 nx=1 ny=1
+P83   i047 sx= 80 sy= 72 code=8044 attr=001C col=28 nx=1 ny=1
+P83   i048 sx= 88 sy= 72 code=8041 attr=001C col=28 nx=1 ny=1
+P83   i049 sx= 96 sy= 72 code=8001 attr=001C col=28 nx=1 ny=1
+P83   i050 sx=256 sy= 72 code=8053 attr=001C col=28 nx=1 ny=1
+P83   i051 sx=264 sy= 72 code=8049 attr=001C col=28 nx=1 ny=1
+P83   i052 sx=272 sy= 72 code=804D attr=001C col=28 nx=1 ny=1
+P83   i053 sx= 64 sy= 84 code=8053 attr=001A col=26 nx=1 ny=1
+P83   i054 sx= 72 sy= 84 code=8055 attr=001A col=26 nx=1 ny=1
+P83   i055 sx= 80 sy= 84 code=8050 attr=001A col=26 nx=1 ny=1
+P83   i056 sx= 88 sy= 84 code=8001 attr=001A col=26 nx=1 ny=1
+P83   i057 sx=256 sy= 84 code=8053 attr=001A col=26 nx=1 ny=1
+P83   i058 sx=264 sy= 84 code=8049 attr=001A col=26 nx=1 ny=1
+P83   i059 sx=272 sy= 84 code=804D attr=001A col=26 nx=1 ny=1
+P83   i060 sx= 64 sy= 96 code=8056 attr=001A col=26 nx=1 ny=1
+P83   i061 sx= 72 sy= 96 code=8049 attr=001A col=26 nx=1 ny=1
+P83   i062 sx= 80 sy= 96 code=8044 attr=001A col=26 nx=1 ny=1
+P83   i063 sx= 88 sy= 96 code=8041 attr=001A col=26 nx=1 ny=1
+P83   i064 sx= 96 sy= 96 code=8002 attr=001A col=26 nx=1 ny=1
+P83   i065 sx=256 sy= 96 code=8053 attr=001A col=26 nx=1 ny=1
+P83   i066 sx=264 sy= 96 code=8049 attr=001A col=26 nx=1 ny=1
+P83   i067 sx=272 sy= 96 code=804D attr=001A col=26 nx=1 ny=1
+P83   i068 sx= 64 sy=108 code=8053 attr=001A col=26 nx=1 ny=1
+P83   i069 sx= 72 sy=108 code=8055 attr=001A col=26 nx=1 ny=1
+P83   i070 sx= 80 sy=108 code=8050 attr=001A col=26 nx=1 ny=1
+P83   i071 sx= 88 sy=108 code=8002 attr=001A col=26 nx=1 ny=1
+P83   i072 sx=256 sy=108 code=8053 attr=001A col=26 nx=1 ny=1
+P83   i073 sx=264 sy=108 code=8049 attr=001A col=26 nx=1 ny=1
+P83   i074 sx=272 sy=108 code=804D attr=001A col=26 nx=1 ny=1
+P83   i075 sx= 48 sy=128 code=8042 attr=001A col=26 nx=1 ny=1
+P83   i076 sx= 56 sy=128 code=8001 attr=001A col=26 nx=1 ny=1
+P83   i077 sx= 72 sy=128 code=8042 attr=001A col=26 nx=1 ny=1
+P83   i078 sx= 80 sy=128 code=8002 attr=001A col=26 nx=1 ny=1
+P83 MENU: attrs distintos = 001Ax36 001Cx16
+P83 FIM dos dois estados

@@ -1,0 +1,94 @@
+V2S ROM10 pokeada (524288 bytes)
+V2S sonda iniciada tag=v20speed2
+V2S LUTA no frame 3457
+V2S fase vivo      abs=3577 rel=120 gh=0 hud=1 len=0 tm=152
+V2S vivo      tm=151 delta=37 gh=0 len=0 pos=0
+V2S vivo      tm=152 delta=35 gh=0 len=0 pos=0
+V2S vivo      tm=151 delta=35 gh=0 len=0 pos=0
+V2S vivo      tm=152 delta=36 gh=0 len=0 pos=0
+V2S vivo      tm=151 delta=35 gh=0 len=0 pos=0
+V2S vivo      tm=152 delta=35 gh=0 len=0 pos=0
+V2S vivo      tm=151 delta=35 gh=0 len=0 pos=0
+V2S vivo      tm=152 delta=35 gh=0 len=0 pos=0
+V2S vivo      tm=151 delta=35 gh=0 len=0 pos=0
+V2S vivo      tm=152 delta=36 gh=0 len=0 pos=0
+V2S vivo      tm=151 delta=35 gh=0 len=0 pos=0
+V2S vivo      tm=152 delta=36 gh=0 len=0 pos=0
+V2S vivo      tm=151 delta=35 gh=0 len=0 pos=0
+V2S vivo      tm=152 delta=35 gh=0 len=0 pos=0
+V2S vivo      tm=151 delta=35 gh=0 len=0 pos=0
+V2S vivo      tm=152 delta=36 gh=0 len=0 pos=0
+V2S vivo      tm=151 delta=35 gh=0 len=0 pos=0
+V2S vivo      tm=152 delta=35 gh=1 len=20 pos=19
+V2S fase gravando  abs=4217 rel=760 gh=1 hud=1 len=39 tm=152
+V2S gravando  tm=151 delta=36 gh=1 len=56 pos=55
+V2S gravando  tm=152 delta=36 gh=1 len=92 pos=91
+V2S gravando  tm=151 delta=35 gh=1 len=127 pos=126
+V2S gravando  tm=152 delta=37 gh=1 len=164 pos=163
+V2S gravando  tm=151 delta=36 gh=1 len=200 pos=199
+V2S gravando  tm=152 delta=36 gh=1 len=236 pos=235
+V2S gravando  tm=151 delta=36 gh=1 len=272 pos=271
+V2S gravando  tm=152 delta=35 gh=1 len=307 pos=306
+V2S gravando  tm=151 delta=35 gh=1 len=342 pos=341
+V2S gravando  tm=152 delta=36 gh=1 len=378 pos=377
+V2S gravando  tm=151 delta=35 gh=1 len=413 pos=412
+V2S gravando  tm=152 delta=35 gh=1 len=448 pos=447
+V2S gravando  tm=151 delta=35 gh=1 len=483 pos=482
+V2S gravando  tm=152 delta=35 gh=1 len=518 pos=517
+V2S gravando  tm=151 delta=36 gh=1 len=554 pos=553
+V2S gravando  tm=152 delta=36 gh=1 len=590 pos=589
+V2S gravando  tm=151 delta=35 gh=1 len=625 pos=624
+V2S gravando  tm=152 delta=35 gh=1 len=660 pos=659
+V2S gravando  tm=151 delta=36 gh=1 len=696 pos=695
+V2S gravando  tm=152 delta=36 gh=1 len=732 pos=731
+V2S gravando  tm=151 delta=35 gh=1 len=767 pos=766
+V2S gravando  tm=152 delta=36 gh=2 len=780 pos=22
+V2S fase tocando   abs=5017 rel=1560 gh=2 hud=1 len=780 tm=151
+V2S tocando   tm=151 delta=36 gh=2 len=780 pos=58
+V2S tocando   tm=152 delta=36 gh=2 len=780 pos=94
+V2S tocando   tm=151 delta=35 gh=2 len=780 pos=129
+V2S tocando   tm=152 delta=35 gh=2 len=780 pos=164
+V2S tocando   tm=151 delta=35 gh=2 len=780 pos=199
+V2S tocando   tm=152 delta=35 gh=2 len=780 pos=234
+V2S tocando   tm=151 delta=35 gh=2 len=780 pos=269
+V2S tocando   tm=152 delta=35 gh=2 len=780 pos=304
+V2S tocando   tm=151 delta=35 gh=2 len=780 pos=339
+V2S tocando   tm=152 delta=35 gh=2 len=780 pos=374
+V2S tocando   tm=151 delta=35 gh=2 len=780 pos=409
+V2S tocando   tm=152 delta=37 gh=2 len=780 pos=446
+V2S tocando   tm=151 delta=36 gh=2 len=780 pos=482
+V2S tocando   tm=152 delta=36 gh=2 len=780 pos=518
+V2S tocando   tm=151 delta=36 gh=2 len=780 pos=554
+V2S tocando   tm=152 delta=35 gh=2 len=780 pos=589
+V2S tocando   tm=151 delta=36 gh=2 len=780 pos=625
+V2S tocando   tm=152 delta=36 gh=2 len=780 pos=661
+V2S tocando   tm=151 delta=36 gh=2 len=780 pos=697
+V2S tocando   tm=152 delta=36 gh=2 len=780 pos=733
+V2S tocando   tm=151 delta=36 gh=2 len=780 pos=769
+V2S tocando   tm=152 delta=36 gh=0 len=780 pos=19
+V2S tocando   tm=151 delta=35 gh=0 len=780 pos=19
+V2S fase parado    abs=5817 rel=2360 gh=0 hud=1 len=780 tm=153
+V2S parado    tm=152 delta=34 gh=0 len=780 pos=19
+V2S parado    tm=151 delta=35 gh=0 len=780 pos=19
+V2S parado    tm=152 delta=34 gh=0 len=780 pos=19
+V2S parado    tm=151 delta=36 gh=0 len=780 pos=19
+V2S parado    tm=152 delta=36 gh=0 len=780 pos=19
+V2S parado    tm=151 delta=34 gh=0 len=780 pos=19
+V2S parado    tm=152 delta=34 gh=0 len=780 pos=19
+V2S parado    tm=151 delta=35 gh=0 len=780 pos=19
+V2S parado    tm=152 delta=34 gh=0 len=780 pos=19
+V2S parado    tm=151 delta=35 gh=0 len=780 pos=19
+V2S parado    tm=152 delta=34 gh=0 len=780 pos=19
+V2S parado    tm=151 delta=35 gh=0 len=780 pos=19
+V2S parado    tm=152 delta=35 gh=0 len=780 pos=19
+V2S parado    tm=151 delta=34 gh=0 len=780 pos=19
+V2S parado    tm=152 delta=36 gh=0 len=780 pos=19
+V2S parado    tm=151 delta=34 gh=0 len=780 pos=19
+V2S parado    tm=152 delta=35 gh=0 len=780 pos=19
+V2S parado    tm=151 delta=34 gh=0 len=780 pos=19
+V2S FIM
+V2S vivo      n=18 media= 35.33 min=35 max=37 razao_vs_vivo=1.000
+V2S gravando  n=22 media= 35.59 min=35 max=37 razao_vs_vivo=1.007
+V2S tocando   n=23 media= 35.57 min=35 max=37 razao_vs_vivo=1.007
+V2S parado    n=18 media= 34.67 min=34 max=36 razao_vs_vivo=0.981
+V2S amostras_descartadas=3

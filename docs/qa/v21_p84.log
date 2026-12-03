@@ -1,0 +1,36 @@
+P84 chip V26 recarregado
+P84 inicio
+P84 LUTA 3457
+P84 HUD     : 64 registros de fonte | attrs: 001Ax64
+P84     sx=32 sy=48 code=8047 attr=001A
+P84     sx=48 sy=48 code=8053 attr=001A
+P84     sx=56 sy=48 code=8054 attr=001A
+P84     sx=64 sy=48 code=8052 attr=001A
+P84     sx=72 sy=48 code=8041 attr=001A
+P84     sx=80 sy=48 code=8049 attr=001A
+P84     FONT_WHITE act=1 slot=26 | GREEN act=0 slot=13 | DRAW=001A | MENU_OPEN=0 | GH_STATE=0
+P84 MENU    : 52 registros de fonte | attrs: 001Ax36 001Cx16
+P84     sx=56 sy=48 code=8054 attr=001C
+P84     sx=64 sy=48 code=8052 attr=001C
+P84     sx=72 sy=48 code=8045 attr=001C
+P84     sx=80 sy=48 code=8049 attr=001C
+P84     sx=88 sy=48 code=804E attr=001C
+P84     sx=96 sy=48 code=804F attr=001C
+P84     FONT_WHITE act=1 slot=26 | GREEN act=1 slot=28 | DRAW=001A | MENU_OPEN=1 | GH_STATE=0
+P84 GRAVANDO: 52 registros de fonte | attrs: 001Ax36 001Cx16
+P84     sx=56 sy=48 code=8054 attr=001C
+P84     sx=64 sy=48 code=8052 attr=001C
+P84     sx=72 sy=48 code=8045 attr=001C
+P84     sx=80 sy=48 code=8049 attr=001C
+P84     sx=88 sy=48 code=804E attr=001C
+P84     sx=96 sy=48 code=804F attr=001C
+P84     FONT_WHITE act=1 slot=26 | GREEN act=1 slot=28 | DRAW=001A | MENU_OPEN=1 | GH_STATE=0
+P84 TOCANDO : 52 registros de fonte | attrs: 001Ax36 001Cx16
+P84     sx=56 sy=48 code=8054 attr=001C
+P84     sx=64 sy=48 code=8052 attr=001C
+P84     sx=72 sy=48 code=8045 attr=001C
+P84     sx=80 sy=48 code=8049 attr=001C
+P84     sx=88 sy=48 code=804E attr=001C
+P84     sx=96 sy=48 code=804F attr=001C
+P84     FONT_WHITE act=1 slot=26 | GREEN act=1 slot=28 | DRAW=001A | MENU_OPEN=1 | GH_STATE=0
+P84 FIM

@@ -1,0 +1,22 @@
+V19VEL t=48s ghost=PARADO   VBlank/seg=0.00 record:len=0 pos=0 -> aguardando o relogio do round andar
+V19VEL t=50s ghost=PARADO   VBlank/seg=0.00 record:len=0 pos=0 -> aguardando o relogio do round andar
+V19VEL t=52s ghost=PARADO   VBlank/seg=0.00 record:len=0 pos=0 -> aguardando o relogio do round andar
+V19VEL t=54s ghost=PARADO   VBlank/seg=0.00 record:len=0 pos=0 -> aguardando o relogio do round andar
+V19VEL t=56s ghost=PARADO   VBlank/seg=0.00 record:len=0 pos=0 -> aguardando o relogio do round andar
+V19VEL t=58s ghost=PARADO   VBlank/seg=0.00 record:len=0 pos=0 -> aguardando o relogio do round andar
+V19VEL t=60s ghost=PARADO   VBlank/seg=43.67 record:len=0 pos=0 -> SLOW DOWN (motor perdendo tick)
+V19VEL t=62s ghost=GRAVANDO VBlank/seg=24.75 record:len=111 pos=110 -> levemente abaixo da cheia
+V19VEL t=64s ghost=GRAVANDO VBlank/seg=22.50 record:len=231 pos=230 -> VELOCIDADE CHEIA (sem slow down)
+V19VEL t=66s ghost=GRAVANDO VBlank/seg=22.17 record:len=351 pos=350 -> VELOCIDADE CHEIA (sem slow down)
+V19VEL t=68s ghost=GRAVANDO VBlank/seg=20.60 record:len=471 pos=470 -> VELOCIDADE CHEIA (sem slow down)
+V19VEL t=70s ghost=GRAVANDO VBlank/seg=22.50 record:len=591 pos=590 -> VELOCIDADE CHEIA (sem slow down)
+V19VEL TESTE fim da gravacao len=671
+V19VEL t=72s ghost=TOCANDO  VBlank/seg=25.00 record:len=692 pos=18 -> levemente abaixo da cheia
+V19VEL t=74s ghost=PARADO   VBlank/seg=22.33 record:len=692 pos=59 -> VELOCIDADE CHEIA (sem slow down)
+V19VEL t=76s ghost=PARADO   VBlank/seg=20.00 record:len=692 pos=59 -> VELOCIDADE CHEIA (sem slow down)
+V19VEL t=78s ghost=PARADO   VBlank/seg=21.67 record:len=692 pos=59 -> VELOCIDADE CHEIA (sem slow down)
+V19VEL t=80s ghost=PARADO   VBlank/seg=21.67 record:len=692 pos=59 -> VELOCIDADE CHEIA (sem slow down)
+V19VEL t=82s ghost=PARADO   VBlank/seg=21.67 record:len=692 pos=59 -> VELOCIDADE CHEIA (sem slow down)
+V19VEL t=84s ghost=PARADO   VBlank/seg=24.25 record:len=692 pos=59 -> levemente abaixo da cheia
+V19VEL t=86s ghost=PARADO   VBlank/seg=21.67 record:len=692 pos=59 -> VELOCIDADE CHEIA (sem slow down)
+V19VEL TESTE exit pos=59

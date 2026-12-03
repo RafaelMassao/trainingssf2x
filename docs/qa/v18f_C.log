@@ -1,0 +1,60 @@
+===== menu =====
+V17M VEREDITO 10/10 checks OK
+===== forca agarrao FIXO =====
+V18G SETUP tab=1 sel=5 mode=1 golpe=6(AGARRAO) forca=0
+V18G AGARRAO_dir  passo 1 -> forca=2(MEDIO)
+V18G AGARRAO_dir  passo 2 -> forca=4(FORTE)
+V18G AGARRAO_dir  passo 3 -> forca=2(MEDIO)
+V18G AGARRAO_dir  passo 4 -> forca=4(FORTE)
+V18G AGARRAO_dir  passo 5 -> forca=2(MEDIO)
+V18G AGARRAO_dir  passo 6 -> forca=4(FORTE)
+V18G AGARRAO_esq  passo 1 -> forca=2(MEDIO)
+V18G AGARRAO_esq  passo 2 -> forca=4(FORTE)
+V18G AGARRAO_esq  passo 3 -> forca=2(MEDIO)
+V18G AGARRAO_esq  passo 4 -> forca=4(FORTE)
+V18G COMUM_dir    passo 1 -> forca=2(MEDIO)
+V18G COMUM_dir    passo 2 -> forca=4(FORTE)
+V18G COMUM_dir    passo 3 -> forca=0(FRACO)
+V18G COMUM_dir    passo 4 -> forca=2(MEDIO)
+V18G VEREDITO PASS agarrao_sem_fraco=true comum_com_3=1 agarrao[2,4,2,4,2,4] comum[2,4,0,2]
+===== kick =====
+V18K play f=3963 rel=518 st=2 pos=56/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/00 seq=3918 seen=3917
+V18K play f=3964 rel=519 st=2 pos=57/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3919 seen=3918
+V18K play f=3965 rel=520 st=2 pos=58/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3920 seen=3919
+V18K play f=3966 rel=521 st=2 pos=59/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3921 seen=3920
+V18K play f=3967 rel=522 st=2 pos=60/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/00 seq=3922 seen=3921
+V18K play f=3968 rel=523 st=2 pos=61/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3923 seen=3922
+V18K play f=3969 rel=524 st=2 pos=62/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3924 seen=3923
+V18K play f=3970 rel=525 st=2 pos=63/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3925 seen=3924
+V18K play f=3971 rel=526 st=2 pos=64/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/00 seq=3926 seen=3925
+V18K play f=3972 rel=527 st=2 pos=65/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3927 seen=3926
+V18K play f=3973 rel=528 st=2 pos=66/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3928 seen=3927
+V18K play f=3974 rel=529 st=2 pos=67/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3929 seen=3928
+V18K play f=3975 rel=530 st=2 pos=68/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/00 seq=3930 seen=3929
+V18K play f=3976 rel=531 st=2 pos=69/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3931 seen=3930
+V18K play f=3977 rel=532 st=2 pos=70/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3932 seen=3931
+V18K play f=3978 rel=533 st=2 pos=71/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3933 seen=3932
+V18K play f=3979 rel=534 st=2 pos=72/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/00 seq=3934 seen=3933
+V18K play f=3980 rel=535 st=2 pos=73/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3935 seen=3934
+V18K play f=3981 rel=536 st=2 pos=74/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3936 seen=3935
+V18K play f=3982 rel=537 st=2 pos=75/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3937 seen=3936
+V18K play f=3983 rel=538 st=2 pos=76/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/00 seq=3938 seen=3937
+V18K play f=3984 rel=539 st=2 pos=77/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3939 seen=3938
+V18K play f=3985 rel=540 st=2 pos=78/200 buf=00/04 set=FF00/0030/0003 raw=FFFF/FFFF/FFFF mir=00/04 seq=3940 seen=3939
+V18K FIM len=200 base=0 dbnc=0 estado=2 pos=99
+V18K play f=4006 rel=561 st=2 pos=99/200 buf=00/01 set=FF00/0020/4003 raw=FFFF/FFFF/FFFF mir=00/01 seq=3961 seen=3960
+===== batch 6 =====
+V12K kd_r0c0 FIM_OK       f=6044 char=04 ncand=7 golpe=2 forca=2 idnow=4 | hook=6750 apply=926 fired=9 epis=10 exp=0 st2=14 st1=0A hp1=7FFF | kind=0 inj=0000 cnt=0 injb=0000 dx=88 agarroes=0 xmove_max=0 desde_acordar=na dano_evt=0 acordadas=0 lag_atk=na id_atk=0000 sorteios[] forcas[] ffora=0 armed=0 armedhist[] hp2dano=0 fz2nz=200 fz2max=14 fz1nz=208 st08=0 cruz=0 p1st[)
+V12K kd_r0c0 FIM_OK       f=6044 char=04 ncand=7 golpe=2 forca=2 idnow=4 | hook=6750 apply=926 fired=9 epis=10 exp=0 st2=14 st1=0A hp1=7FFF | kind=0 inj=0000 cnt=0 injb=0000 dx=88 agarroes=0 xmove_max=0 desde_acordar=na dano_evt=0 acordadas=0 lag_atk=na id_atk=0000 sorteios[] forcas[] ffora=0 armed=0 armedhist[] hp2dano=0 fz2nz=200 fz2max=14 fz1nz=208 st08=0 cruz=0 p1st[)
+V12K grab_r0c0 FIM_OK       f=6044 char=04 ncand=7 golpe=2 forca=2 idnow=4 | hook=6731 apply=922 fired=9 epis=10 exp=0 st2=14 st1=0A hp1=7FFF | kind=0 inj=0000 cnt=0 injb=0000 dx=52 agarroes=0 xmove_max=0 desde_acordar=na dano_evt=0 acordadas=0 lag_atk=na id_atk=0000 sorteios[] forcas[] ffora=0 armed=0 armedhist[] hp2dano=0 fz2nz=0 fz2max=0 fz1nz=0 st08=0 cruz=0 p1st[)
+V12K grab_r0c0 FIM_OK       f=6044 char=04 ncand=7 golpe=2 forca=2 idnow=4 | hook=6731 apply=922 fired=9 epis=10 exp=0 st2=14 st1=0A hp1=7FFF | kind=0 inj=0000 cnt=0 injb=0000 dx=52 agarroes=0 xmove_max=0 desde_acordar=na dano_evt=0 acordadas=0 lag_atk=na id_atk=0000 sorteios[] forcas[] ffora=0 armed=0 armedhist[] hp2dano=0 fz2nz=0 fz2max=0 fz1nz=0 st08=0 cruz=0 p1st[)
+V12K frc_r0c0_f3 NOFIRE       f=6044 char=04 ncand=7 golpe=0 forca=4 idnow=0 | hook=6533 apply=963 fired=9 epis=11 exp=2 st2=0C st1=0E hp1=7FEC | kind=0 inj=BDFF cnt=0 injb=0000 dx=96 agarroes=0 xmove_max=0 desde_acordar=na dano_evt=0 acordadas=0 lag_atk=na id_atk=0000 sorteios[g0:4 g1:2 g2:1 g3:1 g4:1 g6:2] forcas[f0:2 f4:9] ffora=2 armed=0 armedhist[] hp2dano=0 fz2nz=0 fz2max=0 fz1nz=0 st08=0 cruz=0 p1st[)
+V12K frc_r0c0_f3 NOFIRE
+V12K frc_r0c0_f3 NOFIRE
+V12K pbtn_r0c0_dr FIM_OK       f=6044 char=04 ncand=7 golpe=6 forca=4 idnow=255 | hook=6916 apply=0 fired=0 epis=78 exp=78 st2=08 st1=0A hp1=7FFF | kind=1 inj=0000 cnt=0 injb=0000 dx=128 agarroes=0 xmove_max=0 desde_acordar=na dano_evt=0 acordadas=20 lag_atk=7 id_atk=0000 sorteios[] forcas[] ffora=0 armed=0 armedhist[] hp2dano=0 fz2nz=0 fz2max=0 fz1nz=0 st08=1845 cruz=0 p1st[)
+V12K pbtn_r0c0_dr FIM_OK       f=6044 char=04 ncand=7 golpe=6 forca=4 idnow=255 | hook=6916 apply=0 fired=0 epis=78 exp=78 st2=08 st1=0A hp1=7FFF | kind=1 inj=0000 cnt=0 injb=0000 dx=128 agarroes=0 xmove_max=0 desde_acordar=na dano_evt=0 acordadas=20 lag_atk=7 id_atk=0000 sorteios[] forcas[] ffora=0 armed=0 armedhist[] hp2dano=0 fz2nz=0 fz2max=0 fz1nz=0 st08=1845 cruz=0 p1st[)
+V12K guard_r0c0 FIM_OK       f=6044 char=04 ncand=7 golpe=6 forca=4 idnow=4 | hook=6814 apply=0 fired=0 epis=0 exp=0 st2=02 st1=00 hp1=7FFF | kind=0 inj=0000 cnt=0 injb=0000 dx=32 agarroes=0 xmove_max=0 desde_acordar=na dano_evt=0 acordadas=0 lag_atk=na id_atk=0000 sorteios[] forcas[] ffora=0 armed=0 armedhist[] hp2dano=0 fz2nz=0 fz2max=0 fz1nz=0 st08=0 cruz=0 p1st[)
+V12K guard_r0c0 FIM_OK       f=6044 char=04 ncand=7 golpe=6 forca=4 idnow=4 | hook=6814 apply=0 fired=0 epis=0 exp=0 st2=02 st1=00 hp1=7FFF | kind=0 inj=0000 cnt=0 injb=0000 dx=32 agarroes=0 xmove_max=0 desde_acordar=na dano_evt=0 acordadas=0 lag_atk=na id_atk=0000 sorteios[] forcas[] ffora=0 armed=0 armedhist[] hp2dano=0 fz2nz=0 fz2max=0 fz1nz=0 st08=0 cruz=0 p1st[)
+V12K thr_r0c0 NOFIRE       f=6044 char=04 ncand=7 golpe=6 forca=4 idnow=255 | hook=6771 apply=232 fired=0 epis=8 exp=8 st2=00 st1=0A hp1=7FFF | kind=1 inj=BDFF cnt=0 injb=0000 dx=-25 agarroes=0 xmove_max=0 desde_acordar=na dano_evt=8 acordadas=0 lag_atk=na id_atk=0000 sorteios[] forcas[] ffora=0 armed=0 armedhist[] hp2dano=0 fz2nz=0 fz2max=0 fz1nz=0 st08=0 cruz=0 p1st[)
+V12K thr_r0c0 NOFIRE
+V12K thr_r0c0 NOFIRE

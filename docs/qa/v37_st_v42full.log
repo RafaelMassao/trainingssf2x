@@ -1,0 +1,12 @@
+st_v42full chip /tmp/chip_v43rev.bin
+st_v42full inicio
+st_v42full LUTA 3457
+st_v42full n=360 tick=3139174436 estado=000a HUD=1 HIT=0 MENU=1 PREV=124 PLOW=136 fora=0
+st_v42full n=960 tick=330891300 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st_v42full n=1560 tick=1801060388 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st_v42full n=2160 tick=3287875620 estado=000a HUD=1 HIT=0 MENU=1 PREV=121 PLOW=0 fora=0
+st_v42full n=2760 tick=462290980 estado=000a HUD=1 HIT=0 MENU=1 PREV=124 PLOW=136 fora=0
+st_v42full n=3360 tick=1932328996 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st_v42full n=3960 tick=3419799588 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st_v42full FIM n=4000 maxstuck=0 fora=0 timeovers=7 tick=4076929060 estado=000a
+st_v42full >>> VIVO <<<

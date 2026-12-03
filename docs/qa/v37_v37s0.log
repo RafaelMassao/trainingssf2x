@@ -1,0 +1,21 @@
+v37s0 chip 524288 B
+v37s0 inicio
+v37s0 LUTA em 3457
+v37s0 t=0 hit=1 prev=0 nossos=0 sujos=0 timer=39208 hp=144/144
+v37s0 t=60 hit=1 prev=30 nossos=30 sujos=30 timer=38920 hp=32767/32767
+v37s0 VAZIO t=84 hit=1 prev=42 sujos=0
+v37s0 t=120 hit=1 prev=36 nossos=36 sujos=36 timer=38926 hp=32767/32767
+v37s0 VAZIO t=135 hit=1 prev=42 sujos=0
+v37s0 t=180 hit=0 prev=42 nossos=0 sujos=0 timer=38933 hp=32767/32767
+v37s0 t=240 hit=0 prev=0 nossos=0 sujos=0 timer=38938 hp=32767/32767
+v37s0 t=300 hit=0 prev=0 nossos=0 sujos=0 timer=38942 hp=32767/32767
+v37s0 VAZIO t=330 hit=1 prev=0 sujos=0
+v37s0 VAZIO t=342 hit=1 prev=42 sujos=0
+v37s0 t=360 hit=1 prev=30 nossos=30 sujos=30 timer=38947 hp=32767/32767
+v37s0 VAZIO t=363 hit=1 prev=30 sujos=0
+v37s0 t=420 hit=1 prev=42 nossos=42 sujos=42 timer=39170 hp=32767/32767
+v37s0 STALE t=480 nossos=36 esperado=0 hit=0 prev=36
+v37s0 t=480 hit=0 prev=36 nossos=36 sujos=36 timer=39178 hp=32767/32767
+v37s0 t=540 hit=0 prev=0 nossos=0 sujos=0 timer=39182 hp=32767/32767
+v37s0 t=600 hit=0 prev=0 nossos=0 sujos=0 timer=39187 hp=32767/32767
+v37s0 FIM dumps=207 ok=202 stale=1 ptrbad=0 resets=0 prev_medio=19.8 prev_max=138 (antes: 179 todo quadro)

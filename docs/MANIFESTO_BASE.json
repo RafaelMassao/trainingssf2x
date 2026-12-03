@@ -1,0 +1,61 @@
+{
+  "status": "SOMENTE_DOCUMENTOS_E_DADOS_SEM_PATCH_OU_ROM",
+  "base_version": "V9S",
+  "base_rom10_sha256": "2f3e2599a61e745564d597a29376165ea77e9dbe2e832ef8d8135ad4142b1338",
+  "base_preserved": true,
+  "reversal_code_implemented": false,
+  "runtime_tests_executed": false,
+  "created_at": "2026-11-21T22:51:28.211395+00:00",
+  "contents": [
+    {
+      "filename": "BASE_PLACA_CONFIRMADA.json",
+      "bytes": 802,
+      "sha256": "1987f369842d097ad3ccdebd0362d2e7a4da3d26631a1a7ff7a295bd7611e450"
+    },
+    {
+      "filename": "BASE_REVERSAL.md",
+      "bytes": 8835,
+      "sha256": "57b6a731e736dc2f2dd2160d3a8a6f54507e87207fc4bf5914a5d6fa5ab5e50c"
+    },
+    {
+      "filename": "CATALOGO_REVERSAL.json",
+      "bytes": 619556,
+      "sha256": "7931d2720687c678573612028329364ee817dce733e7a28f11c27c4dd5db0c2f"
+    },
+    {
+      "filename": "CONTRATO_CONFIGURACAO.json",
+      "bytes": 1888,
+      "sha256": "ea65c04d904753abd2f25226a7058071479ba64524e4bfc9c8ee875ea74b4101"
+    },
+    {
+      "filename": "CONTRATO_NATIVO.md",
+      "bytes": 6740,
+      "sha256": "a64b4090103c436ff2078fad68eba4c2e2f9bdaf12343d4e019c353efc02e6ab"
+    },
+    {
+      "filename": "LAYOUT_MENU_PROPOSTO.json",
+      "bytes": 1304,
+      "sha256": "1af127d0b71b851ed6a7faeac26684cc19e092aed4c339a6dac668b0e905d43b"
+    },
+    {
+      "filename": "MENU_E_CONTROLES.md",
+      "bytes": 4812,
+      "sha256": "7998aeb163f1152744234e786b9cb2bbaf41065e53a6ac57f6c412a4e44bc37e"
+    },
+    {
+      "filename": "PLANO_DE_VALIDACAO.md",
+      "bytes": 6494,
+      "sha256": "99de19d9e914ba76ac5713f56eb2726776eecb2de8a964c8e4d40c9c569cc73e"
+    },
+    {
+      "filename": "RESUMO_CATALOGO.json",
+      "bytes": 6249,
+      "sha256": "c6a4c179c2edcec05a2529c44ab003f677cf0cc4391cefe546d9146e44236bb5"
+    },
+    {
+      "filename": "STATUS_IMPLEMENTACAO.json",
+      "bytes": 847,
+      "sha256": "1b4028d13b28e7afb877352b4ee0a6518e96f6d19659e542ddfcab6471ff2392"
+    }
+  ]
+}

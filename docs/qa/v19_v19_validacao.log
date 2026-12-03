@@ -1,0 +1,50 @@
+===== BATERIA V19 =====
+BATERIA_FINAL_OK 218 linhas
+===== AGREGADOR V18I/J =====
+    tocada: f=8747..8958 base=0 len=222 posmax=210 em andamento
+--- S9 (loop) fichas_planejadas=16 perdidas=0 flags=1 err=0
+    gravacao: len=221 base=0 dur=222
+    gravacao: len=219 base=4664 dur=220
+    gravacao: len=219 base=0 dur=220
+    gravacao: len=269 base=4664 dur=270
+    tocada: f=3789..4358 base=0 len=222 posmax=221 parou por ficha
+    tocada: f=4709..5258 base=4664 len=220 posmax=219 parou por ficha
+    tocada: f=5609..6158 base=0 len=220 posmax=219 parou por ficha
+    tocada: f=6559..7058 base=4664 len=270 posmax=269 parou por ficha
+V18I ACEITACAO VEREDITO true
+  LOOP=NAO  gravacoes=8 distintas=5 tocadas=14 terminaram_sozinhas=10 toques_perdidos=0 err=0
+  REBOTE=True  DESFAZER=True
+  V18J CADENCIA VEREDITO=True (PLIM-PLIM de 8 frames grava=True; par espacado de 45 frames grava=True; trinico (2 frames de ficha solta) descartado=True)
+  LOOP=SIM  gravacoes=2 tocadas=4 paradas_por_ficha=4 wraps=6 toques_perdidos=0
+  SESSAO_LONGA sem loop (S8, numa execucao so): gravacoes=5 metades=[0, 4664, 0, 4664, 0] tocadas=14 terminaram_sozinhas=12 toques_perdidos=0
+  SESSAO_LONGA em loop (S9, numa execucao so): gravacoes=4 metades=[0, 4664, 0, 4664] tocadas=4 wraps=7 paradas_por_ficha=4 toques_perdidos=0
+  SESSAO_LONGA VEREDITO=True (5 replays seguidos alternando metade do buffer e 4 replays em loop, sem reset no meio)
+   lens_noloop=[191]
+   lens_noloop=[211]
+   lens_noloop=[191]
+   lens_noloop=[171, 36]
+   lens_noloop=[171, 191, 154]
+   lens_loop=[191]
+   lens_loop=[171]
+===== PULOS (reproducao do seu teste) =====
+V19JM LUTA f=3458 magic=4748
+V19JM Y_P1=0xff848c excursao=65456 base=63760
+V19JM top=0xff848c:65456(30) 0xff845a:61440(29) 0xff8462:32768(13) 0xff846c:1792(7) 0xff846a:1068(40) 0xff84a8:256(1) 0xff8458:77(27) 0xff8466:13(144)
+V19JM A_sem_ghost            voo_vblank=39   ticks_de_Y=37   pico=63696  ticks/quadro=0.949 vazao=0.00 state=0 len=0 pos=0
+V19JM A_sem_ghost            voo_vblank=39   ticks_de_Y=37   pico=63616  ticks/quadro=0.949 vazao=6.96 state=0 len=0 pos=0
+V19JM A_sem_ghost            voo_vblank=39   ticks_de_Y=37   pico=63696  ticks/quadro=0.949 vazao=6.96 state=0 len=0 pos=0
+V19JM A_sem_ghost            voo_vblank=40   ticks_de_Y=38   pico=63696  ticks/quadro=0.950 vazao=6.98 state=0 len=0 pos=0
+V19JM C_tocando_loop         voo_vblank=40   ticks_de_Y=38   pico=63616  ticks/quadro=0.950 vazao=0.00 state=2 len=493 pos=102
+V19JM C_tocando_loop         voo_vblank=40   ticks_de_Y=38   pico=63696  ticks/quadro=0.950 vazao=6.71 state=2 len=493 pos=228
+V19JM C_tocando_loop         voo_vblank=40   ticks_de_Y=38   pico=63696  ticks/quadro=0.950 vazao=6.71 state=2 len=493 pos=360
+V19JM C_tocando_loop         voo_vblank=40   ticks_de_Y=37   pico=63696  ticks/quadro=0.925 vazao=6.79 state=2 len=493 pos=492
+V19JM D_sem_tocar            voo_vblank=39   ticks_de_Y=37   pico=63696  ticks/quadro=0.949 vazao=0.00 state=0 len=493 pos=106
+V19JM D_sem_tocar            voo_vblank=39   ticks_de_Y=37   pico=63696  ticks/quadro=0.949 vazao=6.21 state=0 len=493 pos=106
+V19JM D_sem_tocar            voo_vblank=40   ticks_de_Y=38   pico=63696  ticks/quadro=0.950 vazao=6.21 state=0 len=493 pos=106
+V19JM D_sem_tocar            voo_vblank=39   ticks_de_Y=37   pico=63696  ticks/quadro=0.949 vazao=6.86 state=0 len=493 pos=106
+V19JM E_tocando_de_novo      voo_vblank=40   ticks_de_Y=38   pico=63696  ticks/quadro=0.950 vazao=0.00 state=2 len=493 pos=25
+V19JM E_tocando_de_novo      voo_vblank=41   ticks_de_Y=39   pico=63696  ticks/quadro=0.951 vazao=6.88 state=2 len=493 pos=152
+V19JM E_tocando_de_novo      voo_vblank=40   ticks_de_Y=38   pico=63616  ticks/quadro=0.950 vazao=6.88 state=2 len=493 pos=281
+V19JM E_tocando_de_novo      voo_vblank=41   ticks_de_Y=39   pico=63696  ticks/quadro=0.951 vazao=6.89 state=2 len=493 pos=412
+V19JM FIM
+V19_VALIDACAO_DONE

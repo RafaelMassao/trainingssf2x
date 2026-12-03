@@ -1,0 +1,20 @@
+BLK inicio
+BLK n=600 luta=0
+BLK n=1200 luta=0
+BLK x1400 luta=0 state=0
+BLK n=1800 luta=0
+BLK n=2400 luta=0
+BLK x2600 luta=0 state=0
+BLK n=3000 luta=0
+BLK n=3600 luta=0
+BLK n=4200 luta=0
+BLK n=4800 luta=0
+BLK x5000 luta=0 state=0
+BLK n=5400 luta=0
+BLK n=6000 luta=0
+BLK n=6600 luta=0
+BLK n=7200 luta=0
+BLK n=7800 luta=0
+BLK n=8400 luta=0
+BLK n=9000 luta=0
+BLK TIMEOUT luta=0

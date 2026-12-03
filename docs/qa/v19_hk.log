@@ -1,0 +1,25 @@
+V19HK LUTA 3459
+V19HK VAR=0 H1_sem_ghost  vblank=500  drops=21  VBlank/drop=23.81 airs=[36] hp1=0->127 st=0 pos=0
+V19HK VAR=0 H2_grava_hk   vblank=600  drops=23  VBlank/drop=26.09 airs=[52,16] hp1=127->127 st=1 pos=590
+V19HK VAR=0 H3_toca_ghost vblank=700  drops=26  VBlank/drop=26.92 airs=[38,16] hp1=127->127 st=2 pos=104
+V19HK variante=0 rom4=4ef9 rom3=4ef9
+V19HK VAR=0 H4_variante   vblank=700  drops=27  VBlank/drop=25.93 airs=[31,13,44] hp1=127->127 st=2 pos=460
+V19HK VAR=0 H5_depois     vblank=200  drops=9   VBlank/drop=22.22 airs=[] hp1=127->127 st=0 pos=462
+V19HK FIM
+V19HK LUTA 3459
+V19HK VAR=6 H1_sem_ghost  vblank=500  drops=21  VBlank/drop=23.81 airs=[36] hp1=0->127 st=0 pos=0
+V19HK VAR=6 H2_grava_hk   vblank=600  drops=23  VBlank/drop=26.09 airs=[52,16] hp1=127->127 st=1 pos=590
+V19HK VAR=6 H3_toca_ghost vblank=700  drops=26  VBlank/drop=26.92 airs=[38,16] hp1=127->127 st=2 pos=104
+V19HK variante=6 rom4=3639 rom3=4ef9
+V19HK VAR=6 H4_variante   vblank=700  drops=32  VBlank/drop=21.88 airs=[32,15] hp1=127->127 st=2 pos=460
+V19HK VAR=6 H5_depois     vblank=200  drops=9   VBlank/drop=22.22 airs=[] hp1=127->127 st=0 pos=462
+V19HK FIM
+V19HK LUTA 3459
+V19HK VAR=7 H1_sem_ghost  vblank=500  drops=21  VBlank/drop=23.81 airs=[36] hp1=0->127 st=0 pos=0
+V19HK VAR=7 H2_grava_hk   vblank=600  drops=23  VBlank/drop=26.09 airs=[52,16] hp1=127->127 st=1 pos=590
+V19HK VAR=7 H3_toca_ghost vblank=700  drops=26  VBlank/drop=26.92 airs=[38,16] hp1=127->127 st=2 pos=104
+V19HK variante=7 rom4=3639 rom3=3039
+V19HK VAR=7 H4_variante   vblank=700  drops=32  VBlank/drop=21.88 airs=[37,37] hp1=127->127 st=2 pos=0
+V19HK VAR=7 H5_depois     vblank=200  drops=9   VBlank/drop=22.22 airs=[] hp1=127->127 st=0 pos=0
+V19HK FIM
+HK_DONE

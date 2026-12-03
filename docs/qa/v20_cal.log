@@ -1,0 +1,128 @@
+CAL chip /home/ubuntu/work/ssf2x_analysis/delivery/avalaunch_v11_reversal_pilot/ssf2xjdi_training.10
+CAL inicio
+CAL LUTA frame=3457
+CAL ..t=143 hits=0 dizzy=0 global=000A st=00
+CAL pos t=3763 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=3797 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=3831 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=3865 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=3899 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=3933 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=3967 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4001 +5A=02 +5B=00 +5C(w)=002D +5E(w)=000F +5F=00 dizzy=00 st=00
+CAL pos t=4035 +5A=02 +5B=00 +5C(w)=0007 +5E(w)=000F +5F=00 dizzy=00 st=00
+CAL pos t=4069 +5A=02 +5B=00 +5C(w)=0030 +5E(w)=001A +5F=00 dizzy=00 st=00
+CAL pos t=4103 +5A=02 +5B=00 +5C(w)=000A +5E(w)=001A +5F=00 dizzy=00 st=00
+CAL pos t=4137 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4171 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL ..t=743 hits=14 dizzy=0 global=000A st=00
+CAL pos t=4205 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4239 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4273 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4307 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4341 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4375 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4409 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4443 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4477 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4511 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4545 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4579 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4613 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4647 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4681 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4715 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4749 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4783 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL ..t=1343 hits=31 dizzy=0 global=000A st=00
+CAL pos t=4817 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4851 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4885 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4919 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4953 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=4987 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5021 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5055 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5089 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5123 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5157 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5191 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5225 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5259 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5293 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5327 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5361 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5395 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL ..t=1943 hits=49 dizzy=0 global=000A st=00
+CAL pos t=5429 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5463 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5497 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5531 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5565 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5599 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5633 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5667 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5701 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5735 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5769 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5803 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5837 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5871 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5905 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5939 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=5973 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL ..t=2543 hits=66 dizzy=0 global=000A st=00
+CAL pos t=6007 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6041 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6075 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6109 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6143 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6177 +5A=02 +5B=00 +5C(w)=002C +5E(w)=000D +5F=00 dizzy=00 st=00
+CAL pos t=6211 +5A=02 +5B=00 +5C(w)=0005 +5E(w)=000D +5F=00 dizzy=00 st=00
+CAL pos t=6245 +5A=02 +5B=00 +5C(w)=002D +5E(w)=0019 +5F=00 dizzy=00 st=00
+CAL pos t=6279 +5A=02 +5B=00 +5C(w)=0009 +5E(w)=0019 +5F=00 dizzy=00 st=00
+CAL pos t=6313 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6347 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6381 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6415 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6449 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6483 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6517 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6551 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6585 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL ..t=3143 hits=84 dizzy=0 global=000A st=00
+CAL pos t=6619 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6653 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6687 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6721 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6755 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6789 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6823 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6857 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6891 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6925 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6959 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=6993 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7027 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7061 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7095 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7129 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7163 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7197 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL ..t=3743 hits=102 dizzy=0 global=000A st=00
+CAL pos t=7231 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7265 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7299 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7333 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7367 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7401 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7435 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7469 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7503 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7537 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7571 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7605 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL pos t=7639 +5A=02 +5B=00 +5C(w)=0000 +5E(w)=0000 +5F=00 dizzy=00 st=00
+CAL ..t=4343 hits=115 dizzy=0 global=000A st=00
+CAL PICOS: a=2 b=0 c=48 d=26 e=0 f=0 
+CAL FIM hits=115 dizzy=0

@@ -1,0 +1,11 @@
+bx_v41 chip /tmp/chip_v41.bin
+bx_v41 inicio
+bx_v41 LUTA 3454
+bx_v41 n=99 HIT=1 MENU=0 PREV=0 PLOW=102 estado=000a
+bx_v41 n=147 HIT=1 MENU=0 PREV=0 PLOW=84 estado=000a
+bx_v41 n=195 HIT=1 MENU=0 PREV=0 PLOW=116 estado=000a
+bx_v41 n=243 HIT=1 MENU=0 PREV=0 PLOW=138 estado=000a
+bx_v41 n=291 HIT=1 MENU=0 PREV=0 PLOW=88 estado=000a
+bx_v41 n=339 HIT=1 MENU=0 PREV=0 PLOW=88 estado=000a
+bx_v41 n=387 HIT=1 MENU=0 PREV=0 PLOW=84 estado=000a
+bx_v41 FIM n=400 HIT_ao_sair=1 MENU=0

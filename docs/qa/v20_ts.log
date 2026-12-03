@@ -1,0 +1,12 @@
+TS CHIP /home/ubuntu/work/ssf2x_analysis/delivery/avalaunch_v11_reversal_pilot/ssf2xjdi_training.10 524288 bytes
+TS inicio lotes=4
+TS LUTA frame=3457
+TS lote=claroD attr=000D codes= 003D 001E 0026 0032 0072 0075 0076 0079 007A 007D
+TS shot claroD-01
+TS lote=escuroD attr=000D codes= 0021 0042 002A 0011 0015 0016 001A 0031 003A 007E
+TS shot escuroD-02
+TS lote=claro9 attr=1109 codes= 003D 001E 0026 0032 0072 0075 0076 0079 007A 007D
+TS shot claro9-03
+TS lote=escuro9 attr=1109 codes= 0021 0042 002A 0011 0015 0016 001A 0031 003A 007E
+TS shot escuro9-04
+TS FIM

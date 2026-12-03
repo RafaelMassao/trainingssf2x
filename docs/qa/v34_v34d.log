@@ -1,0 +1,28 @@
+P104 chip V34 (84C95661) recarregado
+P104 inicio
+P104 LUTA 3457
+P104 fechado divisa V33 (tF2A8 x0x13E) banco A: 3
+P104 OPEN=1
+P104 treino banco709000 records 4..247 | t803E=2 t8041=2 t8042=1 t8044=3 t8045=2 t8049=7 t804D=6 t804E=1 t804F=2 t8050=2 t8052=2 t8053=6 t8054=1 t8055=3 t8056=2 t8058=1 t8059=1 tF270=45 tF273=36 tF2A8=10 | attr-err=0 
+P104 treino banco709000 depois da fila: limpo (0)
+P104 treino banco70B000 records 4..247 | t803E=2 t8041=2 t8042=1 t8044=3 t8045=2 t8049=7 t804D=6 t804E=1 t804F=2 t8050=2 t8052=2 t8053=6 t8054=1 t8055=3 t8056=2 t8058=1 t8059=1 tF270=45 tF273=36 tF2A8=10 | attr-err=0 
+P104 treino banco70B000 depois da fila: limpo (0)
+P104 dummy banco709000 records 4..231 | t803E=2 t8041=1 t8042=1 t8044=2 t8045=4 t8049=4 t804C=2 t804D=4 t804E=3 t804F=5 t8050=1 t8052=5 t8053=2 t8054=2 t8055=2 t8056=1 t8058=1 t8059=1 tF270=36 tF273=36 tF2A8=8 | attr-err=0 
+P104 dummy banco709000 depois da fila: limpo (0)
+P104 dummy banco70B000 records 4..231 | t803E=2 t8041=1 t8042=1 t8044=2 t8045=4 t8049=4 t804C=2 t804D=4 t804E=3 t804F=5 t8050=1 t8052=5 t8053=2 t8054=2 t8055=2 t8056=1 t8058=1 t8059=1 tF270=36 tF273=36 tF2A8=8 | attr-err=0 
+P104 dummy banco70B000 depois da fila: limpo (0)
+P104 boxer banco709000 records 4..204 | t803E=2 t8041=1 t8042=1 t8044=3 t8045=2 t8047=1 t8048=1 t8049=2 t804C=1 t804D=2 t804E=1 t804F=3 t8052=2 t8054=1 t8055=2 t8058=1 t8059=1 tF270=27 tF273=36 tF2A8=6 | attr-err=0 
+P104 boxer banco709000 depois da fila: limpo (0)
+P104 boxer banco70B000 records 4..204 | t803E=2 t8041=1 t8042=1 t8044=3 t8045=2 t8047=1 t8048=1 t8049=2 t804C=1 t804D=2 t804E=1 t804F=3 t8052=2 t8054=1 t8055=2 t8058=1 t8059=1 tF270=27 tF273=36 tF2A8=6 | attr-err=0 
+P104 boxer banco70B000 depois da fila: limpo (0)
+P104 captura banco709000 records 4..211 | t803E=1 t8041=1 t8042=1 t8043=1 t8044=1 t8045=6 t8047=1 t8048=1 t8049=2 t804C=1 t804D=3 t804E=2 t804F=2 t8052=4 t8053=1 t8054=1 t8055=2 t8056=1 t8058=1 t8059=1 tF270=27 tF273=36 tF2A8=6 | attr-err=0 
+P104 captura banco709000 depois da fila: limpo (0)
+P104 captura banco70B000 records 4..211 | t803E=1 t8041=1 t8042=1 t8043=1 t8044=1 t8045=6 t8047=1 t8048=1 t8049=2 t804C=1 t804D=3 t804E=2 t804F=2 t8052=4 t8053=1 t8054=1 t8055=2 t8056=1 t8058=1 t8059=1 tF270=27 tF273=36 tF2A8=6 | attr-err=0 
+P104 captura banco70B000 depois da fila: limpo (0)
+P104 apos fechar OPEN=0
+P104 fechado2 banco709000 records 4..221 | t8020=6 t802E=2 t802F=1 t8041=4 t8042=1 t8044=2 t8045=4 t8047=4 t8048=4 t8049=2 t8050=5 t8052=5 t8053=4 t8054=6 t8055=4 tF270=46 tF2A8=3 | attr-err=0 
+P104 fechado2 banco709000 depois da fila: limpo (0)
+P104 fechado2 banco70B000 records 4..221 | t8020=6 t802E=2 t802F=1 t8041=4 t8042=1 t8044=2 t8045=4 t8047=4 t8048=4 t8049=2 t8050=5 t8052=5 t8053=4 t8054=6 t8055=4 tF270=46 tF2A8=3 | attr-err=0 
+P104 fechado2 banco70B000 depois da fila: limpo (0)
+P104 fechado2 divisa V33 (tF2A8 x0x13E) banco A: 3
+P104 FIM

@@ -1,0 +1,17 @@
+{
+  "status": "BASE_EXISTENTE_CONFIRMADA_PELO_USUARIO_NA_PLACA",
+  "confirmed_at": "2026-11-21T19:38:23-03:00",
+  "confirmation_scope": "Usuario disse deu certo após instalar V9S: apresentação do menu com sombra HUD funcionando; não equivale a validação física por personagem de todas as funções",
+  "version": "V9S",
+  "rom10_path": "/home/ubuntu/work/ssf2x_analysis/delivery/avalaunch_v9_shadow_UNTESTED/ssf2xjdi_training.10",
+  "rom10_sha256": "2f3e2599a61e745564d597a29376165ea77e9dbe2e832ef8d8135ad4142b1338",
+  "rom10_crc32": "BB8AEA9E",
+  "rom10_bytes": 524288,
+  "payload_bytes": 10088,
+  "tail_ff_bytes": 514200,
+  "tail_ff_kib": 502.1484375,
+  "planning_only": true,
+  "reversal_code_implemented": false,
+  "runtime_tests_executed_in_planning": false,
+  "rom3_rom4_changed": false
+}

@@ -1,0 +1,11 @@
+dk_v43 chip /tmp/chip_v43.bin
+dk_v43 inicio
+dk_v43 LUTA 3451 SHA[ffff ffff ffff ffff ffff ffff ffff ffff]
+dk_v43 n=300 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v43 n=600 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v43 n=900 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v43 n=1200 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v43 n=1800 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v43 n=2100 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v43 n=2400 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk_v43 FIM n=2400 estado=000a

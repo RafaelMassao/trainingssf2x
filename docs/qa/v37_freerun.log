@@ -1,0 +1,17 @@
+freerun chip /home/ubuntu/work/ssf2x_analysis/delivery/avalaunch_v11_reversal_pilot/ssf2xjdi_training.10
+freerun inicio
+freerun LUTA 3457
+freerun snapshot ok
+freerun RAM 00FF808A..00FF82BB (562 bytes) ESCREVIVEIS
+freerun RAM 00FF83A6..00FF844F (170 bytes) ESCREVIVEIS
+freerun RAM 00FF84AA..00FF85CD (292 bytes) ESCREVIVEIS
+freerun RAM 00FF8622..00FF8707 (230 bytes) ESCREVIVEIS
+freerun RAM 00FF870A..00FF87DF (214 bytes) ESCREVIVEIS
+freerun RAM 00FF87F8..00FF8861 (106 bytes) ESCREVIVEIS
+freerun RAM 00FF886C..00FF89D1 (358 bytes) ESCREVIVEIS
+freerun RAM 00FF89E6..00FF8B07 (290 bytes) ESCREVIVEIS
+freerun RAM 00FF8B0A..00FF8DCD (708 bytes) ESCREVIVEIS
+freerun RAM 00FF8DF2..00FF8E71 (128 bytes) ESCREVIVEIS
+freerun RAM 00FF8E74..00FF8ED7 (100 bytes) ESCREVIVEIS
+freerun RAM 00FF8F74..00FF8FD7 (100 bytes) ESCREVIVEIS
+freerun fim: 12 blocos (janela 4144B, 1500 quadros, luta=10)

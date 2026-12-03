@@ -1,0 +1,24 @@
+v37o0 chip 524288 B
+v37o0 inicio
+v37o0 LUTA em 3457
+v37o0 t=0 hit=1 prev=0 nossos=0 sujos=0 timer=39208 hp=144/144
+v37o0 t=60 hit=1 prev=30 nossos=30 sujos=30 timer=38919 hp=32767/32767
+v37o0 VAZIO t=63 hit=1 prev=36 sujos=0
+v37o0 VAZIO t=99 hit=1 prev=42 sujos=0
+v37o0 t=120 hit=1 prev=30 nossos=30 sujos=30 timer=38927 hp=32767/32767
+v37o0 VAZIO t=174 hit=1 prev=30 sujos=0
+v37o0 STALE t=180 nossos=42 esperado=0 hit=0 prev=42
+v37o0 t=180 hit=0 prev=42 nossos=42 sujos=42 timer=38935 hp=32767/32767
+v37o0 t=240 hit=0 prev=0 nossos=0 sujos=0 timer=38938 hp=32767/32767
+v37o0 t=300 hit=0 prev=0 nossos=0 sujos=0 timer=38941 hp=32767/32767
+v37o0 VAZIO t=330 hit=1 prev=0 sujos=0
+v37o0 t=360 hit=1 prev=36 nossos=36 sujos=36 timer=38948 hp=32767/32767
+v37o0 VAZIO t=381 hit=1 prev=42 sujos=0
+v37o0 VAZIO t=390 hit=1 prev=42 sujos=0
+v37o0 VAZIO t=411 hit=1 prev=30 sujos=0
+v37o0 t=420 hit=1 prev=42 nossos=42 sujos=42 timer=39171 hp=32767/32767
+v37o0 VAZIO t=471 hit=1 prev=36 sujos=0
+v37o0 t=480 hit=0 prev=36 nossos=0 sujos=0 timer=39181 hp=32767/32767
+v37o0 t=540 hit=0 prev=0 nossos=0 sujos=0 timer=39185 hp=32767/32767
+v37o0 t=600 hit=0 prev=0 nossos=0 sujos=0 timer=39190 hp=32767/32767
+v37o0 FIM dumps=207 ok=199 stale=1 ptrbad=0 resets=0 prev_medio=19.7 prev_max=138 (antes: 179 todo quadro)

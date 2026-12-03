@@ -1,0 +1,11 @@
+bx_v43 chip /tmp/chip_v43.bin
+bx_v43 inicio
+bx_v43 LUTA 3451
+bx_v43 n=99 HIT=1 MENU=0 PREV=0 PLOW=134 estado=000a
+bx_v43 n=147 HIT=1 MENU=0 PREV=0 PLOW=134 estado=000a
+bx_v43 n=195 HIT=1 MENU=0 PREV=0 PLOW=134 estado=000a
+bx_v43 n=243 HIT=1 MENU=0 PREV=0 PLOW=144 estado=000a
+bx_v43 n=291 HIT=1 MENU=0 PREV=0 PLOW=142 estado=000a
+bx_v43 n=339 HIT=1 MENU=0 PREV=0 PLOW=146 estado=000a
+bx_v43 n=387 HIT=1 MENU=0 PREV=0 PLOW=148 estado=000a
+bx_v43 FIM n=400 HIT_ao_sair=1 MENU=0

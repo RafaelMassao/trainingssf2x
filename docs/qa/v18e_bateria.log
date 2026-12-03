@@ -1,0 +1,100 @@
+== ghost:rec ==
+rc=0 [rec]
+V18G rec f=4975 rel=1519 pos=568/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G rec f=5016 rel=1560 pos=609/910 buf=07/00 mir=03/00 exp=07 face=1 x2=600 x1=296 ban=1 err=0
+V18G rec f=5058 rel=1602 pos=650/910 buf=07/00 mir=07/00 exp=07 face=1 x2=600 x1=296 ban=1 err=0
+V18G rec f=5099 rel=1643 pos=691/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G rec f=5140 rel=1684 pos=732/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G rec f=5181 rel=1725 pos=773/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G rec f=5222 rel=1766 pos=815/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G rec f=5264 rel=1808 pos=857/910 buf=03/00 mir=03/00 exp=03 face=1 x2=568 x1=296 ban=1 err=0
+V18G rec f=5307 rel=1851 pos=899/910 buf=03/00 mir=03/00 exp=03 face=1 x2=536 x1=296 ban=1 err=0
+V18G rec STOP f=5318 rel=1862 pos=910 len=910 wraps=0
+V18G rec VEREDITO PASS origem=P1 amostras=909 gravacao_fiel=1.00 tocada_fiel=0.99 len=910 wraps=0 flips=0 banner=1 err=0 fase_dir=680 fase_mp=34 fase_hk=14 push_P1 rec=169 play=50 move_P2 rec=381 play=316 stop=true stall=0
+V18G rec DETALHE amostras_tocadas=666 bruto=0.00 sh=-1 hk=8/8 lk=5/5 bordas_fora=6/6
+== ghost:loop ==
+rc=0 [loop]
+V18G loop f=5012 rel=1556 pos=604/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G loop f=5053 rel=1597 pos=645/910 buf=07/00 mir=07/00 exp=07 face=1 x2=600 x1=296 ban=1 err=0
+V18G loop f=5092 rel=1636 pos=685/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G loop f=5133 rel=1677 pos=726/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G loop f=5174 rel=1718 pos=767/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G loop f=5215 rel=1759 pos=808/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G loop f=5257 rel=1801 pos=850/910 buf=03/00 mir=03/00 exp=03 face=1 x2=566 x1=296 ban=1 err=0
+V18G loop f=5299 rel=1843 pos=892/910 buf=03/00 mir=03/00 exp=03 face=1 x2=536 x1=296 ban=1 err=0
+V18G loop f=5341 rel=1885 pos=23/910 buf=03/00 mir=03/00 exp=03 face=1 x2=533 x1=296 ban=1 err=0
+V18G loop STOP f=5357 rel=1901 pos=39 len=910 wraps=1
+V18G loop VEREDITO PASS origem=P1 amostras=910 gravacao_fiel=1.00 tocada_fiel=0.99 len=910 wraps=1 flips=0 banner=1 err=0 fase_dir=685 fase_mp=37 fase_hk=13 push_P1 rec=169 play=50 move_P2 rec=381 play=316 stop=true stall=0
+V18G loop DETALHE amostras_tocadas=701 bruto=0.00 sh=0 hk=5/5 lk=4/4 bordas_fora=6/6
+== ghost:cross ==
+rc=0 [cross]
+V18G cross f=5015 rel=1559 pos=607/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G cross f=5056 rel=1600 pos=648/910 buf=07/00 mir=07/00 exp=07 face=1 x2=600 x1=296 ban=1 err=0
+V18G cross f=5097 rel=1641 pos=689/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G cross f=5138 rel=1682 pos=730/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G cross f=5179 rel=1723 pos=771/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G cross f=5220 rel=1764 pos=812/910 buf=03/00 mir=03/00 exp=03 face=1 x2=600 x1=296 ban=1 err=0
+V18G cross f=5262 rel=1806 pos=854/910 buf=03/00 mir=03/00 exp=03 face=1 x2=565 x1=296 ban=1 err=0
+V18G cross f=5304 rel=1848 pos=896/910 buf=03/00 mir=03/00 exp=03 face=1 x2=535 x1=296 ban=1 err=0
+V18G cross f=5344 rel=1888 pos=26/910 buf=03/00 mir=03/00 exp=03 face=1 x2=539 x1=296 ban=1 err=0
+V18G cross STOP f=5357 rel=1901 pos=39 len=910 wraps=1
+V18G cross VEREDITO PASS origem=P1 amostras=910 gravacao_fiel=1.00 tocada_fiel=0.99 len=910 wraps=1 flips=3 banner=1 err=0 fase_dir=685 fase_mp=37 fase_hk=13 push_P1 rec=169 play=166 move_P2 rec=381 play=337 stop=true stall=0
+V18G cross DETALHE amostras_tocadas=699 bruto=0.00 sh=0 hk=7/7 lk=3/3 bordas_fora=6/6
+== kick ==
+rc=0
+V18K play f=3872 rel=428 st=2 pos=46/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3827 seen=3826
+V18K play f=3873 rel=429 st=2 pos=48/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3828 seen=3828
+V18K play f=3874 rel=430 st=2 pos=48/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3829 seen=3828
+V18K play f=3875 rel=431 st=2 pos=50/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3830 seen=3830
+V18K play f=3876 rel=432 st=2 pos=50/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3831 seen=3830
+V18K play f=3877 rel=433 st=2 pos=51/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3832 seen=3831
+V18K play f=3878 rel=434 st=2 pos=53/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3833 seen=3833
+V18K play f=3879 rel=435 st=2 pos=53/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3834 seen=3833
+V18K play f=3880 rel=436 st=2 pos=54/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3835 seen=3834
+V18K play f=3881 rel=437 st=2 pos=56/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3836 seen=3836
+V18K play f=3882 rel=438 st=2 pos=56/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3837 seen=3836
+V18K play f=3883 rel=439 st=2 pos=57/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3838 seen=3837
+V18K play f=3884 rel=440 st=2 pos=59/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3839 seen=3839
+V18K play f=3885 rel=441 st=2 pos=59/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3840 seen=3839
+V18K play f=3886 rel=442 st=2 pos=60/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3841 seen=3840
+V18K play f=3887 rel=443 st=2 pos=62/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3842 seen=3842
+V18K play f=3888 rel=444 st=2 pos=62/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3843 seen=3842
+V18K play f=3889 rel=445 st=2 pos=63/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3844 seen=3843
+V18K play f=3890 rel=446 st=2 pos=65/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3845 seen=3845
+V18K play f=3891 rel=447 st=2 pos=65/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3846 seen=3845
+V18K play f=3892 rel=448 st=2 pos=66/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3847 seen=3846
+V18K play f=3893 rel=449 st=2 pos=68/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3848 seen=3848
+V18K play f=3894 rel=450 st=2 pos=68/180 buf=03/04 set=FC00/0030/0000 raw=FFFF/FFFF/FFFF mir=03/04 seq=3849 seen=3848
+V18K FIM len=180
+V18K play f=3915 rel=471 st=2 pos=90/180 buf=03/01 set=FC00/0020/4000 raw=FFFF/FFFF/FFFF mir=03/00 seq=3870 seen=3870
+== menu ==
+V17M  item5_LOOP_sim_nao_fixo    OK  flags->1,1,0,0 sel_depois_down=6
+V17M  item5_LOOP_sim_nao_aleat   OK  flags->1,1,0,0 sel_depois_down=7
+V17M  regressao_USAR_toggle      OK  pool 7F -> 3F
+V17M  regressao_USAR_devolve     OK  pool=7F esperado=7F
+== thrf:ok ==
+V18Y ok f=4947 rel=1501 g=000A st2=00/02 x2=950 st1=00/02 x1=918 | rm=1 gp=6 fc=4 fmode=0 | id=255 str=4 kind=1 arm=0 epis=0 win=0 cnt=0 injw=BDFF armst=00 apply=92 fired=0 exp=5
+V18Y FIM ok frames=1501 agarrao_pressao=75 fired=0 apply=92 exp=5 trav=0
+Average speed: 819.69% (82 seconds)
+== thrf:ff ==
+V18Y ff f=4947 rel=1501 g=000A st2=00/02 x2=939 st1=14/02 x1=707 | rm=1 gp=6 fc=0 fmode=0 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=119 fired=0 exp=5
+V18Y FIM ff frames=1501 agarrao_pressao=95 fired=0 apply=119 exp=5 trav=0
+Average speed: 811.49% (82 seconds)
+== thrf:fa ==
+V18Y fa f=4946 rel=1500 g=000A st2=00/02 x2=939 st1=14/02 x1=693 | rm=2 gp=6 fc=4 fmode=1 | id=255 str=4 kind=1 arm=0 epis=0 win=0 cnt=0 injw=BDFF armst=00 apply=119 fired=0 exp=5
+V18Y FIM fa frames=1501 agarrao_pressao=95 fired=0 apply=119 exp=5 trav=1
+Average speed: 825.69% (82 seconds)
+== blk2 ==
+V17B2 t=459 dx=115 st1=00 st2=02 sub2=00 fz2=0 | arm=0 win=0 armst=00 fzl=0 cnt=0 inj=BDFF apply=8 fired=0 exp=2
+V17B2 t=460 dx=112 st1=00 st2=02 sub2=00 fz2=0 | arm=0 win=0 armst=00 fzl=0 cnt=0 inj=BDFF apply=8 fired=0 exp=2
+V17B2 RESUMO frames=460 freeze=23 TOQUES=2 BLOQUEIO=2 st08=17 st0E=47 st14=0 AGARRAES=2 lag[54,53] apply=8 fired=0
+== def ==
+V17DEF C_motor_parado frames=340 contato=45 bloqueio=1 dano=77 quedasP2=174 | AGARRAES=0 sem_contato=0 lag_min=-1 lag[] apply+0 fired+0
+V17DEF >> fase D_pulo_costas mode=1 f=4466
+V17DEF D_pulo_costas frames=340 contato=0 bloqueio=0 dano=0 quedasP2=114 | AGARRAES=1 sem_contato=0 lag_min=35 lag[35] apply+58 fired+0
+V17DEF FIM
+== batch ==
+cat: '/tmp/tmp.cb0ubRVUeC/*.txt': No such file or directory
+cat: '/tmp/tmp.cb0ubRVUeC/*.txt': No such file or directory
+BATCH_DONE
+== FIM ==

@@ -1,0 +1,5 @@
+st_q2 chip /tmp/chip_q2.bin
+st_q2 inicio
+st_q2 LUTA 3457
+st_q2 FIM n=4001 maxstuck=0 fora=0 timeovers=0 tick=4109041696 estado=000a
+st_q2 >>> VIVO <<<

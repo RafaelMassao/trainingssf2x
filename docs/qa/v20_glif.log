@@ -1,0 +1,28 @@
+V20Q inicio
+V20Q FONT_DRAW_WORD=000D
+V20Q LUTA frame=3458
+V20Q lote 0 codigos 20..29 attr=000D
+V20Q lote 1 codigos 2A..33 attr=000D
+V20Q lote 2 codigos 34..3D attr=000D
+V20Q lote 3 codigos 3E..47 attr=000D
+V20Q lote 4 codigos 48..51 attr=000D
+V20Q lote 5 codigos 52..5B attr=000D
+V20Q lote 6 codigos 5C..65 attr=000D
+V20Q lote 7 codigos 66..6F attr=000D
+V20Q lote 8 codigos 70..79 attr=000D
+V20Q lote 9 codigos 7A..83 attr=000D
+V20Q lote 10 codigos 84..8D attr=000D
+V20Q lote 11 codigos 8E..97 attr=000D
+V20Q lote 12 codigos 98..A1 attr=000D
+V20Q lote 13 codigos A2..AB attr=000D
+V20Q lote 14 codigos AC..B5 attr=000D
+V20Q lote 15 codigos B6..BF attr=000D
+V20Q lote 16 codigos C0..C9 attr=000D
+V20Q lote 17 codigos CA..D3 attr=000D
+V20Q lote 18 codigos D4..DD attr=000D
+V20Q lote 19 codigos DE..E7 attr=000D
+V20Q lote 20 codigos E8..F1 attr=000D
+V20Q lote 21 codigos F2..FB attr=000D
+V20Q lote 22 codigos FC..105 attr=000D
+V20Q lote 23 codigos 106..10F attr=000D
+V20Q restaurado

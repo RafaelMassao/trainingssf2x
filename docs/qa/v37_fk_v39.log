@@ -1,0 +1,4 @@
+fk_v39 chip /tmp/chip_v39final.bin
+fk_v39 inicio
+fk_v39 LUTA 3457
+fk_v39 FIM shots=140 HUD=1 HIT=0 estado=000a

@@ -1,0 +1,195 @@
+P76 chip V22 re-carregado
+P76 inicio
+P76 LUTA 3457
+P76 ===== quadro 4 =====
+P76 B4 r455 w0=E128 w1=006C sx= -24 sy=  92 tile=4808 attr=0010
+P76 B4 r462 w0=E118 w1=006C sx= -40 sy=  92 tile=4807 attr=0010
+P76 B4 r469 w0=E108 w1=006C sx= -56 sy=  92 tile=4806 attr=0010
+P76 B4 r473 w0=E0F8 w1=006C sx= 184 sy=  92 tile=481D attr=0010
+P76 B4 r480 w0=E084 w1=006C sx=  68 sy=  92 tile=4808 attr=0021
+P76 B4 r487 w0=E094 w1=006C sx=  84 sy=  92 tile=4807 attr=0021
+P76 B4 r494 w0=E0A4 w1=006C sx= 100 sy=  92 tile=4806 attr=0021
+P76 B4 r498 w0=E0B4 w1=006C sx= 116 sy=  92 tile=481D attr=0021
+P76 B4 r499 w0=E0F0 w1=0022 sx= 176 sy=  18 tile=0C45 attr=010C
+P76 B4 r502 w0=E0A8 w1=0016 sx= 104 sy=   6 tile=80B1 attr=000D
+P76 B4 r509 w0=E1B0 w1=0016 sx= 112 sy=   6 tile=80B1 attr=000D
+P76 B4 r516 w0=E0F0 w1=0031 sx= 176 sy=  33 tile=8109 attr=000D
+P76 B4 r517 w0=E100 w1=0031 sx= -64 sy=  33 tile=8109 attr=000D
+P76 B4 r518 w0=E0BC w1=0010 sx= 124 sy=   0 tile=80D0 attr=000D
+P76 B4 r519 w0=E0C8 w1=0010 sx= 136 sy=   0 tile=80CF attr=000D
+P76 B4 r520 w0=E0D4 w1=0010 sx= 148 sy=   0 tile=80CF attr=000D
+P76 B4 r521 w0=E0FC w1=0010 sx= 188 sy=   0 tile=80B5 attr=000D
+P76 B4 r522 w0=E108 w1=0010 sx= -56 sy=   0 tile=80B0 attr=000D
+P76 B4 r523 w0=E114 w1=0010 sx= -44 sy=   0 tile=80B0 attr=000D
+P76 B4 r524 w0=E120 w1=0010 sx= -32 sy=   0 tile=80B0 attr=000D
+P76 B4 r525 w0=E12C w1=0010 sx= -20 sy=   0 tile=80B0 attr=000D
+P76 B4 r528 w0=E044 w1=0016 sx=   4 sy=   6 tile=80B1 attr=000D
+P76 B4 r529 w0=E050 w1=0016 sx=  16 sy=   6 tile=80D0 attr=000D
+P76 B4 r530 w0=E060 w1=0030 sx=  32 sy=  32 tile=1028 attr=000C
+P76 B4 r531 w0=E070 w1=0030 sx=  48 sy=  32 tile=1029 attr=000C
+P76 B4 r532 w0=E080 w1=0030 sx=  64 sy=  32 tile=102A attr=000C
+P76 B4 r533 w0=E090 w1=0030 sx=  80 sy=  32 tile=102B attr=000C
+P76 B4 r537 w0=E14C w1=0016 sx=  12 sy=   6 tile=80B2 attr=000D
+P76 B4 r538 w0=E158 w1=0016 sx=  24 sy=   6 tile=80D0 attr=000D
+P76 B4 r539 w0=E160 w1=0030 sx=  32 sy=  32 tile=1028 attr=000C
+P76 B4 r540 w0=E170 w1=0030 sx=  48 sy=  32 tile=1029 attr=000C
+P76 B4 r541 w0=E180 w1=0030 sx=  64 sy=  32 tile=102A attr=000C
+P76 B4 r542 w0=E190 w1=0030 sx=  80 sy=  32 tile=102B attr=000C
+P76 B4 r601 w0=E040 w1=0030 sx=   0 sy=  32 tile=F008 attr=1127
+P76 B4 r602 w0=E1A0 w1=0030 sx=  96 sy=  32 tile=F008 attr=1108
+P76 B4: nao-zero=153 exibidos=35 (base 708000)
+P76 A4: nao-zero=0 exibidos=0 (base 700000)
+P76 ===== quadro 6 =====
+P76 B6 r455 w0=E132 w1=006C sx= -14 sy=  92 tile=4808 attr=0010
+P76 B6 r462 w0=E122 w1=006C sx= -30 sy=  92 tile=4807 attr=0010
+P76 B6 r469 w0=E112 w1=006C sx= -46 sy=  92 tile=4806 attr=0010
+P76 B6 r473 w0=E102 w1=006C sx= -62 sy=  92 tile=481D attr=0010
+P76 B6 r480 w0=E08E w1=006C sx=  78 sy=  92 tile=4808 attr=0021
+P76 B6 r487 w0=E09E w1=006C sx=  94 sy=  92 tile=4807 attr=0021
+P76 B6 r494 w0=E0AE w1=006C sx= 110 sy=  92 tile=4806 attr=0021
+P76 B6 r498 w0=E0BE w1=006C sx= 126 sy=  92 tile=481D attr=0021
+P76 B6 r499 w0=E0F0 w1=0022 sx= 176 sy=  18 tile=0C45 attr=010C
+P76 B6 r502 w0=E0A8 w1=0016 sx= 104 sy=   6 tile=80B1 attr=000D
+P76 B6 r509 w0=E1B0 w1=0016 sx= 112 sy=   6 tile=80B1 attr=000D
+P76 B6 r516 w0=E0F0 w1=0031 sx= 176 sy=  33 tile=8109 attr=000D
+P76 B6 r517 w0=E100 w1=0031 sx= -64 sy=  33 tile=8109 attr=000D
+P76 B6 r518 w0=E0BC w1=0010 sx= 124 sy=   0 tile=80D0 attr=000D
+P76 B6 r519 w0=E0C8 w1=0010 sx= 136 sy=   0 tile=80CF attr=000D
+P76 B6 r520 w0=E0D4 w1=0010 sx= 148 sy=   0 tile=80CF attr=000D
+P76 B6 r521 w0=E0FC w1=0010 sx= 188 sy=   0 tile=80B5 attr=000D
+P76 B6 r522 w0=E108 w1=0010 sx= -56 sy=   0 tile=80B0 attr=000D
+P76 B6 r523 w0=E114 w1=0010 sx= -44 sy=   0 tile=80B0 attr=000D
+P76 B6 r524 w0=E120 w1=0010 sx= -32 sy=   0 tile=80B0 attr=000D
+P76 B6 r525 w0=E12C w1=0010 sx= -20 sy=   0 tile=80B0 attr=000D
+P76 B6 r528 w0=E044 w1=0016 sx=   4 sy=   6 tile=80B1 attr=000D
+P76 B6 r529 w0=E050 w1=0016 sx=  16 sy=   6 tile=80D0 attr=000D
+P76 B6 r530 w0=E060 w1=0030 sx=  32 sy=  32 tile=1028 attr=000C
+P76 B6 r531 w0=E070 w1=0030 sx=  48 sy=  32 tile=1029 attr=000C
+P76 B6 r532 w0=E080 w1=0030 sx=  64 sy=  32 tile=102A attr=000C
+P76 B6 r533 w0=E090 w1=0030 sx=  80 sy=  32 tile=102B attr=000C
+P76 B6 r537 w0=E14C w1=0016 sx=  12 sy=   6 tile=80B2 attr=000D
+P76 B6 r538 w0=E158 w1=0016 sx=  24 sy=   6 tile=80D0 attr=000D
+P76 B6 r539 w0=E160 w1=0030 sx=  32 sy=  32 tile=1028 attr=000C
+P76 B6 r540 w0=E170 w1=0030 sx=  48 sy=  32 tile=1029 attr=000C
+P76 B6 r541 w0=E180 w1=0030 sx=  64 sy=  32 tile=102A attr=000C
+P76 B6 r542 w0=E190 w1=0030 sx=  80 sy=  32 tile=102B attr=000C
+P76 B6 r601 w0=E040 w1=0030 sx=   0 sy=  32 tile=F008 attr=1127
+P76 B6 r602 w0=E1A0 w1=0030 sx=  96 sy=  32 tile=F008 attr=1108
+P76 B6: nao-zero=153 exibidos=35 (base 708000)
+P76 A6: nao-zero=0 exibidos=0 (base 700000)
+P76 ===== quadro 8 =====
+P76 B8 r455 w0=E132 w1=006C sx= -14 sy=  92 tile=4805 attr=0010
+P76 B8 r462 w0=E122 w1=006C sx= -30 sy=  92 tile=4804 attr=0010
+P76 B8 r469 w0=E112 w1=006C sx= -46 sy=  92 tile=4803 attr=0010
+P76 B8 r473 w0=E102 w1=006C sx= -62 sy=  92 tile=484C attr=0010
+P76 B8 r480 w0=E08E w1=006C sx=  78 sy=  92 tile=4805 attr=0021
+P76 B8 r487 w0=E09E w1=006C sx=  94 sy=  92 tile=4804 attr=0021
+P76 B8 r494 w0=E0AE w1=006C sx= 110 sy=  92 tile=4803 attr=0021
+P76 B8 r498 w0=E0BE w1=006C sx= 126 sy=  92 tile=484C attr=0021
+P76 B8 r499 w0=E0F0 w1=0022 sx= 176 sy=  18 tile=0C45 attr=010C
+P76 B8 r502 w0=E0A8 w1=0016 sx= 104 sy=   6 tile=80B1 attr=000D
+P76 B8 r509 w0=E1B0 w1=0016 sx= 112 sy=   6 tile=80B1 attr=000D
+P76 B8 r516 w0=E0F0 w1=0031 sx= 176 sy=  33 tile=8109 attr=000D
+P76 B8 r517 w0=E100 w1=0031 sx= -64 sy=  33 tile=8109 attr=000D
+P76 B8 r518 w0=E0BC w1=0010 sx= 124 sy=   0 tile=80D0 attr=000D
+P76 B8 r519 w0=E0C8 w1=0010 sx= 136 sy=   0 tile=80CF attr=000D
+P76 B8 r520 w0=E0D4 w1=0010 sx= 148 sy=   0 tile=80CF attr=000D
+P76 B8 r521 w0=E0FC w1=0010 sx= 188 sy=   0 tile=80B5 attr=000D
+P76 B8 r522 w0=E108 w1=0010 sx= -56 sy=   0 tile=80B0 attr=000D
+P76 B8 r523 w0=E114 w1=0010 sx= -44 sy=   0 tile=80B0 attr=000D
+P76 B8 r524 w0=E120 w1=0010 sx= -32 sy=   0 tile=80B0 attr=000D
+P76 B8 r525 w0=E12C w1=0010 sx= -20 sy=   0 tile=80B0 attr=000D
+P76 B8 r528 w0=E044 w1=0016 sx=   4 sy=   6 tile=80B1 attr=000D
+P76 B8 r529 w0=E050 w1=0016 sx=  16 sy=   6 tile=80D0 attr=000D
+P76 B8 r530 w0=E060 w1=0030 sx=  32 sy=  32 tile=1028 attr=000C
+P76 B8 r531 w0=E070 w1=0030 sx=  48 sy=  32 tile=1029 attr=000C
+P76 B8 r532 w0=E080 w1=0030 sx=  64 sy=  32 tile=102A attr=000C
+P76 B8 r533 w0=E090 w1=0030 sx=  80 sy=  32 tile=102B attr=000C
+P76 B8 r537 w0=E14C w1=0016 sx=  12 sy=   6 tile=80B2 attr=000D
+P76 B8 r538 w0=E158 w1=0016 sx=  24 sy=   6 tile=80D0 attr=000D
+P76 B8 r539 w0=E160 w1=0030 sx=  32 sy=  32 tile=1028 attr=000C
+P76 B8 r540 w0=E170 w1=0030 sx=  48 sy=  32 tile=1029 attr=000C
+P76 B8 r541 w0=E180 w1=0030 sx=  64 sy=  32 tile=102A attr=000C
+P76 B8 r542 w0=E190 w1=0030 sx=  80 sy=  32 tile=102B attr=000C
+P76 B8 r601 w0=E040 w1=0030 sx=   0 sy=  32 tile=F008 attr=1127
+P76 B8 r602 w0=E1A0 w1=0030 sx=  96 sy=  32 tile=F008 attr=1108
+P76 B8: nao-zero=153 exibidos=35 (base 708000)
+P76 A8: nao-zero=0 exibidos=0 (base 700000)
+P76 ===== quadro 10 =====
+P76 B10 r455 w0=E132 w1=006C sx= -14 sy=  92 tile=4802 attr=0010
+P76 B10 r462 w0=E122 w1=006C sx= -30 sy=  92 tile=4801 attr=0010
+P76 B10 r469 w0=E112 w1=006C sx= -46 sy=  92 tile=4800 attr=0010
+P76 B10 r473 w0=E102 w1=006C sx= -62 sy=  92 tile=480C attr=0010
+P76 B10 r480 w0=E08E w1=006C sx=  78 sy=  92 tile=4802 attr=0021
+P76 B10 r487 w0=E09E w1=006C sx=  94 sy=  92 tile=4801 attr=0021
+P76 B10 r494 w0=E0AE w1=006C sx= 110 sy=  92 tile=4800 attr=0021
+P76 B10 r498 w0=E0BE w1=006C sx= 126 sy=  92 tile=480C attr=0021
+P76 B10 r499 w0=E0F0 w1=0022 sx= 176 sy=  18 tile=0C45 attr=010C
+P76 B10 r502 w0=E0A8 w1=0016 sx= 104 sy=   6 tile=80B1 attr=000D
+P76 B10 r509 w0=E1B0 w1=0016 sx= 112 sy=   6 tile=80B1 attr=000D
+P76 B10 r516 w0=E0F0 w1=0031 sx= 176 sy=  33 tile=8109 attr=000D
+P76 B10 r517 w0=E100 w1=0031 sx= -64 sy=  33 tile=8109 attr=000D
+P76 B10 r518 w0=E0BC w1=0010 sx= 124 sy=   0 tile=80D0 attr=000D
+P76 B10 r519 w0=E0C8 w1=0010 sx= 136 sy=   0 tile=80CF attr=000D
+P76 B10 r520 w0=E0D4 w1=0010 sx= 148 sy=   0 tile=80CF attr=000D
+P76 B10 r521 w0=E0FC w1=0010 sx= 188 sy=   0 tile=80B5 attr=000D
+P76 B10 r522 w0=E108 w1=0010 sx= -56 sy=   0 tile=80B0 attr=000D
+P76 B10 r523 w0=E114 w1=0010 sx= -44 sy=   0 tile=80B0 attr=000D
+P76 B10 r524 w0=E120 w1=0010 sx= -32 sy=   0 tile=80B0 attr=000D
+P76 B10 r525 w0=E12C w1=0010 sx= -20 sy=   0 tile=80B0 attr=000D
+P76 B10 r528 w0=E044 w1=0016 sx=   4 sy=   6 tile=80B1 attr=000D
+P76 B10 r529 w0=E050 w1=0016 sx=  16 sy=   6 tile=80D0 attr=000D
+P76 B10 r530 w0=E060 w1=0030 sx=  32 sy=  32 tile=1028 attr=000C
+P76 B10 r531 w0=E070 w1=0030 sx=  48 sy=  32 tile=1029 attr=000C
+P76 B10 r532 w0=E080 w1=0030 sx=  64 sy=  32 tile=102A attr=000C
+P76 B10 r533 w0=E090 w1=0030 sx=  80 sy=  32 tile=102B attr=000C
+P76 B10 r537 w0=E14C w1=0016 sx=  12 sy=   6 tile=80B2 attr=000D
+P76 B10 r538 w0=E158 w1=0016 sx=  24 sy=   6 tile=80D0 attr=000D
+P76 B10 r539 w0=E160 w1=0030 sx=  32 sy=  32 tile=1028 attr=000C
+P76 B10 r540 w0=E170 w1=0030 sx=  48 sy=  32 tile=1029 attr=000C
+P76 B10 r541 w0=E180 w1=0030 sx=  64 sy=  32 tile=102A attr=000C
+P76 B10 r542 w0=E190 w1=0030 sx=  80 sy=  32 tile=102B attr=000C
+P76 B10 r601 w0=E040 w1=0030 sx=   0 sy=  32 tile=F008 attr=1127
+P76 B10 r602 w0=E1A0 w1=0030 sx=  96 sy=  32 tile=F008 attr=1108
+P76 B10: nao-zero=153 exibidos=35 (base 708000)
+P76 A10: nao-zero=0 exibidos=0 (base 700000)
+P76 ===== quadro 12 =====
+P76 B12 r455 w0=E132 w1=006C sx= -14 sy=  92 tile=4802 attr=0010
+P76 B12 r462 w0=E122 w1=006C sx= -30 sy=  92 tile=4801 attr=0010
+P76 B12 r469 w0=E112 w1=006C sx= -46 sy=  92 tile=4800 attr=0010
+P76 B12 r473 w0=E102 w1=006C sx= -62 sy=  92 tile=480C attr=0010
+P76 B12 r480 w0=E08E w1=006C sx=  78 sy=  92 tile=4802 attr=0021
+P76 B12 r487 w0=E09E w1=006C sx=  94 sy=  92 tile=4801 attr=0021
+P76 B12 r494 w0=E0AE w1=006C sx= 110 sy=  92 tile=4800 attr=0021
+P76 B12 r498 w0=E0BE w1=006C sx= 126 sy=  92 tile=480C attr=0021
+P76 B12 r499 w0=E0F0 w1=0022 sx= 176 sy=  18 tile=0C45 attr=010C
+P76 B12 r502 w0=E0A8 w1=0016 sx= 104 sy=   6 tile=80B1 attr=000D
+P76 B12 r509 w0=E1B0 w1=0016 sx= 112 sy=   6 tile=80B1 attr=000D
+P76 B12 r516 w0=E0F0 w1=0031 sx= 176 sy=  33 tile=8109 attr=000D
+P76 B12 r517 w0=E100 w1=0031 sx= -64 sy=  33 tile=8109 attr=000D
+P76 B12 r518 w0=E0BC w1=0010 sx= 124 sy=   0 tile=80D0 attr=000D
+P76 B12 r519 w0=E0C8 w1=0010 sx= 136 sy=   0 tile=80CF attr=000D
+P76 B12 r520 w0=E0D4 w1=0010 sx= 148 sy=   0 tile=80CF attr=000D
+P76 B12 r521 w0=E0FC w1=0010 sx= 188 sy=   0 tile=80B5 attr=000D
+P76 B12 r522 w0=E108 w1=0010 sx= -56 sy=   0 tile=80B0 attr=000D
+P76 B12 r523 w0=E114 w1=0010 sx= -44 sy=   0 tile=80B0 attr=000D
+P76 B12 r524 w0=E120 w1=0010 sx= -32 sy=   0 tile=80B0 attr=000D
+P76 B12 r525 w0=E12C w1=0010 sx= -20 sy=   0 tile=80B0 attr=000D
+P76 B12 r528 w0=E044 w1=0016 sx=   4 sy=   6 tile=80B1 attr=000D
+P76 B12 r529 w0=E050 w1=0016 sx=  16 sy=   6 tile=80D0 attr=000D
+P76 B12 r530 w0=E060 w1=0030 sx=  32 sy=  32 tile=1028 attr=000C
+P76 B12 r531 w0=E070 w1=0030 sx=  48 sy=  32 tile=1029 attr=000C
+P76 B12 r532 w0=E080 w1=0030 sx=  64 sy=  32 tile=102A attr=000C
+P76 B12 r533 w0=E090 w1=0030 sx=  80 sy=  32 tile=102B attr=000C
+P76 B12 r537 w0=E14C w1=0016 sx=  12 sy=   6 tile=80B2 attr=000D
+P76 B12 r538 w0=E158 w1=0016 sx=  24 sy=   6 tile=80D0 attr=000D
+P76 B12 r539 w0=E160 w1=0030 sx=  32 sy=  32 tile=1028 attr=000C
+P76 B12 r540 w0=E170 w1=0030 sx=  48 sy=  32 tile=1029 attr=000C
+P76 B12 r541 w0=E180 w1=0030 sx=  64 sy=  32 tile=102A attr=000C
+P76 B12 r542 w0=E190 w1=0030 sx=  80 sy=  32 tile=102B attr=000C
+P76 B12 r601 w0=E040 w1=0030 sx=   0 sy=  32 tile=F008 attr=1127
+P76 B12 r602 w0=E1A0 w1=0030 sx=  96 sy=  32 tile=F008 attr=1108
+P76 B12: nao-zero=153 exibidos=35 (base 708000)
+P76 A12: nao-zero=0 exibidos=0 (base 700000)
+P76 foto
+P76 FIM

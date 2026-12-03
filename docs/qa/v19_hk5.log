@@ -1,0 +1,10 @@
+V19HK4b LUTA f=3458 x1=552 x2=728
+V19HK4b gancho_ROM4=OFF bytes=3639
+V19HK4b Q0_aproxima  vb=240   EPISODIOS_HK=0   duracoes=[] media=0.0 frames_ON=0     P2_ataque=0    P1_hitstun=0    st=0 len=0 err=0
+V19HK4b Q1_grava     vb=480   EPISODIOS_HK=34  duracoes=[6,6,6,6] media=6.0 frames_ON=118   P2_ataque=9    P1_hitstun=5    st=1 len=467 err=0
+V19HK4b Q2_toca_OFF  vb=480   EPISODIOS_HK=38  duracoes=[] media=0.0 frames_ON=112   P2_ataque=7    P1_hitstun=4    st=2 len=469 err=0
+V19HK4b gancho_ROM4=ON bytes=4ef9
+V19HK4b Q3_entre     vb=200   EPISODIOS_HK=0   duracoes=[] media=0.0 frames_ON=0     P2_ataque=0    P1_hitstun=0    st=0 len=469 err=0
+V19HK4b Q4_toca_ON   vb=500   EPISODIOS_HK=12  duracoes=[11,12,12,12,12,12,12,12,12,12,12,12] media=11.9 frames_ON=143   P2_ataque=6    P1_hitstun=3    st=2 len=469 err=0
+V19HK4b Q5_parado    vb=200   EPISODIOS_HK=0   duracoes=[] media=0.0 frames_ON=0     P2_ataque=0    P1_hitstun=0    st=0 len=469 err=0
+V19HK4b FIM

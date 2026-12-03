@@ -1,0 +1,26 @@
+P97 chip recarregado (524288 B)
+P97 inicio
+P97 LUTA 3457 limite=30
+P97 HUD VIVO em t1 pastilhas=22
+P97 aguarda intro k100 p1x=0200 p2x=0280 painel=22 estado=000A
+P97 aguarda intro k200 p1x=0200 p2x=0280 painel=22 estado=000A
+P97 aguarda intro k300 p1x=0200 p2x=0280 painel=22 estado=000A
+P97 aguarda intro k400 p1x=0200 p2x=0280 painel=22 estado=000A
+P97 aguarda intro k500 p1x=0200 p2x=0280 painel=0 estado=000A
+P97 aguarda intro k600 p1x=0200 p2x=0280 painel=22 estado=000A
+P97 t621 k620 forcado=0 sombraM=0 sombraJ=0 painel=22
+P97 FOTO v balde=1 medidor=5 janela_sombra=100 lim=30
+P97 t671 k670 forcado=5 sombraM=4 sombraJ=100 painel=22
+P97 FOTO v balde=2 medidor=10 janela_sombra=100 lim=30
+P97 t721 k720 forcado=10 sombraM=9 sombraJ=100 painel=22
+P97 FOTO v balde=3 medidor=15 janela_sombra=100 lim=30
+P97 t771 k770 forcado=15 sombraM=14 sombraJ=100 painel=22
+P97 FOTO v balde=4 medidor=20 janela_sombra=100 lim=30
+P97 t821 k820 forcado=20 sombraM=19 sombraJ=100 painel=22
+P97 FOTO v balde=5 medidor=25 janela_sombra=100 lim=30
+P97 t871 k870 forcado=25 sombraM=24 sombraJ=100 painel=22
+P97 t921 k920 forcado=30 sombraM=29 sombraJ=100 painel=22
+P97 solta medidor, janela=2
+P97 FOTO z balde=0 medidor=0 janela_sombra=0 lim=30
+P97 apos expirar: sombraM=0 sombraJ=0
+P97 FIM resets=0 fotos=6

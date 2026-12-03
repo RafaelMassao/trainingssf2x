@@ -1,0 +1,16 @@
+v83c chip /tmp/chip_mir2.bin 524288B
+v83c inicio
+v83c LUTA 3457
+v83c FASE 00(nada) HUD=0 HIT=0
+v83c RES 00 luta=900/900 quadros_host=899 saltos=[41,41,40] MED=41 dec=[0,0] VB/dec=9000000.00,0.00 PREV=0 PLOW=0
+v83c FASE 11(junto) HUD=1 HIT=1
+v83c RES 11 luta=900/900 quadros_host=900 saltos=[60,61,61] MED=61 dec=[0,0] VB/dec=9000000.00,0.00 PREV=113 PLOW=136
+v83c FASE 00(nada) HUD=0 HIT=0
+v83c RES 00 luta=900/900 quadros_host=900 saltos=[41,40,41] MED=41 dec=[0,0] VB/dec=9000000.00,0.00 PREV=0 PLOW=0
+v83c FASE 11(junto) HUD=1 HIT=1
+v83c RES 11 luta=900/900 quadros_host=900 saltos=[61,60,60] MED=60 dec=[0,0] VB/dec=9000000.00,0.00 PREV=113 PLOW=136
+v83c FASE 01(soHIT) HUD=0 HIT=1
+v83c RES 01 luta=900/900 quadros_host=900 saltos=[49,49,49] MED=49 dec=[0,0] VB/dec=9000000.00,0.00 PREV=0 PLOW=136
+v83c FASE 10(soHUD) HUD=1 HIT=0
+v83c RES 10 luta=900/900 quadros_host=900 saltos=[44,45,46] MED=45 dec=[0,0] VB/dec=9000000.00,0.00 PREV=113 PLOW=136
+v83c FIM

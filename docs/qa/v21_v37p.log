@@ -1,0 +1,20 @@
+P43 inicio
+P43 LUTA frame=3458
+P43 t0         st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3413 face=0 x1=552 x2=728
+P43 t40        st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3453 face=0 x1=512 x2=640
+P43 base       st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3473 face=0 x1=512 x2=640
+P43 t80        st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3493 face=0 x1=512 x2=640
+P43 toque duplo enviado
+P43 t120       st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3533 face=0 x1=512 x2=640
+P43 t160       st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3573 face=0 x1=512 x2=640
+P43 apos2toques st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3613 face=0 x1=512 x2=640
+P43 t200       st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3613 face=0 x1=512 x2=640
+P43 t240       st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3653 face=0 x1=568 x2=640
+P43 t280       st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3693 face=0 x1=627 x2=669
+P43 t320       st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3733 face=0 x1=661 x2=703
+P43 fim-gravacao st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3753 face=0 x1=661 x2=703
+P43 um toque (tocar)
+P43 tocando-1  st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=3833 face=0 x1=661 x2=703
+P43 tocando-2  st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=4013 face=0 x1=661 x2=703
+P43 fim        st=0 flags=01 err=0 banner=0 len=0 pos=0 seq=4313 face=0 x1=661 x2=703
+P43 VEREDITO estado_final=0 len=0 seq=4313 banner=0 err=0

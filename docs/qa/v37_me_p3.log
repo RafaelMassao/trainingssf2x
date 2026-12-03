@@ -1,0 +1,12 @@
+me_p3 chip /tmp/chip_p1.bin 524288B
+me_p3 inicio
+me_p3 LUTA 3457
+me_p3 FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+me_p3 RES 00 luta=600/600 quadros_host=599 saltos=[41,41] MED=41 DEC=0/600 PREV=0 PLOW=0 CAR 0/0 0/0/0/0/0/0
+me_p3 FASE 10(soHUD) HUD=1 HIT=0 SKIPPAL=0 SKIPDRAW=0
+me_p3 RES 10 luta=600/600 quadros_host=600 saltos=[45,45] MED=45 DEC=0/600 PREV=113 PLOW=0 CAR 0/0 0/0/0/0/0/0
+me_p3 FASE 01(soHIT) HUD=0 HIT=1 SKIPPAL=0 SKIPDRAW=0
+me_p3 RES 01 luta=600/600 quadros_host=600 saltos=[46,45] MED=45 DEC=0/600 PREV=0 PLOW=136 CAR 0/6000 0/0/0/0/0/0
+me_p3 FASE 11(junto) HUD=1 HIT=1 SKIPPAL=0 SKIPDRAW=0
+me_p3 RES 11 luta=600/600 quadros_host=600 saltos=[53,54] MED=53 DEC=0/600 PREV=113 PLOW=136 CAR 0/12000 0/0/0/0/0/0
+me_p3 FIM

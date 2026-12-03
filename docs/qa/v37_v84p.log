@@ -1,0 +1,14 @@
+v84p chip /tmp/chip_v40p.bin 524288B
+v84p inicio
+v84p LUTA 3457
+v84p FASE 00(nada) HUD=0 HIT=0
+v84p RES 00 luta=900/900 quadros_host=899 saltos=[40,40,40] MED=40 cham/q=0.00 azul/q=0.0 PREV=0 PLOW=0
+v84p FASE 10(soHUD) HUD=1 HIT=0
+v84p RES 10 luta=900/900 quadros_host=900 saltos=[45,44,46] MED=45 cham/q=0.00 azul/q=0.0 PREV=113 PLOW=0
+v84p FASE 01(soHIT) HUD=0 HIT=1
+v84p RES 01 luta=900/900 quadros_host=900 saltos=[47,46,47] MED=47 cham/q=0.00 azul/q=0.2 PREV=0 PLOW=136
+v84p FASE 11(junto) HUD=1 HIT=1
+v84p RES 11 luta=900/900 quadros_host=900 saltos=[60,62,61] MED=61 cham/q=0.00 azul/q=0.2 PREV=113 PLOW=136
+v84p FASE 11(junto) HUD=1 HIT=1
+v84p RES 11 luta=900/900 quadros_host=900 saltos=[60,61,60] MED=60 cham/q=0.00 azul/q=0.2 PREV=113 PLOW=136
+v84p FIM

@@ -1,0 +1,20 @@
+V20H ROM10 pokeada: /home/ubuntu/work/ssf2x_analysis/delivery/avalaunch_v11_reversal_pilot/ssf2xjdi_training.10 (524288 bytes)
+V20H sonda do HUD V20 iniciada tag=v20i
+V20H ..t=200 global=0000 chars=00/00 mode=1 hud=1 gh=0
+V20H ..t=400 global=0000 chars=00/00 mode=1 hud=1 gh=0
+V20H ..t=600 global=0000 chars=00/00 mode=1 hud=1 gh=0
+V20H ..t=800 global=0000 chars=00/00 mode=1 hud=1 gh=0
+V20H ..t=1000 global=0000 chars=00/00 mode=1 hud=1 gh=0
+V20H ..t=1200 global=0000 chars=00/00 mode=1 hud=1 gh=0
+V20H ..t=1400 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=1600 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=1800 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=2000 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=2200 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=2400 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=2600 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=2800 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=3000 global=0000 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=3200 global=0004 chars=0A/0A mode=1 hud=1 gh=0
+V20H ..t=3400 global=0008 chars=0A/0A mode=1 hud=1 gh=0
+V20H LUTA comecou no frame 3457 (v20i)

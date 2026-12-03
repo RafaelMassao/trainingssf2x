@@ -1,0 +1,9 @@
+P31 inicio
+P31 LUTA frame=3457
+P31 t=200 hits=7 drops=1 timer=0 stun=0 maxT=0 maxS=0 sh=2 maxSh=3 dbghit=3 st=0E hp=127
+P31 t=400 hits=15 drops=1 timer=0 stun=0 maxT=0 maxS=0 sh=0 maxSh=3 dbghit=4 st=0E hp=127
+P31 t=800 hits=31 drops=1 timer=0 stun=0 maxT=0 maxS=0 sh=0 maxSh=3 dbghit=9 st=00 hp=127
+P31 t=1000 hits=38 drops=1 timer=0 stun=0 maxT=0 maxS=0 sh=0 maxSh=3 dbghit=11 st=00 hp=127
+P31 t=1400 hits=54 drops=1 timer=0 stun=0 maxT=0 maxS=0 sh=0 maxSh=3 dbghit=15 st=00 hp=127
+P31 t=1600 hits=62 drops=1 timer=0 stun=0 maxT=0 maxS=0 sh=0 maxSh=3 dbghit=18 st=00 hp=127
+P31 FIM hits=66 drops=1 maxAB=0 maxAD=0 maxShadow=3 dbghit=19

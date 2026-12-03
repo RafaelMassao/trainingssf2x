@@ -1,0 +1,50 @@
+{
+  "status": "PROPOSTA_NAO_IMPLEMENTADA",
+  "shadow": {
+    "records": 27,
+    "tile": "F270",
+    "attr": "1109",
+    "palette": 9,
+    "rectangle": [
+      48,
+      48,
+      288,
+      96
+    ]
+  },
+  "max_objects": 81,
+  "available_text_objects": 54,
+  "dummy_scroll_viewports": {
+    "STUN_POS_DIR": 81,
+    "POS_DIR_REV": 78
+  },
+  "config": {
+    "title_and_page_max": 13,
+    "option_label_sum_max": 20,
+    "option_value_sum_max": 16,
+    "cursor": 1,
+    "footer": 4,
+    "total_with_shadow": 81
+  },
+  "catalog": {
+    "visible_rows": 3,
+    "name_max_glyphs": 8,
+    "force_max_glyphs": 2,
+    "selected_max_glyphs": 1,
+    "title_page_max_glyphs": 13,
+    "cursor": 1,
+    "footer": 4,
+    "total_with_shadow": 78
+  },
+  "paging": "3 linhas, sobe/desce rola e muda página automaticamente",
+  "variants": "P2 character_id/NewOld define catálogo; troca invalida intenção e voltaOFF",
+  "settings": [
+    "MODO OFF/FIXO/ALEAT",
+    "EVENTO SEMPRE/QUEDA/EMPE/UMA",
+    "LISTA submenu",
+    "ARMAR paraUMA"
+  ],
+  "notes": "Não acrescentar quarta guia ou quarta linha simultânea aoDUMMY; reaproveitar mesma janela e sombra",
+  "dummy_rev_indicator": "S/N, um glifo; modo completo apenas no submenu",
+  "dummy_scroll_viewport_formula": "81 - (STUN 4 + SIM/NAO 3) + (REV 3 + S/N 1) = 78"
+}

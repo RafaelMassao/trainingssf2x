@@ -1,0 +1,19 @@
+P27 inicio
+P27 LUTA frame=3457
+P27 shot base
+LOTE c0 code=805F attrs=0..9
+P27 shot c0
+LOTE c1 code=803D attrs=0..9
+P27 shot c1
+LOTE c2 code=802E attrs=0..9
+P27 shot c2
+LOTE c3 code=F270 attrs=0..9
+P27 shot c3
+LOTE c4 code=F25C attrs=0..9
+P27 shot c4
+LOTE c5 code=80BF attrs=0..9
+P27 shot c5
+LOTE mix attr=000D codes= 802D 805F 803D 802E F270 F25C 80BF 80C0 80C1 80C2
+P27 shot mix
+P27 tiles fim
+P27 HUD off

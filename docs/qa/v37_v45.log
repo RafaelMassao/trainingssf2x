@@ -1,0 +1,30 @@
+v45 chip carregado (524288 B)
+v45 inicio
+v45 LUTA 3457
+*** v45 PERDEU O ESTADO DE LUTA em t=31 (lut=000A HUD=1 HIT=0 PREV=28928)
+v45 t=31 quebra OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=0 lut=000A PREV=28928 6A=(0,0,0,0)
+   SHOT quebra
+v45 t=40 antes OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=0 lut=000A PREV=28928 6A=(0,0,0,0)
+v45 t=130 aba0 OPEN=1 tab=0 sel=0 focus=0 HUD=1 HIT=0 lut=000A PREV=35328 6A=(0,0,0,0)
+v45 t=200 misc OPEN=1 tab=2 sel=0 focus=0 HUD=1 HIT=0 lut=000A PREV=30976 6A=(0,0,0,0)
+   SHOT misc
+v45 t=235 hud-off OPEN=1 tab=2 sel=0 focus=0 HUD=0 HIT=0 lut=000A PREV=31744 6A=(0,0,0,0)
+   SHOT hud-off
+v45 t=260 cursor-hit OPEN=1 tab=2 sel=1 focus=0 HUD=0 HIT=0 lut=000A PREV=31744 6A=(0,0,0,0)
+v45 t=295 hit-on OPEN=1 tab=2 sel=1 focus=0 HUD=0 HIT=1 lut=000A PREV=30976 6A=(0,0,0,0)
+   SHOT hit-on
+v45 t=330 fechado OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=255 lut=0000 PREV=0 6A=(0,0,0,0)
+   SHOT fechado
+v45 t=360 andamento OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=255 lut=0000 PREV=0 6A=(0,0,0,0)
+v45 t=420 andamento OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=255 lut=0000 PREV=0 6A=(0,0,0,0)
+v45 t=480 andamento OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=255 lut=0000 PREV=0 6A=(0,0,0,0)
+v45 t=540 andamento OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=255 lut=0000 PREV=0 6A=(0,0,0,0)
+v45 t=600 andamento OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=255 lut=0000 PREV=0 6A=(0,0,0,0)
+v45 t=660 andamento OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=255 lut=0000 PREV=0 6A=(0,0,0,0)
+v45 t=720 andamento OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=255 lut=0000 PREV=0 6A=(0,0,0,0)
+v45 t=780 andamento OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=255 lut=0002 PREV=0 6A=(0,0,0,0)
+v45 t=840 andamento OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=255 lut=0002 PREV=0 6A=(0,0,0,0)
+v45 t=900 andamento OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=255 lut=0002 PREV=0 6A=(0,0,0,0)
+v45 t=900 fim OPEN=0 tab=0 sel=0 focus=0 HUD=1 HIT=255 lut=0002 PREV=0 6A=(0,0,0,0)
+   SHOT fim
+v45 FIM perdido=31 HUD=1 HIT=255 PREV=0

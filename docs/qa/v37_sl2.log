@@ -1,0 +1,18 @@
+sl2 chip 524288B
+sl2 inicio passos=11
+sl2 LUTA 3454
+sl2 ETAPA base hud=0 box=0
+sl2 RAZ base tick=-3446/499 cham=0/499 tcham=0 raz=0.000
+sl2 ETAPA ff8500:200 hud=0 box=0
+sl2 RAZ ff8500:200 tick=-2933/500 cham=0/500 tcham=0 raz=0.000
+sl2 ETAPA ff8700:200 hud=0 box=0
+sl2 RAZ ff8700:200 tick=-3188/500 cham=0/500 tcham=0 raz=0.000
+sl2 ETAPA ff8900:200 hud=0 box=0
+sl2 RAZ ff8900:200 tick=-2931/500 cham=0/500 tcham=0 raz=0.000
+sl2 ETAPA ff8b00:200 hud=0 box=0
+sl2 RAZ ff8b00:200 tick=-3184/500 cham=0/500 tcham=0 raz=0.000
+sl2 ETAPA ff8d00:200 hud=0 box=0
+sl2 RAZ ff8d00:200 tick=-2932/500 cham=0/500 tcham=0 raz=0.000
+sl2 ETAPA ff9500:200 hud=0 box=0
+sl2 RAZ ff9500:200 tick=54812/500 cham=0/500 tcham=0 raz=0.000
+sl2 ETAPA hud hud=1 box=0

@@ -1,0 +1,135 @@
+{
+  "version": 9,
+  "payload_bytes": 9812,
+  "rom10_sha256": "6c6bed5f4ea8c6af41af6edae30700ce32a1b13df64062014a591b503f7f4292",
+  "rom3_rom4_gfx_audio_unchanged": true,
+  "fixed_entrypoints_preserved": true,
+  "gameplay_helpers_byte_identical_to_v6": true,
+  "hud_layout_and_state_formatter_byte_identical_to_v6": false,
+  "hud_row_step_pixels": 12,
+  "background": {
+    "palette": 9,
+    "attribute": "0x1109",
+    "tile": "0xf270",
+    "type": "native static 50% dark-grey checker, not fractional alpha"
+  },
+  "text": {
+    "font": "unchanged native sprite glyphs",
+    "white_rgb_source": "0x2e4c00",
+    "green_rgb_source": "0x2e4c80",
+    "outline_rgb": "0x000",
+    "palette_ownership": "temporary dynamic allocation, scan native records0..620 BOTH banks, exclude used groups and underlay9",
+    "restore": "before next originalIRQ, keep divergent complete native RGB update and current native brightness",
+    "page": "current native FF8030 shadow",
+    "all_32_groups_busy_fallback": "original D, no recolouring"
+  },
+  "scratch_used_max": "0xff7f7f",
+  "hud_rendering": "fast native ROM object template, identical glyphs/coordinates; original decimal formatter retained for10..255, identical single-digit shortcut",
+  "menu_background": {
+    "type": "none: native scene remains visible behind white/green outlined menu text",
+    "records": 0,
+    "native_layers_disabled": false,
+    "native_objects_erased": false,
+    "oversized_blocks_used": false,
+    "graphics_modified": false
+  },
+  "base_v7_rom10_sha256": "f95d10635b2ab03a23a62b052cee9234ed367e491d3987427025a36a353a1f5d",
+  "signature": "0x5458 (V8 state-compatible; no new scratch/state)",
+  "gameplay_helpers_byte_identical_to_v7_except_directional_input_gates": true,
+  "input_hold": {
+    "player": 2,
+    "absolute_directions": true,
+    "relative_facing_auto_swap": false,
+    "actor_position_state_frozen": false,
+    "p1_and_p2_attack_buttons_preserved": true,
+    "menu_exit_guard_overrides_hold": true,
+    "states": [
+      {
+        "mode": 0,
+        "name": "LIVRE",
+        "positive_bits": 0
+      },
+      {
+        "mode": 1,
+        "name": "BAIXO ESQ",
+        "positive_bits": 6
+      },
+      {
+        "mode": 2,
+        "name": "BAIXO",
+        "positive_bits": 4
+      },
+      {
+        "mode": 3,
+        "name": "BAIXO DIR",
+        "positive_bits": 5
+      },
+      {
+        "mode": 4,
+        "name": "ESQUERDA",
+        "positive_bits": 2
+      },
+      {
+        "mode": 5,
+        "name": "DIREITA",
+        "positive_bits": 1
+      },
+      {
+        "mode": 6,
+        "name": "CIMA ESQ",
+        "positive_bits": 10
+      },
+      {
+        "mode": 7,
+        "name": "CIMA",
+        "positive_bits": 8
+      },
+      {
+        "mode": 8,
+        "name": "CIMA DIR",
+        "positive_bits": 9
+      }
+    ],
+    "mode_address": "FF7F34",
+    "capture_address": "FF7F35",
+    "cached_word_address": "FF7F36",
+    "main_input_mask": "0F00",
+    "menu": "DUMMY row2 DIRECAO, left/right cycle, B1 selects using P1 joystick, B2 cancels capture",
+    "neutral_capture": "LIVRE/manual input",
+    "worst_case_dummy_menu_objects": 79
+  },
+  "new_feature_scratch_max": "0xff7f37",
+  "menu_entry": {
+    "input": "P1 Start",
+    "port": "IN2",
+    "physical_address": "804020",
+    "active_low_mask": "0100",
+    "open_on_release_after_native_ticks": 31,
+    "coin_opens_menu": false
+  },
+  "status": "MAME_QA_PASS_PHYSICAL_BOARD_PENDING",
+  "rom10_crc32": "4FE3568A",
+  "base_v8_final_rom10_sha256": "7dbe6fb024741c431c468c1daf8c99412304f8293129e3470d40324f79d17d10",
+  "all_original_symbols_and_entrypoints_preserved": true,
+  "non_video_bytes_byte_identical_to_v8_final": true,
+  "hud_font_input_controls_combat_byte_identical_to_v8_final": true,
+  "changed_payload_bytes": 136,
+  "video_only_patch_spans": [
+    {
+      "start": "380F5A",
+      "end_exclusive": "380F90",
+      "purpose": "remove-native-layer-disable-and-native-object-erase"
+    },
+    {
+      "start": "380F90",
+      "end_exclusive": "380FB6",
+      "purpose": "retire-full-screen-restore-only-preserve-original-input-policy"
+    },
+    {
+      "start": "381346",
+      "end_exclusive": "38137E",
+      "purpose": "remove-two-oversized-opaque-backplates"
+    }
+  ],
+  "physical_board_validation": "NOT YET CONFIRMED by the user; candidate to address V8 black menu"
+}

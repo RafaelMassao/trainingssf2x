@@ -1,0 +1,19 @@
+v38p4 chip 524288 B
+v38p4 .1
+v38p4 .2
+v38p4 .3
+v38p4 inicio
+v38p4 t=600 st=0000 cont=0000
+v38p4 t=1200 st=0000 cont=0000
+v38p4 t=1800 st=0000 cont=0000
+v38p4 t=2400 st=0000 cont=0000
+v38p4 t=3000 st=0000 cont=0000
+v38p4 LUTA 3457
+v38p4 dump1 ok
+L=  2 uniforme nao-preta valor=F000
+L=  9 uniforme nao-preta valor=F111
+L= 17 uniforme nao-preta valor=F000
+v38p4 estaveis=127/128 todas-pretas-estaveis=
+v38p4 shot sem-tinta
+v38p4 shot com-tinta
+v38p4 FIM

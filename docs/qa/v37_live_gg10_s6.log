@@ -1,0 +1,5 @@
+gg10_s6 inicio
+gg10_s6 FASE g10 LUTA 3460 chip /tmp/chip_s6.bin
+gg10_s6 VIDA fase=g10 frames=600 estado=000a tick_parou_ha=0 Y1_distintos=1 Y2_distintos=1 X1=[512,512] LIM=702000 SIGC=000000 SENT=beef7777 PREV=0 CH_P2=0a
+gg10_s6 >>> VIVO <<<
+gg10_s6 SNAPSHOT true nil

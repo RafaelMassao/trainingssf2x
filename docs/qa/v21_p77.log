@@ -1,0 +1,608 @@
+P77 chip V22 recarregado
+P77 inicio
+P77 LUTA 3457
+P77 ===== banco 0x708000 =====
+P77 B r415 @708CF8 sx= 366 sy= 112 code=E844 col=27 nx=1 ny=1 w3=001B pri=7
+P77 B r416 @708D00 sx= 366 sy=  96 code=E834 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r417 @708D08 sx= 366 sy=  80 code=E824 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r418 @708D10 sx= 350 sy= 112 code=E843 col=27 nx=1 ny=1 w3=001B pri=7
+P77 B r419 @708D18 sx= 350 sy=  96 code=E833 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r420 @708D20 sx= 350 sy=  80 code=E823 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r421 @708D28 sx= 350 sy=  64 code=E813 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r422 @708D30 sx= 334 sy= 112 code=E842 col=27 nx=1 ny=1 w3=001B pri=7
+P77 B r423 @708D38 sx= 334 sy=  96 code=E832 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r424 @708D40 sx= 334 sy=  80 code=E822 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r425 @708D48 sx= 334 sy=  64 code=E812 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r426 @708D50 sx= 318 sy=  96 code=E831 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r427 @708D58 sx= 318 sy=  80 code=E821 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r428 @708D60 sx= 318 sy=  64 code=E811 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r429 @708D68 sx= 302 sy=  96 code=E830 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r430 @708D70 sx= 302 sy=  80 code=E820 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r431 @708D78 sx= 302 sy=  64 code=E810 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r432 @708D80 sx= 286 sy=  64 code=E910 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r433 @708D88 sx= 286 sy=  48 code=E841 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r434 @708D90 sx= 270 sy=  64 code=E81F col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r435 @708D98 sx= 270 sy=  48 code=E840 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r436 @708DA0 sx= 353 sy= 112 code=E902 col=26 nx=1 ny=1 w3=001A pri=7
+P77 B r437 @708DA8 sx= 353 sy=  96 code=E814 col=26 nx=1 ny=1 w3=001A pri=7
+P77 B r438 @708DB0 sx= 337 sy= 112 code=E901 col=26 nx=1 ny=1 w3=001A pri=7
+P77 B r439 @708DB8 sx= 264 sy= 190 code=0A29 col=10 nx=1 ny=1 w3=002A pri=7
+P77 B r440 @708DC0 sx= 248 sy= 190 code=0A2F col=10 nx=1 ny=1 w3=002A pri=7
+P77 B r441 @708DC8 sx= 232 sy= 190 code=0A3F col=10 nx=1 ny=1 w3=002A pri=7
+P77 B r442 @708DD0 sx= 216 sy= 190 code=0A3F col=10 nx=1 ny=1 w3=000A pri=7
+P77 B r443 @708DD8 sx= 200 sy= 190 code=0A2F col=10 nx=1 ny=1 w3=000A pri=7
+P77 B r444 @708DE0 sx= 184 sy= 190 code=0A29 col=10 nx=1 ny=1 w3=000A pri=7
+P77 B r445 @708DE8 sx=  56 sy= 190 code=0A29 col=10 nx=1 ny=1 w3=000A pri=7
+P77 B r446 @708DF0 sx=  72 sy= 190 code=0A2F col=10 nx=1 ny=1 w3=000A pri=7
+P77 B r447 @708DF8 sx=  88 sy= 190 code=0A3F col=10 nx=1 ny=1 w3=000A pri=7
+P77 B r448 @708E00 sx= 104 sy= 190 code=0A3F col=10 nx=1 ny=1 w3=002A pri=7
+P77 B r449 @708E08 sx= 120 sy= 190 code=0A2F col=10 nx=1 ny=1 w3=002A pri=7
+P77 B r450 @708E10 sx= 136 sy= 190 code=0A29 col=10 nx=1 ny=1 w3=002A pri=7
+P77 B r451 @708E18 sx= 242 sy= 188 code=4868 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r452 @708E20 sx= 242 sy= 172 code=4858 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r453 @708E28 sx= 242 sy= 156 code=4848 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r454 @708E30 sx= 242 sy= 140 code=4838 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r455 @708E38 sx= 242 sy= 124 code=4828 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r456 @708E40 sx= 242 sy= 108 code=4818 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r457 @708E48 sx= 242 sy=  92 code=4808 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r458 @708E50 sx= 226 sy= 188 code=4867 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r459 @708E58 sx= 226 sy= 172 code=4857 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r460 @708E60 sx= 226 sy= 156 code=4847 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r461 @708E68 sx= 226 sy= 140 code=4837 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r462 @708E70 sx= 226 sy= 124 code=4827 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r463 @708E78 sx= 226 sy= 108 code=4817 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r464 @708E80 sx= 226 sy=  92 code=4807 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r465 @708E88 sx= 210 sy= 188 code=4866 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r466 @708E90 sx= 210 sy= 172 code=4856 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r467 @708E98 sx= 210 sy= 156 code=4846 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r468 @708EA0 sx= 210 sy= 140 code=4836 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r469 @708EA8 sx= 210 sy= 124 code=4826 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r470 @708EB0 sx= 210 sy= 108 code=4816 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r471 @708EB8 sx= 210 sy=  92 code=4806 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r472 @708EC0 sx= 194 sy= 156 code=484D col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r473 @708EC8 sx= 194 sy= 124 code=483D col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r474 @708ED0 sx= 194 sy= 108 code=482D col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r475 @708ED8 sx= 194 sy=  92 code=481D col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r476 @708EE0 sx=  78 sy= 188 code=4868 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r477 @708EE8 sx=  78 sy= 172 code=4858 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r478 @708EF0 sx=  78 sy= 156 code=4848 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r479 @708EF8 sx=  78 sy= 140 code=4838 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r480 @708F00 sx=  78 sy= 124 code=4828 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r481 @708F08 sx=  78 sy= 108 code=4818 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r482 @708F10 sx=  78 sy=  92 code=4808 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r483 @708F18 sx=  94 sy= 188 code=4867 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r484 @708F20 sx=  94 sy= 172 code=4857 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r485 @708F28 sx=  94 sy= 156 code=4847 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r486 @708F30 sx=  94 sy= 140 code=4837 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r487 @708F38 sx=  94 sy= 124 code=4827 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r488 @708F40 sx=  94 sy= 108 code=4817 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r489 @708F48 sx=  94 sy=  92 code=4807 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r490 @708F50 sx= 110 sy= 188 code=4866 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r491 @708F58 sx= 110 sy= 172 code=4856 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r492 @708F60 sx= 110 sy= 156 code=4846 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r493 @708F68 sx= 110 sy= 140 code=4836 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r494 @708F70 sx= 110 sy= 124 code=4826 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r495 @708F78 sx= 110 sy= 108 code=4816 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r496 @708F80 sx= 110 sy=  92 code=4806 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r497 @708F88 sx= 126 sy= 156 code=484D col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r498 @708F90 sx= 126 sy= 124 code=483D col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r499 @708F98 sx= 126 sy= 108 code=482D col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r500 @708FA0 sx= 126 sy=  92 code=481D col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r501 @708FA8 sx= 176 sy=  18 code=0C45 col=12 nx=2 ny=1 w3=010C pri=7
+P77 B r502 @708FB0 sx= 104 sy=   6 code=80B1 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r509 @708FE8 sx= 368 sy=   6 code=80B1 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r516 @709020 sx= 176 sy=  33 code=8109 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r517 @709028 sx= 192 sy=  33 code=8109 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r518 @709030 sx= 124 sy=   0 code=80D0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r519 @709038 sx= 136 sy=   0 code=80CF col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r520 @709040 sx= 148 sy=   0 code=80CF col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r521 @709048 sx= 188 sy=   0 code=80B5 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r522 @709050 sx= 200 sy=   0 code=80B0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r523 @709058 sx= 212 sy=   0 code=80B0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r524 @709060 sx= 224 sy=   0 code=80B0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r525 @709068 sx= 236 sy=   0 code=80B0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r528 @709080 sx=   4 sy=   6 code=80B1 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r529 @709088 sx=  16 sy=   6 code=80D0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r530 @709090 sx=  32 sy=  32 code=1028 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r531 @709098 sx=  48 sy=  32 code=1029 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r532 @7090A0 sx=  64 sy=  32 code=102A col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r533 @7090A8 sx=  80 sy=  32 code=102B col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r537 @7090C8 sx= 268 sy=   6 code=80B2 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r538 @7090D0 sx= 280 sy=   6 code=80D0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r539 @7090D8 sx= 288 sy=  32 code=1028 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r540 @7090E0 sx= 304 sy=  32 code=1029 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r541 @7090E8 sx= 320 sy=  32 code=102A col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r542 @7090F0 sx= 336 sy=  32 code=102B col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r546 @709110 sx=  16 sy=  20 code=E7EF col=12 nx=1 ny=1 w3=002C pri=7
+P77 B r547 @709118 sx= 160 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r548 @709120 sx= 144 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r549 @709128 sx= 128 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r550 @709130 sx= 112 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r551 @709138 sx=  96 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r552 @709140 sx=  80 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r553 @709148 sx=  64 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r554 @709150 sx=  48 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r555 @709158 sx=  32 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r556 @709160 sx= 352 sy=  20 code=E7EF col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r557 @709168 sx= 208 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r558 @709170 sx= 224 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r559 @709178 sx= 240 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r560 @709180 sx= 256 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r561 @709188 sx= 272 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r562 @709190 sx= 288 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r563 @709198 sx= 304 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r564 @7091A0 sx= 320 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r565 @7091A8 sx= 336 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r591 @709278 sx=   0 sy= 204 code=E7EF col=25 nx=1 ny=1 w3=0039 pri=7
+P77 B r592 @709280 sx=  16 sy= 204 code=E7A4 col=25 nx=1 ny=1 w3=0019 pri=7
+P77 B r593 @709288 sx=  32 sy= 204 code=E7E9 col=25 nx=1 ny=1 w3=0019 pri=7
+P77 B r594 @709290 sx=  48 sy= 204 code=E7C4 col=25 nx=1 ny=1 w3=0019 pri=7
+P77 B r595 @709298 sx=  64 sy= 204 code=E7EF col=25 nx=1 ny=1 w3=0019 pri=7
+P77 B r596 @7092A0 sx= 368 sy= 204 code=E7EF col=25 nx=1 ny=1 w3=0019 pri=7
+P77 B r597 @7092A8 sx= 352 sy= 204 code=E7A4 col=25 nx=1 ny=1 w3=0019 pri=7
+P77 B r598 @7092B0 sx= 336 sy= 204 code=E7E9 col=25 nx=1 ny=1 w3=0039 pri=7
+P77 B r599 @7092B8 sx= 320 sy= 204 code=E7C4 col=25 nx=1 ny=1 w3=0039 pri=7
+P77 B r600 @7092C0 sx= 304 sy= 204 code=E7EF col=25 nx=1 ny=1 w3=0039 pri=7
+P77 B r601 @7092C8 sx=   0 sy=  32 code=F008 col= 7 nx=2 ny=2 w3=1127 pri=7
+P77 B r602 @7092D0 sx= 352 sy=  32 code=F008 col= 8 nx=2 ny=2 w3=1108 pri=7
+P77 B r603 @7092D8 sx=  10 sy= 205 code=80D3 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r604 @7092E0 sx=  22 sy= 205 code=80D5 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r605 @7092E8 sx=  34 sy= 205 code=80D0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r606 @7092F0 sx=  46 sy= 205 code=80C5 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r607 @7092F8 sx=  58 sy= 205 code=80D2 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r608 @709300 sx=   6 sy= 240 code=EF8C col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r609 @709308 sx=  22 sy= 240 code=EF8D col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r610 @709310 sx=  38 sy= 240 code=EF8E col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r611 @709318 sx=  54 sy= 240 code=0000 col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r612 @709320 sx= 314 sy= 205 code=80D3 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r613 @709328 sx= 326 sy= 205 code=80D5 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r614 @709330 sx= 338 sy= 205 code=80D0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r615 @709338 sx= 350 sy= 205 code=80C5 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r616 @709340 sx= 362 sy= 205 code=80D2 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r617 @709348 sx= 310 sy= 240 code=EF8C col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r618 @709350 sx= 326 sy= 240 code=EF8D col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r619 @709358 sx= 342 sy= 240 code=EF8E col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r620 @709360 sx= 358 sy= 240 code=0000 col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r621 @709368 sx=  24 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r622 @709370 sx=  56 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r623 @709378 sx=  88 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r624 @709380 sx= 120 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r625 @709388 sx= 152 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r626 @709390 sx= 128 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r627 @709398 sx= 160 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r628 @7093A0 sx= 192 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r629 @7093A8 sx= 224 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r630 @7093B0 sx= 256 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r631 @7093B8 sx=  32 sy=  48 code=8047 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r632 @7093C0 sx=  48 sy=  48 code=8053 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r633 @7093C8 sx=  56 sy=  48 code=8054 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r634 @7093D0 sx=  64 sy=  48 code=8052 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r635 @7093D8 sx=  72 sy=  48 code=8041 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r636 @7093E0 sx=  80 sy=  48 code=8049 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r637 @7093E8 sx=  88 sy=  48 code=8047 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r638 @7093F0 sx=  96 sy=  48 code=8048 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r639 @7093F8 sx= 104 sy=  48 code=8054 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r640 @709400 sx=  32 sy=  60 code=8047 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r641 @709408 sx=  48 sy=  60 code=8055 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r642 @709410 sx=  56 sy=  60 code=8050 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r643 @709418 sx=  64 sy=  60 code=8050 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r644 @709420 sx=  72 sy=  60 code=8045 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r645 @709428 sx=  80 sy=  60 code=8052 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r646 @709430 sx=  32 sy=  72 code=8042 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r647 @709438 sx=  48 sy=  72 code=8048 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r648 @709440 sx=  56 sy=  72 code=8045 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r649 @709448 sx=  64 sy=  72 code=8041 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r650 @709450 sx=  72 sy=  72 code=8044 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r651 @709458 sx=  80 sy=  72 code=8042 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r652 @709460 sx=  88 sy=  72 code=8055 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r653 @709468 sx=  96 sy=  72 code=8054 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r654 @709470 sx= 104 sy=  72 code=8054 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r655 @709478 sx= 136 sy=  48 code=8053 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r656 @709480 sx= 144 sy=  48 code=8054 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r657 @709488 sx= 152 sy=  48 code=8052 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r658 @709490 sx= 160 sy=  48 code=8041 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r659 @709498 sx= 168 sy=  48 code=8049 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r660 @7094A0 sx= 176 sy=  48 code=8047 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r661 @7094A8 sx= 184 sy=  48 code=8048 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r662 @7094B0 sx= 192 sy=  48 code=8054 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r663 @7094B8 sx= 136 sy=  60 code=8055 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r664 @7094C0 sx= 144 sy=  60 code=8050 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r665 @7094C8 sx= 152 sy=  60 code=8050 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r666 @7094D0 sx= 160 sy=  60 code=8045 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r667 @7094D8 sx= 168 sy=  60 code=8052 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r668 @7094E0 sx= 184 sy=  60 code=8044 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r669 @7094E8 sx= 192 sy=  60 code=8041 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r670 @7094F0 sx= 200 sy=  60 code=8053 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r671 @7094F8 sx= 208 sy=  60 code=8048 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r672 @709500 sx= 136 sy=  72 code=8043 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r673 @709508 sx= 144 sy=  72 code=8052 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r674 @709510 sx= 152 sy=  72 code=8041 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r675 @709518 sx= 160 sy=  72 code=805A col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r676 @709520 sx= 168 sy=  72 code=8059 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r677 @709528 sx= 184 sy=  72 code=8042 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r678 @709530 sx= 192 sy=  72 code=8055 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r679 @709538 sx= 200 sy=  72 code=8046 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r680 @709540 sx= 208 sy=  72 code=8046 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r681 @709548 sx= 216 sy=  72 code=8041 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r682 @709550 sx= 224 sy=  72 code=804C col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r683 @709558 sx= 232 sy=  72 code=804F col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r684 @709560 sx= 120 sy=  48 code=8002 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r685 @709568 sx= 120 sy=  60 code=8002 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r686 @709570 sx= 120 sy=  72 code=8000 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r687 @709578 sx= 248 sy=  48 code=8002 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r688 @709580 sx= 248 sy=  60 code=8002 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r689 @709588 sx= 248 sy=  72 code=8002 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r690 @709590 sx= 264 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r691 @709598 sx= 272 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r692 @7095A0 sx= 280 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r693 @7095A8 sx= 288 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r694 @7095B0 sx= 296 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r695 @7095B8 sx= 304 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r696 @7095C0 sx= 312 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r697 @7095C8 sx= 320 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r698 @7095D0 sx= 328 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r699 @7095D8 sx= 336 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r700 @7095E0 sx= 344 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r701 @7095E8 sx= 352 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r702 @7095F0 sx= 264 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r703 @7095F8 sx= 272 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r704 @709600 sx= 280 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r705 @709608 sx= 288 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r706 @709610 sx= 296 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r707 @709618 sx= 304 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r708 @709620 sx= 312 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r709 @709628 sx= 320 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r710 @709630 sx= 328 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r711 @709638 sx= 336 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r712 @709640 sx= 344 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r713 @709648 sx= 352 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r714 @709650 sx= 264 sy=  72 code=8000 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r715 @709658 sx= 272 sy=  72 code=802F col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r716 @709660 sx= 280 sy=  72 code=8003 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r717 @709668 sx= 288 sy=  72 code=8000 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r718 @709670 sx= 312 sy=  72 code=8000 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1439 @70ACF8 sx= 366 sy= 112 code=E844 col=27 nx=1 ny=1 w3=001B pri=7
+P77 B r1440 @70AD00 sx= 366 sy=  96 code=E834 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1441 @70AD08 sx= 366 sy=  80 code=E824 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1442 @70AD10 sx= 350 sy= 112 code=E843 col=27 nx=1 ny=1 w3=001B pri=7
+P77 B r1443 @70AD18 sx= 350 sy=  96 code=E833 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1444 @70AD20 sx= 350 sy=  80 code=E823 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1445 @70AD28 sx= 350 sy=  64 code=E813 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1446 @70AD30 sx= 334 sy= 112 code=E842 col=27 nx=1 ny=1 w3=001B pri=7
+P77 B r1447 @70AD38 sx= 334 sy=  96 code=E832 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1448 @70AD40 sx= 334 sy=  80 code=E822 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1449 @70AD48 sx= 334 sy=  64 code=E812 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1450 @70AD50 sx= 318 sy=  96 code=E831 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1451 @70AD58 sx= 318 sy=  80 code=E821 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1452 @70AD60 sx= 318 sy=  64 code=E811 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1453 @70AD68 sx= 302 sy=  96 code=E830 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1454 @70AD70 sx= 302 sy=  80 code=E820 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1455 @70AD78 sx= 302 sy=  64 code=E810 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1456 @70AD80 sx= 286 sy=  64 code=E910 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1457 @70AD88 sx= 286 sy=  48 code=E841 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1458 @70AD90 sx= 270 sy=  64 code=E81F col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1459 @70AD98 sx= 270 sy=  48 code=E840 col=28 nx=1 ny=1 w3=001C pri=7
+P77 B r1460 @70ADA0 sx= 353 sy= 112 code=E902 col=26 nx=1 ny=1 w3=001A pri=7
+P77 B r1461 @70ADA8 sx= 353 sy=  96 code=E814 col=26 nx=1 ny=1 w3=001A pri=7
+P77 B r1462 @70ADB0 sx= 337 sy= 112 code=E901 col=26 nx=1 ny=1 w3=001A pri=7
+P77 B r1463 @70ADB8 sx= 264 sy= 190 code=0A29 col=10 nx=1 ny=1 w3=002A pri=7
+P77 B r1464 @70ADC0 sx= 248 sy= 190 code=0A2F col=10 nx=1 ny=1 w3=002A pri=7
+P77 B r1465 @70ADC8 sx= 232 sy= 190 code=0A3F col=10 nx=1 ny=1 w3=002A pri=7
+P77 B r1466 @70ADD0 sx= 216 sy= 190 code=0A3F col=10 nx=1 ny=1 w3=000A pri=7
+P77 B r1467 @70ADD8 sx= 200 sy= 190 code=0A2F col=10 nx=1 ny=1 w3=000A pri=7
+P77 B r1468 @70ADE0 sx= 184 sy= 190 code=0A29 col=10 nx=1 ny=1 w3=000A pri=7
+P77 B r1469 @70ADE8 sx=  56 sy= 190 code=0A29 col=10 nx=1 ny=1 w3=000A pri=7
+P77 B r1470 @70ADF0 sx=  72 sy= 190 code=0A2F col=10 nx=1 ny=1 w3=000A pri=7
+P77 B r1471 @70ADF8 sx=  88 sy= 190 code=0A3F col=10 nx=1 ny=1 w3=000A pri=7
+P77 B r1472 @70AE00 sx= 104 sy= 190 code=0A3F col=10 nx=1 ny=1 w3=002A pri=7
+P77 B r1473 @70AE08 sx= 120 sy= 190 code=0A2F col=10 nx=1 ny=1 w3=002A pri=7
+P77 B r1474 @70AE10 sx= 136 sy= 190 code=0A29 col=10 nx=1 ny=1 w3=002A pri=7
+P77 B r1475 @70AE18 sx= 242 sy= 188 code=4868 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1476 @70AE20 sx= 242 sy= 172 code=4858 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1477 @70AE28 sx= 242 sy= 156 code=4848 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1478 @70AE30 sx= 242 sy= 140 code=4838 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1479 @70AE38 sx= 242 sy= 124 code=4828 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1480 @70AE40 sx= 242 sy= 108 code=4818 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1481 @70AE48 sx= 242 sy=  92 code=4808 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1482 @70AE50 sx= 226 sy= 188 code=4867 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1483 @70AE58 sx= 226 sy= 172 code=4857 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1484 @70AE60 sx= 226 sy= 156 code=4847 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1485 @70AE68 sx= 226 sy= 140 code=4837 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1486 @70AE70 sx= 226 sy= 124 code=4827 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1487 @70AE78 sx= 226 sy= 108 code=4817 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1488 @70AE80 sx= 226 sy=  92 code=4807 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1489 @70AE88 sx= 210 sy= 188 code=4866 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1490 @70AE90 sx= 210 sy= 172 code=4856 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1491 @70AE98 sx= 210 sy= 156 code=4846 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1492 @70AEA0 sx= 210 sy= 140 code=4836 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1493 @70AEA8 sx= 210 sy= 124 code=4826 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1494 @70AEB0 sx= 210 sy= 108 code=4816 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1495 @70AEB8 sx= 210 sy=  92 code=4806 col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1496 @70AEC0 sx= 194 sy= 156 code=484D col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1497 @70AEC8 sx= 194 sy= 124 code=483D col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1498 @70AED0 sx= 194 sy= 108 code=482D col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1499 @70AED8 sx= 194 sy=  92 code=481D col=16 nx=1 ny=1 w3=0010 pri=7
+P77 B r1500 @70AEE0 sx=  78 sy= 188 code=4868 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1501 @70AEE8 sx=  78 sy= 172 code=4858 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1502 @70AEF0 sx=  78 sy= 156 code=4848 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1503 @70AEF8 sx=  78 sy= 140 code=4838 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1504 @70AF00 sx=  78 sy= 124 code=4828 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1505 @70AF08 sx=  78 sy= 108 code=4818 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1506 @70AF10 sx=  78 sy=  92 code=4808 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1507 @70AF18 sx=  94 sy= 188 code=4867 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1508 @70AF20 sx=  94 sy= 172 code=4857 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1509 @70AF28 sx=  94 sy= 156 code=4847 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1510 @70AF30 sx=  94 sy= 140 code=4837 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1511 @70AF38 sx=  94 sy= 124 code=4827 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1512 @70AF40 sx=  94 sy= 108 code=4817 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1513 @70AF48 sx=  94 sy=  92 code=4807 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1514 @70AF50 sx= 110 sy= 188 code=4866 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1515 @70AF58 sx= 110 sy= 172 code=4856 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1516 @70AF60 sx= 110 sy= 156 code=4846 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1517 @70AF68 sx= 110 sy= 140 code=4836 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1518 @70AF70 sx= 110 sy= 124 code=4826 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1519 @70AF78 sx= 110 sy= 108 code=4816 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1520 @70AF80 sx= 110 sy=  92 code=4806 col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1521 @70AF88 sx= 126 sy= 156 code=484D col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1522 @70AF90 sx= 126 sy= 124 code=483D col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1523 @70AF98 sx= 126 sy= 108 code=482D col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1524 @70AFA0 sx= 126 sy=  92 code=481D col= 1 nx=1 ny=1 w3=0021 pri=7
+P77 B r1525 @70AFA8 sx= 176 sy=  18 code=0C45 col=12 nx=2 ny=1 w3=010C pri=7
+P77 B r1526 @70AFB0 sx= 104 sy=   6 code=80B1 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1533 @70AFE8 sx= 368 sy=   6 code=80B1 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1540 @70B020 sx= 176 sy=  33 code=8109 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1541 @70B028 sx= 192 sy=  33 code=8109 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1542 @70B030 sx= 124 sy=   0 code=80D0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1543 @70B038 sx= 136 sy=   0 code=80CF col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1544 @70B040 sx= 148 sy=   0 code=80CF col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1545 @70B048 sx= 188 sy=   0 code=80B5 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1546 @70B050 sx= 200 sy=   0 code=80B0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1547 @70B058 sx= 212 sy=   0 code=80B0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1548 @70B060 sx= 224 sy=   0 code=80B0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1549 @70B068 sx= 236 sy=   0 code=80B0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1552 @70B080 sx=   4 sy=   6 code=80B1 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1553 @70B088 sx=  16 sy=   6 code=80D0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1554 @70B090 sx=  32 sy=  32 code=1028 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1555 @70B098 sx=  48 sy=  32 code=1029 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1556 @70B0A0 sx=  64 sy=  32 code=102A col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1557 @70B0A8 sx=  80 sy=  32 code=102B col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1561 @70B0C8 sx= 268 sy=   6 code=80B2 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1562 @70B0D0 sx= 280 sy=   6 code=80D0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1563 @70B0D8 sx= 288 sy=  32 code=1028 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1564 @70B0E0 sx= 304 sy=  32 code=1029 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1565 @70B0E8 sx= 320 sy=  32 code=102A col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1566 @70B0F0 sx= 336 sy=  32 code=102B col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1570 @70B110 sx=  16 sy=  20 code=E7EF col=12 nx=1 ny=1 w3=002C pri=7
+P77 B r1571 @70B118 sx= 160 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1572 @70B120 sx= 144 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1573 @70B128 sx= 128 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1574 @70B130 sx= 112 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1575 @70B138 sx=  96 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1576 @70B140 sx=  80 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1577 @70B148 sx=  64 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1578 @70B150 sx=  48 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1579 @70B158 sx=  32 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1580 @70B160 sx= 352 sy=  20 code=E7EF col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1581 @70B168 sx= 208 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1582 @70B170 sx= 224 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1583 @70B178 sx= 240 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1584 @70B180 sx= 256 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1585 @70B188 sx= 272 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1586 @70B190 sx= 288 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1587 @70B198 sx= 304 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1588 @70B1A0 sx= 320 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1589 @70B1A8 sx= 336 sy=  20 code=E7A4 col=12 nx=1 ny=1 w3=000C pri=7
+P77 B r1615 @70B278 sx=   0 sy= 204 code=E7EF col=25 nx=1 ny=1 w3=0039 pri=7
+P77 B r1616 @70B280 sx=  16 sy= 204 code=E7A4 col=25 nx=1 ny=1 w3=0019 pri=7
+P77 B r1617 @70B288 sx=  32 sy= 204 code=E7E9 col=25 nx=1 ny=1 w3=0019 pri=7
+P77 B r1618 @70B290 sx=  48 sy= 204 code=E7C4 col=25 nx=1 ny=1 w3=0019 pri=7
+P77 B r1619 @70B298 sx=  64 sy= 204 code=E7EF col=25 nx=1 ny=1 w3=0019 pri=7
+P77 B r1620 @70B2A0 sx= 368 sy= 204 code=E7EF col=25 nx=1 ny=1 w3=0019 pri=7
+P77 B r1621 @70B2A8 sx= 352 sy= 204 code=E7A4 col=25 nx=1 ny=1 w3=0019 pri=7
+P77 B r1622 @70B2B0 sx= 336 sy= 204 code=E7E9 col=25 nx=1 ny=1 w3=0039 pri=7
+P77 B r1623 @70B2B8 sx= 320 sy= 204 code=E7C4 col=25 nx=1 ny=1 w3=0039 pri=7
+P77 B r1624 @70B2C0 sx= 304 sy= 204 code=E7EF col=25 nx=1 ny=1 w3=0039 pri=7
+P77 B r1625 @70B2C8 sx=   0 sy=  32 code=F008 col= 7 nx=2 ny=2 w3=1127 pri=7
+P77 B r1626 @70B2D0 sx= 352 sy=  32 code=F008 col= 8 nx=2 ny=2 w3=1108 pri=7
+P77 B r1627 @70B2D8 sx=  10 sy= 205 code=80D3 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1628 @70B2E0 sx=  22 sy= 205 code=80D5 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1629 @70B2E8 sx=  34 sy= 205 code=80D0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1630 @70B2F0 sx=  46 sy= 205 code=80C5 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1631 @70B2F8 sx=  58 sy= 205 code=80D2 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1632 @70B300 sx=   6 sy= 240 code=EF8C col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r1633 @70B308 sx=  22 sy= 240 code=EF8D col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r1634 @70B310 sx=  38 sy= 240 code=EF8E col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r1635 @70B318 sx=  54 sy= 240 code=0000 col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r1636 @70B320 sx= 314 sy= 205 code=80D3 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1637 @70B328 sx= 326 sy= 205 code=80D5 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1638 @70B330 sx= 338 sy= 205 code=80D0 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1639 @70B338 sx= 350 sy= 205 code=80C5 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1640 @70B340 sx= 362 sy= 205 code=80D2 col=13 nx=1 ny=1 w3=000D pri=7
+P77 B r1641 @70B348 sx= 310 sy= 240 code=EF8C col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r1642 @70B350 sx= 326 sy= 240 code=EF8D col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r1643 @70B358 sx= 342 sy= 240 code=EF8E col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r1644 @70B360 sx= 358 sy= 240 code=0000 col=21 nx=1 ny=1 w3=0015 pri=7
+P77 B r1645 @70B368 sx=  24 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r1646 @70B370 sx=  56 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r1647 @70B378 sx=  88 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r1648 @70B380 sx= 120 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r1649 @70B388 sx= 152 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r1650 @70B390 sx= 128 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r1651 @70B398 sx= 160 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r1652 @70B3A0 sx= 192 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r1653 @70B3A8 sx= 224 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r1654 @70B3B0 sx= 256 sy=  48 code=F270 col= 9 nx=2 ny=2 w3=1109 pri=7
+P77 B r1655 @70B3B8 sx=  32 sy=  48 code=8047 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1656 @70B3C0 sx=  48 sy=  48 code=8053 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1657 @70B3C8 sx=  56 sy=  48 code=8054 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1658 @70B3D0 sx=  64 sy=  48 code=8052 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1659 @70B3D8 sx=  72 sy=  48 code=8041 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1660 @70B3E0 sx=  80 sy=  48 code=8049 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1661 @70B3E8 sx=  88 sy=  48 code=8047 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1662 @70B3F0 sx=  96 sy=  48 code=8048 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1663 @70B3F8 sx= 104 sy=  48 code=8054 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1664 @70B400 sx=  32 sy=  60 code=8047 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1665 @70B408 sx=  48 sy=  60 code=8055 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1666 @70B410 sx=  56 sy=  60 code=8050 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1667 @70B418 sx=  64 sy=  60 code=8050 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1668 @70B420 sx=  72 sy=  60 code=8045 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1669 @70B428 sx=  80 sy=  60 code=8052 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1670 @70B430 sx=  32 sy=  72 code=8042 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1671 @70B438 sx=  48 sy=  72 code=8048 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1672 @70B440 sx=  56 sy=  72 code=8045 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1673 @70B448 sx=  64 sy=  72 code=8041 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1674 @70B450 sx=  72 sy=  72 code=8044 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1675 @70B458 sx=  80 sy=  72 code=8042 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1676 @70B460 sx=  88 sy=  72 code=8055 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1677 @70B468 sx=  96 sy=  72 code=8054 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1678 @70B470 sx= 104 sy=  72 code=8054 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1679 @70B478 sx= 136 sy=  48 code=8053 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1680 @70B480 sx= 144 sy=  48 code=8054 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1681 @70B488 sx= 152 sy=  48 code=8052 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1682 @70B490 sx= 160 sy=  48 code=8041 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1683 @70B498 sx= 168 sy=  48 code=8049 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1684 @70B4A0 sx= 176 sy=  48 code=8047 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1685 @70B4A8 sx= 184 sy=  48 code=8048 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1686 @70B4B0 sx= 192 sy=  48 code=8054 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1687 @70B4B8 sx= 136 sy=  60 code=8055 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1688 @70B4C0 sx= 144 sy=  60 code=8050 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1689 @70B4C8 sx= 152 sy=  60 code=8050 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1690 @70B4D0 sx= 160 sy=  60 code=8045 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1691 @70B4D8 sx= 168 sy=  60 code=8052 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1692 @70B4E0 sx= 184 sy=  60 code=8044 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1693 @70B4E8 sx= 192 sy=  60 code=8041 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1694 @70B4F0 sx= 200 sy=  60 code=8053 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1695 @70B4F8 sx= 208 sy=  60 code=8048 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1696 @70B500 sx= 136 sy=  72 code=8043 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1697 @70B508 sx= 144 sy=  72 code=8052 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1698 @70B510 sx= 152 sy=  72 code=8041 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1699 @70B518 sx= 160 sy=  72 code=805A col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1700 @70B520 sx= 168 sy=  72 code=8059 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1701 @70B528 sx= 184 sy=  72 code=8042 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1702 @70B530 sx= 192 sy=  72 code=8055 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1703 @70B538 sx= 200 sy=  72 code=8046 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1704 @70B540 sx= 208 sy=  72 code=8046 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1705 @70B548 sx= 216 sy=  72 code=8041 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1706 @70B550 sx= 224 sy=  72 code=804C col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1707 @70B558 sx= 232 sy=  72 code=804F col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1708 @70B560 sx= 120 sy=  48 code=8002 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1709 @70B568 sx= 120 sy=  60 code=8002 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1710 @70B570 sx= 120 sy=  72 code=8000 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1711 @70B578 sx= 248 sy=  48 code=8002 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1712 @70B580 sx= 248 sy=  60 code=8002 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1713 @70B588 sx= 248 sy=  72 code=8002 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1714 @70B590 sx= 264 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1715 @70B598 sx= 272 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1716 @70B5A0 sx= 280 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1717 @70B5A8 sx= 288 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1718 @70B5B0 sx= 296 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1719 @70B5B8 sx= 304 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1720 @70B5C0 sx= 312 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1721 @70B5C8 sx= 320 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1722 @70B5D0 sx= 328 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1723 @70B5D8 sx= 336 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1724 @70B5E0 sx= 344 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1725 @70B5E8 sx= 352 sy=  48 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1726 @70B5F0 sx= 264 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1727 @70B5F8 sx= 272 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1728 @70B600 sx= 280 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1729 @70B608 sx= 288 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1730 @70B610 sx= 296 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1731 @70B618 sx= 304 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1732 @70B620 sx= 312 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1733 @70B628 sx= 320 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1734 @70B630 sx= 328 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1735 @70B638 sx= 336 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1736 @70B640 sx= 344 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1737 @70B648 sx= 352 sy=  60 code=F270 col= 9 nx=1 ny=1 w3=0009 pri=7
+P77 B r1738 @70B650 sx= 264 sy=  72 code=8000 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1739 @70B658 sx= 272 sy=  72 code=802F col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1740 @70B660 sx= 280 sy=  72 code=8003 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1741 @70B668 sx= 288 sy=  72 code=8000 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B r1742 @70B670 sx= 312 sy=  72 code=8000 col= 8 nx=1 ny=1 w3=0008 pri=7
+P77 B: 518 registros
+P77 ===== banco 0x700000 =====
+P77 A: 0 registros
+P77 ===== paleta: indice 0..79 (caneta absoluta) =====
+P77 pal[00]=FF24 rgb=(68,34,255)
+P77 pal[01]=FFFF rgb=(255,255,255)
+P77 pal[02]=F700 rgb=(0,0,119)
+P77 pal[03]=F007 rgb=(119,0,0)
+P77 pal[04]=F0A0 rgb=(0,170,0)
+P77 pal[05]=F00A rgb=(170,0,0)
+P77 pal[06]=FA00 rgb=(0,0,170)
+P77 pal[07]=F008 rgb=(136,0,0)
+P77 pal[08]=FE11 rgb=(17,17,238)
+P77 pal[09]=FF61 rgb=(17,102,255)
+P77 pal[10]=FF81 rgb=(17,136,255)
+P77 pal[11]=FFA3 rgb=(51,170,255)
+P77 pal[12]=FFC5 rgb=(85,204,255)
+P77 pal[13]=FFE7 rgb=(119,238,255)
+P77 pal[14]=FFFF rgb=(255,255,255)
+P77 pal[15]=F000 rgb=(0,0,0)
+P77 pal[16]=FB25 rgb=(85,34,187)
+P77 pal[17]=F640 rgb=(0,68,102)
+P77 pal[18]=F854 rgb=(68,85,136)
+P77 pal[19]=FC76 rgb=(102,119,204)
+P77 pal[20]=FE98 rgb=(136,153,238)
+P77 pal[21]=FFCA rgb=(170,204,255)
+P77 pal[22]=FFEC rgb=(204,238,255)
+P77 pal[23]=FE47 rgb=(119,68,238)
+P77 pal[24]=FF7B rgb=(187,119,255)
+P77 pal[25]=F049 rgb=(153,68,0)
+P77 pal[26]=F05A rgb=(170,85,0)
+P77 pal[27]=F08D rgb=(221,136,0)
+P77 pal[28]=F0AE rgb=(238,170,0)
+P77 pal[29]=F0CF rgb=(255,204,0)
+P77 pal[30]=FFFF rgb=(255,255,255)
+P77 pal[31]=F000 rgb=(0,0,0)
+P77 pal[32]=F000 rgb=(0,0,0)
+P77 pal[33]=F000 rgb=(0,0,0)
+P77 pal[34]=F000 rgb=(0,0,0)
+P77 pal[35]=F000 rgb=(0,0,0)
+P77 pal[36]=F000 rgb=(0,0,0)
+P77 pal[37]=F000 rgb=(0,0,0)
+P77 pal[38]=F000 rgb=(0,0,0)
+P77 pal[39]=F000 rgb=(0,0,0)
+P77 pal[40]=F000 rgb=(0,0,0)
+P77 pal[41]=F000 rgb=(0,0,0)
+P77 pal[42]=F000 rgb=(0,0,0)
+P77 pal[43]=F000 rgb=(0,0,0)
+P77 pal[44]=F000 rgb=(0,0,0)
+P77 pal[45]=F000 rgb=(0,0,0)
+P77 pal[46]=F000 rgb=(0,0,0)
+P77 pal[47]=F000 rgb=(0,0,0)
+P77 pal[48]=F44B rgb=(187,68,68)
+P77 pal[49]=F44B rgb=(187,68,68)
+P77 pal[50]=F55B rgb=(187,85,85)
+P77 pal[51]=F66B rgb=(187,102,102)
+P77 pal[52]=F77B rgb=(187,119,119)
+P77 pal[53]=F88B rgb=(187,136,136)
+P77 pal[54]=F99B rgb=(187,153,153)
+P77 pal[55]=F66B rgb=(187,102,102)
+P77 pal[56]=F88B rgb=(187,136,136)
+P77 pal[57]=F55B rgb=(187,85,85)
+P77 pal[58]=F66B rgb=(187,102,102)
+P77 pal[59]=F77B rgb=(187,119,119)
+P77 pal[60]=F88B rgb=(187,136,136)
+P77 pal[61]=F99B rgb=(187,153,153)
+P77 pal[62]=FAAB rgb=(187,170,170)
+P77 pal[63]=F000 rgb=(0,0,0)
+P77 pal[64]=F228 rgb=(136,34,34)
+P77 pal[65]=F228 rgb=(136,34,34)
+P77 pal[66]=F338 rgb=(136,51,51)
+P77 pal[67]=F448 rgb=(136,68,68)
+P77 pal[68]=F558 rgb=(136,85,85)
+P77 pal[69]=F668 rgb=(136,102,102)
+P77 pal[70]=F778 rgb=(136,119,119)
+P77 pal[71]=F448 rgb=(136,68,68)
+P77 pal[72]=F668 rgb=(136,102,102)
+P77 pal[73]=F338 rgb=(136,51,51)
+P77 pal[74]=F448 rgb=(136,68,68)
+P77 pal[75]=F558 rgb=(136,85,85)
+P77 pal[76]=F668 rgb=(136,102,102)
+P77 pal[77]=F778 rgb=(136,119,119)
+P77 pal[78]=F888 rgb=(136,136,136)
+P77 pal[79]=F000 rgb=(0,0,0)
+P77 foto
+P77 FIM

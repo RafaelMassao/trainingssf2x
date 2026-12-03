@@ -1,0 +1,5 @@
+gu11_s9b inicio
+gu11_s9b FASE 11 LUTA 3460 chip /tmp/chip_s9b.bin
+gu11_s9b VIDA fase=11 frames=600 estado=000a tick_parou_ha=0 Y1_distintos=1 Y2_distintos=1 X1=[512,512] LIM=702000 SIGC=000000 SENT=beef7777 PREV=144 CH_P2=0a
+gu11_s9b >>> VIVO <<<
+gu11_s9b SNAPSHOT true nil

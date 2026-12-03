@@ -1,0 +1,33 @@
+===== thrf ok =====
+V18Y ok f=4916 rel=1468 g=000A st2=00/02 x2=986 st1=00/02 x1=954 | rm=1 gp=6 fc=4 fmode=0 | id=255 str=4 kind=1 arm=0 epis=0 win=0 cnt=0 injw=BDFF armst=00 apply=117 fired=0 exp=4
+V18Y ok f=4919 rel=1471 g=000A st2=00/02 x2=929 st1=0A/02 x1=954 | rm=1 gp=6 fc=4 fmode=0 | id=255 str=4 kind=1 arm=0 epis=0 win=0 cnt=0 injw=BDFF armst=00 apply=117 fired=0 exp=4
+V18Y ok f=4931 rel=1483 g=000A st2=00/02 x2=909 st1=0A/02 x1=954 | rm=1 gp=6 fc=4 fmode=0 | id=255 str=4 kind=1 arm=0 epis=0 win=0 cnt=0 injw=BDFF armst=00 apply=117 fired=0 exp=4
+V18Y ok f=4939 rel=1491 g=000A st2=00/02 x2=910 st1=0A/02 x1=954 | rm=1 gp=6 fc=4 fmode=0 | id=255 str=4 kind=1 arm=0 epis=0 win=0 cnt=0 injw=BDFF armst=00 apply=117 fired=0 exp=4
+V18Y ok f=4943 rel=1495 g=000A st2=00/02 x2=975 st1=0A/02 x1=954 | rm=1 gp=6 fc=4 fmode=0 | id=255 str=4 kind=1 arm=0 epis=0 win=0 cnt=0 injw=BDFF armst=00 apply=117 fired=0 exp=4
+V18Y ok f=4948 rel=1500 g=000A st2=00/02 x2=984 st1=0A/02 x1=928 | rm=1 gp=6 fc=4 fmode=0 | id=255 str=4 kind=1 arm=0 epis=0 win=0 cnt=0 injw=BDFF armst=00 apply=117 fired=0 exp=4
+V18Y FIM ok frames=1501 agarrao_pressao=88 fired=0 apply=117 exp=4 trav=1
+===== thrf ff =====
+V18Y ff f=4917 rel=1469 g=000A st2=00/02 x2=986 st1=00/02 x1=954 | rm=1 gp=6 fc=0 fmode=0 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=117 fired=0 exp=4
+V18Y ff f=4919 rel=1471 g=000A st2=00/02 x2=929 st1=0A/02 x1=954 | rm=1 gp=6 fc=0 fmode=0 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=117 fired=0 exp=4
+V18Y ff f=4931 rel=1483 g=000A st2=00/02 x2=909 st1=0A/02 x1=954 | rm=1 gp=6 fc=0 fmode=0 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=117 fired=0 exp=4
+V18Y ff f=4940 rel=1492 g=000A st2=00/02 x2=910 st1=0A/02 x1=954 | rm=1 gp=6 fc=0 fmode=0 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=117 fired=0 exp=4
+V18Y ff f=4944 rel=1496 g=000A st2=00/02 x2=975 st1=0A/02 x1=954 | rm=1 gp=6 fc=0 fmode=0 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=117 fired=0 exp=4
+V18Y ff f=4949 rel=1501 g=000A st2=00/02 x2=984 st1=0A/02 x1=928 | rm=1 gp=6 fc=0 fmode=0 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=117 fired=0 exp=4
+V18Y FIM ff frames=1501 agarrao_pressao=86 fired=0 apply=117 exp=4 trav=0
+===== thrf fa =====
+V18Y fa f=4918 rel=1470 g=000A st2=00/02 x2=984 st1=00/02 x1=957 | rm=2 gp=6 fc=2 fmode=1 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=117 fired=0 exp=4
+V18Y fa f=4919 rel=1471 g=000A st2=00/02 x2=929 st1=0A/02 x1=954 | rm=2 gp=6 fc=2 fmode=1 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=117 fired=0 exp=4
+V18Y fa f=4931 rel=1483 g=000A st2=00/02 x2=909 st1=0A/02 x1=954 | rm=2 gp=6 fc=2 fmode=1 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=117 fired=0 exp=4
+V18Y fa f=4939 rel=1491 g=000A st2=00/02 x2=910 st1=0A/02 x1=954 | rm=2 gp=6 fc=2 fmode=1 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=117 fired=0 exp=4
+V18Y fa f=4944 rel=1496 g=000A st2=00/02 x2=975 st1=0A/02 x1=954 | rm=2 gp=6 fc=2 fmode=1 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=117 fired=0 exp=4
+V18Y fa f=4949 rel=1501 g=000A st2=00/02 x2=984 st1=0A/02 x1=928 | rm=2 gp=6 fc=2 fmode=1 | id=255 str=2 kind=1 arm=0 epis=0 win=0 cnt=0 injw=DDFF armst=00 apply=117 fired=0 exp=4
+V18Y FIM fa frames=1501 agarrao_pressao=86 fired=0 apply=117 exp=4 trav=0
+===== blk2 =====
+V17B2 RESUMO frames=460 freeze=23 TOQUES=2 BLOQUEIO=1 st08=15 st0E=49 st14=0 AGARRAES=2 lag[54,53] apply=8 fired=0
+===== def =====
+V17DEF A_guarda_dir frames=340 contato=0 bloqueio=0 dano=0 quedasP2=89 | AGARRAES=1 sem_contato=0 lag_min=37 lag[37] apply+29 fired+0
+V17DEF B_guarda_esq frames=340 contato=0 bloqueio=0 dano=0 quedasP2=82 | AGARRAES=1 sem_contato=0 lag_min=36 lag[36] apply+29 fired+0
+V17DEF >> fase C_motor_parado mode=0 f=4128
+V17DEF C_motor_parado frames=340 contato=46 bloqueio=1 dano=81 quedasP2=150 | AGARRAES=0 sem_contato=0 lag_min=-1 lag[] apply+0 fired+0
+V17DEF >> fase D_pulo_costas mode=1 f=4468
+V17DEF D_pulo_costas frames=340 contato=12 bloqueio=1 dano=28 quedasP2=76 | AGARRAES=1 sem_contato=0 lag_min=38 lag[38] apply+32 fired+0

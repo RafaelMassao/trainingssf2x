@@ -1,0 +1,14 @@
+v38p9 chip 524288 B
+v38p9 inicio
+v38p9 LUTA 3457
+v38p9 livres: 127,126,125,124,123,122 (usadas: 8,10,12,13,16,21,25,27,30,33,39,42,44,57)
+v38p9 shot sem-tinta
+v38p9 linha 127 = vermelho
+v38p9 linha 126 = verde
+v38p9 linha 125 = azul
+v38p9 linha 124 = amarelo
+v38p9 linha 123 = branco
+v38p9 linha 122 = cinza-escuro
+v38p9 shot com-tinta
+v38p9 shot depois
+v38p9 FIM

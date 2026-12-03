@@ -1,0 +1,43 @@
+v59 inicio
+v59 LUTA 3457
+v59 NAV hud-on-hit-on tab=2 sel=1
+v59 NAV ok hud-on-hit-on t=176 (HUD=1 HIT=0)
+v59 fecha 0
+v59 t=300 apos-fecha0  lut=000A open=0 tab=2 sel=1 HUD=1 HIT=1 PREV=113 PLOW=136 SENT=A5 SP=FFFFFF22
+v59 t=300 CORES baseline       azulejos=136  attr0011=68 attr0012=36 attr0013=32
+v59 SHOT baseline t=300
+v59 NAV hud-off tab=2 sel=0
+v59 NAV ok hud-off t=446 (HUD=1 HIT=1)
+v59 fecha A
+v59 t=540 A:fechado    lut=000A open=0 tab=2 sel=0 HUD=0 HIT=1 PREV=0 PLOW=136 SENT=A5 SP=FFFFFF2C
+v59 t=600 A:estavel    lut=000A open=0 tab=2 sel=0 HUD=0 HIT=1 PREV=0 PLOW=136 SENT=A5 SP=FFFFFF2C
+v59 t=660 A:660        lut=000A open=0 tab=2 sel=0 HUD=0 HIT=1 PREV=0 PLOW=136 SENT=A5 SP=FFFFFF2C
+v59 NAV hit-on-hud0 tab=2 sel=1
+v59 NAV ok hit-on-hud0 t=786 (HUD=0 HIT=1)
+v59 fecha B
+v59 t=900 B:fechado    lut=000A open=0 tab=2 sel=1 HUD=0 HIT=0 PREV=0 PLOW=0 SENT=A5 SP=FFFFFF2C
+v59 t=980 CORES hud0-lutando   azulejos=0  
+v59 SHOT hud0 t=980
+v59 t=980 B:980        lut=000A open=0 tab=2 sel=1 HUD=0 HIT=0 PREV=0 PLOW=0 SENT=A5 SP=FFFFFF2C
+v59 t=1060 CORES hud0-lutando2  azulejos=0  
+v59 SHOT hud0b t=1060
+v59 t=1090 B:estavel    lut=000A open=0 tab=2 sel=1 HUD=0 HIT=0 PREV=0 PLOW=0 SENT=A5 SP=FFFFFF2C
+v59 POKE throw campos do P2 t=1150
+v59 t=1151 CORES amarelo+1      azulejos=0  
+v59 t=1151 AM 0 azulejos com attr=22(0x16) e 21: ver CORES acima
+v59 t=1154 CORES amarelo+4      azulejos=0  
+v59 t=1154 AM 0 azulejos com attr=22(0x16) e 21: ver CORES acima
+v59 t=1160 CORES amarelo+10     azulejos=0  
+v59 t=1160 AM 0 azulejos com attr=22(0x16) e 21: ver CORES acima
+v59 t=1170 CORES amarelo+20     azulejos=0  
+v59 t=1170 AM 0 azulejos com attr=22(0x16) e 21: ver CORES acima
+v59 t=1179 CORES amarelo+29     azulejos=0  
+v59 t=1179 AM 0 azulejos com attr=22(0x16) e 21: ver CORES acima
+v59 SHOT am29 t=1179
+v59 t=1184 CORES amarelo+34     azulejos=0  
+v59 t=1184 AM 0 azulejos com attr=22(0x16) e 21: ver CORES acima
+v59 t=1195 CORES amarelo+45     azulejos=0  
+v59 t=1195 AM 0 azulejos com attr=22(0x16) e 21: ver CORES acima
+v59 SHOT am45 t=1195
+v59 t=1260 C:fim        lut=000A open=0 tab=2 sel=1 HUD=0 HIT=0 PREV=0 PLOW=0 SENT=A5 SP=FFFFFF22
+v59 FIM

@@ -1,0 +1,11 @@
+bxt1 chip /tmp/chip_t1.bin
+bxt1 inicio
+bxt1 LUTA 3454
+bxt1 n=99 HIT=1 MENU=0 PREV=0 PLOW=102 estado=000a
+bxt1 n=147 HIT=1 MENU=0 PREV=0 PLOW=84 estado=000a
+bxt1 n=195 HIT=1 MENU=0 PREV=0 PLOW=112 estado=000a
+bxt1 n=243 HIT=1 MENU=0 PREV=0 PLOW=108 estado=000a
+bxt1 n=291 HIT=1 MENU=0 PREV=0 PLOW=88 estado=000a
+bxt1 n=339 HIT=1 MENU=0 PREV=0 PLOW=82 estado=000a
+bxt1 n=387 HIT=1 MENU=0 PREV=0 PLOW=122 estado=000a
+bxt1 FIM n=400 HIT_ao_sair=1 MENU=0

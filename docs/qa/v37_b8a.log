@@ -1,0 +1,9 @@
+b8a chip /tmp/chip_b8.bin 524288B
+b8a inicio
+b8a campos IN0: P1 Button 1|P1 Button 2|P1 Button 3|P1 Down|P1 Left|P1 Right|P1 Up|P2 Button 1|P2 Button 2|P2 Button 3|P2 Down|P2 Left|P2 Right|P2 Up
+b8a LUTA 3457
+b8a n=40 PREV=113 PLOW=0 hit=0 hud=0 CAR=0/1
+b8a n=80 PREV=113 PLOW=0 hit=200 hud=136 CAR=1/1
+b8a n=120 PREV=113 PLOW=0 hit=600 hud=128 CAR=1/1
+b8a n=160 PREV=113 PLOW=0 hit=1000 hud=136 CAR=1/1
+b8a FIM n=171

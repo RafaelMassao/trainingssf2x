@@ -1,0 +1,4 @@
+11_s7 inicio
+11_s7 FASE 11 LUTA 3457 chip /tmp/chip_s7.bin
+11_s7 VIDA fase=11 frames=600 estado=000a tick_parou_ha=579 Y1_distintos=1 Y2_distintos=1 X1=[512,512] LIM=702000 SIGC=000000 PREV=179 CH_P2=0a
+11_s7 >>> CONGELADO <<<

@@ -1,0 +1,11 @@
+bxix chip /tmp/chip_x.bin
+bxix inicio
+bxix LUTA 3454
+bxix n=99 HIT=1 MENU=0 PREV=0 PLOW=102 estado=000a
+bxix n=147 HIT=1 MENU=0 PREV=0 PLOW=84 estado=000a
+bxix n=195 HIT=1 MENU=0 PREV=0 PLOW=116 estado=000a
+bxix n=243 HIT=1 MENU=0 PREV=0 PLOW=138 estado=000a
+bxix n=291 HIT=1 MENU=0 PREV=0 PLOW=88 estado=000a
+bxix n=339 HIT=1 MENU=0 PREV=0 PLOW=88 estado=000a
+bxix n=387 HIT=1 MENU=0 PREV=0 PLOW=84 estado=000a
+bxix FIM n=400 HIT_ao_sair=1 MENU=0

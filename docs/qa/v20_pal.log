@@ -1,0 +1,13 @@
+V20P chip carregada
+V20P inicio
+V20P LUTA frame=3458
+V20P orig skip=6600 02EC emit=7015F0 tail=7015F0 tst=4A39
+V20P base shot true 
+V20P pal-01 grupos 13,14,15,16,17,18,19,20,21,22
+V20P pal-02
+V20P teto 1 = 7015F0 (emit=7015F0)
+V20P teto 2 = 701700 (emit=701700)
+V20P teto 3 = 701A00 (emit=701A00)
+V20P teto 4 = 701C00 (emit=701C00)
+V20P teto 5 = 702000 (emit=702000)
+V20P FIM

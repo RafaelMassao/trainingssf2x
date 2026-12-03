@@ -1,0 +1,16 @@
+g1a chip /tmp/chip_g1.bin 524288B
+g1a inicio
+g1a LUTA 3457
+g1a FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+g1a RES 00 luta=900/900 quadros_host=899 saltos=[41,40,40] MED=40 cham/q=0.00 azul/q=0.0 PREV=0 PLOW=0
+g1a FASE 10(soHUD) HUD=1 HIT=0 SKIPPAL=0 SKIPDRAW=0
+g1a RES 10 luta=900/900 quadros_host=900 saltos=[45,44,44] MED=44 cham/q=0.00 azul/q=0.0 PREV=113 PLOW=0
+g1a FASE 01(soHIT) HUD=0 HIT=1 SKIPPAL=0 SKIPDRAW=0
+g1a RES 01 luta=900/900 quadros_host=900 saltos=[45,45,45] MED=45 cham/q=0.00 azul/q=0.0 PREV=0 PLOW=136
+g1a FASE 11(junto) HUD=1 HIT=1 SKIPPAL=0 SKIPDRAW=0
+g1a RES 11 luta=900/900 quadros_host=900 saltos=[52,52,52] MED=52 cham/q=0.00 azul/q=0.0 PREV=113 PLOW=136
+g1a FASE 11(junto) HUD=1 HIT=1 SKIPPAL=0 SKIPDRAW=0
+g1a RES 11 luta=900/900 quadros_host=900 saltos=[52,51,51] MED=51 cham/q=0.00 azul/q=0.0 PREV=113 PLOW=136
+g1a FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+g1a RES 00 luta=900/900 quadros_host=900 saltos=[40,40,40] MED=40 cham/q=0.00 azul/q=0.0 PREV=0 PLOW=0
+g1a FIM

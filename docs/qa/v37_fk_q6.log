@@ -1,0 +1,4 @@
+fk_q6 chip /tmp/chip_q6.bin
+fk_q6 inicio
+fk_q6 LUTA 3457
+fk_q6 FIM shots=140 HUD=1 HIT=0 estado=000a

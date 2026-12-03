@@ -1,0 +1,5 @@
+st_q6 chip /tmp/chip_q6.bin
+st_q6 inicio
+st_q6 LUTA 3457
+st_q6 FIM n=4001 maxstuck=0 fora=0 timeovers=0 tick=4101177376 estado=000a
+st_q6 >>> VIVO <<<

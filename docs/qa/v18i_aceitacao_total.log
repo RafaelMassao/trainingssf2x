@@ -1,0 +1,83 @@
+--- S1 (noloop) fichas_planejadas=6 perdidas=0 flags=0 err=0
+    gravacao: len=191 base=0 dur=192
+    tocada: f=3828..4020 base=0 len=192 posmax=191 terminou sozinha
+    tocada: f=4166..4347 base=0 len=192 posmax=180 parou por ficha
+    tocada: f=4686..4878 base=0 len=192 posmax=191 terminou sozinha
+--- S2 (noloop) fichas_planejadas=5 perdidas=0 flags=0 err=0
+    gravacao: len=211 base=0 dur=212
+    tocada: f=3848..4060 base=0 len=212 posmax=211 terminou sozinha
+    tocada: f=4206..4387 base=0 len=212 posmax=180 parou por ficha
+--- S3 (noloop) fichas_planejadas=5 perdidas=0 flags=0 err=0
+    gravacao: len=191 base=0 dur=192
+    tocada: f=3828..4020 base=0 len=192 posmax=191 terminou sozinha
+    tocada: f=4166..4347 base=0 len=192 posmax=180 parou por ficha
+--- S4 (noloop) fichas_planejadas=7 perdidas=0 flags=0 err=0
+    gravacao: len=171 base=0 dur=172
+    gravacao: len=37 base=4664 dur=37
+    tocada: f=3808..3980 base=0 len=172 posmax=171 terminou sozinha
+    tocada: f=4273..4444 base=0 len=172 posmax=170 terminou sozinha
+    tocada: f=4706..4878 base=0 len=172 posmax=171 terminou sozinha
+    DESFAZER: gravacao curta len=37; anterior len=171 base=0; tocou len=172 base=0 -> True
+--- S5 (noloop) fichas_planejadas=12 perdidas=0 flags=0 err=0
+    gravacao: len=171 base=0 dur=172
+    gravacao: len=191 base=4664 dur=192
+    gravacao: len=154 base=0 dur=155
+    tocada: f=3808..3980 base=0 len=172 posmax=171 terminou sozinha
+    tocada: f=4306..4427 base=0 len=172 posmax=121 parou por ficha
+    tocada: f=4828..5020 base=4664 len=192 posmax=191 terminou sozinha
+    tocada: f=5328..5482 base=0 len=155 posmax=153 terminou sozinha
+    REBOTE (re-borda de 4 frames): abriu_gravacao=0 tocou=1 -> True
+    PLIM-PLIM (par de 8 frames): abriu_gravacao=1 -> True
+    ESPACADO (par de 45 frames): abriu_gravacao=1 -> True
+--- S6 (loop) fichas_planejadas=6 perdidas=0 flags=1 err=0
+    gravacao: len=191 base=0 dur=192
+    tocada: f=3828..4227 base=0 len=192 posmax=191 parou por ficha
+    tocada: f=4426..4827 base=0 len=192 posmax=191 parou por ficha
+--- S7 (loop) fichas_planejadas=6 perdidas=0 flags=1 err=0
+    gravacao: len=171 base=0 dur=172
+    tocada: f=3808..4227 base=0 len=172 posmax=171 parou por ficha
+    tocada: f=4336..4427 base=0 len=172 posmax=90 parou por ficha
+--- S8 (noloop) fichas_planejadas=25 perdidas=0 flags=0 err=0
+    gravacao: len=221 base=0 dur=222
+    gravacao: len=231 base=4664 dur=232
+    gravacao: len=181 base=0 dur=182
+    gravacao: len=201 base=4664 dur=202
+    gravacao: len=221 base=0 dur=222
+    tocada: f=3858..4080 base=0 len=222 posmax=221 terminou sozinha
+    tocada: f=4176..4397 base=0 len=222 posmax=220 terminou sozinha
+    tocada: f=4486..4708 base=0 len=222 posmax=221 terminou sozinha
+    tocada: f=4968..5197 base=4664 len=232 posmax=229 parou por ficha
+    tocada: f=5586..5818 base=4664 len=232 posmax=231 terminou sozinha
+    tocada: f=6018..6200 base=0 len=182 posmax=181 terminou sozinha
+    tocada: f=6326..6507 base=0 len=182 posmax=180 terminou sozinha
+    tocada: f=6636..6818 base=0 len=182 posmax=181 terminou sozinha
+    tocada: f=7088..7290 base=4664 len=202 posmax=201 terminou sozinha
+    tocada: f=7406..7608 base=4664 len=202 posmax=201 terminou sozinha
+    tocada: f=7716..7918 base=4664 len=202 posmax=201 terminou sozinha
+    tocada: f=8188..8410 base=0 len=222 posmax=221 terminou sozinha
+    tocada: f=8506..8728 base=0 len=222 posmax=221 terminou sozinha
+    tocada: f=8816..9027 base=0 len=222 posmax=210 em andamento
+--- S9 (loop) fichas_planejadas=16 perdidas=0 flags=1 err=0
+    gravacao: len=221 base=0 dur=222
+    gravacao: len=219 base=4664 dur=220
+    gravacao: len=219 base=0 dur=220
+    gravacao: len=269 base=4664 dur=270
+    tocada: f=3858..4427 base=0 len=222 posmax=221 parou por ficha
+    tocada: f=4778..5327 base=4664 len=220 posmax=219 parou por ficha
+    tocada: f=5678..6227 base=0 len=220 posmax=219 parou por ficha
+    tocada: f=6628..7127 base=4664 len=270 posmax=269 parou por ficha
+V18I ACEITACAO VEREDITO true
+  LOOP=NAO  gravacoes=8 distintas=5 tocadas=14 terminaram_sozinhas=10 toques_perdidos=0 err=0
+  REBOTE=True  DESFAZER=True
+  V18J CADENCIA VEREDITO=True (PLIM-PLIM de 8 frames grava=True; par espacado de 45 frames grava=True; trinico (2 frames de ficha solta) descartado=True)
+  LOOP=SIM  gravacoes=2 tocadas=4 paradas_por_ficha=4 wraps=6 toques_perdidos=0
+  SESSAO_LONGA sem loop (S8, numa execucao so): gravacoes=5 metades=[0, 4664, 0, 4664, 0] tocadas=14 terminaram_sozinhas=12 toques_perdidos=0
+  SESSAO_LONGA em loop (S9, numa execucao so): gravacoes=4 metades=[0, 4664, 0, 4664] tocadas=4 wraps=7 paradas_por_ficha=4 toques_perdidos=0
+  SESSAO_LONGA VEREDITO=True (5 replays seguidos alternando metade do buffer e 4 replays em loop, sem reset no meio)
+   lens_noloop=[191]
+   lens_noloop=[211]
+   lens_noloop=[191]
+   lens_noloop=[171, 37]
+   lens_noloop=[171, 191, 154]
+   lens_loop=[191]
+   lens_loop=[171]

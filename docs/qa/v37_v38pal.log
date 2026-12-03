@@ -1,0 +1,12 @@
+v38pal chip 524288 B hook=48E7
+v38pal iniciov38pal LUTA 3457 PREV=0 anim=16342E hbox=19C76E
+v38pal shot antes
+v38pal lote 0 attrs 0..63
+v38pal shot lote0
+v38pal lote 1 attrs 64..127
+v38pal shot lote1
+v38pal lote 2 attrs 128..191
+v38pal shot lote2
+v38pal lote 3 attrs 192..255
+v38pal shot lote3
+v38pal FIM

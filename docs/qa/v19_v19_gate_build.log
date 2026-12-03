@@ -1,0 +1,8 @@
+V19G LUTA 3458
+V19G VAR=0 W1_sem_ghost   vblank=700  timer_drops=30  VBlank/drop=23.33 airs=[37,36] st=0 pos=0
+V19G VAR=0 W2_gravando    vblank=700  timer_drops=31  VBlank/drop=22.58 airs=[] st=1 pos=690
+V19G VAR=0 W3_tocando     vblank=700  timer_drops=31  VBlank/drop=22.58 airs=[37,37,38] st=2 pos=4
+V19G variante=0
+V19G sitios rom3=4ef9 rom4=3639 payload=1bba/3014/3016
+V19G VAR=0 W4_variante    vblank=900  timer_drops=40  VBlank/drop=22.50 airs=[36,36,37,37] st=2 pos=211
+V19G FIM

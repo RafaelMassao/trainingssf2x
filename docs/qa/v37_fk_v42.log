@@ -1,0 +1,4 @@
+fk_v42 chip /tmp/chip_v42.bin
+fk_v42 inicio
+fk_v42 LUTA 3457
+fk_v42 FIM shots=140 HUD=1 HIT=0 estado=000a

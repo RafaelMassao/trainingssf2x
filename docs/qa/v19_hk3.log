@@ -1,0 +1,10 @@
+V19HK3 LUTA f=3458 x1=552 x2=728
+V19HK3 gancho_ROM4=OFF bytes=3639 0080 4020
+V19HK3 P0_aproxima  vb=120   hp1=0->127  ACERTOS_NO_P1=0   hp2=0->127  quedas_p2=0   HKinj=0     d=176->128  st=0 len=0 pos=0 err=0
+V19HK3 P1_grava     vb=780   hp1=127->127  ACERTOS_NO_P1=0   hp2=127->127  quedas_p2=0   HKinj=235   d=128->127  st=1 len=767 pos=766 err=0
+V19HK3 P2_toca_OFF  vb=600   hp1=127->127  ACERTOS_NO_P1=0   hp2=127->127  quedas_p2=0   HKinj=200   d=127->124  st=2 len=769 pos=597 err=0
+V19HK3 gancho_ROM4=ON bytes=4ef9 0038 3e52
+V19HK3 P3_reaproxima vb=260   hp1=127->127  ACERTOS_NO_P1=0   hp2=127->127  quedas_p2=0   HKinj=2     d=124->37   st=0 len=769 pos=599 err=0
+V19HK3 P4_toca_ON   vb=600   hp1=127->127  ACERTOS_NO_P1=0   hp2=127->127  quedas_p2=0   HKinj=208   d=37->142  st=2 len=769 pos=501 err=0
+V19HK3 P5_parado    vb=240   hp1=127->127  ACERTOS_NO_P1=0   hp2=127->127  quedas_p2=0   HKinj=3     d=142->142  st=0 len=769 pos=502 err=0
+V19HK3 FIM

@@ -1,0 +1,6 @@
+s4a chip /tmp/chip_s4.bin 524288B
+s4a inicio
+s4a LUTA 3457
+s4a FASE 01000(?) HUD=0 HIT=1 SKIPPAL=0 SKIPDRAW=0
+s4a RES 01000 luta=900/900 quadros_host=899 saltos=[45,45,46] MED=45 DEC=0/900 PREV=0 PLOW=136 CAR=0/8850
+s4a FIM

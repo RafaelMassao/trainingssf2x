@@ -1,0 +1,10 @@
+V19HK6 LUTA f=3459 x1=552 x2=728
+V19HK6 gancho_ROM4=OFF bytes=3639
+V19HK6 R0_aproxima  vb=240   ticks=240   TRANS_P2=72   passos=0     por100passos=0.0    TRANS_P1=78   st=0 len=0 pos=0 err=0 top=6 [3a0c:45 3a3c:41 3a6c:40 3a54:40 39f4:37 3a24:36]
+V19HK6 R1_grava_12hk vb=480   ticks=480   TRANS_P2=137  passos=466   por100passos=29.4   TRANS_P1=96   st=1 len=467 pos=466 err=0 top=16 [14f4:93 39f4:37 150c:35 1554:34 1524:34 3a0c:34 153c:33 3a24:31 3a54:31 3a3c:30 3a6c:27 14ac:15 1494:13 14c4:13 14dc:13 156c:7]
+V19HK6 R2_toca_OFF  vb=540   ticks=540   TRANS_P2=158  passos=72    por100passos=219.4  TRANS_P1=137  st=2 len=469 pos=68 err=0 top=16 [14f4:94 3a24:45 3a0c:41 3a3c:41 3a54:41 3a6c:40 39f4:39 150c:34 153c:34 1554:33 1524:32 14c4:16 14dc:15 1494:14 14ac:14 156c:7]
+V19HK6 gancho_ROM4=ON bytes=4ef9
+V19HK6 R3_entre     vb=200   ticks=200   TRANS_P2=59   passos=2     por100passos=2950.0 TRANS_P1=57   st=0 len=469 pos=70 err=0 top=11 [3a3c:33 3a0c:31 3a6c:29 3a24:29 3a54:29 39f4:28 1524:4 153c:4 150c:4 14f4:4 1554:4]
+V19HK6 R4_toca_ON   vb=560   ticks=560   TRANS_P2=146  passos=390   por100passos=37.4   TRANS_P1=131  st=2 len=469 pos=460 err=0 top=16 [14f4:72 3a24:58 39f4:58 3a0c:56 3a3c:50 3a6c:47 3a54:45 150c:30 1554:30 1524:30 153c:30 1494:12 14ac:12 14dc:12 14c4:12 156c:6]
+V19HK6 R5_parado    vb=240   ticks=240   TRANS_P2=72   passos=2     por100passos=3600.0 TRANS_P1=72   st=0 len=469 pos=462 err=0 top=6 [3a0c:42 3a54:41 3a3c:40 3a24:40 39f4:40 3a6c:37]
+V19HK6 FIM

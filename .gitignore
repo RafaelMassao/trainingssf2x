@@ -1,0 +1,47 @@
+# Nunca versionar binário de jogo ou artefato derivado da ROM
+*.10
+*.03c
+*.04a
+*.6
+*.7
+*.rom
+*.bin
+*.elf
+*.o
+*.zip
+*.npy
+*.sav
+*.sta
+*.nvram
+
+# Arvores de build/pacote (centenas de MB, reprodutiveis)
+windows_v*_build/
+windows_v*_update_build/
+qa_v20_tree/
+prototypes/**/romset/
+delivery/**
+tool-src/
+pof-ssf2xj/
+user_training_reference/fbneo-training-mode/
+vid/
+__pycache__/
+*.pyc
+
+# Capturas de tela em massa: só as selecionadas entram em docs/evidence/
+*.png
+!docs/evidence/*.png
+*.mp4
+*.mkv
+*.avi
+
+# Config de emulador
+*.cfg
+*.ini
+*.xml
+mame.ini
+mame.log
+
+# temporarios
+*.tmp
+tmp_*
+.DS_Store

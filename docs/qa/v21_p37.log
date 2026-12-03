@@ -1,0 +1,7 @@
+P37 inicio
+P37 LUTA frame=3457
+P37 p01 med=0 link=0 sombra=0/0 lim=34
+P37 p02 med=8 link=40 sombra=8/40 lim=30
+P37 p03 med=17 link=80 sombra=17/80 lim=30
+P37 p04 med=34 link=120 sombra=34/120 lim=30
+P37 FIM

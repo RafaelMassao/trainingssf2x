@@ -1,0 +1,24 @@
+P28 inicio
+P28 LUTA frame=3457
+P28 ZEROU t=193 de=14 drops=1 hits=4 sh=0
+P28 t=200 hits=4 drops=1 AB=0 AD=0 maxAB=71 maxAD=14 shadow=0 maxShadow=3 dbghit=2 st=00
+P28 t=400 hits=9 drops=1 AB=59 AD=26 maxAB=87 maxAD=26 shadow=0 maxShadow=3 dbghit=6 st=0E
+P28 ZEROU t=417 de=26 drops=1 hits=10 sh=0
+P28 t=600 hits=14 drops=1 AB=0 AD=0 maxAB=87 maxAD=26 shadow=0 maxShadow=3 dbghit=7 st=00
+P28 ZEROU t=727 de=17 drops=1 hits=17 sh=0
+P28 ZEROU t=798 de=10 drops=1 hits=19 sh=0
+P28 t=800 hits=19 drops=1 AB=0 AD=0 maxAB=87 maxAD=26 shadow=0 maxShadow=3 dbghit=10 st=00
+P28 t=1000 hits=23 drops=1 AB=49 AD=10 maxAB=87 maxAD=26 shadow=2 maxShadow=3 dbghit=13 st=0E
+P28 ZEROU t=1096 de=18 drops=1 hits=24 sh=0
+P28 t=1200 hits=27 drops=1 AB=80 AD=23 maxAB=87 maxAD=26 shadow=3 maxShadow=3 dbghit=17 st=0E
+P28 ZEROU t=1270 de=23 drops=1 hits=28 sh=0
+P28 t=1400 hits=32 drops=1 AB=14 AD=10 maxAB=87 maxAD=26 shadow=0 maxShadow=3 dbghit=19 st=00
+P28 ZEROU t=1518 de=25 drops=1 hits=35 sh=0
+P28 t=1600 hits=37 drops=1 AB=33 AD=17 maxAB=87 maxAD=26 shadow=0 maxShadow=3 dbghit=23 st=00
+P28 ZEROU t=1629 de=17 drops=1 hits=37 sh=0
+P28 ZEROU t=1700 de=10 drops=1 hits=39 sh=0
+P28 t=1800 hits=41 drops=1 AB=41 AD=19 maxAB=87 maxAD=26 shadow=0 maxShadow=3 dbghit=26 st=00
+P28 ZEROU t=1836 de=19 drops=1 hits=42 sh=0
+P28 ZEROU t=1959 de=14 drops=1 hits=44 sh=0
+P28 t=2000 hits=45 drops=1 AB=30 AD=10 maxAB=87 maxAD=26 shadow=0 maxShadow=3 dbghit=29 st=0E
+P28 FIM hits=45 drops=1 maxAB=87 maxAD=26 maxShadow=3 dbghit=29
