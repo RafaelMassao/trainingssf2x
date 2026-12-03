@@ -1,0 +1,8 @@
+v46c chip /tmp/chip_v46.bin hud=1 hit=1 luta=1
+v46c inicio
+v46c LUTA 3521
+v46c MENU-ABRIU n=281 PREV=61 PLOW=0
+v46c m000 n=320 MENU=1 HUD=1 HIT=0 PREV=53 PLOW=0 estado=000a
+v46c m020 n=340 MENU=1 HUD=1 HIT=0 PREV=61 PLOW=0 estado=000a
+v46c m040 n=360 MENU=1 HUD=1 HIT=0 PREV=61 PLOW=0 estado=000a
+v46c FIM shots=60 n=379 MENU=1 estado=000a

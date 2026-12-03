@@ -1,0 +1,18 @@
+v46 chip /tmp/chip_v46.bin 524288B nf=90
+v46 inicio
+v46>> fase nada
+v46 LUTA 3521
+v46 nada    n=91 min=109 med=109 max=109 delta=0
+v46>> fase hud
+v46 hud     n=91 min=109 med=109 max=109 delta=0
+v46>> fase hit
+v46 hit     n=91 min=189 med=189 max=189 delta=80
+v46>> fase juntos
+v46 juntos  n=91 min=189 med=189 max=189 delta=80
+v46>> fase menu
+v46 nada    n=91 min=109 med=109 max=109 delta=0
+v46 hud     n=91 min=109 med=109 max=109 delta=0
+v46 hit     n=91 min=189 med=189 max=189 delta=80
+v46 juntos  n=91 min=189 med=189 max=189 delta=80
+v46 menu    n=90 min=250 med=250 max=250 delta=141
+v46 FIM estado=000a

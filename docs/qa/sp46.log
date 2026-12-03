@@ -1,0 +1,12 @@
+sp46 chip /tmp/chip_v46.bin
+sp46 inicio
+sp46 LUTA 3457
+sp46 n=360 tick=3139174436 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+sp46 n=960 tick=330825764 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+sp46 n=1560 tick=1801191460 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+sp46 n=2160 tick=3288006692 estado=000a HUD=1 HIT=0 MENU=1 PREV=53 PLOW=0 fora=0
+sp46 n=2760 tick=462356516 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+sp46 n=3360 tick=1932328996 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+sp46 n=3960 tick=3419602980 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+sp46 FIM n=4000 maxstuck=0 fora=0 timeovers=7 tick=4093509668 estado=000a
+sp46 >>> VIVO <<<

@@ -1,3 +1,58 @@
+/* <<<V45TILES BEGIN (gerado por tools/gfx_atlas.py - nao editar a mao)>>> */
+.ifndef V45_YEXT
+/* V45 - azulejos ASSADOS nas EPROMs graficas (grupo C: 21m/23m/25m/27m). */
+/* gerado por tools/gfx_atlas.py -- NAO editar a mao.                    */
+/* malha/tracos copiados 1:1 de 0xF270/0xF271/0xF273/0xF2A8: mesma cor,  */
+/* zero escrita de paleta.  caneta 15 = vazado, caneta 0 = traco (09).   */
+
+        .equ    V45_YEXT,    0x2000   /* bit13 do y: vale o bit16 do code */
+        .equ    V45_PEN,     0x09     /* linha de paleta do painel (09) */
+
+/* segmento 0 de B: 12 tiles (192 px), cod. 0x1c0b4 */
+        .equ    V45_B0_CODE, 0xc0b4
+        .equ    V45_B0_ATTR, 0x0b09
+        .equ    V45_B0_L1,   0xc0b40b09
+        .equ    V45_B0_XW,   0xe070
+        .equ    V45_B0_XB,   0xe0700000   /* long0 sem o y */
+        .equ    V45_B0_NT,   12
+/* segmento 1 de B: 6 tiles (96 px), cod. 0x1c094 */
+        .equ    V45_B1_CODE, 0xc094
+        .equ    V45_B1_ATTR, 0x0509
+        .equ    V45_B1_L1,   0xc0940509
+        .equ    V45_B1_XW,   0xe130
+        .equ    V45_B1_XB,   0xe1300000   /* long0 sem o y */
+        .equ    V45_B1_NT,   6
+        .equ    V45_BTOT,   18      /* tiles da faixa inteira */
+        .equ    V45_BSEG,   2      /* registros por faixa */
+
+/* segmento 0 de H: 15 tiles (240 px), cod. 0x1c0d1 */
+        .equ    V45_H0_CODE, 0xc0d1
+        .equ    V45_H0_ATTR, 0x0e09
+        .equ    V45_H0_L1,   0xc0d10e09
+        .equ    V45_H0_XW,   0xe070
+        .equ    V45_H0_XB,   0xe0700000   /* long0 sem o y */
+        .equ    V45_H0_NT,   15
+/* segmento 1 de H: 3 tiles (48 px), cod. 0x1c0c2 */
+        .equ    V45_H1_CODE, 0xc0c2
+        .equ    V45_H1_ATTR, 0x0209
+        .equ    V45_H1_L1,   0xc0c20209
+        .equ    V45_H1_XW,   0xe160
+        .equ    V45_H1_XB,   0xe1600000   /* long0 sem o y */
+        .equ    V45_H1_NT,   3
+        .equ    V45_HTOT,   18      /* tiles da faixa inteira */
+        .equ    V45_HSEG,   2      /* registros por faixa */
+
+        .equ    V45_VCOL,    0xc120   /* traco vertical, stride 0x10 x6 */
+        .equ    V45_VCOLN,   6
+        .equ    V45_HNT,     15      /* teto de tiles numa faixa H */
+        .equ    V45_V1,      0xc121
+        .equ    V45_BLANK,   0xc122
+        .equ    V45_MX0,     0x0070   /* obj x do corpo (screen 48) */
+        .equ    V45_MY0,     0x0040   /* obj y da 1a fileira (screen 48) */
+        .equ    V45_HLTOP,   0x0030   /* obj y do hairline de cima */
+        .equ    V45_MRECMAX, 14      /* (2*5 fileiras) + 2 molduras */
+.endif
+/* <<<V45TILES END>>> */
 /* =====================================================================
    V37-LITE - VISUALIZADOR DE CAIXAS (empurrao + golpe)
    =====================================================================
@@ -91,6 +146,24 @@
         .equ    GH_V37_TOP,     0x00ff8ed6  /* screen_top   (word)           */
         .equ    GH_V37_TH,      0xf273      /* traco: pinta a LINHA 15       */
         .equ    GH_V37_TV,      0xf2a8      /* traco: pinta a COLUNA 0       */
+/* V46 - ARESTAS ASSADAS (0 = volta exatamente ao desenho da V37/V44).
+   O azulejo ORIGINAL de traco (0xF273 / 0xF2A8) nao pode ser agrupado: nx/ny nao
+   replica azulejo, ele CONSUME os codigos vizinhos, e os vizinhos do jogo sao
+   outros desenhos -- foi a licao da V34 e a causa de GH_V40_BLK ter morrido em 1.
+   No bolso assado (tools/gfx_atlas.py -> 21m/23m/25m/27m) os 15 codigos a partir de
+   0x1C0D1 SAO tracos horizontais e os 6 codigos 0x1C120+0x10*k SAO tracos verticais,
+   entao UMA borda de ate 240 px (horizontal) ou 96 px (vertical) custa UM registro.
+   Medido com mame_v45_mrec.lua no quadro cheio (HUD+HITBOX, 2 lutadores):
+   +128 registros por quadro para as caixas; alvo = ~1/4 disso.
+   Custo pior caso de um retangulo: 2 bordas H (2+2) + 2 bordas V (3+3) = 14. */
+        .if     GH_V40_MIR == 0           /* o caminho assado escreve num banco
+                                             so, igual ao WREC da entrega; com
+                                             MIR != 0 volta ao desenho velho */
+        .equ    GH_V46_BAKED,   1
+        .else
+        .equ    GH_V46_BAKED,   0
+        .endif
+        .equ    GH_V46_COST,    14
 /* V37c - TETO REAL das caixas (registro 774 = 0x00701830).  Medido com
    mame_v37_fila.lua no caso Boxer/Boxer com o painel LIGADO (v37c1): saimos do
    gancho com PREV=164, ou seja, escrevemos ate o registro 785, mas o ultimo
@@ -926,7 +999,7 @@ gh_v37_boxes_v37:
         move.w  %d1,8(%sp)
         move.w  %d2,6(%sp)
         move.w  %d3,4(%sp)
-        .if     GH_V40_MIR == 0
+        .if     GH_V40_MIR == 0 && GH_V46_BAKED == 0
 /* Se a FORMA nao mudou (mesmos W, H e attr), o mesmo azulejo cai no MESMO
    offset do pool todo quadro, porque o cursor do pool recomeca no mesmo ponto.
    Entao reescrevemos so o longword da coordenada nesses offsets (~36 ciclos)
@@ -1071,6 +1144,12 @@ gh_v37_boxes_v37:
         sub.l   %a1,%d7
         bcs.w   .v37_rect_out             /* %a1 ja passou do teto: nada      */
         lsr.l   #3,%d7                    /* registros livres ate o teto       */
+        .if     GH_V46_BAKED
+/* Com as faixas assadas o retangulo inteiro cabe em GH_V46_COST registros, seja
+   qual for o tamanho (bordas de ate 240 px / 96 px por registro).  A formula
+   velha contava UM azulejo por 16 px, que e o custo real do caminho antigo. */
+        moveq   #GH_V46_COST,%d6
+        .else
         move.w  %d1,%d6
         sub.w   %d0,%d6
         addi.w  #16,%d6                   /* (R-L+1)+15                        */
@@ -1083,6 +1162,7 @@ gh_v37_boxes_v37:
         lsr.w   #4,%d6                    /* ceil(altura/16)                   */
         add.w   %d6,%d6                   /* duas colunas                      */
         add.w   %d5,%d6                   /* custo total do retangulo          */
+        .endif
         cmp.w   %d7,%d6
         bgt.w   .v37_rect_out
         addq.b  #1,GH_V38_C3
@@ -1090,23 +1170,39 @@ gh_v37_boxes_v37:
         move.w  10(%sp),%d0
         move.w  8(%sp),%d6
         move.w  6(%sp),%d2
+        .if     GH_V46_BAKED
+        jsr     .v46_hline
+        .else
         jsr     .v37_hline
+        .endif
         move.l  #GH_V37_TH,%d5             /* V40e: o laco deixou o ATTR em %d5 */
         move.w  10(%sp),%d0                /* ---- borda de baixo ----         */
         move.w  8(%sp),%d6
         move.w  4(%sp),%d2
+        .if     GH_V46_BAKED
+        jsr     .v46_hline
+        .else
         jsr     .v37_hline
+        .endif
         move.l  #GH_V37_TV,%d5             /* ---- lateral esquerda ----       */
         move.w  10(%sp),%d0
         move.w  6(%sp),%d2
         move.w  4(%sp),%d6
+        .if     GH_V46_BAKED
+        jsr     .v46_vline
+        .else
         jsr     .v37_vline
+        .endif
         move.l  #GH_V37_TV,%d5             /* V40e: idem, senao a lateral usa   */
                                            /* o attr como azulejo = XADREZ      */
         move.w  8(%sp),%d0                 /* ---- lateral direita ----        */
         move.w  6(%sp),%d2
         move.w  4(%sp),%d6
+        .if     GH_V46_BAKED
+        jsr     .v46_vline
+        .else
         jsr     .v37_vline
+        .endif
 .v37_rect_out:
 /* V40f - atualiza a sombra desta chamada.  Vale para os DOIS caminhos (cheio e
    carimbado) e para o retangulo rejeitado: nrec = 0 desliga o carimbo do slot
@@ -1785,3 +1881,151 @@ gh_v37_menotail_v37:
 .v37_menu_prev_ok:
         move.b  %d0,GH_V37_PREV
         jmp     clear_overlay_tail
+
+/* =====================================================================
+   V46 -- ARESTAS ASSADAS (chamadas por .v37_rect quando GH_V46_BAKED = 1).
+
+   Registro de objeto CPS-2 = [x, y, code, attr] e o bloco consome
+   code + nxs + 0x10*nys (MAME cps2.cpp:909), com nx = ((attr>>8)&15)+1 e
+   ny = ((attr>>12)&15)+1.  No bolso assado do grupo C os 15 codigos a partir
+   de 0x1C0D1 SAO tracos horizontais consecutivos e os 6 codigos
+   0x1C120 + 0x10*k SAO tracos verticais, entao
+
+       borda horizontal de ate 240 px  ->  1 registro
+       borda vertical   de ate  96 px  ->  1 registro
+
+   contra 1 registro a cada 16 px no caminho velho (medido com
+   reversal_impl/mame_v45_mrec.lua: as caixas custavam +128 registros/quadro).
+   Codigos >= 0x10000 precisam do bit 16, que so existe no bit 13 do Y -> todo
+   registro assado usa V45_YEXT (0x2000 no campo y).
+
+   Registradores: %d0 x, %d2 y, %d3 long1 base, %d5 resto, %d6 R/B, %d7 campo
+   nx/ny, %d1 scratch, %a1 cursor do pool, %a4 linha de paleta, %d4 contador de
+   registros do quadro -- exatamente o contrato do WREC com GH_V40_MIR = 0.
+   =====================================================================*/
+        .align  2
+.v46_hline:
+/* Entrada: %d0 = L, %d6 = R, %d2 = y (tela), %a4 = attr.  Mesma regra de
+   precisao da V37b: NENHUM pixel passa de R.  Os azulejos inteiros avancam de
+   L; o que sobra (< 16 px) e UM azulejo alinhado na DIREITA, entao a sobra
+   vaza para tras, por dentro do boneco, nunca para o alcance do golpe. */
+        andi.l  #0xffff,%d0
+        andi.l  #0xffff,%d6
+        andi.l  #0xffff,%d2
+       move.l  %d6,%d5
+       sub.l   %d0,%d5
+       blt     .v46_h_fim               /* R < L: nao ha o que desenhar (rotulo longe) */
+       addq.l  #1,%d5                   /* w = R - L + 1 */
+        addi.l  #64,%d0                  /* obj_x = screen_x + 64 */
+       addq.l  #1,%d2                   /* obj_y: o traco pinta a linha 15 */
+       ori.l   #V45_YEXT,%d2            /* bit16 do code mora no bit13 do y */
+       move.l  #(V45_H0_CODE << 16),%d3
+       move.l  %a4,%d7                  /* AND/OR/EOR nao aceitam %aN direto */
+       or.l    %d7,%d3                  /* long1 = (code<<16)|linha, sem nx */
+.v46_h_lp:
+        cmpi.l  #16,%d5
+        bcs.s   .v46_h_rabo              /* falta menos de um azulejo */
+        move.l  %d5,%d7
+        lsr.l   #4,%d7                   /* nt = w / 16 azulejos inteiros */
+        cmpi.l  #V45_HNT,%d7
+        bcs.s   .v46_h_go
+        moveq   #V45_HNT,%d7             /* teto da faixa: 15 azulejos */
+.v46_h_go:
+        cmpa.l  GH_V38_LIM,%a1           /* guarda de teto: nunca escreve fora */
+        bcc.s   .v46_h_fim
+       move.l  %d0,%d1
+       swap    %d1                      /* 68000 nao faz shift immediato > 8 */
+       ori.l   #0xe0000000,%d1          /* prioridade 7, como no WREC */
+       add.l   %d2,%d1
+       move.l  %d1,(%a1)+
+        subq.l  #1,%d7
+        lsl.l   #8,%d7                   /* campo nx = (nt-1) << 8 */
+        move.l  %d3,%d1
+        or.l    %d7,%d1
+        move.l  %d1,(%a1)+
+        addq.b  #1,%d4
+        lsr.l   #8,%d7                   /* volta para nt-1 */
+        addq.l  #1,%d7
+        lsl.l   #4,%d7                   /* px cobertos = nt * 16 */
+        sub.l   %d7,%d5
+        add.l   %d7,%d0
+        bra.s   .v46_h_lp
+.v46_h_rabo:
+        tst.l   %d5
+        beq.s   .v46_h_fim               /* fechou exato: nao ha sobra */
+        cmpa.l  GH_V38_LIM,%a1
+        bcc.s   .v46_h_fim
+       move.l  %d6,%d1                  /* obj_x = R + 64 - 15 */
+       addi.l  #64-15,%d1
+       swap    %d1
+       ori.l   #0xe0000000,%d1
+        add.l   %d2,%d1
+        move.l  %d1,(%a1)+
+        move.l  %d3,(%a1)+               /* nx = ny = 0: um azulejo so */
+        addq.b  #1,%d4
+.v46_h_fim:
+        rts
+
+.v46_vline:
+/* Entrada: %d0 = x, %d2 = y corrente, %d6 = B (tela), %a4 = attr.  O azulejo
+   pinta a COLUNA 0 nas 16 linhas -> obj_y = y + 16, e nada passa de B: o
+   ultimo e alinhado embaixo (obj_y = B + 1) e a sobra vaza para cima. */
+        andi.l  #0xffff,%d0
+        andi.l  #0xffff,%d2
+        andi.l  #0xffff,%d6
+       move.l  %d6,%d5
+       sub.l   %d2,%d5
+       blt     .v46_v_fim               /* idem: B acima de y, nada a desenhar */
+       addq.l  #1,%d5                   /* h = B - y + 1 */
+        addi.l  #64,%d0
+        ori.l   #V45_YEXT,%d2
+       move.l  #(V45_VCOL << 16),%d3
+       move.l  %a4,%d7                  /* idem: OR nao aceita %aN direto */
+       or.l    %d7,%d3                  /* long1 sem o campo ny */
+.v46_v_lp:
+        cmpi.l  #16,%d5
+        bcs.s   .v46_v_rabo
+        move.l  %d5,%d7
+        lsr.l   #4,%d7                   /* nt */
+        cmpi.l  #V45_VCOLN,%d7
+        bcs.s   .v46_v_go
+        moveq   #V45_VCOLN,%d7           /* teto da cadeia stride-16: 6 */
+.v46_v_go:
+        cmpa.l  GH_V38_LIM,%a1
+        bcc.s   .v46_v_fim
+       move.l  %d0,%d1
+       swap    %d1
+       ori.l   #0xe0000000,%d1
+       add.l   %d2,%d1
+       addi.l  #16,%d1                  /* obj_y = y + 16 */
+        move.l  %d1,(%a1)+
+       subq.l  #1,%d7
+       lsl.l   #8,%d7                   /* campo ny = (nt-1) << 12, em dois passos */
+       lsl.l   #4,%d7
+       move.l  %d3,%d1
+       or.l    %d7,%d1
+       move.l  %d1,(%a1)+
+       addq.b  #1,%d4
+       lsr.l   #8,%d7
+       lsr.l   #4,%d7
+       addq.l  #1,%d7
+       lsl.l   #4,%d7
+        sub.l   %d7,%d5
+        add.l   %d7,%d2
+        bra.s   .v46_v_lp
+.v46_v_rabo:
+        tst.l   %d5
+        beq.s   .v46_v_fim
+        cmpa.l  GH_V38_LIM,%a1
+        bcc.s   .v46_v_fim
+       move.l  %d0,%d1
+       swap    %d1
+       ori.l   #0xe0000000,%d1
+       add.l   %d6,%d1
+       addq.l  #1,%d1                   /* obj_y = B + 1 */
+        ori.l   #V45_YEXT,%d1
+        move.l  %d1,(%a1)+
+        move.l  %d3,(%a1)+
+        addq.b  #1,%d4
+.v46_v_fim:
+        rts

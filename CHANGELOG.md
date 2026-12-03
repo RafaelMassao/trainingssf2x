@@ -264,12 +264,65 @@ timeovers=7`; repro `resets=0 stuck=0 PREV=113`; caixas `PLOW 82–88`; dark `SH
 (`tools/v37_boxes.inc:415` é o único `clr.b GH_V37_HIT_ON`), então menu e caixas ligadas não
 coexistem nesse momento — comportamento idêntico ao da V42, deixado como está.
 
+## V45/V46 — azulejos ASSADOS nas EPROMs gráficas (03/12, 13h43)
+
+Direção pedida pelo Massao: primeiro um menu/HUD que **não custe nada** no ciclo, depois as
+caixas compartilhadas entre personagens; tudo testado em emulação antes de gravar a mask.
+
+**Motor.** Em vez de escrever azulejo por azulejo no quadro, 44 azulejos de malha/traço foram
+**assados dentro das EPROMs gráficas** (`sfx.21m/23m/25m/27m`) num bolso de códigos que o jogo
+nunca usa, e o painel/caixas agora emitem **faixas** com `nx`/`ny`: 1 registro cobre até 15
+azulejos na horizontal e 6 na vertical. Ferramentas novas: `build/gfx_cps2.py`,
+`build/gfx_bake.py` (com `selftest`), `build/gfx_atlas.py` (`plan`/`emitinc`/`build`, e o
+`splice` que injeta os `.equ` do atlas nos dois `.inc`), `build/v45_gfx_proof.py`,
+`build/v46_prec.py`, `build/v46_overlay.py`, `build/v46_boxes.py`; sondas
+`test/mame/mame_v45_mrec.lua`, `mame_v46_mhud.lua`, `mame_v46_prec.lua`, `mame_v47_cost.lua`.
+Cadernos: `docs/V45_NOTAS.md` e `docs/V45_NOTAS_GFX.md`.
+
+**A lição que quase custou o dia:** o `gfx_bake` decodificava com **bit 0 = x=0**, mas o MAME
+lê **bit 7 = x=0** (`cps1_layout16x16`, `STEP8`). Decode e encode eram inversos um do outro,
+então o *roundtrip* continuava lossless e o xadrez simétrico do menu não entregava o erro -
+só a pintura entregou (linha em x=0 aparecia em x=55, x=15 em x=328). Corrigido e agora
+**preso** pelo `selftest`. Detalhes de 68000 mínimo aprendidos na montagem da V46: shift
+imediato não passa de 8 (usar `swap`/dois passos), AND/OR/EOR não aceitam registrador de
+endereço como origem, ramo curto é ±127, e `V45_HNT` precisou entrar no atlas emitido.
+
+**Medido (mesma sonda nos dois motores, `cost-*.log`):**
+
+| momento | V44 | V46 | ganho |
+|---|---|---|---|
+| nada | 153 | 153 | 0 |
+| só HUD | 269 | 269 | 0 |
+| só caixas | 314 | **253** | -61 |
+| HUD + caixas | 424 | **357** | -67 |
+| menu + tudo | 425 | **319** | -106 |
+| azulejos escritos/quadro (`PLOW`) | 146 | **80** | -45% |
+
+Pela sonda de registros (`mrec-*.log`): caixas de **+128 para +80** por quadro; menu de
+**376 (V44) para 250 (V46)**. MED 41/44/46/54, **idêntica** ao controle (nenhum quadro
+perdido, DEC=0) - o ganho está no trabalho de objeto, que é o que halta o 68000 na placa.
+
+**Precisão das caixas: idêntica ao motor já validado.** Sonda nova fotografa e despeja, no
+mesmo quadro, os retângulos calculados com a fórmula do `.inc`; a régua procura a linha
+pintada em ±4 px. Cenário estático: empurrão 90/90 nas 4 bordas, grab chão 78/78, vulnero
+270/270 nas laterais - **número por número igual ao V44**, inclusive o mesmo resíduo de
+topo/rodapé da azul (180/270, presente nos dois). Overlay em `docs/evidence/`.
+
+**Bateria V46 (chip `9A72BB6E`, rompath com o atlas):** menu estável 0/60 fora nas 6 regiões
+(aba TREINO e nas 3 abas em luta real com caixas ligadas), painel **0 flicker em 140 quadros**,
+stress 4000 quadros com 7 TIME OVER `fora=0` → **VIVO**, repro `resets=0` → **VIVO**, dark com
+bruito **idêntico ao controle** e SHA `ffff…`, ghost com o mesmo veredito do histórico.
+Segurança do atlas: `seg45` × `ref44` = **0 px diferentes em 60 fotos** (nenhum dos 44 códigos
+pertence ao jogo).
+
+**Só mudam** as 4 EPROMs de gráfico do grupo C (21m `9a94e4da`, 23m `0fb39952`, 25m `25ea8bb3`,
+27m `c317c9b4`) + ROM10/ROM4 quando a rotina cresce. ROM3 segue `CBD630E9`.
+
 ## Próximos passos (backlog, não implementado)
 
-- **V45 (candidata)**: menos **registros** por quadro, nunca menos reemissão — moldura com
-  blocos `nx=2/ny=2` (22 → ~17 registros), traços das caixas com `nx=2`, menos pastilhas nas
-  barras. Alvo do pool das caixas: `PLOW` 136 → menor, porque a fase 01 (46) é o maior
-  consumidor depois do 11.
+- ~~V45 (candidata): menos registros por quadro~~ **feito em V45/V46** (azulejos assados;
+  caixas +128 → +80, menu 376 → 250, PLOW 146 → 80). Falta assar o que ainda custa: barras de
+  stun e texto do painel/menu (glifos `0x8000|ASCII` nos ~90 códigos livres) e a divisória.
 - Painel sólido sem emendas visuais; mais variedades de reversal; itens do script POF que
   ainda não entraram; moldura de 2 px como opção.
 - Caixas não desenham no modo 1P vs CPU (`PLOW=0` nessa configuração) — investigar se é o

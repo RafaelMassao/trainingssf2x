@@ -1,0 +1,19 @@
+v46r chip /tmp/chip_v46.bin 524288B
+v46r inicio
+v46r LUTA 3457 HUD=1 HIT=1
+v46r snap A_80 true nil
+v46r snap A_81 true nil
+v46r >>> HUD DESLIGADO n=320 (HITBOX continua ligada)
+v46r snap B_541 true nil
+v46r snap B_542 true nil
+v46r snap B_544 true nil
+v46r snap B_545 true nil
+v46r snap B_546 true nil
+v46r snap B_547 true nil
+v46r >>> HUD RELIGADO n=720
+v46r snap C_940 true nil
+v46r snap C_941 true nil
+v46r snap C_942 true nil
+v46r snap C_943 true nil
+v46r FIM tick=3420913696 stuck=0 resets=0 estado=000a PREV=113 PLOW=0 HUD=1 HIT=0
+v46r >>> VIVO <<<

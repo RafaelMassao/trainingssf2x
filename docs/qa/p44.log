@@ -1,0 +1,8 @@
+p44 chip /tmp/chip_v44fix.bin 524288B
+p44 inicio
+p44 LUTA 3521
+p44 p0 n=63 PLOW=146 estado=000a
+p44 p10 n=93 PLOW=144 estado=000a
+p44 p20 n=123 PLOW=146 estado=000a
+p44 p30 n=153 PLOW=130 estado=000a
+p44 FIM shots=40 n=180

@@ -1,0 +1,11 @@
+bx_v46 chip /tmp/chip_v46.bin
+bx_v46 inicio
+bx_v46 LUTA 3454
+bx_v46 n=99 HIT=1 MENU=0 PREV=0 PLOW=48 estado=000a
+bx_v46 n=147 HIT=1 MENU=0 PREV=0 PLOW=48 estado=000a
+bx_v46 n=195 HIT=1 MENU=0 PREV=0 PLOW=72 estado=000a
+bx_v46 n=243 HIT=1 MENU=0 PREV=0 PLOW=56 estado=000a
+bx_v46 n=291 HIT=1 MENU=0 PREV=0 PLOW=48 estado=000a
+bx_v46 n=339 HIT=1 MENU=0 PREV=0 PLOW=48 estado=000a
+bx_v46 n=387 HIT=1 MENU=0 PREV=0 PLOW=48 estado=000a
+bx_v46 FIM n=400 HIT_ao_sair=1 MENU=0

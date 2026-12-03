@@ -1,0 +1,8 @@
+p46 chip /tmp/chip_v46.bin 524288B
+p46 inicio
+p46 LUTA 3521
+p46 p0 n=63 PLOW=80 estado=000a
+p46 p10 n=93 PLOW=78 estado=000a
+p46 p20 n=123 PLOW=88 estado=000a
+p46 p30 n=153 PLOW=80 estado=000a
+p46 FIM shots=40 n=180

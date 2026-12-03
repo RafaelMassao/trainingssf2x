@@ -1,3 +1,58 @@
+/* <<<V45TILES BEGIN (gerado por tools/gfx_atlas.py - nao editar a mao)>>> */
+.ifndef V45_YEXT
+/* V45 - azulejos ASSADOS nas EPROMs graficas (grupo C: 21m/23m/25m/27m). */
+/* gerado por tools/gfx_atlas.py -- NAO editar a mao.                    */
+/* malha/tracos copiados 1:1 de 0xF270/0xF271/0xF273/0xF2A8: mesma cor,  */
+/* zero escrita de paleta.  caneta 15 = vazado, caneta 0 = traco (09).   */
+
+        .equ    V45_YEXT,    0x2000   /* bit13 do y: vale o bit16 do code */
+        .equ    V45_PEN,     0x09     /* linha de paleta do painel (09) */
+
+/* segmento 0 de B: 12 tiles (192 px), cod. 0x1c0b4 */
+        .equ    V45_B0_CODE, 0xc0b4
+        .equ    V45_B0_ATTR, 0x0b09
+        .equ    V45_B0_L1,   0xc0b40b09
+        .equ    V45_B0_XW,   0xe070
+        .equ    V45_B0_XB,   0xe0700000   /* long0 sem o y */
+        .equ    V45_B0_NT,   12
+/* segmento 1 de B: 6 tiles (96 px), cod. 0x1c094 */
+        .equ    V45_B1_CODE, 0xc094
+        .equ    V45_B1_ATTR, 0x0509
+        .equ    V45_B1_L1,   0xc0940509
+        .equ    V45_B1_XW,   0xe130
+        .equ    V45_B1_XB,   0xe1300000   /* long0 sem o y */
+        .equ    V45_B1_NT,   6
+        .equ    V45_BTOT,   18      /* tiles da faixa inteira */
+        .equ    V45_BSEG,   2      /* registros por faixa */
+
+/* segmento 0 de H: 15 tiles (240 px), cod. 0x1c0d1 */
+        .equ    V45_H0_CODE, 0xc0d1
+        .equ    V45_H0_ATTR, 0x0e09
+        .equ    V45_H0_L1,   0xc0d10e09
+        .equ    V45_H0_XW,   0xe070
+        .equ    V45_H0_XB,   0xe0700000   /* long0 sem o y */
+        .equ    V45_H0_NT,   15
+/* segmento 1 de H: 3 tiles (48 px), cod. 0x1c0c2 */
+        .equ    V45_H1_CODE, 0xc0c2
+        .equ    V45_H1_ATTR, 0x0209
+        .equ    V45_H1_L1,   0xc0c20209
+        .equ    V45_H1_XW,   0xe160
+        .equ    V45_H1_XB,   0xe1600000   /* long0 sem o y */
+        .equ    V45_H1_NT,   3
+        .equ    V45_HTOT,   18      /* tiles da faixa inteira */
+        .equ    V45_HSEG,   2      /* registros por faixa */
+
+        .equ    V45_VCOL,    0xc120   /* traco vertical, stride 0x10 x6 */
+        .equ    V45_VCOLN,   6
+        .equ    V45_HNT,     15      /* teto de tiles numa faixa H */
+        .equ    V45_V1,      0xc121
+        .equ    V45_BLANK,   0xc122
+        .equ    V45_MX0,     0x0070   /* obj x do corpo (screen 48) */
+        .equ    V45_MY0,     0x0040   /* obj y da 1a fileira (screen 48) */
+        .equ    V45_HLTOP,   0x0030   /* obj y do hairline de cima */
+        .equ    V45_MRECMAX, 14      /* (2*5 fileiras) + 2 molduras */
+.endif
+/* <<<V45TILES END>>> */
 /* ===========================================================================
  * V21 - PAINEL CONDENSADO NO LADO DO P1 + DUAS BARRAS FINAS SO DO BONECO
  * ---------------------------------------------------------------------------
@@ -1045,75 +1100,91 @@ gh_v30_scan:
         .equ V34_FR_W1,   0x0070       /* obj x do 1o traco horizontal = screen 48 */
         .equ V34_FR_SEG,  17           /* 18 segmentos de 16 px = 288 px (48..335) */
 
+/* V45 - fundo + moldura do menu com AZULEJOS ASSADOS NA ROM GRAFICA.
+ * ---------------------------------------------------------------------------
+ * Mesma etiqueta, mesma contratatura (entra com %a1 no cursor do overlay e sai
+ * com %a1/%a3 avancados), mas o desenho nao calcula nada por azulejo: cada
+ * registro e um par de longs prontos, derivados de tools/v45_tiles.inc.
+ *
+ * Por que isso e quase de graca (medido em 03/12):
+ *   - a CPS-2 NAO tem zoom de objeto, mas o campo nx/ny do atribulo faz um
+ *     registro valer (nx+1)x(ny+1) AZULEJOES consecutivos da folha.  Os tiles
+ *     consecutivos originais eram lixo (foi a licao da V34), entao ASSAMOS os
+ *     nossos no bolso livre do grupo C (0x1C0xx, 4 EPROMs de 1 MB) -- provado
+ *     em emulacao: 44 codigos gravados, 60 fotos do jogo original comparem em
+ *     0 pixels de diferenca, ou seja, nenhum azulejo nosso e usado pelo jogo.
+ *   - caneta 15 = vazado e caneta 0 = o preto do painel (linha 09): os tiles
+ *     sao copiados 1:1 de 0xF270/0xF271 (malha), 0xF273 (traco na fileira 15)
+ *     e 0xF2A8 (traco na coluna 0).  Cor nao custa ciclo: e so o atribulo.
+ *   - as bordas verticais vao EMBUTIDAS nos tiles das pontas da faixa, entao
+ *     a moldura lateral sai junto com o fundo, no mesmo registro.
+ *
+ * Custo por quadro, aba TREINO (N=5):  2N+4 = 14 registros  (era 11N+36 = 91).
+ * DUMMY/MISC (N=4): 12 (era 80).  Captura de manche (N=3): 10 (era 69).
+ * Ciclos: ~52 por registro com as faixas em par (eram ~102 no WREC2M), ou
+ * seja ~780 contra ~9.300 -- e metade dos acessos ao RAM de objetos, que e o
+ * que halta o 68000 na varredura de video.
+ * -------------------------------------------------------------------------*/
+
+/* Um par de registros (duas faixas do mesmo y) nos dois bancos. %d0/%d1 =
+ * long0 com y; %d2/%d3 = long1 (code<<16|attr); %a1/%a3 avancam sozinhos. */
+.macro  V45PAIR
+        move.w  %d6,%d0
+        move.w  %d6,%d1
+        move.l  %d0,(%a1)+
+        move.l  %d0,(%a3)+
+        move.l  %d2,(%a1)+
+        move.l  %d2,(%a3)+
+        move.l  %d1,(%a1)+
+        move.l  %d1,(%a3)+
+        move.l  %d3,(%a1)+
+        move.l  %d3,(%a3)+
+.endm
+
 gh_v34_menu_bg_v34:
         movem.l %d0-%d7/%a0/%a2-%a4,-(%sp)
-        movea.l %a1,%a3
-        adda.l   #0x8000,%a3   /* V44: cursor do banco espelhado  */
-        moveq   #5,%d6                  /* aba TREINO: 4 linhas visiveis */
+        moveq   #5,%d7                  /* N: aba TREINO, 4 linhas visiveis */
         tst.b   MENU_TAB
-        beq.s   .gh_v34_rows
-        moveq   #4,%d6                  /* aba DUMMY: 3 linhas */
+        beq.s   .gh_v45_rows
+        moveq   #4,%d7                  /* DUMMY */
         cmpi.b  #1,MENU_TAB
-        beq.s   .gh_v34_rows
-        moveq   #4,%d6                  /* V37 aba MISC: HUD + HITBOX = 2 linhas */
-.gh_v34_rows:
+        beq.s   .gh_v45_rows
+        moveq   #4,%d7                  /* MISC */
+.gh_v45_rows:
         tst.b   DIR_CAPTURE_V8
-        beq.s   .gh_v34_cap
-        moveq   #3,%d6                  /* captura de manche: 1 linha visivel */
-.gh_v34_cap:
-        move.w  %d6,%d7                 /* N guardado para a moldura */
-        subq.w  #1,%d6                  /* contador do dbra das fileiras */
-        /* ---- 1) fundo quadriculado: N fileiras x 9 colunas de 32x16 ---- */
-        movea.w #V34_BG_ATTR,%a4
-        move.l  #0xf270,%d2
-        move.w  #V34_BG_Y0,%d1
-.gh_v34_row:
-        move.l  #V34_BG_X0,%d0
-        moveq   #8,%d5
-.gh_v34_col:
-        WREC2M
-        addi.w  #32,%d0
-        dbra    %d5,.gh_v34_col
-        addi.w  #16,%d1
-        dbra    %d6,.gh_v34_row
-        /* ---- 2) moldura horizontal de cima: 18 azulejos de 16 px ---- */
-        movea.w #V34_FR_ATTR,%a4
-        move.l  #0xf273,%d2
-        move.w  #V34_FR_TOP,%d1
-        move.l  #V34_FR_W1,%d0
-        moveq   #V34_FR_SEG,%d5
-.gh_v34_top:
-        WREC2M
-        addi.w  #16,%d0
-        dbra    %d5,.gh_v34_top
-        /* ---- 3) moldura horizontal de baixo: mesmo x, obj y = 49 + 16N ---- */
-        move.l  %d7,%d1
-        lsl.w   #4,%d1                  /* 16 px por fileira */
-        addi.w  #0x31,%d1               /* +49: o traco cai em screen 48+16N */
-        move.l  #V34_FR_W1,%d0
-        moveq   #V34_FR_SEG,%d5
-.gh_v34_bot:
-        WREC2M
-        addi.w  #16,%d0
-        dbra    %d5,.gh_v34_bot
-        /* ---- 4) laterais: N azulejos de 0xF2A8 em cada lado ---- */
-        move.l  #0xf2a8,%d2
-        move.w  %d7,%d5
-        subq.w  #1,%d5
-        move.w  #V34_BG_Y0,%d1
-        move.l  #V34_FR_XL,%d0
-.gh_v34_left:
-        WREC2M
-        addi.w  #16,%d1
-        dbra    %d5,.gh_v34_left
-        move.w  %d7,%d5
-        subq.w  #1,%d5
-        move.w  #V34_BG_Y0,%d1
-        move.l  #V34_FR_XR,%d0
-.gh_v34_right:
-        WREC2M
-        addi.w  #16,%d1
-        dbra    %d5,.gh_v34_right
+        beq.s   .gh_v45_go
+        moveq   #3,%d7                  /* captura de manche: 1 linha */
+.gh_v45_go:
+        movea.l %a1,%a3
+        adda.l  #0x8000,%a3             /* espelho do banco B (regra da V44) */
+        cmpa.l  #(OBJ_END - 8 * V45_MRECMAX),%a1
+        bhi.w   .gh_v45_out             /* sem teto atingido: nada e escrito */
+        /* ---- 1) corpo: N fileiras de (12+6) tiles, bordas ja dentro ---- */
+        move.l  #V45_B0_XB,%d0
+        move.l  #V45_B1_XB,%d1
+        move.l  #V45_B0_L1,%d2
+        move.l  #V45_B1_L1,%d3
+        move.l  #(V45_MY0 + V45_YEXT),%d6   /* | e comentario no GAS: soma os bits */
+        move.l  %d7,%d4
+        subq.w  #1,%d4
+.gh_v45_row:
+        V45PAIR
+        addi.w  #16,%d6
+        dbra    %d4,.gh_v45_row
+        /* ---- 2) moldura de cima: 15+3 tiles, traco na fileira 15 ---- */
+        move.l  #V45_H0_XB,%d0
+        move.l  #V45_H1_XB,%d1
+        move.l  #V45_H0_L1,%d2
+        move.l  #V45_H1_L1,%d3
+        move.l  #(V45_HLTOP + V45_YEXT),%d6
+        V45PAIR
+        /* ---- 3) moldura de baixo: obj y = 49 + 16N ---- */
+        move.l  %d7,%d6
+        lsl.w   #4,%d6
+        addi.w  #0x31,%d6
+        ori.w   #V45_YEXT,%d6
+        V45PAIR
+.gh_v45_out:
         movem.l (%sp)+,%d0-%d7/%a0/%a2-%a4
         rts
 
