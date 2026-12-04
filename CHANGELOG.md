@@ -385,6 +385,9 @@ EPROMs gráficas que mudam: `sfx.21m b2146802`, `sfx.23m 0c755da1`, `sfx.25m 2e4
 `sfx.27m f51c5f19`.
 
 - **Prova do pacote (não só do chip):** o driver `ssf2xjr1d` do MAME carrega só 7 ROMs de programa e **não tem soquete 10** — rodar o zip sem o loader dá `0x380000` zerado e o jogo nunca abre a luta. Reproduzi a estrutura exata do kit (`roms\ssf2xjr1d.zip` + `chips\` + `ferramentas\v18i_loader.lua` do próprio kit): `V18I_ROM10_LOADED`, `LUTA 3457`, `PREV=34`, flicker `0/140`, e a banda do painel **100 % igual pixel a pixel** à corrida de bancada (`docs/qa/kt47.log`). Por isso a entrega manda trocar o **zip** e o **chips\** da ROM10, não só arquivos soltos.
+- Mesmo caminho com **HUD + HITBOX os dois ligados** (`docs/qa/kt47-hud-hitbox.log`):
+`LUTA 3457`, `shots=60 HUD=1 HIT=1`, `PREV=34`, `PLOW=80` com as duas lutas na tela e as
+seis caixas desenhadas (`docs/evidence/v47-kit-hud-hitbox.png`).
 
 ## Próximos passos (backlog, não implementado)
 

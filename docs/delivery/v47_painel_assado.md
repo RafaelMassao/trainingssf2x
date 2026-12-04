@@ -22,3 +22,10 @@ que o `INICIAR_TREINO_*.bat` injeta em `0x380000` — o driver do MAME não conh
 `V18I_ROM10_LOADED bytes=524288 endereco=0x380000 hook_rom3=0x782a0` · `LUTA 3457` ·
 `PREV=34` · flicker `0/140` · banda do painel **100 % igual pixel a pixel** à corrida de
 bancada (`docs/evidence/v47-kit-vs-injetado.png`).
+
+## Validação HUD + HITBOX juntos no caminho do kit
+
+`kt47-hud-hitbox.log`: `LUTA 3457`, `FIM shots=60 HUD=1 HIT=1`, `PREV=34`, `PLOW=80`
+(duas lutas com as seis caixas desenhadas) — screenshot em `docs/evidence/v47-kit-hud-hitbox.png`.
+Nota: o driver do MAME só mantém `HIT_ON` (0xff7f37) ligado se o roteiro re-escreve o flag a
+cada quadro; escrito uma vez só, o próprio jogo o zera na transição de round.
