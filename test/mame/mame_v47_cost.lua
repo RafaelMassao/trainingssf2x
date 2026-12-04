@@ -29,6 +29,7 @@ local ports = manager.machine.ioport.ports
 local F2 = ports[':IN2'].fields
 local HUD_ON, HIT_ON, MENU_OPEN = 0xff7f06, 0xff7f37, 0xff7f07
 local CALLS, TILES = 0xff7fac, 0xff7fa8
+local PREV, PLOW = 0xff7f19, 0xff7fb8
 local STATE = 0xff8008
 local BANCOS = { 0x700000, 0x708000 }
 
@@ -58,7 +59,7 @@ if not okc or type(clock) ~= 'number' then
 end
 local frame, fase, n, cyc0 = 0, 0, 0, 0
 local R = {}
-for _, c in ipairs(FASES) do R[c] = { c = {}, r = {}, k = {}, t = {} } end
+for _, c in ipairs(FASES) do R[c] = { c = {}, r = {}, k = {}, t = {}, p = {}, w = {} } end
 
 local function liga()
   local c = FASES[fase]
@@ -91,24 +92,26 @@ emu.register_frame_done(function()
     s.r[#s.r + 1] = registros()
     s.k[#s.k + 1] = prog:read_u32(CALLS)
     s.t[#s.t + 1] = prog:read_u32(TILES)
+    s.p[#s.p + 1] = prog:read_u8(PREV)
+    s.w[#s.w + 1] = prog:read_u16(PLOW)
     prog:write_u32(CALLS, 0); prog:write_u32(TILES, 0)
   else
-    cyc0 = CYC()
+    cyc0 = os.clock()
   end
 
   if c == 'menu' then
     if n == 60 then F2['1 Player Start']:set_value(1) end
     if n == 120 then F2['1 Player Start']:clear_value() end
     if n > 150 and prog:read_u8(MENU_OPEN) == 1 and #s.c >= NF then
-    say(TAG .. ' menu    us/q med=' .. med(s.c) ..
-        ' registros=' .. med(s.r) .. ' calls=' .. med(s.k) .. ' tiles=' .. med(s.t) .. '\n')
+    say(TAG .. string.format(' %-8s us/q med=%d registros=%d calls=%d tiles=%d PREV=%d PLOW=%d\n',
+        c, med(s.c), med(s.r), med(s.k), med(s.t), med(s.p), med(s.w)))
       say(TAG .. ' FIM\n'); LOG:close(); manager.machine:exit()
     elseif n > 600 then
       say(TAG .. ' MENU NAO ABRIU\n'); LOG:close(); manager.machine:exit()
     end
   elseif n > 10 + NF then
-    say(TAG .. string.format(' %-8s us/q med=%d registros=%d calls=%d tiles=%d\n',
-        c, med(s.c), med(s.r), med(s.k), med(s.t)))
+    say(TAG .. string.format(' %-8s us/q med=%d registros=%d calls=%d tiles=%d PREV=%d PLOW=%d\n',
+        c, med(s.c), med(s.r), med(s.k), med(s.t), med(s.p), med(s.w)))
     fase, n = fase + 1, 0
     if fase > #FASES then say(TAG .. ' SEM MENU\n'); LOG:close(); manager.machine:exit() end
     liga()

@@ -181,3 +181,117 @@ Painel do Boxer continua custando Δ+116 palavras na contagem crua (barras de st
 linhas). Para chegar ao "menu/HUD que não custa nada" que o Massao pediu: azulejo de recheio +
 níveis como códigos consecutivos nas duas barras, glifos (`0x8000 | ASCII`, copiados 1:1 para
 os ~90 códigos livres) no texto do menu/painel, e a divisória.
+
+---
+
+## 7. V47 — painel, rótulos, barras de stun e fundo assados (entregue)
+
+Chip `59FAA84E` (ROM10), md5 `24ab56507f206c18b0e0e5f6f035e29e`, 524288 B, payload 22164 B,
+apêndice 12076 B, hook **0x382794**. ROM3 `CBD630E9` e ROM4 `F7CD4133` **inalteradas**.
+Atlas com **89 códigos** (44 da V45 + 45 da V47) em `qa_v20_tree/roms_v45gfx/ssf2xjr1d.zip`;
+dentro do zip só mudam `sfx.21m b2146802`, `sfx.23m 0c755da1`, `sfx.25m 2e40bd33`,
+`sfx.27m f51c5f19`.
+
+### 7.1 O que foi assado
+
+| peça | como era | como ficou |
+|---|---|---|
+| texto do painel (6 linhas fixas) | `emit_char` glifo a glifo | **dígrafo** (2 letras/azulejo), 1 registro por par |
+| fundo quadriculado do painel | reemitido a cada quadro | run de 8 contíguos + recheio; 6 registros no total |
+| duas barras de stun | bolinha a bolinha (12 registros) | azulejo por faixa com **6 baldes** de rampa (códigos consecutivos) |
+| divisória HUD/stun | bloco de registros | **1 registro** (attr `0x2009` = ny=3, nx=1) |
+| etiquetas do ghost (GRAVANDO/TOCANDO/loop) | tabela com **53 linhas** (47 mortas) | tabela de **6 cadeias reais** + `bra.w` sobre 326 `nop` |
+
+### 7.2 Números medidos (`reversal_impl/qa/v37/cost-v4{4,6,7}.log`)
+
+| métrica | V44 | V46 | **V47** |
+|---|---|---|---|
+| `PREV` (registros/quadro do painel) | 113 | — | **34** |
+| `PLOW` (registros/quadro das caixas) | 148 | 88 | **48** |
+| quadro vazio | 153 | — | 161 |
+| só HUD | 269 | — | **188** |
+| só hitbox | 314 | 253 | **234** |
+| HUD + hitbox | 357 | 357 | **243** |
+| menu aberto | 319 | 319 | **269** |
+| µs/quadro (HUD+hitbox) | 3387 | 3340 | 3372 |
+| µs/quadro (menu) | 3372 | 3340 | 3434 |
+
+`PREV` 113 → **34** era a meta (~36). µs/quadro dentro do ruído de 3 MAME em paralelo.
+
+### 7.3 Descobertas de 68000/GAS que custaram a rodada
+
+* **Corpo do loop de etiquetas mede 14 B/volta** — as 7 instruções têm 2 B cada
+  (`move.l (%a0)+,%dN` = `2018/2218`, `move.l %dN,(%aN)+` = `22C0…`, `move.l %a4,%d3` = `260C`,
+  `or.w %d3,%d1` = `8243`). Logo 53×14 = **742 B**; novo 2+6×14 = **86 B**; folga **656 B** =
+  `bra.w` (4) + **326 `nop`** (652). A conta antiga (“47×14=658”) assumia instrução de 4 B.
+* **`move.b %a4,%d1` é ILEGAL** (MOVE.B não aceita An como origem). Adotado:
+  `move.l %a4,%d3` antes do loop + `or.w %d3,%d1` dentro — mesmo 14 B e o byte alto do attr
+  (nx) do azulejo preservado. Justifica porque `a4` só carrega a **linha**:
+  `FONT_DRAW_WORD 0x00ff7f1e` (byte baixo) e `FONT_DRAW_SLOT 0x00ff7f1f` (byte alto), então
+  `movea.w FONT_DRAW_WORD,%a4` = `0x000L`; `%d3` não é usado em nenhuma linha 1000..1200.
+* **`|` no GAS m68k é comentário** e `or`/`and` não existem como operadores
+  (“found 'o', expected ')'”). Regra prática: **`+` para bits disjuntos**, `&` para máscara.
+* Máscara obrigatória em imediato de 32 bits: `(code & 0xffff) << 16`, porque os códigos têm
+  17 bits e o bit 16 vem do `V45_YEXT` no y.
+* `addi.l #4,%a2` **não existe** → `addq.l #4,%a2` (ADDQ/ADD aceitam An, ADDI/ORI não).
+
+### 7.4 Bateria V47 (todas com `roms_v45gfx`)
+
+| teste | resultado |
+|---|---|
+| `mame_v40_flick.lua` + `v43_flick.py` (painel, 140 q) | **0/140** (`fk47`) |
+| `mame_v44_mflick.lua` aba TREINO/DUMMY/MISC (60 q × 3) | **0/60 fora nas 6 regiões**, MENU ESTÁVEL (`mf47`, `mf47b`, `mf47c`, `mc47`) |
+| menu aberto **em luta real** | **0/60 fora** (`mc47`) |
+| `mame_v40_engine3.lua` MED | **45/55** (controles 45/54), DEC 0/900, luta 900/900, PREV 34 (`med47`) |
+| `mame_v40_stress.lua` 4000 q | fora=0 **VIVO** (`st47`) |
+| `mame_v40_repro.lua` | stuck=0 resets=0 **VIVO** (`rp47`) |
+| `mame_v40_dark.lua` | `SHA[ffff×8]` idêntico a `dk_v44fix` (`dk47`) |
+| `mame_v46_mhud.lua` / `v46_prec2.py` (caixas) | razões de borda equivalentes (EMPURRÃO 87/90 vs 77/80; GRAB-chão 67/67 top) (`p47` vs `p46`/`p44`) |
+| `mame_v47_ghost.lua` (**sonda nova**) | **GHOST VIVO**: `st=1 gravando len 25→75 banner=1`, `st=2 tocando pos 28→68`, toque simples → `st=0`, regravar → `st=1 len=35`; **idêntico ao V44**, PREV 34 vs 113 (`gh47`, `gh44`) |
+| `tools/v47_ab.py` (painel, 140 fotos faixa x20..330 y38..92) | 104 px já diferiram, **0 px em ≥80% dos quadros, 0 px em todos** → sem diferença estrutural |
+| `tools/v47_proof.py` (azulejos × tiles nativos) | **IDENTICO** (0 px) |
+| `tools/v47_barruler.py` (barras pareadas por `med=`) | `med=0` padrão por coluna **difer=0**; demais valores não coincidem porque a cena real tem RNG e os medidores avançam em tempos diferentes — as barras estão cobertas pela faixa do A/B acima |
+
+**A sonda de ghost antiga era quebrada**: `mame_v21_ghost43.lua` usava nomes de porta
+inexistentes (`IN1` só tem botões 4..6) e estourava `attempt to index nil (field 'f')`,
+devolvendo `st=0` para **todos** os chips — por isso o “nada mudou” da V46 era vazio de
+evidência. `reversal_impl/mame_v47_ghost.lua` usa os nomes reais (`IN0` = joystick + botões
+1..3, `IN1` = botões 4..6, `IN2` = `Coin 1`, `1 Player Start`, `2 Players Start`).
+
+**Por que pokear o medidor não serve de teste**: escrever `GH20_P2M 0xff301c` ou as fontes
+nativas `0xff88aa/0xff88ac` **não move a barra nos dois chips** (a sombra só acumula quando o
+jogo vê um hit real). A varredura válida precisa de cena real — `mame_v47_bars.lua` anda para
+dentro, jabs a cada 16 q e fortes ocasionais (140 fotos, `p2st=0E`, med 0..8, d≈88).
+
+### 7.5 Corrigidos no builder (patch 60)
+
+1. comentário `/* */` dentro de Python → `#`;
+2. concatenação `_OLD_LOOP47/_NEW_LOOP47` precisava de `+` explícito entre linhas;
+3. regex das linhas de etiqueta tinha de aceitar **y de 2 ou 4 dígitos**:
+   `^\s+\.word 0x[0-9a-f]{4},0x[0-9a-f]{2,4},0x8[0-9a-f]{3},0x[0-9a-f]+$` → 53 linhas ✓;
+4. base do espelho movida `0x007093C8` → `0x00709398` (a tabela encolheu).
+
+### 7.6 Prova do PACOTE (não só do chip injetado) — e uma descoberta séria
+
+Todas as sondas injetam o chip em `0x380000` antes de medir. Isso prova o código, mas **não
+prova o arquivo que vai para a placa/kit**. Ao rodar o mesmo roteiro **sem injeção**
+(`reversal_impl/mame_v47_zip.lua`), descobri o seguinte:
+
+* O driver `ssf2xjr1d` do MAME 0.264 carrega **7 ROMs de programa**
+  (`sfxjd.03c @0x000000`, `04a @0x080000`, `05 @0x100000`, `06a @0x180000`, `07 @0x200000`,
+  `08 @0x280000`, `sfxd.09 @0x300000`) — **não existe ROM10 no driver**. O espaço
+  `0x380000..0x3FFFFF` fica zerado, e por isso o jogo "de zip" nunca abre a luta: o hook da
+  ROM3 salta para zeros.
+* É exatamente para isso que o kit do Massao tem `ferramentas\v18i_loader.lua`: ele lê
+  `chips\ssf2xjdi_training.10` e escreve em `0x380000` (com verificação de
+  `0x4eb9` na origem e `0x4ef9` em `0x782a0`). Na placa real o soquete 10 já está no barramento.
+* Montei o kit-fantasma `/tmp/kit47` com a **estrutura exata do kit** (`roms\ssf2xjr1d.zip`,
+  `chips\`, `ferramentas\` com o loader do kit acoplado à sonda) e rodei:
+  `V18I_ROM10_LOADED bytes=524288 endereco=0x380000 hook_rom3=0x782a0`,
+  `LUTA 3457`, `shots=140 HUD=1 estado=000a`, **`PREV=34`**, flicker **0/140**, e a banda do
+  painel **100 % idêntica pixel a pixel** à corrida injetada `fk47`
+  (`reversal_impl/qa/v37/v47-kit-vs-injetado.png`).
+
+Consequência prática para a entrega: além dos 5 arquivos que mudam, o `COMO_INSTALAR.txt`
+agora diz para substituir **`roms\ssf2xjr1d.zip`** e **`chips\ssf2xjdi_training.10`** (é esse
+que o `.bat` carrega) — trocar só os arquivos soltos do zip não adianta nada no kit.

@@ -726,6 +726,79 @@ s = sub_once(s,
              'v36-rastro-menu')
 assert 'bsr.w   gh_v37_menotail_v37' in s
 
+# 60) V47 - ETIQUETAS DO PAINEL ASSADAS (1 registro por STRING, nao por letra).
+#     tools/gfx_atlas.py montou nos azulejos livres do grupo C uma cadeia de
+#     DIGRAFOS por rotulo (duas letras de 8 px num azulejo de 16 px -- a tinta da
+#     fonte do jogo mora inteira nas colunas 0..7, medido em tools/v47_font.py),
+#     entao "G.STRAIGHT" custa 1 registro de nx=4 em vez de 10.  A tela sai pixel
+#     por pixel igual ao caminho atual: prova em tools/v47_proof.py (0 px de
+#     diferenca nas 6 strings e nas barras para k=0..12).
+#     Tamanho-neutro por construcao: o corpo do .rept e o mesmo (14 B por volta),
+#     a contagem cai de 53 para 6 (devolve 47*14 = 658 B) e a tabela CONTINUA com
+#     53 linhas -- os 47 registros que somem viram dados mortos.  Os 658 bytes de
+#     codigo voltam como bra.w (4 B) por cima de 327 nops (654 B), entao NADA se
+#     move: hook continua 0x382794 e a ROM3 permanece CBD630E9.
+#     O attr nao pode mais ser "move.w %a4,%d1" (isso apagaria o nx do bloco):
+#     vira "move.b %a4,%d1", do MESMO tamanho, que troca so a linha de paleta e
+#     preserva o byte alto = nx.  Mesma paleta viva do menu, por construcao.
+import json as _json47
+_meta47 = _json47.load(open('tools/v45_atlas.json'))
+_lab47 = _meta47['lab']
+assert len(_lab47) == 6, ('v47: esperava 6 cadeias de rotulo', len(_lab47))
+_rows47 = []
+for _code, _n, _x, _y in _lab47:
+    _rows47.append('        .word 0x%04x,0x%04x,0x%04x,0x%04x'
+                   % (0xE000 | _x, _y | 0x2000, _code & 0xFFFF, (_n - 1) << 8))
+while len(_rows47) < 53:
+    _rows47.append(_rows47[0])   # dados mortos: o .rept para em 6
+assert len(_rows47) == 53
+_lin47 = s.split(chr(10))
+_i47 = _lin47.index('fast_hud_labels_v7:')
+import re as _re47
+_pat47 = _re47.compile(r'^\s+\.word 0x[0-9a-f]{4},0x[0-9a-f]{2,4},0x8[0-9a-f]{3},0x[0-9a-f]+$')
+_k47 = 0
+while _i47 + 1 + _k47 < len(_lin47) and _pat47.match(_lin47[_i47 + 1 + _k47]):
+    _k47 += 1
+assert _k47 == 53, ('v47: linhas de etiqueta', _k47)
+_lin47[_i47 + 1:_i47 + 1 + _k47] = _rows47
+s = chr(10).join(_lin47)
+s = sub_once(s, '        .equ FAST_HUD_LABEL_COUNT_V7,53' + chr(10),
+             '        .equ FAST_HUD_LABEL_COUNT_V7,6   /*V47: uma volta por STRING*/' + chr(10),
+             'v47-contagem-rotulos')
+_OLD_LOOP47 = (
+    '        lea     fast_hud_labels_v7,%a0' + chr(10) +
+    '        .rept   FAST_HUD_LABEL_COUNT_V7' + chr(10) +
+    '        move.l  (%a0)+,%d0' + chr(10) +
+    '        move.l  (%a0)+,%d1' + chr(10) +
+    '        move.w  %a4,%d1' + chr(10) +
+    '        move.l  %d0,(%a1)+' + chr(10) +
+    '        move.l  %d1,(%a1)+' + chr(10) +
+    '        move.l  %d0,(%a3)+' + chr(10) +
+    '        move.l  %d1,(%a3)+' + chr(10) +
+    '        .endr' + chr(10))
+_NEW_LOOP47 = (
+    '        move.l  %a4,%d3              /*V47: linha viva p/ registro de dados*/' + chr(10) +
+    '        lea     fast_hud_labels_v7,%a0' + chr(10) +
+    '        .rept   FAST_HUD_LABEL_COUNT_V7' + chr(10) +
+    '        move.l  (%a0)+,%d0' + chr(10) +
+    '        move.l  (%a0)+,%d1' + chr(10) +
+    '        or.w    %d3,%d1              /*V47: so a LINHA; o nx do bloco fica*/' + chr(10) +
+    '        move.l  %d0,(%a1)+' + chr(10) +
+    '        move.l  %d1,(%a1)+' + chr(10) +
+    '        move.l  %d0,(%a3)+' + chr(10) +
+    '        move.l  %d1,(%a3)+' + chr(10) +
+    '        .endr' + chr(10) +
+    '        bra.w   .gh_v18_skip_labels  /*V47: pula a folga devolvida*/' + chr(10) +
+    '        .rept   326' + chr(10) +
+    '        nop' + chr(10) +
+    '        .endr' + chr(10))
+s = sub_once(s, _OLD_LOOP47, _NEW_LOOP47, 'v47-loop-rotulos')
+#     gh_v28_painel agora posta 6 registros (48 B) em vez de 12 (96 B): a base FIXA
+#     do espelho B tem de acompanhar, senao o underlay repinta por cima da faixa de
+#     baixo num dos bancos e o painel volta a flickar (foi exatamente a V29).
+s = sub_once(s, '        lea     0x007093C8,%a3' + chr(10),
+             '        lea     0x00709398,%a3' + chr(10), 'v47-base-espelho-b')
+
 assert 'training_poll_ui_v5:' in s
 
 assert 'training_poll_ui_v5:' in s

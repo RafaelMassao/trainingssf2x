@@ -318,11 +318,79 @@ pertence ao jogo).
 **Só mudam** as 4 EPROMs de gráfico do grupo C (21m `9a94e4da`, 23m `0fb39952`, 25m `25ea8bb3`,
 27m `c317c9b4`) + ROM10/ROM4 quando a rotina cresce. ROM3 segue `CBD630E9`.
 
+## V47 — painel, rótulos, barras e etiquetas assados (entrega atual, 03/12)
+
+Depois de V45 (menu) e V46 (caixas), faltava o maior bloco: o **painel do Boxer** e as
+**barras de stun** do P2, que ainda eram emitidos glifo a glifo. Azulejos novos foram
+assados nas mesmas 4 EPROMs gráficas (atlas passa de 44 para **89 códigos**).
+
+**Números medidos (mesmo palco, mesmo roteiro, `cost-v4*.log`):**
+
+| métrica | V44 | V46 | **V47** |
+|---|---|---|---|
+| `PREV` registros/quadro do painel | 113 | — | **34** |
+| `PLOW` registros/quadro das caixas | 148 | 88 | **48** |
+| só HUD | 269 | — | **188** |
+| só HITBOX | 314 | 253 | **234** |
+| HUD + HITBOX | 357 | 357 | **243** |
+| menu aberto | 319 | 319 | **269** |
+| µs/quadro (HUD+HITBOX) | 3387 | 3340 | 3372 |
+
+O que mudou de técnica:
+
+- **dígrafo** (2 letras de 8 px num azulejo de 16) para as strings fixas do painel;
+- **runs contíguos** para o fundo quadriculado e para as rampas das barras: os 6 baldes de cor
+  da barra viram códigos consecutivos consumidos por `nx`, i.e. a faixa inteira sai em 1 registro;
+- **divisória HUD/stun em 1 registro** (attr `0x2009` = ny=3, nx=1, linha de paleta);
+- as **etiquetas do ghost** estavam numa tabela de 53 linhas, das quais 47 estavam mortas;
+  viraram 6 cadeias reais + `bra.w` saltando 326 `nop` (742 B de folga, corpo do loop = 14 B/volta).
+
+Descobertas de 68000/GAS presas em `docs/V45_NOTAS.md` §7:
+
+- `move.b %a4,%d1` é **ilegal** (MOVE.B não aceita An como origem). A solução que mantém o
+  tamanho é `move.l %a4,%d3` antes do loop + `or.w %d3,%d1` dentro — e é segura porque
+  `FONT_DRAW_WORD (0xff7f1e)` só carrega a **linha** no byte baixo, então o byte alto do
+  atributo do azulejo (nx) sobrevive.
+- No GAS m68k **`|` é comentário** e `or`/`and` **não existem** como operadores: bits
+  disjuntos somam-se com `+`, máscara com `&`.
+- Imediatos de 32 bits precisam de `(code & 0xffff) << 16` — os códigos têm 17 bits e o bit 16
+  vem do `V45_YEXT` (bit 13 do y) já no campo do y.
+- `addi.l #4,%a2` não existe; `addq.l`/`adda.l` sim.
+
+**Bateria V47** (todas com o set `roms_v45gfx`, logs em `docs/qa/`): flicker do painel
+**0/140** (`fk47`); menu TREINO/DUMMY/MISC e menu **em luta real** **0/60 fora nas 6 regiões**,
+`MENU ESTÁVEL` (`mf47`, `mf47b`, `mf47c`, `mc47`); MED **45/55** com DEC 0/900 e luta 900/900
+(`med47`); stress 4000 q fora=0 **VIVO** (`st47`); repro stuck=0 resets=0 **VIVO** (`rp47`);
+dark `SHA[ffff×8]` idêntico ao controle V44 (`dk47`); caixas com razões de borda equivalentes
+(`p47` vs `p46`/`p44`); **ghost validado de verdade** (`gh47` vs `gh44`): `st=1` gravando
+len 25→75 com banner, `st=2` tocando pos 28→68, toque simples para, regravar funciona,
+veredito `GHOST VIVO`, PREV 34 vs 113.
+
+Correção importante de metodologia: a sonda de ghost antiga (`mame_v21_ghost43.lua`) usava
+nomes de porta inexistentes e estourava em `attempt to index nil (field 'f')`, devolvendo
+`st=0` para **todos** os chips — os "nada mudou" anteriores não significavam nada.
+`test/mame/mame_v47_ghost.lua` usa os nomes reais das portas CPS-2 do MAME 0.264. Também
+ficou provado que **pokear o medidor não desenha barra** (`GH20_P2M 0xff301c` e as fontes
+nativas `0xff88aa/0xff88ac` não movem nada nos dois chips): a sombra só acumula quando o jogo
+vê hit real, então a varredura válida é em cena real (`mame_v47_bars.lua`, 140 fotos, med 0..8).
+
+A/B pixel do painel (`tools/v47_ab.py`, 140 fotos, faixa x20..330 y38..92 — inclui as barras):
+104 px já diferiram em algum quadro, **0 px diferem em ≥80 % dos quadros e 0 em todos** ⇒
+sem diferença estrutural; são o palco passando pelo vazado do xadrez. Prova dos azulejos
+(`tools/v47_proof.py`): **IDENTICO** (0 px) contra os tiles nativos decodificados.
+
+**ROM10 `59FAA84E`** (md5 `24ab56507f206c18b0e0e5f6f035e29e`, 524288 B), hook **0x382794**,
+payload 22164 B, apêndice 12076 B. **ROM3 `CBD630E9` e ROM4 `F7CD4133` inalteradas.**
+EPROMs gráficas que mudam: `sfx.21m b2146802`, `sfx.23m 0c755da1`, `sfx.25m 2e40bd33`,
+`sfx.27m f51c5f19`.
+
+- **Prova do pacote (não só do chip):** o driver `ssf2xjr1d` do MAME carrega só 7 ROMs de programa e **não tem soquete 10** — rodar o zip sem o loader dá `0x380000` zerado e o jogo nunca abre a luta. Reproduzi a estrutura exata do kit (`roms\ssf2xjr1d.zip` + `chips\` + `ferramentas\v18i_loader.lua` do próprio kit): `V18I_ROM10_LOADED`, `LUTA 3457`, `PREV=34`, flicker `0/140`, e a banda do painel **100 % igual pixel a pixel** à corrida de bancada (`docs/qa/kt47.log`). Por isso a entrega manda trocar o **zip** e o **chips\** da ROM10, não só arquivos soltos.
+
 ## Próximos passos (backlog, não implementado)
 
-- ~~V45 (candidata): menos registros por quadro~~ **feito em V45/V46** (azulejos assados;
-  caixas +128 → +80, menu 376 → 250, PLOW 146 → 80). Falta assar o que ainda custa: barras de
-  stun e texto do painel/menu (glifos `0x8000|ASCII` nos ~90 códigos livres) e a divisória.
+- ~~V45/V46/V47: menos registros por quadro~~ **feito** (azulejos assados: menu 376 → 299,
+  caixas PLOW 146 → 48, painel PREV 113 → 34, HUD+HITBOX 357 → 243 registros/quadro).
+  Atlas com 89 códigos; sobem ~90 ainda livres.
 - Painel sólido sem emendas visuais; mais variedades de reversal; itens do script POF que
   ainda não entraram; moldura de 2 px como opção.
 - Caixas não desenham no modo 1P vs CPU (`PLOW=0` nessa configuração) — investigar se é o

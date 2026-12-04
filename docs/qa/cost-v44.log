@@ -1,9 +1,9 @@
 v44 chip /tmp/chip_v44fix.bin nf=90
 v44 inicio
 v44 LUTA 3451
-v44 nada     us/q med=3235 registros=153 calls=0 tiles=0
-v44 hud      us/q med=3375 registros=269 calls=0 tiles=0
-v44 hit      us/q med=3331 registros=314 calls=0 tiles=0
-v44 juntos   us/q med=3377 registros=424 calls=0 tiles=0
-v44 menu    us/q med=3322 registros=425 calls=0 tiles=0
+v44 nada     us/q med=3186 registros=153 calls=0 tiles=0 PREV=0 PLOW=0
+v44 hud      us/q med=3282 registros=269 calls=0 tiles=0 PREV=113 PLOW=0
+v44 hit      us/q med=3323 registros=314 calls=0 tiles=0 PREV=0 PLOW=144
+v44 juntos   us/q med=3387 registros=424 calls=0 tiles=0 PREV=113 PLOW=148
+v44 menu     us/q med=3372 registros=425 calls=0 tiles=0 PREV=113 PLOW=148
 v44 FIM

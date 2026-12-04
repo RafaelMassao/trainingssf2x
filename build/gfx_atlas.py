@@ -44,6 +44,35 @@ GEOM = dict(
     # traco: obj_y = screen_y + 1 (linha 15 do azulejo) / obj_x = screen_x + 64
 )
 
+# ---------------------------------------------------------------------------
+# V47 -- ASSAR O PAINEL DO BOXER (rótulos, números de carga e as duas barras).
+#
+# Duas descobertas desta rodada (tools/v47_font.py e tools/v47_probe_tiles.py,
+# medidos no grafico ORIGINAL decodificado):
+#   * TODO glifo da fonte do jogo (code 0x8000|ASCII) tem a tinta dentro das
+#     colunas 0..7 e linhas 0..6 do azulejo de 16x16 -> dois caracteres cabem
+#     NUM SO AZULEJO (esquerda = colunas 0..7, direita = colunas 8..15) e o
+#     bloco nx do CPS-2 avanca 16 px = exatamente DOIS passos de 8 px do
+#     emit_char.  Resultado: "G.STRAIGHT" custa 1 registro em vez de 10, com os
+#     pixels NA MESMA POSICAO.  Cada string vira uma cadeia contigua de
+#     ceil(len/2) azulejos.
+#   * as seis bolinhas 0xF08A..0xF08F tem a MESMA mascara (quadrado redondo de
+#     8x6 em x4..11, y5..10) e diferem SO pela caneta: 4,12,2,10,6,14.  A rampa
+#     entregue (GH_V30_TAB) usa apenas as canetas {4,6,10,12} -> quatro cadeias
+#     de azulejos "duas bolinhas" (2*8 px colados) + 1 azulejo "bolinha na
+#     metade esquerda" para quando o numero de pastilhas for impar.
+V47_STR = ['G.STRAIGHT', 'G.UPPER', 'HEADBUTT', 'STRAIGHT', 'UPPER DASH', 'SUPER']
+V47_POS = [(0x066, 0x40), (0x066, 0x4C), (0x066, 0x58),
+           (0x0CE, 0x40), (0x0CE, 0x4C), (0x0CE, 0x58)]   # obj x/y, como o patch 31
+V47_PENS = [4, 6, 10, 12]        # canetas distintas usadas pela rampa
+V47_BUCKET = [(4, 0x00), (6, 0x0C), (10, 0x0C),             # balde -> (caneta, linha)
+              (10, 0x0E), (6, 0x0E), (12, 0x0C)]            # igual GH_V30_TAB
+V47_DOTCHAIN = 6                # azulejos de 2 bolinhas por cadeia (= 12 pastilhas,
+#                                    a barra inteira num so registro)
+FONT_BASE = 0x8000
+BALL_BASE = 0xF08A
+GEOM_YEXTV = 0x2000             # bit 13 do y = bit 16 do code (bolso >= 0x10000)
+
 
 class Pool:
     def __init__(self, dec):
@@ -54,6 +83,21 @@ class Pool:
 
     def free(self, c):
         return 0x18000 <= c < 0x20000 and not self.used[c] and c not in self.taken
+
+    def chain(self, name, need):
+        """`need` codigos contiguos numa UNICA corrida (um registro nx so).
+        Procura a menor corrida que caiba inteira, para nao picotar as grandes."""
+        for base, n in sorted(self.runs, key=lambda r: r[1]):
+            if n < need:
+                continue
+            for off in range(n - need + 1):
+                p = base + off
+                if all(self.free(p + k) for k in range(need)):
+                    for k in range(need):
+                        self.taken.add(p + k)
+                    self.log.append((name, 'C', [(p, need)]))
+                    return p
+        raise SystemExit('sem cadeia contigua de %d para %s' % (need, name))
 
     def horiz(self, name, need):
         """`need` codigos contiguos; pode sair de mais de uma corrida."""
@@ -150,8 +194,53 @@ def build(dec):
     b0 = pool.one('V45_BLANK')   # sobra das corridas grandes, nao pinta nada
     tiles[b0] = np.full((16, 16), 15, dtype=np.uint8)
 
+    # 4) V47 - ROTULOS DO PAINEL: um azulejo por par de caracteres, cadeia
+    #    contigua por string.  A tinta de cada glifo ja mora nas colunas 0..7,
+    #    entao montar o digrafo = colar a metade esquerda do 1o e do 2o.
+    lab = []
+    for i, s in enumerate(V47_STR):
+        n = (len(s) + 1) // 2
+        base = pool.chain('V47_L%d' % i, n)
+        for j in range(n):
+            t = np.full((16, 16), 15, dtype=np.uint8)
+            for half in (0, 1):
+                k = 2 * j + half
+                if k >= len(s):
+                    continue
+                g = gb.decode_tiles(dec, FONT_BASE | ord(s[k]), FONT_BASE | ord(s[k]))[0]
+                t[:, 8 * half:8 * half + 8] = g[:, 0:8]
+            tiles[base + j] = t
+        x, y = V47_POS[i]
+        lab.append([int(base), n, x, y])
+
+    # 5) V47 - BARRAS: cadeia de azulejos "duas bolinhas" por caneta + um
+    #    azulejo "bolinha so (metade esquerda)" para o rabo impar.  A bolinha
+    #    nativa fica em x4..11; colada em 0..7 ela sai na MESMA posicao de tela
+    #    desde que a cadeia comeca em obj x = V21_X + 4 (a barra atual usa passo
+    #    de 8 px com o azulejo de 16 px, entao o ponto i esta em V21_X+8i+4).
+    ball = gb.decode_tiles(dec, BALL_BASE, BALL_BASE)[0]
+    mask = ball != 15
+    xs = np.where(mask.any(0))[0]
+    m = mask[:, xs[0]:xs[-1] + 1]
+    assert m.shape[1] == 8 and xs[0] == 4, ('bolinha fora do esperado', xs)
+    dots = []
+    for p in V47_PENS:
+        base = pool.chain('V47_D%02X' % p, V47_DOTCHAIN)
+        pair = np.full((16, 16), 15, dtype=np.uint8)
+        pair[:, 0:8] = np.where(m, np.uint8(p), np.uint8(15)).astype(np.uint8)
+        pair[:, 8:16] = pair[:, 0:8]
+        for k in range(V47_DOTCHAIN):
+            tiles[base + k] = pair.copy()
+        half = np.full((16, 16), 15, dtype=np.uint8)
+        half[:, 0:8] = pair[:, 0:8]
+        h1 = pool.one('V47_DH%02X' % p)
+        tiles[h1] = half
+        dots.append([int(base), int(h1), int(p)])
+
     meta = dict(body=[list(s) for s in body], hl=[list(s) for s in hl],
-                vcol=[int(c) for c in vcol], blank=int(b0), v1=int(v1))
+                vcol=[int(c) for c in vcol], blank=int(b0), v1=int(v1),
+                lab=lab, dots=dots, bucket=[list(b) for b in V47_BUCKET],
+                dotchain=V47_DOTCHAIN)
     return pool, tiles, meta
 
 
@@ -202,6 +291,36 @@ def emit_inc(path, meta, pool):
     L.append('        .equ    V45_HLTOP,   0x%04x   /* obj y do hairline de cima */' % (GEOM['MENU_Y0'] - 16))
     L.append('        .equ    V45_MRECMAX, %d      /* (2*5 fileiras) + 2 molduras */'
              % (2 * 5 + 2 * len(meta['hl'])))
+    L.append('')
+    # --- V47: rotulos (1 registro por string) e bolinhas das barras ---------
+    L.append('/* V47 - rotulos do painel: 1 registro por string (digrafos de 2 letras). */')
+    for i, (code, n, x, y) in enumerate(meta['lab']):
+        L.append('        .equ    V47_L%d_CODE, 0x%04x   /* %s: %d azulejos = %d px */'
+                 % (i, code & 0xFFFF, V47_STR[i], n, n * 16))
+        L.append('        .equ    V47_L%d_NT,   %d' % (i, n))
+        L.append('        .equ    V47_L%d_XW,   0x%04x   /* obj x do 1o caractere */'
+                 % (i, 0xE000 | x))
+        L.append('        .equ    V47_L%d_YB,   0x%04x   /* obj y | V45_YEXT */'
+                 % (i, y | GEOM_YEXTV))
+        L.append('        .equ    V47_L%d_L0,   0x%08x   /* w0|w1 prontos */'
+                 % (i, ((0xE000 | x) << 16) | (y | GEOM_YEXTV)))
+        L.append('        .equ    V47_L%d_L1,   0x%08x   /* code<<16 | nx=NT-1, linha 0 */'
+                 % (i, ((code & 0xFFFF) << 16) | ((n - 1) << 8)))
+    L.append('')
+    L.append('/* V47 - barras: V47_D<caneta> = cadeia de %d azulejos de 2 bolinhas;' % meta['dotchain'])
+    L.append('           V47_DH<caneta> = azulejo de 1 bolinha (rabo impar). */')
+    for base, h1, p in meta['dots']:
+        L.append('        .equ    V47_D%02X,     0x%04x   /* cadeia de %d pares */'
+                 % (p, base & 0xFFFF, meta['dotchain']))
+        L.append('        .equ    V47_DH%02X,    0x%04x   /* bolinha na metade esquerda */'
+                 % (p, h1 & 0xFFFF))
+    L.append('        .equ    V47_DCHAIN,  %d' % meta['dotchain'])
+    for i, (p, line) in enumerate(meta['bucket']):
+        d = [x for x in meta['dots'] if x[2] == p][0]
+        L.append('        .equ    V47_B%d_CODE,  0x%04x   /* balde %d: caneta %d, linha 0x%02x */'
+                 % (i, d[0] & 0xFFFF, i, p, line))
+        L.append('        .equ    V47_B%d_HALF,  0x%04x' % (i, d[1] & 0xFFFF))
+        L.append('        .equ    V47_B%d_LINE,  0x%02x' % (i, line))
     L.append('')
     open(path, 'w').write('\n'.join(L) + '\n')
 
@@ -292,10 +411,12 @@ def main():
     ap.add_argument('cmd', choices=['plan', 'emitinc', 'build'])
     ap.add_argument('--zip', default='qa_v20_tree/roms_v45gfx/ssf2xjr1d.zip')
     ap.add_argument('--inc', default='tools/v45_tiles.inc')
-    ap.add_argument('--splice', default='tools/v21_hud_stun.inc',
+    ap.add_argument('--splice', default='tools/v21_hud_stun.inc,tools/v37_boxes.inc',
                     help='arquivo .inc vivo onde os .equ vao morar (o builder so '
                          'anexa v21_hud_stun.inc / v37_boxes.inc, entao um .include '
-                         'solto nao chegaria ate a montagem)')
+                         'solto nao chegaria ate a montagem.  Lista separada por '
+                         'virgula: o builder monta v37_boxes.inc SOZINHO na '
+                         'conferencia, entao os .equ tem de existir nos dois.')
     ap.add_argument('--json', default='tools/v45_atlas.json')
     ap.add_argument('--png', default='reversal_impl/qa/v37/v45_atlas.png')
     ap.add_argument('--preview', default='reversal_impl/qa/v37/v45_preview.png')
@@ -314,7 +435,9 @@ def main():
     if a.cmd == 'plan':
         return
     emit_inc(a.inc, meta, pool)
-    splice(a.splice, a.inc)
+    for tgt in [t.strip() for t in a.splice.split(',') if t.strip()]:
+        splice(tgt, a.inc)
+        print('splice: %s' % tgt)
     json.dump(meta, open(a.json, 'w'), indent=1)
     if a.cmd == 'emitinc':
         print('inc: %s (+spliced em %s)' % (a.inc, a.splice))

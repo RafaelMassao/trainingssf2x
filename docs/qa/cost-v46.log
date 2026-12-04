@@ -1,9 +1,9 @@
 v46 chip /tmp/chip_v46.bin nf=90
 v46 inicio
 v46 LUTA 3451
-v46 nada     us/q med=3231 registros=153 calls=0 tiles=0
-v46 hud      us/q med=3277 registros=269 calls=0 tiles=0
-v46 hit      us/q med=3308 registros=253 calls=0 tiles=0
-v46 juntos   us/q med=3274 registros=357 calls=0 tiles=0
-v46 menu    us/q med=3332 registros=319 calls=0 tiles=0
+v46 nada     us/q med=3160 registros=153 calls=0 tiles=0 PREV=0 PLOW=0
+v46 hud      us/q med=3261 registros=269 calls=0 tiles=0 PREV=113 PLOW=0
+v46 hit      us/q med=3274 registros=253 calls=0 tiles=0 PREV=0 PLOW=88
+v46 juntos   us/q med=3340 registros=357 calls=0 tiles=0 PREV=113 PLOW=88
+v46 menu     us/q med=3340 registros=319 calls=0 tiles=0 PREV=113 PLOW=88
 v46 FIM

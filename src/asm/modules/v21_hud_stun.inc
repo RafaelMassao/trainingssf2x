@@ -51,8 +51,77 @@
         .equ    V45_MY0,     0x0040   /* obj y da 1a fileira (screen 48) */
         .equ    V45_HLTOP,   0x0030   /* obj y do hairline de cima */
         .equ    V45_MRECMAX, 14      /* (2*5 fileiras) + 2 molduras */
+
+/* V47 - rotulos do painel: 1 registro por string (digrafos de 2 letras). */
+        .equ    V47_L0_CODE, 0xc06b   /* G.STRAIGHT: 5 azulejos = 80 px */
+        .equ    V47_L0_NT,   5
+        .equ    V47_L0_XW,   0xe066   /* obj x do 1o caractere */
+        .equ    V47_L0_YB,   0x2040   /* obj y | V45_YEXT */
+        .equ    V47_L0_L0,   0xe0662040   /* w0|w1 prontos */
+        .equ    V47_L0_L1,   0xc06b0400   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L1_CODE, 0xdf08   /* G.UPPER: 4 azulejos = 64 px */
+        .equ    V47_L1_NT,   4
+        .equ    V47_L1_XW,   0xe066   /* obj x do 1o caractere */
+        .equ    V47_L1_YB,   0x204c   /* obj y | V45_YEXT */
+        .equ    V47_L1_L0,   0xe066204c   /* w0|w1 prontos */
+        .equ    V47_L1_L1,   0xdf080300   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L2_CODE, 0xc131   /* HEADBUTT: 4 azulejos = 64 px */
+        .equ    V47_L2_NT,   4
+        .equ    V47_L2_XW,   0xe066   /* obj x do 1o caractere */
+        .equ    V47_L2_YB,   0x2058   /* obj y | V45_YEXT */
+        .equ    V47_L2_L0,   0xe0662058   /* w0|w1 prontos */
+        .equ    V47_L2_L1,   0xc1310300   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L3_CODE, 0xc171   /* STRAIGHT: 4 azulejos = 64 px */
+        .equ    V47_L3_NT,   4
+        .equ    V47_L3_XW,   0xe0ce   /* obj x do 1o caractere */
+        .equ    V47_L3_YB,   0x2040   /* obj y | V45_YEXT */
+        .equ    V47_L3_L0,   0xe0ce2040   /* w0|w1 prontos */
+        .equ    V47_L3_L1,   0xc1710300   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L4_CODE, 0xc161   /* UPPER DASH: 5 azulejos = 80 px */
+        .equ    V47_L4_NT,   5
+        .equ    V47_L4_XW,   0xe0ce   /* obj x do 1o caractere */
+        .equ    V47_L4_YB,   0x204c   /* obj y | V45_YEXT */
+        .equ    V47_L4_L0,   0xe0ce204c   /* w0|w1 prontos */
+        .equ    V47_L4_L1,   0xc1610400   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L5_CODE, 0xc141   /* SUPER: 3 azulejos = 48 px */
+        .equ    V47_L5_NT,   3
+        .equ    V47_L5_XW,   0xe0ce   /* obj x do 1o caractere */
+        .equ    V47_L5_YB,   0x2058   /* obj y | V45_YEXT */
+        .equ    V47_L5_L0,   0xe0ce2058   /* w0|w1 prontos */
+        .equ    V47_L5_L1,   0xc1410200   /* code<<16 | nx=NT-1, linha 0 */
+
+/* V47 - barras: V47_D<caneta> = cadeia de 6 azulejos de 2 bolinhas;
+           V47_DH<caneta> = azulejo de 1 bolinha (rabo impar). */
+        .equ    V47_D04,     0xc07a   /* cadeia de 6 pares */
+        .equ    V47_DH04,    0xc123   /* bolinha na metade esquerda */
+        .equ    V47_D06,     0xdef7   /* cadeia de 6 pares */
+        .equ    V47_DH06,    0xc151   /* bolinha na metade esquerda */
+        .equ    V47_D0A,     0xdf01   /* cadeia de 6 pares */
+        .equ    V47_DH0A,    0xc152   /* bolinha na metade esquerda */
+        .equ    V47_D0C,     0xc0a5   /* cadeia de 6 pares */
+        .equ    V47_DH0C,    0xc153   /* bolinha na metade esquerda */
+        .equ    V47_DCHAIN,  6
+        .equ    V47_B0_CODE,  0xc07a   /* balde 0: caneta 4, linha 0x00 */
+        .equ    V47_B0_HALF,  0xc123
+        .equ    V47_B0_LINE,  0x00
+        .equ    V47_B1_CODE,  0xdef7   /* balde 1: caneta 6, linha 0x0c */
+        .equ    V47_B1_HALF,  0xc151
+        .equ    V47_B1_LINE,  0x0c
+        .equ    V47_B2_CODE,  0xdf01   /* balde 2: caneta 10, linha 0x0c */
+        .equ    V47_B2_HALF,  0xc152
+        .equ    V47_B2_LINE,  0x0c
+        .equ    V47_B3_CODE,  0xdf01   /* balde 3: caneta 10, linha 0x0e */
+        .equ    V47_B3_HALF,  0xc152
+        .equ    V47_B3_LINE,  0x0e
+        .equ    V47_B4_CODE,  0xdef7   /* balde 4: caneta 6, linha 0x0e */
+        .equ    V47_B4_HALF,  0xc151
+        .equ    V47_B4_LINE,  0x0e
+        .equ    V47_B5_CODE,  0xc0a5   /* balde 5: caneta 12, linha 0x0c */
+        .equ    V47_B5_HALF,  0xc153
+        .equ    V47_B5_LINE,  0x0c
 .endif
 /* <<<V45TILES END>>> */
+
 /* ===========================================================================
  * V21 - PAINEL CONDENSADO NO LADO DO P1 + DUAS BARRAS FINAS SO DO BONECO
  * ---------------------------------------------------------------------------
@@ -283,6 +352,106 @@ wg\@:
 
 
 /* ---------------------------------------------------------------------------
+ * V47 - PAINEL ASSADO (GH_V47_BAKED).  Mesma linha das V45/V46: em vez de um
+ * registro por azulejo, um registro por FAIXA de azulejos contiguos (nx).  O
+ * custo em ciclo de CPU de uma passada do painel cai porque o numero de
+ * registros cai junto, e o tetos do pool (OBJ_END / GH_V38_LIM) deixam folga
+ * para as caixas.  Prova de que o desenho e IDENTICO ao caminho atual, pixel a
+ * pixel, em tools/v47_proof.py (rABn: 6 cadeias, 0 px; barras: canetas
+ * {4,6,10,12} x k=0..12, 0 px).  Nada aqui grava paleta.
+ *
+ * Ganhos medidos/alvo (PREV = registros do painel por quadro):
+ *   etiquetas .s        53 ->  6   (digrafos: 2 letras por azulejo)
+ *   barras            24 ->  2-4   (cadeia de %d pares + rabo impar)
+ *   divisoria          3 ->   1    (VCOL com ny=2)
+ *   gh_v28_painel     12 ->   6    (BODY limpo + pares nativos 0xF270/71)
+ * -------------------------------------------------------------------------*/
+        .equ    GH_V47_BAKED,   1       /* 0 = motor velho da V46 (controle) */
+        .equ    GH_V28_RECS,    6       /* registros de gh_v28_painel (12 no motor velho) */
+
+/* Balde -> (codigo da cadeia de pares, linha de paleta, azulejo do rabo).
+ * Vem do mesmo par (caneta,linha) medido em GH_V30_TAB; os codigos nascem do
+ * atlas (tools/gfx_atlas.py, bloco splicado acima). */
+GH_V47_TAB:
+        .word   V47_B0_CODE, V47_B0_LINE, V47_B0_HALF
+        .word   V47_B1_CODE, V47_B1_LINE, V47_B1_HALF
+        .word   V47_B2_CODE, V47_B2_LINE, V47_B2_HALF
+        .word   V47_B3_CODE, V47_B3_LINE, V47_B3_HALF
+        .word   V47_B4_CODE, V47_B4_LINE, V47_B4_HALF
+        .word   V47_B5_CODE, V47_B5_LINE, V47_B5_HALF
+        .align  2
+
+/* Uma barra ASSADA: %d4 = valor, %d5 = limite (>0), %d7 = x da trilha (V21_X),
+ * %d1 = y.  k = valor*12/limite pastilhas;  pares = k/2 azulejos de duas
+ * bolinhas viram UM registro (nx = pares-1) e, se k for impar, mais um registro
+ * com a bolinha da metade esquerda.  A trilha vazia nao e desenhada: o fundo do
+ * painel ja e o mesmo xadrez 0xF270 na mesma linha de paleta (09), entao aquelas
+ * 12 pastilhas eram repaint de background.  A posicao sai identica porque a
+ * bolinha nativa mora nas colunas 4..11 do azulejo e a assada nas 0..7 e
+ * 8..15: basta comecar a faixa em x = V21_X+4.  Prova: tools/v47_proof.py.
+ * WREC2 usa %d3 como arranho (medido no macro), entao a linha de paleta mora em
+ * %a0 durante toda a rotina. */
+.gh_v47_bar:
+        move.l  %d4,%d0
+        mulu.w  #V21_SEG,%d0
+        divu.w  %d5,%d0
+        move.w  %d0,%d6                 /* k = valor*12/limite          */
+        cmpi.w  #V21_SEG,%d6
+        bcs.s   .gh_v47_k_ok
+        moveq   #V21_SEG,%d6            /* valor >= limite: barra cheia */
+.gh_v47_k_ok:
+        move.l  %d4,%d0
+        mulu.w  #V30_RAMPC,%d0
+        divu.w  %d5,%d0
+        move.w  %d0,%d4                 /* balde = valor*6/limite       */
+        cmpi.w  #V30_RAMPC-1,%d4
+        bcs.s   .gh_v47_b_ok
+        moveq   #V30_RAMPC-1,%d4
+.gh_v47_b_ok:
+        tst.w   %d6
+        beq.w   .gh_v47_b_ret           /* nada aceso: so o xadrez do fundo */
+        ori.w   #V45_YEXT,%d1           /* bolso >= 0x10000: bit16 via y  */
+        moveq   #0,%d0
+        move.w  %d4,%d0                 /* balde                        */
+        add.l   %d0,%d0
+        move.l  %d0,%d2
+        add.l   %d0,%d0                 /* *4                           */
+        add.l   %d2,%d0                 /* *6 = stride da tabela        */
+        lea     GH_V47_TAB,%a2
+        adda.l  %d0,%a2
+        movea.l %a2,%a0                 /* %a0 survive ao WREC2         */
+        move.w  (%a0),%d5               /* codigo da cadeia de pares    */
+        move.w  4(%a0),%d4              /* azulejo do rabo impar        */
+        move.l  %d7,%a2                 /* x = V21_X + 4 (coluna 0 da   */
+        addq.l  #4,%a2                  /*V47: addi.n nao aceita %aN     */
+        move.w  %d6,%d0
+        lsr.w   #1,%d0                  /* pares                        */
+        beq.s   .gh_v47_b_tail
+        move.l  %d0,%d2
+        subq.l  #1,%d2
+        lsl.l   #8,%d2                  /* nx = pares-1                 */
+        move.w  2(%a0),%d3              /* linha (d3 so e arranho DENTRO */
+        andi.l  #0xff,%d3               /*  do WREC2; aqui ainda e meu)  */
+        or.l    %d3,%d2
+        movea.l %d2,%a4                 /* attr = nx<<8 | linha         */
+        move.l  %a2,%d0                 /* x                            */
+        move.l  %d5,%d2                 /* code                         */
+        WREC2
+        move.l  %d6,%d2
+        lsr.l   #1,%d2
+        lsl.l   #4,%d2                  /* pares*16                     */
+        add.l   %d2,%a2
+.gh_v47_b_tail:
+        btst    #0,%d6                  /* k impar -> uma bolinha so    */
+        beq.s   .gh_v47_b_ret
+        move.w  2(%a0),%a4              /* attr = linha (nx=0, ny=0)    */
+        move.l  %a2,%d0
+        move.l  %d4,%d2
+        WREC2
+.gh_v47_b_ret:
+        rts
+
+/* ---------------------------------------------------------------------------
  * 1) STUN = NUNCA com barra viva.  Substitui o corpo de .stun_never dentro de
  *    training_stun_gate (0x380BB2), onde %a6 e a vitima e %a5 a base global.
  *    O corpo nativo tem 18 bytes; jmp (6) + 6 nop (12) mantem o tamanho, entao
@@ -407,7 +576,11 @@ gh_v21_bars_v21:
         move.l  #V21_ATTR_M,%d6
         move.l  #V21_X,%d7
         move.w  #V21_Y_M,%d1
+        .if GH_V47_BAKED
+        jsr     .gh_v47_bar             /* V47: faixa de bolinhas assadas */
+        .else
         jsr     .gh_v21_bar
+        .endif
         /* janela: escala fixa de 128 quadros */
         moveq   #0,%d4
         move.b  GH20_P2L,%d4
@@ -415,7 +588,11 @@ gh_v21_bars_v21:
         move.l  #V21_ATTR_L,%d6
         move.l  #V21_X,%d7
         move.w  #V21_Y_L,%d1
+        .if GH_V47_BAKED
+        jsr     .gh_v47_bar
+        .else
         jsr     .gh_v21_bar
+        .endif
         /* terceira linha: "medidor/limite" e, mais a direita, a janela */
         move.w  (%sp),%a4               /* PEEK: a saida .gh_v21_out_pop e quem devolve os 2 bytes.
                                              * Na V21 isto estava como (%sp)+ e a saida ainda fazia
@@ -449,6 +626,16 @@ gh_v21_bars_v21:
          * apareceram inteiros sobre o quadriculado), entao se saidisse em
          * gh_v28_painel (antes do underlay) o xadrez do topo a cobriria.  Usado
          * %d5 como contador porque .gh_v21_solid rouba %d3 como scratch. */
+        .if GH_V47_BAKED
+        /* V47: a MESMA traco vertical 0xF2A8 virou cadeia de stride 0x10 no
+         * bolso (V45_VCOL), entao ny=2 no atributo empilha 3 azulejos = os 48 px
+         * da divisoria em UM registro (eram 3). */
+        movea.w #(0x2000 + (V33_DIV_ATTR & 0xff)),%a4   /* | e comentario */
+        move.l  #V33_DIV_X,%d0
+        move.w  #(V33_DIV_Y + V45_YEXT),%d1
+        move.l  #V45_VCOL,%d2
+        WREC2
+        .else
         movea.w #V33_DIV_ATTR,%a4       /* linha 09 = preto, sem gravar paleta */
         move.l  #V33_DIV_X,%d0
         move.w  #V33_DIV_Y,%d1
@@ -458,6 +645,7 @@ gh_v21_bars_v21:
         WREC2
         addi.w  #16,%d1
         dbra    %d5,.gh_v33_divisa
+        .endif
         .if GH_V40_PG
         move.l  %a1,GH_V40_SIGB+20
         .endif
@@ -854,17 +1042,52 @@ gh_v23_pal:
  * espelho legivel fica em %a1+0x8000 (banco B, como em clear_overlay_  *
  * tail).  %a4 (paleta) e %d3-%d7 nao sao tocados.                       *
  * ------------------------------------------------------------------ */
+/* V47 - contantes da faixa do fundo (derivadas do atlas, nada a mao): */
+        .equ    V47_PX0,   0x0058              /* obj x = screen 24        */
+        .equ    V47_PY,    0x0058 + V45_YEXT   /* obj y = screen 72 (| e' comentario no GAS) */
+        .equ    V47_P1W,   V45_B0_NT - 1       /* 11 azulejos LIMPPOS do   */
+        .equ    V47_P2W,   V45_B1_NT - 1       /* corpo (as pontas tem a   */
+        .equ    V47_PX1,   V47_PX0 + V47_P1W*16/* borda escada do menu)    */
+        .equ    V47_PX2,   V47_PX1 + V47_P2W*16
 gh_v28_painel:
         movem.l %a0/%a2-%a3/%a5-%a6/%d0-%d1/%d7,-(%sp)
         .if GH_V40_PG
         jsr     gh_v40_sig
         bne.s   .gh_v40_pain_go
-        adda.l  #96,%a1
+        adda.l  #(GH_V28_RECS*8),%a1
         bra.w   .gh_v40_pain_out
 .gh_v40_pain_go:
         .endif
         movea.l %a1,%a3
         adda.l  #0x8000,%a3             /* espelho do banco B */
+        .if GH_V47_BAKED
+        /* Cinco registros cobrem os mesmos 352 px que antes custavam 11:
+         * 11 + 5 azulejos limpos da cadeia do corpo e tres pares nativos
+         * 0xF270/0xF271 (o xadrez do proprio jogo, 32 px por registro).  A
+         * ultima coluna do topo (screen 344..375, y 40..71) fica igual. */
+        move.l  #(((0xE000 + V47_PX0) << 16) + V47_PY),%d0
+        move.l  #((((V45_B0_CODE + 1) & 0xffff) << 16) + ((V47_P1W - 1) << 8) + V45_PEN),%d1
+        move.l  %d0,(%a1)+
+        move.l  %d1,(%a1)+
+        move.l  %d0,(%a3)+
+        move.l  %d1,(%a3)+
+        move.l  #(((0xE000 + V47_PX1) << 16) + V47_PY),%d0
+        move.l  #(((V45_B1_CODE & 0xffff) << 16) + ((V47_P2W - 1) << 8) + V45_PEN),%d1
+        move.l  %d0,(%a1)+
+        move.l  %d1,(%a1)+
+        move.l  %d0,(%a3)+
+        move.l  %d1,(%a3)+
+        move.l  #(0xf2700109),%d1
+        move.l  #(((0xE000 + V47_PX2) << 16) + 0x0058),%d0
+        moveq   #2,%d7
+.gh_v47_pnat:
+        move.l  %d0,(%a1)+
+        move.l  %d1,(%a1)+
+        move.l  %d0,(%a3)+
+        move.l  %d1,(%a3)+
+        addi.l  #0x00200000,%d0         /* x (metade alta do longo) +32 px */
+        dbra    %d7,.gh_v47_pnat
+        .else
         move.l  #0xe0580058,%d0          /* w0 = obj x 0x58 (screen 24) | w1 = 0x58 */
         move.l  #0xf2700109,%d1          /* w2 = 0xF270 | w3 = nx2 ny1, caneta 9 */
         moveq   #10,%d7                 /* 11 colunas */
@@ -875,11 +1098,11 @@ gh_v28_painel:
         move.l  %d1,(%a3)+
         addi.l  #0x00200000,%d0         /* x (metade alta do longo) +32 px */
         dbra    %d7,.gh_v28_low
+        .endif
         move.l  #0xe1980038,(%a1)+       /* topo: ultima coluna 344..376, y 40..71 */
         move.l  #0xf2701109,(%a1)+       /* nx2 ny2 */
         move.l  #0xe1980038,(%a3)+
         move.l  #0xf2701109,(%a3)+
-.gh_v40_pain_out:
         movem.l (%sp)+,%a0/%a2-%a3/%a5-%a6/%d0-%d1/%d7
         rts
 /* ---------------------------------------------------------------------------

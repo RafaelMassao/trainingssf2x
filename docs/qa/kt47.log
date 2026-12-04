@@ -1,0 +1,4 @@
+kit47 chip /tmp/chip_q2.bin
+kit47 inicio
+kit47 LUTA 3457
+kit47 FIM shots=140 HUD=1 HIT=0 estado=000a PREV=34 PLOW=0

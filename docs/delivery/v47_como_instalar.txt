@@ -1,0 +1,62 @@
+SSF2X (CPS-2, set ssf2xjr1d / placa Avalaunch-Phoenix) - versao V47
+===================================================================
+
+O QUE MUDOU (painel/HUD/barras/caixas AGORA SAO AZULEJOS ASSADOS)
+  O painel do Boxer, os rotulos fixos, as duas barras de stun do P2, a divisoria
+  e as etiquetas do ghost eram montados pelo 68k a cada quadro (113 registros).
+  Passaram a azulejos de 16x16 gravados nas EPROMs de grafico: 1 registro de
+  objeto cobre 2 letras ou a faixa inteira de uma barra. Mesma tela, menos carga.
+  Medido no MAME 0.264, mesmo palco, mesmo roteiro,HUD ligado + caixas ligadas:
+     painel:        113 ->  34 registros/quadro
+     caixas:        148 ->  48 registros/quadro
+     painel+caixas: 357 -> 243 registros/quadro
+     us/quadro:   3387 -> 3372  (dentro do ruido; sem engasgo novo)
+  Validado sem flicker (0/140 painel, 0/60 menu nas 3 abas e com luta real),
+  sem escurecer, sem reset (stress 4000q e repro 3x), ghost funcionando, MED
+  45/55 como no jogo original, caixas com a mesma precisao da V44.
+
+OS 5 ARQUIVOS QUE MUDAM (nesta pasta)
+  ssf2xjdi_training.10   524.288 B   CRC32 59FAA84E   <- EPROM 10 (slot 10)
+  sfx.21m              1.048.576 B   CRC32 B2146802   <- grafico, soquete 21M
+  sfx.23m              1.048.576 B   CRC32 0C755DA1   <- grafico, soquete 23M
+  sfx.25m              1.048.576 B   CRC32 2E40BD33   <- grafico, soquete 25M
+  sfx.27m              1.048.576 B   CRC32 F51C5F19   <- grafico, soquete 27M
+
+NAO MUDAM (deixe os que voce ja tem)
+  sfxjd.03c (ROM3) CRC32 CBD630E9  - ja traz o hook em 0x782A0 -> jmp 0x382794
+  sfxjd.04a (ROM4) CRC32 F7CD4133
+  sfx.11m..sfx.20m, sfx.01/02, sfxjd.05/06a/07/08, sfxd.09
+
+NA PLACA (gravar EPROM)
+  1. Grave a 10 em 27C400/27C4100 (512 KB) e as 4 de grafico em EPROMs de 1 MB
+     (27C801/28F010 ou o que sua placa usa hoje), ordem de bytes normal do seu
+     gravador. Confira os CRC32 acima antes de assentar no soquete.
+  2. Soquete 10 + soquetes 21M/23M/25M/27M. NAO precisa de jumper novo.
+  3. As 4 de grafico e a 10 formam um par: com grafico antigo a 10 nova mostra
+     ruido no lugar do painel; com a 10 antiga o grafico novo tambem. Grave as 5.
+  4. Se a sua placa hoje tem EPROMs de grafico DIFERENTES (conversao), use os
+     arquivos desta pasta por completo - eles contem o jogo inteiro + os 89
+     azulejos novos. Nao da para "aplicar" azulejo em cima de uma EPROM antiga.
+
+NO KIT DO WINDOWS (MAME) - NAO precisa baixar kit novo
+  Seu kit le o jogo por ZIP e injeta a ROM10 pelo loader. Entao:
+    roms\ssf2xjr1d.zip                    <- SUBSTITUA pelo zip desta pasta
+    chips\ssf2xjdi_training.10            <- SUBSTITUA pelo desta pasta (e este
+                                              arquivo que o INICIAR_TREINO_*.bat
+                                              carrega em 0x380000; o MAME puro
+                                              nao conhece o soquete 10)
+    paraEPROM\ssf2xjdi_training.10        <- substitua tambem, se essa pasta existir
+    audio_original\, emulador\, .bat      <- nao mexa
+  Se aparecer aviso de "WRONG CHECKSUMS" ao abrir o jogo, e esperado (as ROMs
+  modificadas nao batem com o banco do MAME) - o loader imprime
+  V18I_ROM10_LOADED ... hook_rom3=0x782a0 e isso confirma que entrou.
+  Testado neste laboratorio na estrutura exata do seu kit (zip + loader):
+  luta abre no quadro 3457, PREV=34, painel identico pixel a pixel ao das
+  corridas de bancada, flicker 0/140.
+
+CONTROLES (inalterados)
+  Segure START ~2 s -> menu do treino (TREINO / DUMMY / MISC)
+  Direita/esquerda mudam o valor, B2 fecha, B3 troca de aba.
+  MISC: HUD (painel + barras de stun), HITBOX (as 6 caixas).
+  Ficha 2 toques rapidos -> grava o ghost do dummy; 1 toque -> toca;
+  DUMMY > LOOP LIGADO repete sem parar.

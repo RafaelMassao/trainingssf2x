@@ -1,0 +1,12 @@
+st47 chip /tmp/chip_v47.bin
+st47 inicio
+st47 LUTA 3457
+st47 n=360 tick=3138781220 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st47 n=960 tick=330301476 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st47 n=1560 tick=1800470564 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st47 n=2160 tick=3286761508 estado=000a HUD=1 HIT=0 MENU=1 PREV=53 PLOW=0 fora=0
+st47 n=2760 tick=461045796 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st47 n=3360 tick=1930297380 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st47 n=3960 tick=3417243684 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st47 FIM n=4000 maxstuck=0 fora=0 timeovers=7 tick=4091215908 estado=000a
+st47 >>> VIVO <<<

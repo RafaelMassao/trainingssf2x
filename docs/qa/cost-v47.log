@@ -1,0 +1,9 @@
+v47 chip /tmp/chip_v47.bin nf=90
+v47 inicio
+v47 LUTA 3454
+v47 nada     us/q med=3216 registros=161 calls=0 tiles=0 PREV=0 PLOW=0
+v47 hud      us/q med=3273 registros=188 calls=0 tiles=0 PREV=34 PLOW=0
+v47 hit      us/q med=3313 registros=234 calls=0 tiles=0 PREV=0 PLOW=48
+v47 juntos   us/q med=3372 registros=243 calls=0 tiles=0 PREV=34 PLOW=48
+v47 menu     us/q med=3434 registros=269 calls=0 tiles=0 PREV=34 PLOW=72
+v47 FIM

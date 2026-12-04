@@ -1,0 +1,13 @@
+gh47 chip /tmp/chip_v47.bin
+gh47 inicio
+gh47 LUTA 3451
+gh47 gravando       st=1 flags=01 err=0 banner=1 len=25 pos=24 prev=34 x2=666
+gh47 gravando       st=1 flags=01 err=0 banner=1 len=55 pos=54 prev=34 x2=602
+gh47 gravando       st=1 flags=01 err=0 banner=1 len=75 pos=74 prev=34 x2=602
+gh47 tocando        st=2 flags=01 err=0 banner=1 len=96 pos=28 prev=34 x2=602
+gh47 tocando        st=2 flags=01 err=0 banner=1 len=96 pos=68 prev=34 x2=522
+gh47 tocando        st=2 flags=01 err=0 banner=1 len=96 pos=32 prev=34 x2=627
+gh47 depois-2toque  st=0 flags=01 err=0 banner=0 len=96 pos=63 prev=34 x2=573
+gh47 regravando     st=1 flags=01 err=0 banner=1 len=35 pos=34 prev=34 x2=584
+gh47 fim            st=1 flags=01 err=0 banner=1 len=55 pos=54 prev=34 x2=537
+gh47 VEREDITO st_final=1 banner_visto=1 len=55 shots=7 >>> GHOST VIVO <<<

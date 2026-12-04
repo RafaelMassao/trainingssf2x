@@ -1,0 +1,19 @@
+rp47 chip /tmp/chip_v47.bin 524288B
+rp47 inicio
+rp47 LUTA 3457 HUD=1 HIT=1
+rp47 snap A_80 true nil
+rp47 snap A_81 true nil
+rp47 >>> HUD DESLIGADO n=320 (HITBOX continua ligada)
+rp47 snap B_541 true nil
+rp47 snap B_542 true nil
+rp47 snap B_544 true nil
+rp47 snap B_545 true nil
+rp47 snap B_546 true nil
+rp47 snap B_547 true nil
+rp47 >>> HUD RELIGADO n=720
+rp47 snap C_940 true nil
+rp47 snap C_941 true nil
+rp47 snap C_942 true nil
+rp47 snap C_943 true nil
+rp47 FIM tick=3420782624 stuck=0 resets=0 estado=000a PREV=34 PLOW=0 HUD=1 HIT=0
+rp47 >>> VIVO <<<
