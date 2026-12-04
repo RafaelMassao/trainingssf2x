@@ -1,0 +1,9 @@
+v44_cost chip /tmp/chip_v44fix.bin nf=150
+v44_cost inicio
+v44_cost LUTA 3451
+v44_cost nada     us/q med=2931 registros=152 calls=0 tiles=0 PREV=0 PLOW=0
+v44_cost hud      us/q med=3031 registros=270 calls=0 tiles=0 PREV=113 PLOW=0
+v44_cost hit      us/q med=3055 registros=311 calls=0 tiles=0 PREV=0 PLOW=148
+v44_cost juntos   us/q med=3117 registros=412 calls=0 tiles=0 PREV=113 PLOW=146
+v44_cost menu     us/q med=3116 registros=415 calls=0 tiles=0 PREV=113 PLOW=142
+v44_cost FIM

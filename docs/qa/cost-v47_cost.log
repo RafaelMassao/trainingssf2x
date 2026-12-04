@@ -1,0 +1,9 @@
+v47_cost chip /tmp/chip_v47.bin nf=150
+v47_cost inicio
+v47_cost LUTA 3451
+v47_cost nada     us/q med=3111 registros=152 calls=0 tiles=0 PREV=0 PLOW=0
+v47_cost hud      us/q med=3147 registros=192 calls=0 tiles=0 PREV=34 PLOW=0
+v47_cost hit      us/q med=3166 registros=251 calls=0 tiles=0 PREV=0 PLOW=88
+v47_cost juntos   us/q med=3149 registros=275 calls=0 tiles=0 PREV=34 PLOW=88
+v47_cost menu     us/q med=3204 registros=277 calls=0 tiles=0 PREV=34 PLOW=88
+v47_cost FIM
