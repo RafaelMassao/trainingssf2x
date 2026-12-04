@@ -9,7 +9,7 @@ Arquivos que o Massao precisa (laboratório: `delivery/v47_rom10_painel_assado/`
 | `sfx.23m` | 1.048.576 B | `0C755DA1` | soquete 23M |
 | `sfx.25m` | 1.048.576 B | `2E40BD33` | soquete 25M |
 | `sfx.27m` | 1.048.576 B | `F51C5F19` | soquete 27M |
-| `ssf2xjr1d.zip` | 11.781.646 B | `7862FD45` | `roms\` do kit (zip fechado com tudo) |
+| `ssf2xjr1d.zip` | 11.769.880 B | `4E9EA8D4` | `roms\` do kit (zip fechado com tudo) |
 
 **ROM3 `CBD630E9` e ROM4 `F7CD4133` inalteradas.** As outras 8 EPROMs de gráfico
 (`sfx.11m`…`sfx.20m`) também não mudam.
