@@ -1,0 +1,16 @@
+Comparativo das midias (mesma sonda, mesmo estagio, Boxer nos dois lados, P1 parado).
+MED = duracao do pulo do P1 em quadros emulados; 41 = piso do cenario sem nada ligado.
+
+  cenario        V47   V49a   V49b (guarda do painel, REPROVADO)
+  nada           41    41     41
+  so HUD         45    44     44
+  so HITBOX      47    45     46
+  HUD + HITBOX   55    55     53
+
+Por que V49b foi reprovada, mesmo sendo a mais barata com HITBOX ligada:
+o guarda pula a emissao do painel quando a assinatura nao mudou, mas a fila de
+objetos he reconstruida pelo jogo todo quadro.  A sonda mame_v49_flick2.lua mediu
+o bloco do painel no banco B: vivo (soma 0x37d3d9) SOMENTE nos quadros em que o
+guarda deixa desenhar (tick mod 64 = 0) e zerado nos 63 seguintes.  O flick probe
+bateu com o screenshot: o painel existe 2 quadros a cada 64, e pisca.  O teste de
+flicker da V49a (sem guarda, com cauda em delta) deu 0 quadros ruins em 140.

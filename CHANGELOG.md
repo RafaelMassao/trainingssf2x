@@ -400,3 +400,37 @@ seis caixas desenhadas (`docs/evidence/v47-kit-hud-hitbox.png`).
   gate de estado ou disponibilidade do P2.
 - Gravação de EPROM em chip diferente do testado e leitura do menu na placa com HITBOX +
   HUD simultâneos (feedback de bancada pendente).
+
+## V49a — cauda do HUD em delta (2026-12-05)
+
+**Achado que fechou a linha do “custo zero por cache”:** a fila de objetos da CPS‑2 é
+reconstruída pelo jogo a cada quadro. O guarda que pulava a emissão do painel (V49b)
+funciona do ponto de vista de contagem — os registros caem do piso (186 → 153, azulejos
+47616 → 39168) — mas o painel some da tela: medido com `test/mame/mame_v49_flick2.lua`,
+o bloco do banco B só existe nos quadros em que o guarda deixa desenhar (a cada 64) e
+volta a zero nos 63 seguintes. O flick probe confirmou no pixel: o painel aparece 2
+quadros por ciclo. **Guarda do painel = morto, documentado, knob fica em 0.**
+
+**O que ficou:** `gh_v49_tail_v49`, a cauda em delta. A V47 zerava de `%a1` até `OBJ_END`
+os dois bancos todo quadro (~145 registros × 2 longs × 2 ≈ 1160 longs, ~5 mil ciclos só
+para apagar sempre a mesma coisa). Agora o rastro em `0xFF7A1C` diz onde a fila parou e
+só o trecho que encolheu é limpo; menu/round novo invalidam o rastro (varredura completa
+no quadro seguinte, como antes).
+
+**Bug histórico corrigido:** a sombra do guarda (`GH_V40_SIGB`) morava em `0xFF7F60`, que
+é o `FONT_GREEN_BACKUP` (32 bytes) do fonte mestre — por isso o guarda da V40j nunca
+funcionou de verdade. Movida para `0xFF7A00`, janela provada livre pela sonda
+`test/mame/mame_v49_ram.lua` (870 quadros de luta com HUD+HITBOX).
+
+**Médias (mesmo estágio, engine4/engine3, NF=600/900):** nada 41 · só HUD 44 (V47: 45) ·
+só HITBOX 45 (V47: 47) · HUD+HITBOX 55 (V47: 55). Ablação de custo (V50,
+`scripts/v50_ablate.inc` + `test/mame/mame_v50_abl.lua`) mostra que o que sobra do HUD é
+a emissão em si: 33 registros de painel ≈ +3–4 de MED e ~47 registros de caixa ≈ +4–5.
+
+**Entrega:** `delivery/v49a_rom10_cauda_delta/` — muda **só a ROM10** (`881EF4A0`);
+ROM3 `CBD630E9` e ROM4 `F7CD4133` seguem as da V47. Bateria completa verde (flicker 0/140,
+menu idêntico à V47, sem escurecimento, stress 4000q sem travar, ghost gravando/tocando,
+caixas com as 6 cores). Nota honesta no `COMO_INSTALAR.txt`: no sandbox este set Avalaunch
+não dá boot lendo os arquivos de ROM (testado inclusive com o pacote da V47 → tela preta);
+todas as mídias vêm do payload pokeado em `0x380000`, que é exatamente o conteúdo que grava
+na EPROM.
