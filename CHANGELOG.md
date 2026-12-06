@@ -481,3 +481,9 @@ caixas com as 6 cores). Nota honesta no `COMO_INSTALAR.txt`: no sandbox este set
 não dá boot lendo os arquivos de ROM (testado inclusive com o pacote da V47 → tela preta);
 todas as mídias vêm do payload pokeado em `0x380000`, que é exatamente o conteúdo que grava
 na EPROM.
+
+## 06/12 02:00 - arquivos desta tacada
+* tools/build_training_avalaunch_v11_catalog.py: PATCH 55 (cache do bitmap de paleta) + dispatcher gh_v50_d_fontc
+* tools/v50_ablate.inc: bit6 (cache da fonte) - medido, congela o jogo, NAO usar
+* reversal_impl/mame_v51_play.lua: fila de comandos com "#n" (espera n iteracoes), comando qwr (escreve registro de objeto), cyc desativado (cpu.total_cycles = nil no MAME 0.264 do sandbox)
+* docs/V54_ESTADO.md: tabelas de ablabao e localizacao do custo
