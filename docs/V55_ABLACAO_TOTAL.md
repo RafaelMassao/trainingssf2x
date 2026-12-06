@@ -79,3 +79,41 @@ necessario e reduzir o numero de registros com blocos multi-tile (attr nx/ny),
 o que exige assar o xadrez na ROM de graficos: runs livres de 14 e 15 codigos
 contiguos por linha ja medidos (0x1C0C2..0x1C0CF e 0x1C0D1..0x1C0DF), com passo
 de linha 0x10 - exatamente o formato que o bloco de 14x2 consome.
+
+## Adendo 2 - mapa completo do +3 (rodada V58/V59)
+
+Encaixes neutros novos: cauda do HUD desviada por `bsr.w gh_v56_tail` (padrao
+`bsr.w clear_overlay_tail` + `rts`, univoco; a do menu e seguida de
+`bra.w restore_context`) e alias global `gh_v56_after_labels` instalado no fim
+do catalogo (o rotulo local so nasce de patches anteriores).  Segundo byte de
+knobs em 0xFF7A24 (`V38_ABL2` no probe) com bit0 = cache da fonte por tick (4).
+
+Medido na fase 1000 (HUD), baseline 41, corpo inteiro fora = 41:
+
+| o que sai | MED |
+|---|---|
+| nada (cheio) | 43-44 |
+| cauda fora | 43 (nao muda) |
+| banner fora | 43 |
+| barras fora | 43 |
+| numeros fora | 45 |
+| painel fora | 44 |
+| caixas fora (HIT=0) | 44 |
+| fonte cacheada (1 a cada 4) | 44 (nao muda) |
+| underlay+etiquetas fora | 46 e PREV=179 (confunde: mexe no rastro da cauda) |
+| guarda do painel (PG) | 43 com rec=153 (nenhum registro) |
+| corpo inteiro fora | 41 |
+| MIR=0 | HUD 44, 11 melhora 54 para 51 |
+
+Conclusoes: (a) nem a cauda, nem o banner, nem as barras, nem a fonte, nem o
+espelhamento explicam os 2-3 quadros; (b) com o guarda ligado nao ha registro
+nenhum de painel (rec=153 = baseline) e mesmo assim continuam os +2, o que junto
+com "corpo fora = 41" so deixa uma leitura honesta: o custo e o AGRUPADO de
+executar o corpo, nao ha um ponto unico; (c) por isso a rota de micro-otimizacao
+esta encerrada - o proximo passo e estrutural (menos registros por quadro com
+bloco multi-tile assado na ROM de graficos), que e a unica coisa que muda a
+conta em 3 quadros de uma vez.
+
+Alerta de build: com PATCH 55 ligado por padrao, `v49_build.sh 1` nao reproduz
+mais o CRC da V49a (sai 22A1D459 contra 881EF4A0 entregue).  A entrega vigente
+continua a copia em delivery/v49a_rom10_cauda_delta, nao um build do HEAD.
