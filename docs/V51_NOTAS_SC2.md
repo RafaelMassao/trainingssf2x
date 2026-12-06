@@ -211,3 +211,29 @@ Feito nesta tacada (fonte 0.264 real lido em
   reconhecidas visualmente na foto (o chao da SC2 do proprio jogo dominou a
   imagem).  Proximo passo: apagar a SC2, pintar o painel com tiles do atlas em
   codigo multiplo de 8 e conferir.
+
+## 6. V53 -- correções do spike (fonte 0.264 lida em /tmp/mame0264_sparse)
+* Registradores CPS-A reais: PALETTE_BASE = 0x80410A (valor 0x9140 -> fonte da
+  paleta em **0x914000**, linha L em L*32); SCROLL2_SCROLLX/Y = **0x804110 /
+  0x804112**; VIDEOCONTROL = 0x804122; ROWSCROLL_OFFS = 0x804120; OTHER_BASE =
+  0x804108.  `cps1_cps_a_w` so refaz a paleta (`cps1_build_palette`) quando o
+  escrevido e o PROPRIO registrador PALETTE_BASE -- por isso copiar cores sem
+  cutucar 0x80410A nao mudava nada.  O spike V51 copiava de 0x900000, que he o
+  tilemap da SC1, nao a paleta.
+* Layer control do CPS-2 NAO e um registrador CPS-A: he porta CPS-B
+  (`cps2_port(machine, CPS2_LAYERCONTROL)`), lida em 0x4000xx.  O que acendeu
+  a 16x16 no PATCH 52 foi o `videocontrol |= 4` (0x804122); a escrita em
+  0x804166 e inocua aqui, mas para a placa real o correto e mexer no par
+  CPS-B (registrador de prioridade/camadas) -- conferir antes de gravar mask.
+* Census da SC2 na luta real (sonda sc2probe, janela 24x14): **309 celulas com
+  code 0x2000 e attr 0x00** (tile em branco) + as celulas que nos pintamos.
+  Ou seja, neste palco a camada 16x16 esta inteirica em branco: ligar a camada
+  nao revela arte nenhuma e nao altera o palco.  O que mudou o chao nas fotos
+  foi efeito colateral de mexer em paleta/row table, nao conteudo da SC2.
+* Consequencia: para o painel existir na SC2 basta (a) acender a camada,
+  (b) pintar celulas, (c) acender a paleta certa (linhas (attr&0x1f)+0x40, com
+  rebuild via 0x80410A).  Falta确定 o codigo de azulejo: candidatas em teste
+  0x580 (calibracao: mesmo offset de bytes do tile de ceu da SC3 0x1600,
+  0x1600*4096 = 0x580000 = 0x580*1024), 0xC08 ((0x1C088 & 0xFFFF)*128/1024),
+  0x7022 (passo 512), 0x1C11 (passo 2048).  0x3811 e 0x1811 ja tentadas e
+  invisiveis.
