@@ -140,3 +140,26 @@ Bugs desta tentativa (todos corrigidos no fonte, todos úteis para a próxima):
 Sonda: `mame_v48_engine4.lua` ganhou `MARK` (mk/hi/nz por banco) e `MARDUMP`
 (palavras do endereço marcado) — fica, porque é o que mede o comprimento da
 varredura, que é o custo real da camada de objetos.
+
+### 4.1 Variante V51b (marcador só pela janela 0x700000) — também negativo
+Se o latch copia o outro array, gravar o marcador pela janela `0x700000`
+(`m_objram[bank^0]`) devia resolver. Medido com `GH_V51_MK=1`
+(chip `F1AEB20A`, mesmas 4 fases): **41 / 44 / 46 / 55** contra
+41 / 44 / 45 / 55 da V49a. Ou seja: nem pela janela "certa" o marcador paga.
+
+Leitura honesta do conjunto (duas variantes, cinco builds):
+* o modelo `find_last_sprite` está certo no papel, mas **não é o que manda no
+  nosso caso**: as ~400 linhas virgens acima de `hi` já eram desenhadas na V49a
+  e custam pouco; o +3/+4/+14 vem dos NOSSOS registros com tile de verdade
+  (painel 33 registros, caixas ~80 registros no pool 800..879, tiles em blocos
+  `nx/ny`) e do custo de CPU da emissão, não do comprimento da varredura.
+* a fase 01 piorou 1 quadro em todas as variantes do marcador: o involucro
+  (`movem` de 6 registradores + varredura) não é de graça. Ele fica no fonte
+  desligado; quem quiser repetir o experimento, `GH_V51_MK=1`.
+* corolário prático: para chegar a 41/41 é preciso **tirar azulejos do quadro**
+  (painel e caixas desenhados numa camada de scroll, que o chip lê por inteiro
+  de qualquer jeito) ou **devolver ciclo ao jogo cortando trabalho nativo**
+  (cronômetro, animação do palco, plateia). A camada 16x16 (SC2) não acendeu no
+  spike — a habilitação depende de `layer_enable_mask` do jogo e de
+  `BIT(videocontrol,2)`, e as leituras desses registradores pela Lua não são
+  confiáveis. A camada 32x32 (SC3, que é a que o palco usa) está provada viva.

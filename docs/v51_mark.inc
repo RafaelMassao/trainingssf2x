@@ -123,10 +123,15 @@ gh_v51_banner_v51:
         suba.l  #0x8000,%a1
         clr.l   2(%a1)                    /* idem banco A                     */
 .v51_mk_escreve:
-        move.w  #0x8000,2(%a0)            /* y >= 0x8000 = marcador, banco B  */
+/* V51b: o oraculo he o MED, nao a Lua.  A sonda le m_objram[bank^1] pela
+ * janela 0x708000 e o jogo escreve a fila pela MESMA janela -- mas o latch da
+ * VBLANK copia cps2_objbase(), que pode ser o outro array.  A variante abaixo
+ * grava o marcador SO pela janela 0x700000 (cps2_objram_w<0>, m_objram[bank^0],
+ * escrita-only: nem a Lua nem o payload conseguem ler de volta).  Se o MED
+ * cair, era esse o array desenhado. */
         move.l  %a0,%d1
         suba.l  #0x8000,%a0
-        move.w  #0x8000,2(%a0)            /* idem banco A                     */
+        move.w  #0x8000,2(%a0)            /* marcador pela janela 0x700000     */
         move.l  %d1,GH_V51_MKA
         move.l  %d1,GH_V51_D3                 /* V51DBG: marcador gravado       */
 .v51_mk_fim:
