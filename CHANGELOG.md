@@ -16,36 +16,30 @@ Convenção das métricas (todas em MAME 0.264, mesmo palco, mesmo roteiro de in
 ---
 
 
-## V51 (05/12/2026) - video real destravado + tabela de quadros em serie + mapa dos hooks
+## V51 — modelo de custo da fila de objetos + PATCH 51 (medido, negativo)
 
-* **Por que nao havia print ha duas sessoes**: com janela, o MAME pausa no modal "One or more
-  ROMs/disk images ... Press any key to continue" (nossos ROMs tem CRC diferente do esperado) e
-  `register_frame_done` nunca roda. Nao existe `-noverify`; `-skip_gameinfo` nao cobre. Solucao:
-  Xvfb + `-video soft` + Enter via `xdotool key --window $W Return`. Fixado em
-  `scripts/v51_shot3.sh` (runner de prints) e `scripts/jogo.sh` (modo de rodar o jogo).
-* **Prova de que video nao perturba a metrica**: roms_v51gfx, HUD+HITBOX, NF=900 deu MED=55 com
-  a janela aberta, identico ao MED=55 de `-video none`. Prints em `delivery/v51_prints` (a partir
-  de `qa/v37/v51shot3/`): HUD com cargas + caixas azul/verde/branca dos dois lutadores.
-* **Mapa completo dos hooks do slot 10** (caca de `4E F9 00 38` com WORD_SWAP): a ROM3/ROM4 do
-  dump da placa ja tem 5 hooks proprios para 0x38xxxx (03c: 0x1C12->0x380C04, 0x1C26->0x380C1E,
-  0x7F06E->0x380BB2; 04a: 0x69972->0x380C38, 0x69986->0x380C56). Nossos sao 0x1BB4->0x383FD2 e
-  0x782A0->0x382794. Logo `roms_stock` NAO e stock: sem o hook principal o payload ainda roda
-  pelos hooks da placa e desenha HUD (rec 153->186->233->244). Dado em
-  `docs/V49_NOTAS_BANCADA.md` secao 12 e `docs/V51_TABELA_QUADROS.md`.
-* **Tabela de quadros em serie (3 corridas por config, mesmo estagio garantido por fingerprint
-  `rec=153 til=39168`)**: V49a e V51gfx = **41 / 44 / 45 / 55** (nada / so HUD / so HITBOX /
-  os dois), ±0 entre corridas. O valor 51 de uma corrida antiga da V49a era OUTRO estagio
-  (`rec=161 til=41216`) e foi descartado. roms_stock = 40/44/47/54.
-* Novos cintos/ferramentas: `scripts/v51_med.sh` (medicao em serie com sufixo `#2/#3`),
-  `scripts/v51_crop.py` (recorte do quadro 384x224 dos prints), `scripts/mame_v51_play.lua` +
-  `scripts/jogo.sh` (jogo rodando com controle remoto por `/tmp/ssf2x.key` e estado vivo em
-  `/tmp/ssf2x.state`), `scripts/mame_v51_flags.lua` (uma flag por fase no conjunto da placa).
-* Corrigido o que o repo ja sabia e eu tinha esquecido: nomes reais do ioport
-  (`'P1 Strong Punch'` nao existe; soco forte = `P1 Button 3`, chute forte = `P1 Button 6`) e
-  `-nocoin_lockout` obrigator em sessao longa. Ambos agora nos runners novos.
-* Proximos passos (V51): painel do HUD em **SC2 (tiles 16x16)** para custar zero registros de
-  objeto - coerente com a conclusao ja documentada em `docs/V48_TABELA_VELOCIDADE.md` de que o
-  custo vem da lista de objetos, provado com `SKIP_DRAW` (fase 0101 = 41, piso).
+* Lido no fonte do MAME 0.264 (`cps2.cpp`): `find_last_sprite` para no primeiro
+  registro com `y >= 0x8000` ou `colour >= 0xff00`; sem marcador, o MAME desenha
+  as **1024** linhas.  Sonda nova `MARK`/`MARDUMP` em `mame_v48_engine4.lua`
+  mediu `mk=-1` em todas as fases e `hi=620/653/879` (nada/HUD/HIT) — a camada
+  de objeto paga o **comprimento da varredura**, não o número de registros.
+* `tools/v51_mark.inc` (PATCH 51, knob `GH_V51_MK=1`) implementa o marcador
+  dinâmico: varre o banco B de cima para baixo, grava `y=0x8000` oito registros
+  acima do último vivo, limpa o rastro do quadro anterior e nunca esconde sprite.
+* **Medição final: 41/44/46/54 contra 41/44/45/55 da V49a — sem ganho.**  O
+  marcador era gravado no array errado para o latch da VBLANK
+  (`cps2_objram_latch` copia `cps2_objbase`; `0x700000` é escrita-only e
+  `0x708000` é `m_objram[bank^1]`).  Ficou **OFF por padrão**.
+* Correções de infraestrutura que valem para o resto do projeto:
+  `0xFF7A00..0xFF7A1F pertence ao sled da V49` (não é RAM livre), e o 68000
+  puro não aceita `cmpi.l #imediato,%a1` nem deslocamento `0x8002(%a0)`.
+* Spike SC2 ao vivo: a escrita em VRAM chega (`sc2probe` lê de volta) e nada é
+  desenhado, inclusive forçando o layer control 0x12FF.  As condições de
+  habilitação da camada 16x16 no 0.264 são `(layercontrol & mask[1]) &&
+  BIT(videocontrol,2)` — as máscaras são por jogo (`CPS1config.layer_enable_mask`)
+  e as leituras dos registradores CPS-A/CPS-B pela Lua não são confiáveis.
+* Entregável continua **V49a** (ROM10 CRC `881EF4A0`, ROM3 `4314153A`).
+
 ## Fase 0 — estudo da carga do Boxer (sem ROM alterada)
 
 Objetivo original do Massao: entender por que algumas cargas enchem mais rápido e achar

@@ -1,0 +1,142 @@
+# V51 — NOTAS SC2 (05/12): fonte do MAME lido + medições ao vivo
+
+## 1. O que o fonte do MAME diz (cps2.cpp / cps1_v.cpp, 0.264)
+URLs: https://raw.githubusercontent.com/mamedev/mame/master/src/mame/capcom/cps2.cpp ,
+      https://raw.githubusercontent.com/mamedev/mame/master/src/mame/capcom/cps1_v.cpp ,
+      https://raw.githubusercontent.com/mamedev/mame/mame0264/src/mame/capcom/cps1.h
+Cópias locais: /tmp/cps2.cpp /tmp/cps1_v.cpp /tmp/mame0264_cps1.cpp /tmp/c1.h
+
+* `cps2_base_map`: ROM 0x000000-0x3FFFFF; **saída CPS-B em 0x400000-0x40000B**
+  (`share(m_output)`); obj RAM **0x700000-0x701FFF** (w) e **0x808000? não:
+  0x708000-0x709FFF espelhada com mirror(0x006000)** rw+share(m_objram[1]);
+  **0x804100-0x80413F** `.w(cps1_cps_a_w).share(m_cps_a_regs)`; **0x804140-0x80417F**
+  `.rw(cps1_cps_b_r, cps1_cps_b_w)` (SEM share ⇒ leitura devolve 0xffff);
+  **VRAM 0x900000-0x92FFFF** `.w(cps1_gfxram_w).share(m_gfxram)`.
+* `cps2_objram_bank_w` (0x8040e0, bit0) escolhe o banco; `cps2_objbase()` usa
+  `baseptr = 0x7000` xor 0x0080 conforme o bit0 do banco ⇒ banco ativo.
+* **`cps2_objram_latch(state)` = memcpy(m_cps2_buffered_obj, cps2_objbase(), 0x2000)**
+  ⇒ o vídeo trabalha numa CÓPIA da fila, travada num sinal (VBLANK).
+* `find_last_sprite()` (cps2.cpp:845): caminha a fila a partir de 0, de 4 em 4
+  palavras (registro de 8 bytes), e PARA no primeiro registro com
+  **`y >= 0x8000` OU `colour >= 0xff00`** ⇒ `m_cps2_last_sprite_offset = offset-4`.
+  Se NENHUM marcador for achado: **desenha as 1024 filas inteiras**
+  (`m_cps2_obj_size/2 - 4`).  O laço de desenho é `for (i = last; i >= 0; i -= 4)`
+  ⇒ **o custo é o COMPRIMENTO DA VARREDURA (posição do marcador), não o número de
+  registros que escrevemos**.  Registros zerados NÃO são marcador ⇒ continuam
+  sendo varridos (e desenhados como tile 0).
+* `render_layers` (cps2.cpp:1004): `layercontrol = m_cps_b_regs[layer_control/2]`;
+  l0=(v>>6)&3, l1=(v>>8)&3, l2=(v>>10)&3, l3=(v>>12)&3; ajuste "tira a camada de
+  sprites": se l==0, sobe a próxima.  0x12CE ⇒ l0=3(32x32) l1=2(16x16) l2=0→1(8x8)
+  l3=... e `m_pri_ctrl` (saída 0x400004) dá prioridade por nibble.
+* **enable (cps1_v.cpp):**
+  `m_bg_tilemap[0]->enable(layercontrol & mask[0]);`
+  `m_bg_tilemap[1]->enable((layercontrol & mask[1]) && BIT(videocontrol, 2));`
+  `m_bg_tilemap[2]->enable((layercontrol & mask[2]) && BIT(videocontrol, 3));`
+  ⇒ a camada 16×16 = tilemap[1] = get_tile1_info: precisa de um BIT do
+  layer control (máscaras por jogo, em cps1.h/cps2.cpp) **e** bit2 do VIDEOCONTROL.
+* `cps1_gfxram_w(offset, ...)`: `page = (offset >> 7) & 0x3c0` (offset em PALAVRAS)
+  e só marca célula suja se `page == (m_cps_a_regs[CPS1_SCROLLi_BASE] & 0x3c0)`
+  ⇒ base 0x9040 = página 0x40 = bytes 0x04000-0x041FF por página de 128 palavras.
+  (0x804100+4 ⇒ CPS1_SCROLL2_BASE ⇒ camada 16×16 na VRAM 0x04000 ✓)
+* `get_tile1_info`: `code = gfxrom_bank_mapper(GFXTYPE_SCROLL2, code)` com
+  **shift = 1** (code<<1) e `tileinfo.set(2, code, (attr & 0x1f) + 0x40, flip)`;
+  `tileinfo.group = (attr & 0x0180) >> 7`.  Código fora da faixa do banco ⇒
+  `code == -1` ⇒ `pen_data = m_empty_tile` ⇒ **INVISÍVEL** (não dá erro).
+* `tilemap1_scan`: idx = (row & 0x0f) + ((col & 0x3f) << 4) + ((row & 0x30) << 6) ✓
+* Paleta lida em 0x900000 + linha*32 (512 linhas × 16 canetas) ✓
+  SC1(8×8)=linhas 0x20-0x3f, **SC2(16×16)=0x40-0x5f**, SC3(32×32)=0x60-0x7f
+  ⇒ **as 32 linhas da SC2 são só nossas** (o cenário usa SC3/8×8).
+
+## 2. Medições AO VIVO (jogo rodando, Lua escrevendo na VRAM)
+Sonda: `reversal_impl/mame_v51_play.lua` (comandos `regs`, `sweep`, `lc <dec>`,
+`sc2`, `sc2probe`, `sc2off`) + runner `tools/v51_sc2_test.sh` / `tools/jogo.sh`.
+Luta alcançada em ~frame 3461 (fingerprint idêntico ao das medições).
+
+* **SC2 na luta: 336 células (24 col × 14 linhas), TODAS code=0x2000 attr=0x00** ✓
+  e continuam iguais depois de a câmera andar ✓ ⇒ camada viva na memória, nunca
+  reescrita pelo jogo (ótimo para sentinela barata).
+* **A escrita Lua CHEGA** ✓✓ (`sc2probe` depois de `sweep` mostra os 30 códigos e
+  os attrs 0x09/0x1a/0x0109/0x00 nas células) ⇒ handler cps1_gfxram_w funcionando.
+* **MAS NADA APARECE NA TELA** ✗✗ com o layer control original do jogo (0x12CE),
+  para TODOS os códigos testados (0x0001..0xfffe, inclusive 0xf270 e os do atlas).
+* Registradores lidos ao vivo (prog:read_u16): **todos os CPS-A = 0x0000** ✗ e os
+  CPS-B = 0xffff (inclusive 0x804166) ✗ — a região CPS-B não tem `share`, então a
+  leitura NÃO devolve o registrador; os CPS-A zerados indicam que o jogo escreve
+  as bases por outro caminho (ou que o valor real fica só no array do driver).
+  `pri(0x400004)=0x4630`, `objbase(0x400000)=0x7080`, `bankswap(0x8040e0)=0`.
+* Teste em andamento: `lc 4863` (= 0x12FF, **todos os 6 bits de máscara ligados**,
+  tamanhos inalterados: 0x12FF ⇒ l0=3, l1=2, l2=... iguais) reafirmado todo quadro,
+  para ver se a 16×16 acende.  Print: /tmp/lc_sweep_panel.png.
+* Paletas medidas (palavras 0..3 de cada linha):
+  linha 0 = ff24 ffff f700 f007 | 9 = f111 f111 f111 f111 | 12 = f111 ffff f999 ff00
+  | 14 = f000 ffff fffc fff9 | 26 = fec9 fda7 fc84 fa62 (dourado do painel)
+  | 64 = ffe5 ffb4 fc81 f879 → depois do meu copy virou fff6 ffc4 ... ⇒ as linhas
+  0x40-0x5f tinham conteúdo, mas não são usadas pelo cenário (SC3 usa 0x60-0x7f).
+
+## 3. Consequências para o plano (POR QUE ISSO MUDA A METRA)
+1. Se o custo do HUD/Hitbox vem do **comprimento da varredura de objetos** (nota 1,
+   `find_last_sprite`), então a otimização certa NÃO é "menos registros": é
+   **colocar o marcador de fim de fila logo depois do nosso último registro** e
+   escrever nossos registros CONTÍGUOS ao fim da fila do jogo (~registro 153),
+   e NUNCA varrer/zerar até OBJ_END (a cauda da V47/V49 faz exatamente isso e pode
+   estar garantindo varredura de 1024 registros ✓✓).  Isso é ganho de UMA PALAVRA
+   por quadro, sem SC2 nenhuma, e deve ser medido ANTES de qualquer refatoração.
+2. Inventário medido (V50): painel = 33 registros em 621..653; caixas = 21 registros
+   em ~r179 (≈800); OBJ_END = 800; cauda zera até OBJ_END.  Com (1) verdadeiro,
+   "caixas em 800" custa a varredura de 800 registros ✓ explicaria 45, e o
+   painel+caixas juntos explicariam 55.
+3. SC2 só entra no jogo se a camada 16×16 estiver ligada; se o teste `lc` acender,
+   o painel em tiles fica viável (0 registros ✓✓).  Caso contrário, caminho (1).
+
+## 4. PATCH 51 (marcador de fim de fila) — IMPLEMENTADO E MEDIDO, resultado NEGATIVO
+Código novo em `tools/v51_mark.inc` (involucro `gh_v51_banner_v51`, ligado pelo
+builder com string-swap no último `jsr gh_v18_banner_v18:l`, knob `GH_V51_MK=1`;
+**ficou OFF por padrão** — sem o knob o build é o comportamento V49a).
+
+Tabela medida (sonda `mame_v48_engine4.lua`, mesma máquina/estágio, 600q/fase):
+
+| fase | baseline V49a | marcador fixo | marcador dinâmico | hi medido | marcador calculado |
+|------|---------------|---------------|-------------------|-----------|--------------------|
+| 00 nada | 41 | 41 | 41 | 620 | (nunca gravado) |
+| 10 HUD  | 44 | 44 | 44 | 653 | 0x7094A8 (registro 661) |
+| 01 HIT  | 45 | 46 | 46 | 879 | - |
+| 11 junto| 55 | 53 | 54 | 879 | - |
+
+Ou seja: nenhum ganho líquido. A varredura dinâmica achava o fim certo
+(`ach=0x709468` = registro 653 = fim do painel ✓) e gravava, mas a sonda lia
+zeros nesse endereço (`MARDUMP B[7094a8]=0,0,0,0`).
+
+Por quê (lido no fonte, `cps2.cpp` 0.264):
+* `screen_vblank().append(cps2_objram_latch)` → **o desenho usa uma CÓPIA
+  travada na VBLANK** (`memcpy(m_cps2_buffered_obj, cps2_objbase(), obj_size)`);
+* o mapa é `0x700000..0x701FFF .w(cps2_objram_w<0>).share(m_objram[0])`
+  (**escrita-only**: leitura devolve zero) e `0x708000..0x709FFF
+  .rw(cps2_objram_r<1>, cps2_objram_w<1>)`, com r/w =
+  `m_objram[m_objram_bank ^ 1]`;
+* `find_last_sprite` ainda para em `base[offset+1] >= 0x8000 ||
+  base[offset+3] >= 0xff00`, e sem marcador desenha `obj_size/2-4` = as 1024
+  linhas. A tese do custo estava certa; o que errou foi **onde** gravar.
+* Consequência prática: para o marcador valer, ele tem de cair no array que o
+  latch copia **naquela VBLANK** — como painel e caixas já fazem (por isso
+  aparecem), mas a janela pela qual a Lua/payload veem e gravam são arrays
+  opostos conforme o bit de banco.  Ficou registrado: `hi=620` na sonda x
+  `0x709468` no payload = duas vistas diferentes.
+
+Bugs desta tentativa (todos corrigidos no fonte, todos úteis para a próxima):
+1. Guardar o marcador por `GH_V49_TAILPC != 0` deixava **HUD desligado sem
+   marcador nenhum** (fase 01 subiu de 45 para 46).  Guardado por estado é
+   frágil: o certo é o marcador cair sempre acima do último registro vivo.
+2. Varredura pelo banco A (0x700000) **nunca acha nada** — leitura é 0 por ser
+   escrita-only.  Tem de ser pelo banco B (0x708000).
+3. **0xFF7A00..0xFF7A1F NÃO é janela livre**: é o estado do sled da V49
+   (`GH_V40_SIGB`: assinatura 0..F, tick 0x10, cursor de entrada 0x14).  Os
+   ponteiros do marcador liam/gravavam em cima disso (`mka=0x701900` falso).
+   Mudado para `0xFF7A24/28/2C/30` (diagnóstico), `0xFF7A34` (switch) e
+   `0xFF7A38` (rastro).  Nota anterior ("janela livre por sonda") vale para a
+   mask de 6 bits em 0xFF7A20, não para 0x7A00..0x7A1F.
+4. 68000 puro: `cmpi.l #imediato,%a1` não existe e `0x8002(%a0)` precisa de
+   68020 — o espelho do outro banco se alcança com `adda/suba.l #0x8000`.
+
+Sonda: `mame_v48_engine4.lua` ganhou `MARK` (mk/hi/nz por banco) e `MARDUMP`
+(palavras do endereço marcado) — fica, porque é o que mede o comprimento da
+varredura, que é o custo real da camada de objetos.
