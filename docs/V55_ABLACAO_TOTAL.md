@@ -117,3 +117,20 @@ conta em 3 quadros de uma vez.
 Alerta de build: com PATCH 55 ligado por padrao, `v49_build.sh 1` nao reproduz
 mais o CRC da V49a (sai 22A1D459 contra 881EF4A0 entregue).  A entrega vigente
 continua a copia em delivery/v49a_rom10_cauda_delta, nao um build do HEAD.
+
+## Adendo 3 - a rota "menos objetos" tambem saiu neutra (V60)
+
+Xadrez largo assado com sucesso na ROM de graficos (`qa_v20_tree/roms_v55gfx`,
+4 EPROMs mudadas, tile 0x1C0C5 conferido como xadrez continuo) e PATCH 58 em
+forma estritamente neutra: laço de 10 voltas mantido, 3 entradas viram blocos
+nx=8/ny=2 (attr 0x1709, code 0x1C0C2) e as 7 restantes viram registro zero
+(marcador de fim de fila).  Build OK, hook em 0x382794, ROM3 `CBD630E9`.
+
+Medido: `rec` caiu de 186 para 179 (sete objetos a menos por quadro, como
+projetado) e o MED da fase 1000 continuou **44**.  Ou seja, o numero de objetos
+tambem nao e a variavel.  Somando com o resto da sessao: cauda 0, banner 0,
+barras 0, fonte 0, espelhamento 0, guarda sem registro 0, objetos a menos 0 --
+e mesmo assim `corpo inteiro fora` = 41.  A unica leitura que sobra e que o
+cronometro desta sonda nao reage ao trabalho do HUD, e sim a algo que so o ato
+de chamar o corpo muda (estado/paleta/ram).  A medicao esta errada em algum
+ponto, nao o HUD.
