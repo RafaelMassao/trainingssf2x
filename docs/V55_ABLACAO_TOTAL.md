@@ -59,3 +59,23 @@ Reescrever a emissao do painel em modo copia:
   linha, sem aritmetica);
 - meta: `10 = 41` e `01 = 41` (caixas: cachear a varredura de paleta, que custa
   1 quadro, e cortar o calculo por azulejo com `MIR=0`+`LEAN=1`).
+
+## Adendo (mesma tacada) - dois negativos que fecham rotas
+
+1. **Persistencia morta por outro caminho.** Escrevi um registro no slot 630 com
+   `hud 0` (nossa cauda nem roda) e ele desapareceu em ~180 quadros, nos dois
+   bancos.  Quem apaga alem do alcance do jogo nao e a nossa `clear_overlay_tail`:
+   e o proprio reconstrutor de objetos.  Portanto "escrever uma vez e esquecer"
+   esta enterrado duas vezes - no teste da V54 (com HUD) e agora sem HUD.
+2. **Aritmetica nao e o gargalo do painel.**  No caminho inteiro so existem
+   quatro pares `mulu.w`+`divu.w` (v21_hud_stun.inc:400, 408, 695, 740 - barras
+   de stun) e um `divu #10` (linha 777).  Isso vale ~1.000 ciclos, cerca de 1/3
+   de quadro.  `fast_decimal_state_v7` ja e tabela (nenhuma divisao).  Trocar as
+   quatro contas por tabela nao devolve os 3 quadros.
+
+Resta, coerente com a ablation das caixas, o volume de EMISSAO: 33 registros por
+quadro gravados em dois bancos.  O unico caminho com ganho do tamanho
+necessario e reduzir o numero de registros com blocos multi-tile (attr nx/ny),
+o que exige assar o xadrez na ROM de graficos: runs livres de 14 e 15 codigos
+contiguos por linha ja medidos (0x1C0C2..0x1C0CF e 0x1C0D1..0x1C0DF), com passo
+de linha 0x10 - exatamente o formato que o bloco de 14x2 consome.
