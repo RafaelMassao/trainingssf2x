@@ -16,6 +16,28 @@ Convenção das métricas (todas em MAME 0.264, mesmo palco, mesmo roteiro de in
 ---
 
 
+## V53 — camada de scroll como HUD: NEGATIVO Validado (06/12)
+
+* `tools/v53_marker.py` assa quatro azulejos-marker em area VIRGEM comprovada
+  pelo census (0x1C0D8..0x1C0DB, run livre 0x1C0D1..0x1C0DF) e gera
+  `qa_v20_tree/roms_v53gfx`; a verso anterior usava 0x1C100+, que estava em
+  uso e corrompia arte do palco (falso positivo na sonda de bandas).
+* `tools/v53_sc2.inc` (PATCH 53, knob `GH_V53_SC2=1`) faz no payload o que a
+  Lua no consegue: `LC(0x804166)|=4`, `VC(0x804122)|=4`, `SCROLL2 X/Y
+  (0x804110/0x804112)=0`, com `move.l %d0,%sp@-` para nao quebrar o banner.
+* `tools/v53_shot.sh` padroniza a corrida com foto (chip, rompath, comando,
+  HUD, HIT) e foi usado para as quatro corridas A/B/C/D de
+  `docs/V51_NOTAS_SC2.md` secao 8.
+* RESULTADO: a camada 16x16 he o fundo opaco do palco.  Nenhuma das quatro
+  formulas de code -> azulejo produziu transparencia (todas os quatro quartos
+  escureceram), porque o tilemap da CPS-2 no tem caneta transparente: so o
+  code fora da faixa do mapper he invisivel e a faixa 0..0xffff cobre a
+  palavra inteira.  A linha 'painel na camada de scroll' morre aqui, a menos
+  que se reproduza o mapa inteiro do palco (risco alto, cores do fundo).
+* LINHA SEGUIDA (V54): canibalizar registros de objeto decorativos do palco
+  para o painel, mantendo o comprimento da varredura inalterado, e escrever o
+  marcador de fim de fila no banco certo (0x700000, o que o latch copia).
+
 ## V51 — modelo de custo da fila de objetos + PATCH 51 (medido, negativo)
 
 * Lido no fonte do MAME 0.264 (`cps2.cpp`): `find_last_sprite` para no primeiro

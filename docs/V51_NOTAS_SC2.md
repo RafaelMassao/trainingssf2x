@@ -237,3 +237,74 @@ Feito nesta tacada (fonte 0.264 real lido em
   0x1600*4096 = 0x580000 = 0x580*1024), 0xC08 ((0x1C088 & 0xFFFF)*128/1024),
   0x7022 (passo 512), 0x1C11 (passo 2048).  0x3811 e 0x1811 ja tentadas e
   invisiveis.
+
+## 7. V53k -- PROVADO: celulas escritas na pagina 0x904000 aparecem na tela
+* Ferramentas: tools/v53_marker.py assa quatro azulejos-marker na EPROM grafica
+  (roms_v53gfx) com canetas 1..15 (nunca transparentes) e a sonda `sc2bands` do
+  runner cobre o mapa inteiro com quatro faixas de 14 linhas (a janela tem 14
+  linhas), separadas por duas linhas virgens; cada faixa usa UMA formula:
+  banda0 as-is 0x1C100 (A diagonal), banda1 &0xFFFF 0xC108 (B anti-diagonal),
+  banda2 &0x3FFF 0x0110 (C barras verticais), banda3 //8 0x3823 (D barras
+  horizontais).  Autovalidacao do assador: A/B/C/D OK.
+* RESULTADO (reversal_impl/qa/v37/jogo/foto_033232.png = /tmp/v53k_bands.png):
+  apareceram DOIS padroes novos -- um pente de "dentes" no ceu e um zigue-zague
+  de losangos no chao de baixo.  Ou seja, a escrita funciona e a formula esta
+  entre as testadas; falta identificar qual banda e qual camada (SC1 vs SC2),
+  porque o Lua NAO mexe em registrador CPS-A (escrever 0x804110/0x804112/
+  0x804122/0x80410a pela 'program' nao chega ao handler -- so o payload 68k
+  consegue), entao o scroll da camada e o do jogo e a janela e desconhecida.
+* Proximos passos ja decididos: ampliar e comparar os dois padroes com os
+  quatro marcadores renderizados, isolar banda por banda, e entao mover o
+  controle de scroll para o payload (PATCH 53) onde a escrita funciona.
+
+## 8. V53n/V53r — A CAMADA 16x16 E O FUNDO OPAQUE DO PALCO (negativo decisivo)
+Corridas com foto (mesmo palco, mesma cena, ferramentas tools/v53_shot.sh):
+* A = chip_v49a + comando `sc2cells` (Lua escreve celulas, nada em CPS-A):
+  palco normal, painel do HUD normal, nenhuma celula nossa aparece.
+  => escrevar a pagina 0x904000 sozinha NAO desenha nada: a camada esta
+  desligada no LC/VC do jogo.  Confirmado.
+* B = chip_v52 (payload faz LC|=4 e VC|=4, sem mexer em scroll): o fundo
+  inteiro do palco (palmeiras, ceu, mar, areia) FOI EMBORA, restando sprites
+  (lutadores, dançarinas) e a barra de vida.  O painel do HUD sumiu junto
+  porque o involucro do PATCH 52 nao preserva %d0 (corrigido no PATCH 53).
+* C = chip_v53 (payload com push/pop de %d0) e HUD=0: tela normal.  O banner
+  do payload so executa quando o caminho do HUD roda; com HUD=0 as escritas
+  CPS-A nem acontecem.  Fica registrado: o gancho do banner NAO e universal.
+* D = chip_v53 e HUD=1 + `sc2quad` (mapa inteiro coberto com quatro
+  hipoteses de code -> azulejo, uma por quarto vertical, cada quarto com o
+  code que, na sua hipotese, aponta para o azulejo virgem 0x1C0E2):
+  TODOS os quatro quartos ficaram escuros (frac_claro 0.13..0.35 contra
+  0.88..0.92 da corrida A).  Nenhuma hipotese produziu transparencia.
+
+CONCLUSAO (validada em quatro corridas):
+1. As camadas de scroll da CPS-2 sao OPACAS: nao existe "pen 0 transparente"
+   no tilemap; transparencia so existe para code fora da faixa do mapper, e
+   isso e inalcanivel porque a celulo he uma palavra de 16 bits e a faixa
+   valida do mapper_cps2 cobre justamente 0x00000..0x1ffff >> shift 1 =
+   0..0xffff  (cps1_v.cpp:2505 + 2440).
+2. A camada 16x16 (SC2) DESTE palco HE O FUNDO PRINCIPAL: palmeiras, ceu,
+   mar e areia somem quando ela he ligada sobre conteudo nosso.  Portant
+   "mudar o painel para a camada de scroll" NAO e um overlay: exige
+   reproduzir o mapa inteiro do palco na camada (copia de 4096 celulas na
+   carga do palco + re-pintura das celulas do painel a cada quadro, porque
+   o scroll da camada he o scroll do palco, nao (0,0)) e escolher uma base
+   de paleta livre entre as 32 (attr&0x1f)+0x40, gravando suas 16 canetas
+   por quadro.  Custo em CPU he baixo, custo em risco he alto (o palco
+   deixa de ser o original se qualquer detalhe divergir) e o painel
+   passaria a ter as cores da paleta do fundo.
+3. O modelo de custo continua sendo o que a V51 mediu: a camada de objetos
+   paga o COMPRIMENTO DA VARREDURA (hi=620 nada / 653 HUD / 879 HIT), entao
+   para o HUD marcar 41 com o painel ligado o painel precisa acrescentar
+   ZERO registros vivos.  Restam dois caminhos, ambos com provas pela metade:
+   (a) marcador de fim de fila no array CERTO -- o payload deve escrever o
+       terminador pela MESMA janela que o jogo usa (0x700000 = m_objram[banco
+       atual], que he escrita-only para leitura), nao pela 0x708000, que he o
+       outro banco; isso reduz o tempo absoluto da varredura mas NAO zera o
+       delta de +33 registros do painel.
+   (b) CANIBALIZAR registros existentes: regravar objetos decorativos do
+       palco (dançarinas/publico, que no modo de treino sao ruido) como os
+       glifos do painel, mantendo o hi inalterado.  Zero delta por construcao
+       e o unico caminho que pode dar 41 com o painel ligado, mas precisa de
+       uma pesquisa previa: dump da fila durante a luta para descobrir quais
+       indices pertencem a decoracao e o que acontece com a ordem.
+   Decisao: (b) e a linha a seguir, com (a) como redutor de custo global.
