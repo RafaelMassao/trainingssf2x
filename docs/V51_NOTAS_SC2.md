@@ -163,3 +163,51 @@ Leitura honesta do conjunto (duas variantes, cinco builds):
   spike — a habilitação depende de `layer_enable_mask` do jogo e de
   `BIT(videocontrol,2)`, e as leituras desses registradores pela Lua não são
   confiáveis. A camada 32x32 (SC3, que é a que o palco usa) está provada viva.
+
+## 5. V52 -- A CAMADA 16x16 ACENDEU (payload liga os bits; Lua pinta)
+Feito nesta tacada (fonte 0.264 real lido em
+/tmp/mame0264_sparse/src/mame/capcom/, NAO o master de /tmp):
+
+* `cps1_config_table` nao tem entrada para nenhum `ssf2*`; o `MACHINE_RESET`
+  cai no fallback `{"cps2", CPS_B_21_DEF, mapper_cps2}` (cps1_v.cpp:2010) e
+  esse def traz `layer_enable_mask = {0x02, 0x04, 0x08, 0x30, 0x30}` e
+  `layer_control` de reset = **0x26**.  Habilitacao (cps1_v.cpp:2358..2360):
+      tilemap[0] (8x8)   : layercontrol & 0x02
+      tilemap[1] (16x16) : (layercontrol & 0x04) && (videocontrol & 4)
+      tilemap[2] (32x32) : (layercontrol & 0x08) && (videocontrol & 8)
+  Registradores CPS-A: layer control = 0x804166, video control = 0x804122,
+  scroll2 X/Y = 0x804110 / 0x804112 (`CPS1_SCROLL2_SCROLLX = 0x10/2`).
+* **PATCH 52** (`tools/v52_sc2.inc`, knob `GH_V52_SC2=1`, chip CRC BBD6F4F9):
+  no mesmo par de pontos do banner, faz `leu|=#4; gravou` em 0x804166 e
+  0x804122 e cai no banner com `jmp` (sem `movem`).  Custo: 4 reads + 4 writes
+  por quadro.  **Provado no ar**: com esse chip a camada 16x16 passou a
+  aparecer na foto (chao do palco ganhou o padrao da SC2 e o "1P/2P" ficou
+  coberto), ou seja, a escrita do payload vence a do jogo porque roda depois.
+* Sonda `persist` (nova no `mame_v51_play.lua`): celulas escritas em 0x904000
+  (SC2), 0x908000 (SC3) e 0x910000 (tabela de row scroll) continuam VIVAS nos
+  4 quadros seguintes => **o jogo so monta essas camadas na carga do palco**,
+  nao quadro a quadro.  Correcao da nota anterior: o motivo do spike V51 nao
+  ter aparecido NAO foi "piso do quadro", foi a camada desligada.
+* Geometria SC3 (32x32, `tilemap2_scan`): base 0x908000,
+  `idx = (row&7) + ((col&63)<<3) + ((row&56)<<6)`, `code = palavra & 0x3fff`,
+  paleta `(attr&0x1f)+0x60` (linhas 96..127), flip `(attr&0x60)>>5`,
+  grupo `(attr&0x180)>>7`.  SC3 **nao** tem row scroll (so tilemap[1] tem, e
+  quando `BIT(videocontrol,0)`; o comentario do driver diz que sf2 usa row
+  scroll sem setar esse bit).
+* Enderecamento de azulejo no CPS-2: `mapper_cps2_table` = uma faixa
+  SCROLL1|2|3 de 0x00000..0x1ffff com `bank=1`, e `bank_sizes` do CPS_B_21_DEF
+  vale 0 => em `gfxrom_bank_mapper` a mascara fica 0xffffffff e o resultado he
+  **identidade** (code entra e sai igual).  O stride do layout 16x16 he
+  `4*16*16 = 1024` bytes na regiao decodificada, enquanto o atlas grava objetos
+  em `code*128` (`gfx_bake.bake_tiles`).  Igualando os dois:
+  **code_sc2 = code_obj / 8** -- portanto o painel precisa ser alocado em
+  codigos multiplos de 8 para ter tile proprio na SC2.
+* Consequencia de design (o "original" = SC2 invisivel): para usar a camada sem
+  mudar o palco, o payload precisa, na carga do palco, **apagar a SC2 inteira**
+  (celulas com tile em caneta 0 = transparente, `m_empty_tile`/transmask cuida
+  do resto) e depois pintar so o nosso painel.  Feito isso, o palco fica
+  identico ao de hoje e o HUD passa a custar uma escrita de palavra por digito.
+* Pendencia da prova: as celulas pintadas com `code_obj/8` ainda nao foram
+  reconhecidas visualmente na foto (o chao da SC2 do proprio jogo dominou a
+  imagem).  Proximo passo: apagar a SC2, pintar o painel com tiles do atlas em
+  codigo multiplo de 8 e conferir.
