@@ -106,3 +106,12 @@ um nome de comando nao existe, para a sonda nunca mais passar mudinha.
 Prova da sonda consertada, caixas com dois jogadores golpeando, HUD desligado (fase 0100):
 ![caixas com golpes](prints/v63_caixas_golpe.png)
 Hurtbox azul, colide verde, grab de chao branco, 1-2 px, contorno da borda real para dentro.
+Foto de consenso (chip BD286FD4, HUD e caixas LIGADOS, apelido `soco` ativo): painel com
+G.STRAIGHT / G.UPPER / HEADBUTT e as cargas 2/2/2/0/2 legiveis sobre o xadrez continuo, e as
+caixas dos dois Boneco com hurtbox azul, colide verde e grab de chao branco. As duas sondas
+(imagem e ablasao) estao funcionando no mesmo cenario.
+
+Anotacao de backlog, vista nesta foto e na anterior, presente tambem fora do contexto de
+mediido: ha um mancha escura no ombro/brazo do P1 (Boxer azul), acima da caixa verde. Nao e
+da sonda: aparece com HUD ligado e desligado. Registrar para investigar depois, sem misturar
+com a caada de delay.
