@@ -649,6 +649,144 @@ end
 -- unica ancora real e a SC3, que com certeza e desenhada: contar em cada bloco de
 -- 4K os codigos conhecidos (0x0580 = ceu, 0x2000 = filler) para descobrir onde de
 -- fato mora cada tabela e com que passo.
+-- V74 sc2force: o driver CPS (cps1_v.cpp, secao de documentacao) diz duas coisas
+-- que mudam tudo: (1) o campo de code das camadas e bits de endereco de ROM e
+-- "se o PAL decidir que o code esta fora do alcance, nenhuma ROM e lida e o pullup
+-- forca tudo 1 = tile TRANSPARENTE"; (2) o video control CPS-A em 0x804122 tem
+-- "3a = scroll2 desabilitada", ou seja bit 2 liga a camada 16x16. Ler 0x804122
+-- devolve lixo (so-escrita), entao agora a gente ESCREVE todo quadro (callback
+-- periodico de 1/60 s no relogio emulado) e varre FAIXAS DE CODE diferentes, uma
+-- por linha de tela, cada uma com sua linha de paleta pintada com cor chapada.
+-- Se alguma linha aparecer colorida, sabemos ao mesmo tempo que a camada existe,
+-- em que faixa de code o PAL responde, e que escrever paleta direto funciona.
+local cpsb_log = {}
+local cpsb_seen = {}
+local sc2_forcado = 0x003e
+local function cpsb_watch_unused(offset, data, mem_mask)
+  local k = string.format('%04x', offset)
+  cpsb_seen[k] = (cpsb_seen[k] or 0) + 1
+  if #cpsb_log < 400 then cpsb_log[#cpsb_log + 1] = string.format('%s<-%04x', k, data) end
+end
+local function sc2force()
+  -- MAME 0.264 nao expoe install_write_handler no Lua ✗; a forcadeira periodica
+  -- abaixo e o que importa: escreve o video control todo quadro.
+  local ok = pcall(function()
+    machine.time:periodic(function()
+      prog:write_u16(0x804122, sc2_forcado)
+      prog:write_u16(0x804110, 0); prog:write_u16(0x804112, 0)
+    end, 1 / 60)
+  end)
+  if not ok then
+    prog:write_u16(0x804122, sc2_forcado)
+    print('V51_PLAY sc2force: machine.time indisponivel, escreveu uma vez')
+  end
+  -- faixas candidatas: code de 16 bits. 0xC094/0xC0B4/0xC0C2/0xC0D1 = atlas das
+  -- caixas (ja assado), 0xF270 = azulejo nativo do HUD, 0x0580 = arte do ceu.
+  local codes = { 0x0000, 0x0400, 0x0800, 0x0C00, 0x1000, 0x1400, 0x1800, 0x1C00,
+                  0x2000, 0x4000, 0x8000, 0xA000, 0xC094, 0xC0B4, 0xC0C2, 0xF270 }
+  prog:write_u16(0x804110, 0); prog:write_u16(0x804112, 0)
+  for row = 0, 15 do
+    pal_glow(0x40 + row, (row % 2 == 0) and 0x0fff or 0xfff0)
+    for col = 0, 39 do
+      local a = SC2 + ((row & 0x0f) + ((col & 0x3f) << 4) + ((row & 0x30) << 6)) * 4
+      prog:write_u16(a, codes[row + 1])
+      prog:write_u16(a + 2, row)          -- linha de paleta 0x40+row
+    end
+  end
+  local f = io.open('/tmp/ssf2x.sc2force.txt', 'w')
+  if f then
+    f:write('vctrlforcado=' .. string.format('%04x', sc2_forcado) .. ' periodic=' ..
+      tostring(ok) .. '\n')
+    local n = 0
+    for k, v in pairs(cpsb_seen) do n = n + 1; f:write('escritas ' .. k .. ' x' .. v .. '\n') end
+    f:write('log: ' .. table.concat(cpsb_log, ' ', 1, math.min(#cpsb_log, 60)) .. '\n')
+    f:close()
+  end
+  print('V51_PLAY sc2force: 16 faixas de code, video control forcado por frame')
+end
+-- V75 v75blitz: nunca escrevemos o registrador CPS-A de BASE da RAM da camada
+-- (tabela de documentacao do driver: 0x00 OBJ, 0x02 scroll1 8x8, 0x04 scroll2
+-- 16x16, 0x06 scroll3 32x32, 0x08 rowscroll, 0x0a paleta -- todos /256). Sem
+-- saber o valor que o jogo poe em 0x804104, pintar 0x904000 pode ser pintura na
+-- tabela de outra camada. Este blitz pinta TODAS as 16 tabelas de 4K possiveis de
+-- 0x900000 a 0x90FFFF com faixas de code variadas e TODAS as linhas de paleta, e
+-- liga todos os bits do video control. O que aparecer na foto diz onde mora a
+-- scroll2, com que codigo, e se a camada esta viva.
+local function v75blitz()
+  prog:write_u16(0x804122, 0x003e)      -- video control: bits 1-5 = camadas + starfield
+  for blk = 0, 15 do
+    local base = 0x900000 + blk * 0x1000
+    for i = 0, 1023 do
+      local a = base + i * 4
+      prog:write_u16(a, (i % 16) * 0x0400 + 0x0800)   -- faixa de code 0x0800..0x4400
+      prog:write_u16(a + 2, (i % 32) + (blk % 2) * 16) -- linha de paleta variada
+    end
+  end
+  for L = 0, 127 do
+    pal_glow(L, (L % 2 == 0) and 0x0fff or 0xfff0)
+  end
+  local f = io.open('/tmp/ssf2x.v75blitz.txt', 'w')
+  if f then
+    f:write(string.format('vctrl=%04x c(0,0)=@%06x:%04x/%04x c@904000:%04x/%04x\n',
+      0x003e, 0x900000, prog:read_u16(0x900000), prog:read_u16(0x900002),
+      prog:read_u16(0x904000), prog:read_u16(0x904002)))
+    f:close()
+  end
+  print('V51_PLAY v75blitz: 16 tabelas + 128 linhas de paleta pintadas')
+end
+-- V75v veredito de bloco: o blitz provou que a RAM 0x900000..0x90FFFF e lida
+-- (a tela virou caos). Agora, para cada bloco de 4K, pintamos apenas as celulas
+-- com (i % 16) == numero_do_bloco. Se o bloco for uma camada viva, aparece uma
+-- UNICA faixa horizontal na linha de tiles correspondente, com cor forte
+-- (linha de paleta impares = 0xfff0 = vermelho, conferido no blitz). As
+-- estrelas/paleta voltam ao normal antes, para nao confundir.
+local function v75v()
+  prog:write_u16(0x804122, 0x003e)
+  for blk = 0, 15 do
+    local base = 0x900000 + blk * 0x1000
+    for i = 0, 1023 do
+      if i % 16 == blk then
+        prog:write_u16(base + i * 4, 0x0800)       -- code fixo
+        prog:write_u16(base + i * 4 + 2, 0x0049)   -- linha de paleta 0x49 (vermelho)
+      end
+    end
+  end
+  pal_glow(0x49, 0xfff0)
+  local f = io.open('/tmp/ssf2x.v75v.txt', 'w')
+  if f then f:write('marcas postas; vermelho na linha 0x49\n'); f:close() end
+  print('V51_PLAY v75v: uma faixa por bloco vivo')
+end
+local SC2OWN = 0x90C000   -- ver V77: 0x90c0*256
+-- V76 sc2own: o jogo nao usa a scroll2 (tabela em filler 0x2000), entao a BASE
+-- dela (CPS-A 0x804104, valor = offset/256 dentro da gfxram 0x900000..0x92FFFF)
+-- e nossa. Pintamos em 0x910000 (reg 0x0100), com grupo de prioridade alto no
+-- attr (bits 7-8 = 0x180) para nao sumir atras do cenario, e um code comprovado
+-- visivel na rota de sprites por linha. Paginas 0x40..0x7F de paleta pintadas
+-- com cor chapada, entao qualquer attr que a camada usar produz pixel visivel.
+local function sc2own()
+  for L = 0x40, 0x7f do pal_glow(L, (L % 2 == 0) and 0x0fff or 0xfff0) end
+  prog:write_u16(0x804122, 0x003e)
+  prog:write_u16(0x804104, 0x90c0)   -- scroll2 base 0x90C000 (driver)
+  prog:write_u16(0x804166, 0x12ce)
+  prog:write_u16(0x804110, 0); prog:write_u16(0x804112, 0)
+  local codes = { 0xF270, 0xC0C2, 0xC094, 0xC0B4, 0xC000, 0xC00E, 0xC01F, 0xC02F,
+                  0xC0D1, 0x0580, 0x0800, 0x1000, 0x2000, 0x4000, 0x8000, 0xA000 }
+  for row = 0, 15 do
+    for col = 0, 39 do
+      local a = SC2OWN + ((row & 0x0f) + ((col & 0x3f) << 4) + ((row & 0x30) << 6)) * 4
+      prog:write_u16(a, codes[row + 1]); prog:write_u16(a + 2, 0x0180 + row)
+    end
+  end
+  local f = io.open('/tmp/ssf2x.sc2own.txt', 'w')
+  if f then
+    f:write(string.format('reg=%04x c(0,0)=%04x/%04x c(0,3)=%04x/%04x\n', 0x0100,
+      prog:read_u16(SC2OWN), prog:read_u16(SC2OWN + 2),
+      prog:read_u16(SC2OWN + 12), prog:read_u16(SC2OWN + 14)))
+    f:close()
+  end
+  _G.SC2FORCAR = true
+  print('V51_PLAY sc2own: base tomada para 0x910000')
+end
 local function sc3where()
   local out = {}
   local function w(x) out[#out + 1] = x end
@@ -803,6 +941,13 @@ emu.register_frame_done(function()
         elseif cmd == 'sc2cells' then sc2_cells()
         elseif cmd == 'sc2quad' then sc2_quad()
         elseif cmd == 'sc2lc' then sc2lc(n)
+        elseif cmd == 'v75blitz' then v75blitz()
+        elseif cmd == 'sc2own' then sc2own()
+        elseif cmd == 'v75v' then v75v()
+        elseif cmd == 'sc2force' then
+          local okk, err = pcall(sc2force)
+          local fe = io.open('/tmp/ssf2x.sc2force.err.txt', 'w')
+          if fe then fe:write(tostring(okk) .. ' | ' .. tostring(err) .. '\n'); fe:close() end
         elseif cmd == 'sc3where' then sc3where()
         elseif cmd == 'sc2full' then sc2full(n)
         elseif cmd == 'sc2glow' then sc2glow()
@@ -872,6 +1017,11 @@ emu.register_frame_done(function()
     tfight = frame
     print('V51_PLAY LUTA ' .. tfight)
     flag('/tmp/ssf2x_fight.flag')
+  end
+  if _G.SC2FORCAR then
+    prog:write_u16(0x804122, 0x003e)   -- video control: scroll2 ligada
+    prog:write_u16(0x804104, 0x90c0)   -- base da scroll2 = 0x90C000
+    prog:write_u16(0x804110, 0); prog:write_u16(0x804112, 0)
   end
   if tfight and (frame - tfight) % 15 == 0 then
     prog:write_u8(HUD_ON, HUD); prog:write_u8(HIT_ON, HIT)

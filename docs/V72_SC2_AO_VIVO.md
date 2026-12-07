@@ -135,3 +135,57 @@ painel em 68k faz sentido. Enquanto isso, o painel continua na lista de objetos.
 graficos do kit `B2146802 0C755DA1 2E40BD33 F51C5F19` (zip `645F880B`). Nenhum
 chip desta rodada foi entregue: os que tem melhor numero (51 no pior caso) ou
 perdem o texto do painel ou dependem de bake ainda nao aprovado em foto.
+
+## 8. Adendo V77 - decodificamento dos registradores no fonte do driver (2026-12-07)
+
+Baixei cps2.cpp + cps1_v.cpp do MAME (mesma gerao do 0.264 do sandbox) e li a
+decodificao real em vez de chutar. Fatos extrados do cdigo, com nmero de linha:
+
+* cps2.cpp:1292 - `map(0x804100, 0x80413f).w(cps1_cps_a_w).share(m_cps_a_regs)`:
+  os registradores que importam so CPS-A, no CPS-B. O que se l em 0x804166 no
+  serve de nada porque a camada decidida por CPS-A + CPS-B juntos.
+* cps2.cpp:1293 - `map(0x804140, 0x80417f).rw(cps1_cps_b_r, cps1_cps_b_w)`.
+* cps2.cpp:1295 - `map(0x900000, 0x92ffff).ram().w(cps1_gfxram_w).share(m_gfxram)`:
+  a RAM de vdeo tem 192 KB, no 64 KB. Escrever 0x904000 vlido, mas o tilemap
+  no obrigado a ler l: ele l em `registrador * 256`.
+* cps1_v.cpp:2101 - `int base = m_cps_a_regs[offset] * 256;`  <<< a base um
+  ENDEREOO DE CPU completo dividido por 256, no um offset dentro da janela.
+* cps1_v.cpp:2307-2310 - valores padro do driver: videocontrol 0x3e,
+  SCROLL2_BASE 0x90c0 (= 0x90C000), SCROLL3_BASE 0x9100 (= 0x910000),
+  PALETTE_BASE 0x9140 (= 0x914000). Isto confere com o nosso PAL medido e prova
+  que a tabela da scroll2 no 0x904000: 0x904000 filler porque a scroll2 do
+  jogo est apontada para outro lugar (e o bloco que achvamos 'tabela SC2'
+  provavelmente outra camada/rowscroll).
+* cps1_v.cpp:2332 - `m_bg_tilemap[1]->enable((layercontrol & layer_enable_mask[1])
+  && BIT(videocontrol, 2))`: a camada 16x16 s desenha se a mscara de camada do
+  CPS-B E o bit 2 do video control estiverem ligados, ao mesmo tempo.
+* cps1_v.cpp:2333 - idntico para a scroll3 com bit 3.
+* cps1_v.cpp, tabela de endereamento (linhas ~390): sprite `000ccccccccccccccccyyyy`,
+  scroll2 `010ccccccccccccccccyyyy`, scroll3 `011ccccccccccccccyyyyyx`; e o aviso
+  de que quando o code cai fora do alcance do PAL da placa nenhuma ROM lida e o
+  pullup pe tudo 1, ou seja TILE TRANSPARENTE. O cdigo de 16x16 tem campo de
+  16 bits, mas o alcance vlido vem do PAL - que nos bootlegs (ssf2xjr1d = driver
+  `dead_cps2`) no foi dumpado, ento o MAME usa tabela fixa.
+
+Testes feitos com essa correo, todos com escrita conferida por readback:
+
+| sonda | o que escreveu | resultado na foto |
+|---|---|---|
+| `sc2lc` + `sc2glow` | 0x804166=12ce, clulas 0x904000, paleta 0x49/0x40 direta | nada |
+| `sc2full` | 40x16 clulas em 0x904000 + base no tocada | nada |
+| `v75blitz` | as 16 tabelas de 4K de 0x900000 a 0x90FFFF + 128 linhas de paleta | **tela virou caos** (camadas vivas, paleta escrita funciona) |
+| `v75v` | uma faixa por bloco, code 0x0800, linha 0x49 | artefatos pretos no cu e no cho, nenhuma faixa vermelha |
+| `sc2own` | base CPS-A 0x804104=0x0100, tabela minha, grupo 0x180, vctrl forado **todo quadro** | nada (nomes 1P/2P e o cronmetro estragaram = efeitos colaterais de paleta/base) |
+| `sc2own` corrigido | base 0x90c0 (0x90C000, o valor do driver) | **nada, e a tela voltou ao normal** |
+
+Veredito: com cdigo do driver na mo, a camada 16x16 no reproduz escrita nossa
+nenhuma no set `ssf2xjr1d` emulado, em cinco configuraes independentes de base,
+cdigo, grupo, paleta e habilitao. O ponto cego real o mapa de ROMs do PAL da
+placa (no dumpado para bootleg), que decide que cdigos so tiles de verdade.
+Concluso operacional: **no h rota de custo zero comprovvel neste emulador**;
+o painel continua na fila de objetos (que o caminho da V49a, com os +3/+5/+12
+quadros j medidos). Registrar como negativo e no repetir estas seis sondas.
+
+Efeito colateral da investigao: um replace global no runner para ajustar a base
+tambm tocou em outros probes; revertido (0x0100/0x910000 restaurados, sobrando
+apenas os trs usos da sonda `sc2own`, agora com a base certa documentada).
