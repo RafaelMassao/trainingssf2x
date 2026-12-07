@@ -257,3 +257,23 @@ causa da ordem de escrita, entao rodar de novo escrevendo o resumo ANTES das
 amostras. A partir dai, a ablacao e simples: zerar word0/word2 de uma classe por
 vez (plateia animada do palco, sombras, HUD nativo, efeitos) no banco ativo e
 medir MED/rec com HUD e caixas ligados, para ver qual item nativo libera quadro.
+
+## 11. Adendo V80 - ablacao executou mas casou zero registros; baseline derivation
+
+- Varredura das 7 classes nativas (off/topo/hud/cod7/meio/chao/codeE) deu `MED 55 / rec 244`
+  identica em todos os modos. O contador interno corrigido (`abl.log`) mostra
+  `zerados=0` em 360 quadros: o predicado de classe nunca casou, entao **a varredura e
+  nula por motivo de sonda, nao por resultado sobre os itens nativos**. Nao concluir que
+  HUD/plateia/sombras custam zero.
+- Suspeita do zerados=0: durante o `register_frame_done` a janela de leitura dos dois
+  bancos nao esta no mesmo estado do momento em que `nativeq2` foi chamado como comando
+  (amostras reais em banco B indices 393..398). Antes de repetir, varrer e contar por
+  banco separadamente e logar `vivos` por quadro, nao so `zerados`.
+- DERIVA DE BASELINE: `chip_v49a` na tag `v55` mediu 41/44/46/53 com rec 153/186/289/322
+  as 01:11 e agora mede 41/-/55 com rec 153/186/244 sob o MESMO prefixo de arvore. Nada
+  no chip mudou; entao `qa_v20_tree/roms_v55gfx` nao esta mais no estado do kit (o bake
+  de etiquetas rodou com arvore default e/ou o zip foi regrava). Consequencia: **todas as
+  medidas desta rodada de ablacao precisam ser refeitas contra uma arvore verificada por
+  CRC antes**. Registrar CRCs do kit antes de medir: sfx.21m B2146802, 23m 0C755DA1,
+  25m 2E40BD33, 27m F51C5F19, zip 645F880B.
+- Entrega permanece V49a (ROM10 881EF4A0).

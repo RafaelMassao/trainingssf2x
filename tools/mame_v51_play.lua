@@ -884,6 +884,56 @@ local function nativeq2(tag)
   f:close()
   print(string.format('V51_PLAY nativeq2: A=%d B=%d', a, b))
 end
+-- V80 ablacao de item NATIVO da fila. A CPS-2 monta o banco de objetos de um
+-- quadro enquanto desenha o outro (0x700000 / 0x708000), entao zerar registros no
+-- register_frame_done mata o que o jogo acabou de construir antes de virar pixel.
+-- O modo vem de /tmp/ssf2x.abl no boot, assim o oraculo roda sem encanamento novo.
+-- Classes por posicao/pagina de arte, conferidas no dump do banco ativo:
+--   topo   y < 0x50          (barras, rondas, placar)
+--   hud    y < 0x80 e code em 7xxx  (arte de HUD, visto em 0x7EA4/0x7EA5)
+--   cod7   code 7xxx em qualquer y
+--   meio   0x50 <= y < 0xC0  (plateia animada do palco + lutadores)
+--   chao   y >= 0xC0         (sombras e decoracao de chao)
+--   codeE  code 0xE/0xF xxx  (outra pagina de sprites)
+local ABL = { modo = nil, zerados = 0, varrido = 0 }
+local function abl_classe(w1, w2, modo)
+  local y = w1 & 0xFF
+  local cn = (w2 >> 12) & 0xF
+  if modo == 'topo' then return y < 0x50 end
+  if modo == 'hud' then return y < 0x80 and cn == 7 end
+  if modo == 'cod7' then return cn == 7 end
+  if modo == 'meio' then return y >= 0x50 and y < 0xC0 end
+  if modo == 'chao' then return y >= 0xC0 end
+  if modo == 'codeE' then return cn == 0xE or cn == 0xF end
+  return false
+end
+function v80_abl()
+  if not ABL.modo then return end
+  ABL.zerados = 0
+  for _, base in ipairs({ 0x700000, 0x708000 }) do
+    for i = 0, 1023 do
+      local a = base + i * 8
+      local w0, w1, w2, w3 = prog:read_u16(a), prog:read_u16(a + 2), prog:read_u16(a + 4), prog:read_u16(a + 6)
+      if (w0 ~= 0 or w2 ~= 0) and abl_classe(w1, w2, ABL.modo) then
+        prog:write_u16(a, 0x0000); prog:write_u16(a + 2, 0x0100)
+        prog:write_u16(a + 4, 0x0000); prog:write_u16(a + 6, 0x0000)
+        ABL.zerados = ABL.zerados + 1
+      end
+      ABL.varrido = ABL.varrido + 1
+    end
+  end
+  ABL_quadros = (ABL_quadros or 0) + 1
+  if ABL_quadros == 1 or ABL_quadros % 120 == 0 then
+    local f = io.open('/tmp/ssf2x.abl.log', 'a')
+    if f then f:write(string.format('modo=%s quadros=%d zerados=%d\n', ABL.modo, ABL_quadros, ABL.zerados)); f:close() end
+  end
+end
+local function abl_init()
+  local f = io.open('/tmp/ssf2x.abl', 'r')
+  if f then ABL.modo = f:read('l'); f:close()
+    print('V51_PLAY ablacao ligada: ' .. tostring(ABL.modo)) end
+end
+abl_init()
 local function sc3where()
   local out = {}
   local function w(x) out[#out + 1] = x end
@@ -1043,6 +1093,7 @@ emu.register_frame_done(function()
         elseif cmd == 'sc2sweep' then sc2sweep()
         elseif cmd == 'nativeq' then nativeq(n)
         elseif cmd == 'nativeq2' then nativeq2(n)
+        elseif cmd == 'abl' then ABL.modo = (n ~= '' and n ~= 'off') and n or nil
         elseif cmd == 'v75v' then v75v()
         elseif cmd == 'sc2force' then
           local okk, err = pcall(sc2force)
@@ -1123,6 +1174,7 @@ emu.register_frame_done(function()
     prog:write_u16(0x804104, 0x90c0)   -- base da scroll2 = 0x90C000
     prog:write_u16(0x804110, 0); prog:write_u16(0x804112, 0)
   end
+  v80_abl()
   if tfight and (frame - tfight) % 15 == 0 then
     prog:write_u8(HUD_ON, HUD); prog:write_u8(HIT_ON, HIT)
   end
