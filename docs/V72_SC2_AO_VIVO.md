@@ -232,3 +232,28 @@ que desenha a partir da mesma gfxram mas com geracao propria; se um dia for
 tentar, comecar por ahi e nao pela scroll2.
 
 Entrega permanece V49a (ROM10 881EF4A0, ROM3 CBD630E9, hook 0x782a0 -> 0x382794).
+
+## 10. Adendo V79 - fila nativa: dois bancos e formato de registro
+
+`nativeq` em 0x700000 devolveu 702 registros TODOS zero: a CPS-2 tem dois bancos
+de object RAM (0x700000 e 0x708000, espelhados, troca via 0x8040E0) e o banco
+inativo fica vazio. `nativeq2` le os dois e achou o banco ativo = 0x708000, com
+amostras reais:
+
+```
+bancoB[393] e03f 004f 7ea5 001f     bancoB[395] e00f 0060 e8d6 001e
+bancoB[394] e02f 004f 7ea4 001f     bancoB[397] e3ff 0060 e8d5 001e
+```
+
+Formato conferido (bate com o que nosso proprio V67 escreve): word0 = x com
+prefixo 0xE000 (tamanho/flip nos bits altos), word1 = y, word2 = code de tile
+(nibble alto 7 ou e = faixas diferentes de arte), word3 = attr/paleta. As amostras
+em y=0x4F/0x50/0x60 com code 0x7EA4/0x7EA5 e 0xE8C5/0xE8D5 sao a faixa do topo da
+tela, ou seja HUD nativo, e code alto 0xE com attr 0x1E/0x1F = paginas de sprite.
+
+Pendencia do proximo passo, ja que a sonda existe: o resumo classificado de
+nativeq2 (contador por faixa de code e por faixa de y) nao chegou ao arquivo por
+causa da ordem de escrita, entao rodar de novo escrevendo o resumo ANTES das
+amostras. A partir dai, a ablacao e simples: zerar word0/word2 de uma classe por
+vez (plateia animada do palco, sombras, HUD nativo, efeitos) no banco ativo e
+medir MED/rec com HUD e caixas ligados, para ver qual item nativo libera quadro.

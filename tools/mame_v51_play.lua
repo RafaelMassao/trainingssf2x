@@ -820,6 +820,70 @@ local function sc2sweep()
   end
   print('V51_PLAY sc2sweep: 640 amostras na janela 4000..6FFF')
 end
+-- V79 nativeq: o que preenche a fila de objetos DO JOGO. Fila em 0x700000, 8
+-- bytes por registro, cursor em OBJ_END=0x7015F0. Despeja CSV cru com os quatro
+-- words de cada registro vivo para o python agrupar por assinatura: sprites de
+-- lutador, sombra, plateia animada do palco, HUD nativo (barras/rounds/tempo),
+-- efeitos de impacto. Sem isso nao ha como escolher o que cortar.
+local function nativeq(tag)
+  local base = 0x700000
+  local fim = tonumber(prog:read_u32(0x7015F0)) or 0
+  local n = math.floor((fim - base) / 8)
+  if n < 0 or n > 1024 then n = 702 end
+  local f = io.open('/tmp/ssf2x.nativeq.csv', 'w')
+  if not f then return end
+  f:write('idx,w0,w1,w2,w3\n')
+  for i = 0, n - 1 do
+    local a = base + i * 8
+    f:write(string.format('%d,%04x,%04x,%04x,%04x\n', i,
+      prog:read_u16(a), prog:read_u16(a + 2), prog:read_u16(a + 4), prog:read_u16(a + 6)))
+  end
+  f:close()
+  local g = io.open('/tmp/ssf2x.nativeq.txt', 'w')
+  if g then g:write(string.format('cursor=%08x registros=%d tag=%s\n', fim, n, tostring(tag))); g:close() end
+  print(string.format('V51_PLAY nativeq: %d registros despejados', n))
+end
+-- V79b nativeq2: a CPS-2 tem DOIS bancos de object RAM (0x700000 e 0x708000,
+-- espelhados em 0x70E000; troca por 0x8040E0). Um quadro esta sendo montado em
+-- um banco enquanto o outro e desenhado, entao dumpar 0x700000 a seco devolve
+-- tudo zero (visto na V79). Aqui lemos os dois bancos, contamos registros vivos
+-- por banco e agrupamos por assinatura: nibble alto de w0 (faixa de code),
+-- faixa de w2 (y em blocos de 48px) e w3. O resumo sai pronto no arquivo, porque
+-- stdout do MAME nao chega ao harness.
+local function bank_sum(f, base, rot)
+  local vivo, ccode, cy = 0, {}, {}
+  for i = 0, 1023 do
+    local a = base + i * 8
+    local w0, w1, w2, w3 = prog:read_u16(a), prog:read_u16(a + 2), prog:read_u16(a + 4), prog:read_u16(a + 6)
+    if w0 ~= 0 or w1 ~= 0 or w2 ~= 0 or w3 ~= 0 then
+      vivo = vivo + 1
+      local k = string.format('%X', (w0 >> 12) & 0xF); ccode[k] = (ccode[k] or 0) + 1
+      local y = (w2 >> 8) & 0xFF; local b = math.floor(y / 48); cy[b] = (cy[b] or 0) + 1
+      if vivo <= 6 then
+        f:write(string.format('  %s[%d] %04x %04x %04x %04x\n', rot, i, w0, w1, w2, w3))
+      end
+    end
+  end
+  local t = {}
+  for k, v in pairs(ccode) do t[#t + 1] = string.format('code%X=%d', k, v) end
+  table.sort(t)
+  local u = {}
+  for k, v in pairs(cy) do u[#u + 1] = string.format('y%d=%d', k, v) end
+  table.sort(u, function(a, b) return a < b end)
+  f:write(string.format('%s: vivos=%d  %s  |  faixas-de-y: %s\n', rot, vivo,
+    table.concat(t, ' '), table.concat(u, ' ')))
+  return vivo
+end
+local function nativeq2(tag)
+  local f = io.open('/tmp/ssf2x.nativeq.txt', 'w')
+  if not f then return end
+  f:write('nativo (HUD/caixas ligados, banco A entao B):\n')
+  local a = bank_sum(f, 0x700000, 'bancoA')
+  local b = bank_sum(f, 0x708000, 'bancoB')
+  f:write(string.format('objbank(8040E0 lido)=%04x total=%d\n', prog:read_u16(0x8040E0), a + b))
+  f:close()
+  print(string.format('V51_PLAY nativeq2: A=%d B=%d', a, b))
+end
 local function sc3where()
   local out = {}
   local function w(x) out[#out + 1] = x end
@@ -977,6 +1041,8 @@ emu.register_frame_done(function()
         elseif cmd == 'v75blitz' then v75blitz()
         elseif cmd == 'sc2own' then sc2own()
         elseif cmd == 'sc2sweep' then sc2sweep()
+        elseif cmd == 'nativeq' then nativeq(n)
+        elseif cmd == 'nativeq2' then nativeq2(n)
         elseif cmd == 'v75v' then v75v()
         elseif cmd == 'sc2force' then
           local okk, err = pcall(sc2force)
