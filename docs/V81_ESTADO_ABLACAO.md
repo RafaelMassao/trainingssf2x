@@ -182,3 +182,22 @@ Validacao: bateria V47 inteira (stress 4000q VIVO, maxstuck 0, resets 0, ghost V
 sem saida de estado) + `tools/v83_flick_real.sh` (20 fotos com P1 e P2 trocando golpe em
 video real): flicker 0 (max delta 6,6 contra limiar 12), brilho 135,1 -> 135,6, 20 amostras
 com `estado=000a`.
+
+## PROXIMA ETAPA (onde o trabalho continua, com a descoberta em cima)
+A escrita de registros vale zero ✓✓, entao o alvo agora e o CALCULO das caixas. Roteiro:
+1. Sondar a linearidade por lutador: knob que desenha so o P1 na passada (2 linhas no laco
+   de passadas de `gh_v37_boxes_v37`, por volta da linha 660 de tools/v37_boxes.inc, onde
+   GH_V40_SLOT e zerado por quadro). Se fase 01 cair de 46 para ~43,5, o custo e ~550
+   ciclos por retangulo (10 retangulos por quadro).
+2. Dentro de um retangulo, ablar em dois pontos com knobs novos no mesmo espirito da PWRITE:
+   (a) troca da leitura das tabelas de caixa do lutador por coordenadas constantes (mantem
+   desenho); (b) pula as quatro chamadas `.v46_hline/.v46_vline` e mantem so o pre-calculo
+   atomico de `.v37_rect`. A diferenga diz se o preco esta na leitura das tabelas ou na
+   aritmetica de aresta.
+3. So depois de saber onde esta, decidir entre: enxugar aritmetica (ganho possivel ~2
+   quadros), reduzir a quantidade de tipos de caixa calculados por quadro (round robin
+   real, com atraso de N quadros para os tipos frios - precisa do aval do Massao porque
+   mexe em precisao), ou mover o calculo para dentro de uma rotina chamada pelo desenho do
+   proprio jogo (aproveitar trabalho que o 68000 ja faz).
+Nota de higiene: `GH_V83_PROBE` fica 0 no fonte; com 0 o build reproduz o chip da entrega
+byte a byte (D5AF5DF5). Nao subir probe=1 para dentro do kit por acidente.
