@@ -1,5 +1,16 @@
 # CHANGELOG — hack de modo de treino, SSF2X `ssf2xjr1d`
 
+## V63/V71 - "e se tirarmos o fundo e ficarmos so com o texto?" (resposta: nao ganhamos nada)
+
+- Knob `GH_V63_TXT=1` zera a grade do underlay inteira sem mudar o tamanho do binario
+  (hook 0x382794, ROM3 CBD630E9). Chip `42AF14E7` mede 41/44/46/53 - igual ao baseline.
+- Mapa de ablação obtido DENTRO de um unico chip (`AAC44B4B`, variando so 0xFF7A20):
+  painel 0, numeros 0, barras 1 (so no combinado), banner 1, corpo 3. Ablacao da fonte
+  quebra a cena (MED=-1), entao a fonte nao pode ser cortada.
+- Decisao: o fundo quadriculado fica - custo zero comprovado, e ele e o que da contraste
+  ao texto. Proximas alavancas reais: banner (varredura do bloco) e barras (mulu/divu).
+
+
 ## V61/V62 - rodada de cauda do banner (negativa) e validacao visual do underlay largo
 
 - PATCH 61 (guarda da varredura ociosa do banner, 6 bytes, hook intacto): HUD puro 44 -> 43,

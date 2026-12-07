@@ -217,3 +217,44 @@ o que ganhar. O +3 do HUD esta nos trechos inline do corpo - underlay (`.rept 10
 etiquetas (`.rept FAST_HUD_LABEL_COUNT_V7`), os 6 `fast_decimal_state_v7` e a cauda -
 e o caminho pra mexer neles e reduzir trabalho por registro escrito, nao por registros
 escritos (a V58 tirou 7 registros e nao mudou tempo: 7 x 0,04 = 0,3 quadro).
+
+## Adendo 5 (V63/V71) - o fundo do HUD NAO custa nada: mapa de ablação num unico chip
+
+Pedido do Massao: "tire todas essas partes e mantenha apenas o texto, ... pra ver se
+ganharemos quadros ou nao".
+
+Dois encaixes para isso:
+
+1. Knob de build `GH_V63_TXT=1` (em `tools/build_training_avalaunch_v11_catalog.py`): todas
+   as 10 entradas de `fast_hud_underlay_v7` viram `.word 0,0,0,0`. A grade quadriculada
+   desaparece e o binario nao muda de tamanho (sao dados da mesma largura), entao o hook segue
+   0x382794 e o ROM3 segue CBD630E9. Chip resultante: `42AF14E7`.
+2. `GH_V50_ABLK=1` liga os seis despachantes do apendice; variando apenas o byte de runtime
+   `GH_V50_ABL` (0xFF7A20) obtemos o mapa inteiro DENTRO do mesmo layout. Chip: `AAC44B4B`.
+
+Medidas do chip `AAC44B4B` (mesmo binario, so o byte muda - unica comparacao honesta que temos):
+
+| GH_V50_ABL | o que sai do ar | 1000 (HUD) | 1100 (HUD+HIT) |
+|---|---|---|---|
+| 0  | nada | 44 | 54 |
+| 2  | gh_v28_painel (faixa de baixo + coluna do topo) | 44 | 54 |
+| 4  | os 6 numeros das cargas | 44 | 54 |
+| 8  | as duas barras de stun | 44 | **53** |
+| 32 | GRAVANDO/TOCANDO (banner) | **43** | 54 |
+| 40 | barras + banner | **43** | 53 |
+| 1  | preparacao de fonte | MED=-1 / 9 | (cena quebra: o HUD precisa dos glifos) |
+| 128| corpo inteiro | **41** | **41** |
+
+E o chip `42AF14E7` (grade do underlay inteira zerada, 10 registros a menos na fila):
+`00=41 10=44 01=46 11=53` - **identico ao baseline**.
+
+Conclusao, e ela que manda no projeto: **tirar o fundo nao devolve quadro**. A grade
+quadriculada inteira custa 0, a faixa do painel custa 0, os 6 numeros custam 0. O que custa
+uma unidade mensuravel e o banner (1 quadro) e as barras de stun no cenario combinado
+(1 quadro). O corpo inteiro custa 3, entao sobram ~1-2 quadros na infraestrutura do corpo
+(varredura de cauda e no caminho que so existe quando o HUD esta de pe), nao no desenho.
+
+Ou seja: nao vale sacrificar o enquadramento visual que o Massao pediu e validou por foto.
+Mantem-se o fundo. As alavancas reais que sobraram sao duas, e ambas trocam calculo por ROM:
+o banner (que ja foi atacado em V61: a varredura do bloco reservado) e as barras
+(os 4 pares `mulu/divu` das barras de stun, que no 1100 pagam 1 quadro).
