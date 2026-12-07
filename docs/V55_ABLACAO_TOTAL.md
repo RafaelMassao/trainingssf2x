@@ -309,3 +309,61 @@ novo foi medido com o ROM3 velho (fases=0). Fica anotado: para medir sondas que
 movem o hook, tem que chamar o construtor diretamente e instalar ROM3+ROM10 no
 par, sem o trap por cima. Nada da arvore ficou sujo: build padrao volta a
 reproduzir `22A1D459` e as medidas 41/44/46/53.
+
+## Adendo 7 (V67) - GANHO REAL EM EXECUCAO: 53 registros de texto viram 6 blocos
+
+### O que foi construido (tudo no arvore, reprodutivel)
+* `tools/v67_apply_gfx.py` - assador novo. Le os EPROMs de graficos DA ARVORE
+  (preserva o xadrez largo ja assado da V58), decodifica, escreve os azulejos de
+  PAR de glifos e re-embaralha. Backup dos 4 EPROMs em /tmp/gfx_v67_bak. Idempotente:
+  restaura o backup antes de reassar.
+* `tools/v67_labels_bake.json` - plano (6 blocos: y, x, code, nx, chars).
+* Knob de build `GH_V67_BAKE=1` - troca o CONTEUDO da tabela `fast_hud_labels_v7`:
+  as 6 primeiras linhas viram blocos largos `.word 0xe0XX,0xYY,0x1cZZZ,0xNN00`
+  (attr = (nx-1)<<8, ny=1, cor 0, igual as entradas atuais) e as 47 restantes
+  viram `.word 0,0,0,0`. Mesmo numero de linhas -> MESMO tamanho de binario ->
+  hook continua 0x382794 e ROM3 continua CBD630E9. Chip: `C9DB9060`.
+* Run livre usado: 0x1C094..0x1C09F, 0x1C0A5..0x1C0AF, 0x1C0B4..0x1C0BF (30
+  azulejos no total, todos verificados uniformes antes de escrever).
+
+### BUG encontrado e consertado na primeira foto (confete colorido no lugar do texto)
+O campo `code` do objeto tem 16 bits e o BIT 15 HE FLAG DE BANCO, nao parte do
+indice. `0x8047` = azulejo `0x47` no banco `0x10000`, ou seja regiao linear
+`0x18047`. A primeira versao do assador leu a regiao `0x8047` e copiou OUTRO
+azulejo -> confete. A mesma conta explica por que o `code 0x1C0C2` da V58 funciona
+com o `.word` truncado em `0xC0C2`: regiao = 0x10000 | (code & 0xFFFF). Corrigido
+no assador; re-assado com os EPROMs restaurados do backup primeiro.
+
+### MEDIDA DO BAKE (antes da correcao visual, mas com a fila ja reduzida em conteudo)
+| fase | baseline | V67 bake | rec |
+|---|---|---|---|
+| 0000 | 41 | 41 | 153 |
+| 1000 | 44 | **44** | 186 |
+| 0100 | 46 | 46 | 289 |
+| 1100 | 53 | 53 | 322 |
+
+NAO devolveu quadro, e a explicacao e importante e fecha o modelo: zerar o CONTEUDO
+das 47 entradas nao encurta a FILEIRA - o laco `.rept 53` continua escrevendo 53
+slots, e o que o jogo percorre e o ALCANCE da fila, nao o numero de registros nao
+zerados. `rec` ficou 186 exatamente igual. Ou seja, para transformar o bake em
+ganho tem que cortar o PROPRIO LACO (menos escritas, menos alcance).
+
+Isso e a sonda `GH_V66_LAB=<n>` (corta as voltas e paga com NOP). Ela existe e
+funciona, porem muda o tamanho do payload: o apendice desloca e o hook vai para
+`0x383644`, entao a ROM3 MUDA (CRC A87F406A no par testado) e precisa ser
+regravada junto. O build agora so aceita isso com `GH_V66_ALLOWHOOK=1` e escreve
+o jmp com o endereco calculado, entao o par ROM3+ROM10 continua coerente.
+Como medir esse par: `v49_build.sh` tem um trap que RESTAURA a ROM3 velha na
+saida, entao a medicao tem que chamar o construtor diretamente e instalar
+ROM10+ROM3 no par em `qa_v20_tree/roms_v55gfx/` (backup em /tmp/rom3_cbd.bak,
+CRC CBD630E9), senao o oracao roda com hook velho e da `fases=0`.
+
+### Numeros de referencia desta rodada (para nao perder)
+* `rec` por fase no baseline: 00=153, 10=186 (+33 HUD), 01=289 (+136 caixas!),
+  11=322. As caixas custam muito mais registros do que se pensava: 136 slots.
+* Chips desta sessao: baseline `A46CA172` (com o codigo morto da V65 no apendice,
+  medidas 41/44/46/53 identicas), V58 largo `C12CEDCC`, ablk `AAC44B4B`,
+  fonte x16 `5C691A13`, varredura x4 `A46CA172`, underlay zerado `42AF14E7`,
+  etiquetas zeradas `A5BA8BFA`, V67 bake `C9DB9060`, V66 lab6 `8400FAE0` (+ROM3
+  `A87F406A`, hook movido).
+* Entregavel vigente: V49a intacta, ROM10 `881EF4A0`.
