@@ -195,3 +195,25 @@ estritamente melhor em objetos e neutro em tempo, e agora com prova visual.
 - O custo nao e o numero de objetos escritos (V58 provou: -7 objetos, 0 tempo), e ciclos de CPU
   no corpo: conversao glifo->azulejo e os 6 contadores decimais, que rodam por tile na CPU.
   Ou seja, o proximo passo precisa trocar trabalho por tabela/ROM, nao por menos registros.
+
+### Instrumento novo (V62): amplificacao de custo, e a primeira v itima
+A ablasao componente-a-componente nao resolve: chips diferentes divergem +/-1 quadro
+so de layout (medicoes dentro do mesmo chip sao deterministicas). Entao em vez de medir
+o degrau, medimos a INCLINACAO: chamar a mesma rotina 16x por quadro, pelo apendice de
+V50, sem deslocar payload (hook 0x382794, ROM3 CBD630E9, so cuidando de virar `bne.s`
+internos do apendice para `.w`).
+
+Amplificacao #1 - `training_prepare_font_v7` x16 (chip `5C691A13`):
+
+| chip | 00 | 10 | 01 |
+|---|---|---|---|
+| controle `22A1D459` | 41 | 44 | 46 |
+| fonte x16 `5C691A13` | 41 | 44 | 46 |
+
+**A preparacao de fonte nao custa nada.** 16 chamadas extras por quadro nao moveram meio
+quadro. Isso inocenta de vez a linha de trabalho da fonte (PATCH 55 cache do bitmap de
+paleta, V59 cache por tick, bit0 da ablasao): elas mediram "sem ganho" porque nao havia
+o que ganhar. O +3 do HUD esta nos trechos inline do corpo - underlay (`.rept 10`),
+etiquetas (`.rept FAST_HUD_LABEL_COUNT_V7`), os 6 `fast_decimal_state_v7` e a cauda -
+e o caminho pra mexer neles e reduzir trabalho por registro escrito, nao por registros
+escritos (a V58 tirou 7 registros e nao mudou tempo: 7 x 0,04 = 0,3 quadro).
