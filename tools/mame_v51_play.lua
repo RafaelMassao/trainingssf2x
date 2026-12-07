@@ -787,6 +787,39 @@ local function sc2own()
   _G.SC2FORCAR = true
   print('V51_PLAY sc2own: base tomada para 0x910000')
 end
+-- V78 sc2sweep: falta o teste que a tabela de pinos da placa exige. O mapa de
+-- ROMs do PAL decide que code e tile de verdade, e para a scroll2 a janela e
+-- 4000..6FFF (palavras). Ja pintamos 0x90C000 com a base certa do driver (0x90c0)
+-- e video control 0x3e forcado todo quadro, mas so com 16 codigos esparsos. Aqui
+-- varremos a janela INTEIRA com 640 amostras: code = 0x4000 + (i*19) % 0x3000.
+-- O criterio de leitura nao depende de cor: se qualquer code cair num tile real
+-- de personagem/HUD, ele substitui o azulejo do cenario naquela posicao e a foto
+-- mostra arte estrangeira. Se as 640 posicoes ficarem identicas ao normal, a
+-- camada 16x16 esta morta para este set emulado e a rota de custo zero fecha.
+local function sc2sweep()
+  _G.SC2FORCAR = true
+  prog:write_u16(0x804122, 0x003e)
+  prog:write_u16(0x804104, 0x90c0)
+  prog:write_u16(0x804166, 0x12ce)
+  prog:write_u16(0x804110, 0); prog:write_u16(0x804112, 0)
+  local i = 0
+  for row = 0, 15 do
+    for col = 0, 39 do
+      local code = 0x4000 + (i * 19) % 0x3000
+      local a = SC2OWN + ((row & 0x0f) + ((col & 0x3f) << 4) + ((row & 0x30) << 6)) * 4
+      prog:write_u16(a, code); prog:write_u16(a + 2, 0x0180 + (i % 32))
+      i = i + 1
+    end
+  end
+  local f = io.open('/tmp/ssf2x.sc2sweep.txt', 'w')
+  if f then
+    f:write(string.format('celulas=%d base=%06x primeiro=%04x ultimo=%04x meio=%04x/%04x\n',
+      i, SC2OWN, 0x4000, 0x4000 + ((i - 1) * 19) % 0x3000,
+      prog:read_u16(SC2OWN + 20 * 4), prog:read_u16(SC2OWN + 20 * 4 + 2)))
+    f:close()
+  end
+  print('V51_PLAY sc2sweep: 640 amostras na janela 4000..6FFF')
+end
 local function sc3where()
   local out = {}
   local function w(x) out[#out + 1] = x end
@@ -943,6 +976,7 @@ emu.register_frame_done(function()
         elseif cmd == 'sc2lc' then sc2lc(n)
         elseif cmd == 'v75blitz' then v75blitz()
         elseif cmd == 'sc2own' then sc2own()
+        elseif cmd == 'sc2sweep' then sc2sweep()
         elseif cmd == 'v75v' then v75v()
         elseif cmd == 'sc2force' then
           local okk, err = pcall(sc2force)

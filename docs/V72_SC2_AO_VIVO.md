@@ -189,3 +189,46 @@ quadros j medidos). Registrar como negativo e no repetir estas seis sondas.
 Efeito colateral da investigao: um replace global no runner para ajustar a base
 tambm tocou em outros probes; revertido (0x0100/0x910000 restaurados, sobrando
 apenas os trs usos da sonda `sc2own`, agora com a base certa documentada).
+
+## 9. Adendo V78 - fechamento da rota 16x16 por varredura da janela do PAL
+
+Teste que faltava, feito em 2026-12-07 com `sc2sweep` no runner: base da scroll2
+posta em 0x804104 = 0x90c0 (ou seja 0x90C000, convencao do driver conferida no
+fonte), `video control` 0x804122 = 0x3e (bit 2 ligado) reescrito **todo quadro**
+pelo `register_frame_done`, layer control 0x12ce, scroll2 x/y zerados, e 640
+celulas (16 linhas x 40 colunas) pintadas com codigos varrendo a janela inteira
+que a tabela de pinos da placa reserva para a camada 16x16: `code = 0x4000 +
+(i*19) % 0x3000`, primeiro 0x4000, ultimo 0x6f6d, readback `4bf3/0181`.
+
+Criterio de leitura nao depende de cor nem de paleta: se qualquer code caisse num
+tile real (personagem, HUD, chao), ele substituiria o azulejo do cenario naquela
+posicao e a foto mostraria arte estrangeira. Foto `v78sw.png`: **quadro
+completamente normal**, sem faixa, sem arte solta, sem dano. Com o grupo 0x180
+nos atributos, tampouco houve mudanca de prioridade visivel.
+
+Somando com o adendo 8, sao sete configuracoes independentes testadas com escrita
+conferida: celulas na tabela do jogo em 0x904000; pintura 40x16 sem tocar a base;
+blitz nas 16 tabelas de 4K (esta danificou o cenario, provando que a gfxram e lida
+pelo renderizador e que a paleta escrita a mao funciona); faixa por bloco; base
+errada 0x0100 com forcamento por quadro; base correta 0x90c0; e agora a varredura
+sistematica da janela de codigo do PAL. Nenhuma produziu um unico tile.
+
+**Rota encerrada.** A camada 16x16 nao e um alvo utilizavel neste set emulado, e
+o motivo e estrutural: `ssf2xjr1d` usa o driver `dead_cps2` e o mapa de ROMs que
+decide que codigo vira tile vem do PAL da placa, que nao existe dump para
+bootleg. Sem esse mapa, mesmo que acertassemos um codigo por sorte, nao ha como
+garantir o comportamento na placa real, que e onde o hack vai rodar. Isso invalida
+de vez a ideia de "painel escrito uma vez na camada de tiles, custo zero".
+
+Consequencia operacional, explicita para nao ser refeita: o custo do HUD e das
+caixas e o custo da **fila de objetos**, medido como +3/+5/+12 quadros na arvore
+do kit (rec 153/186/289/322 contra 41/44/46/53). Ja foram provados sem efeito:
+conteudo dos 53 slots de texto, varredura do underlay, fonte 16x, copia de
+paleta, atlas de faixas, corte do laco de etiquetas com blocos assados, e agora
+qualquer variante de camada de tiles. O unico item da lista de hipoteses que
+nunca foi testado e o par de camadas de estrelas (`m_stars_enabled`, mascaras
+0x30 nos dois ultimos elementos de `layer_enable_mask`, `cps1_v.cpp:2334-2335`),
+que desenha a partir da mesma gfxram mas com geracao propria; se um dia for
+tentar, comecar por ahi e nao pela scroll2.
+
+Entrega permanece V49a (ROM10 881EF4A0, ROM3 CBD630E9, hook 0x782a0 -> 0x382794).
