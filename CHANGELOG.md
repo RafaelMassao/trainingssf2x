@@ -1,5 +1,21 @@
 # CHANGELOG — hack de modo de treino, SSF2X `ssf2xjr1d`
 
+## V61/V62 - rodada de cauda do banner (negativa) e validacao visual do underlay largo
+
+- PATCH 61 (guarda da varredura ociosa do banner, 6 bytes, hook intacto): HUD puro 44 -> 43,
+  mas caixas puras 46 -> 47 e combinado 53 -> 54. **Revertida** por nao melhorar o cenario
+  HUD+HIT, que e o caso de uso real. Documentada em `docs/V55_ABLACAO_TOTAL.md`, adendo 4.
+- Confirmado por tentativa e erro: a varredura de `[0x701830,0x701900)` nao pode ser pulada em
+  geral nem compartilhada com `gh_v49_tail_v49` (marca de nivel unica) - ambas as variantes
+  quebraram a cena (MED=-1 / -151 / 9).
+- PATCH 58 (xadrez largo assado na ROM de graficos) **fotografado e aprovado**: padrao continuo,
+  sem emenda, sem lixo no canto, texto legivel. Chips desta rodada: baseline reconstruido
+  `22A1D459` = 41/44/46/53, V58 largo `C12CEDCC` = mesma medida com 7 objetos a menos.
+- Entregavel vigente segue **V49a** (ROM10 `881EF4A0`, ROM3 `4314153A`) em
+  `delivery/v49a_rom10_cauda_delta/`; nada novo foi entregue porque nada desta rodada ficou
+  melhor que ela no cenario combinado.
+
+
 História do projeto por versão, com o que foi **medido** (não o que parecia).
 CRC32 são das ROM10 geradas; `delivery/` no laboratório guarda as que ainda existem.
 

@@ -134,3 +134,64 @@ e mesmo assim `corpo inteiro fora` = 41.  A unica leitura que sobra e que o
 cronometro desta sonda nao reage ao trabalho do HUD, e sim a algo que so o ato
 de chamar o corpo muda (estado/paleta/ram).  A medicao esta errada em algum
 ponto, nao o HUD.
+
+## Adendo 4 (rodada V61/V62) - banner ocioso, V58 validado, e o que o +3 realmente é
+
+### Determinismo reconfirmado nesta rodada
+Chip baseline reconstruído do zero: CRC `22A1D459`, medidas `00=41 10=44 01=46 11=53` - identicas
+as tres corridas anteriores. Chip V58 largo: `C12CEDCC`, reproduzido byte a byte. Nao ha ruido:
+qualquer diferenca de 1 quadro entre chips e real e vem do layout (andaime), nao da medicao.
+
+### PATCH 61 (guarda da varredura do banner) - NEGATIVO, revertido
+Hipotese: em regime ocioso `gh_v18_banner_v18` cai em `.gh_bn_off` e varre
+`[GH_BN_BLOCK, OBJ_END)` = 0x701830..0x701900 = 26 registros x 8 bytes x 2 bancos por quadro.
+Com HUD ligado e caixas desligadas esse bloco so e usado pelo banner, entao a cauda do painel
+(`gh_v49_tail_v49`) ja cobre a mesma regiao e a varredura do banner e trabalho duplicado.
+
+Implementado como troca de exatamente 6 bytes (`jsr clear_overlay_tail` -> `jsr gh_v61_bnclr`),
+com a rotina no fim de `tools/v50_ablate.inc` (depois do apendice), para nao mover o hook.
+ROM3 ficou `CBD630E9` em todas as tentativas (hook intacto).
+
+Medidas:
+
+| variante | 00 | 10 | 01 | 11 |
+|---|---|---|---|---|
+| baseline (revertida) | 41 | 44 | 46 | 53 |
+| guarda HUD-ligado (`C9FA59D2`, inline) | 41 | **43** | 47 | 53 |
+| guarda no apendice (`6F6BEBA7`) | 41 | **43** | 47 | 53 |
+| guarda + condicao caixas desligadas (`44C4DFF7`) | 41 | **43** | 47 | **54** |
+
+Resultado: -1 quadro no HUD puro, +1 no de caixas puras, 0 a +1 no combinado. Revertido.
+A guarda funcionou no alvo (leu `0xff7f06`/`0xff7f37`, pulou a varredura), mas o saldo liquido
+no cenario que importa (HUD + HIT juntos, o caso que o Massao usa) nao melhorou.
+
+Duas tentativas anteriores de pular a varredura sem a condicao de caixas deram `MED=-1` /
+`MED=9` / `MED=-151`: `GH_BN_BLOCK` e o comeco do pool das caixas (registro 800), entao a
+varredura NAO e redundante em geral - sem ela sobra objeto na tela e a cena da medida quebra.
+Registro aqui para ninguem repetir o engano.
+
+Tambem nao deu para reaproveitar `gh_v49_tail_v49` no lugar de `clear_overlay_tail`: a rotina
+mantem uma marca de baixo nível compartilhada (`GH_V49_TAILPC`), e dois donos para a mesma
+marca (painel e banner) estragam a fila. Mesma tentativa, mesmo `MED=-1`.
+
+### PATCH 58 (underlay largo assado) - VALIDADO VISUALMENTE
+Nunca tinha sido fotografado. Foto desta rodada, chip `C12CEDCC` com a arvore de graficos
+`roms_v55gfx` (4 EPROMs com o xadrez largo em 0x1C0C2..0x1C0C9 / 0x1C0D2..0x1C0D9):
+
+![V58 underlay largo, HUD ligado](prints/v67hud.png)
+![V58 underlay largo, HUD + caixas](prints/v67both.png)
+
+Padrao quadriculado continuo, sem emenda no meio, sem lixo no canto direito, texto do painel
+legivel por cima. O xadrez assado na ROM de graficos funciona em placa-real (mesmo caminho de
+decode do MAME). Continua com `rec` 186 -> 179 (7 objetos a menos) e `MED` 44: sem ganho de
+quadro, porque 7 registros = 0,28 quadro, abaixo da resolucao do oraculo. Mantido por ser
+estritamente melhor em objetos e neutro em tempo, e agora com prova visual.
+
+### Onde o +3 do HUD esta, depois desta rodada
+- bit7 (`corpo fora`) devolve 41 e a fila volta a 153 registros: o custo todo esta dentro de
+  `draw_boxer_hud_fast_v7`, nada fora (hook, despacho, banner, cauda) custa nada em regime ocioso.
+- Ablacoes de componentes dentro do corpo (banner, barras, numeros, painel, caixas, fonte) todas
+  caem dentro de 1 quadro e o andaime desloca o resultado: nenhuma isolada foi confiavel.
+- O custo nao e o numero de objetos escritos (V58 provou: -7 objetos, 0 tempo), e ciclos de CPU
+  no corpo: conversao glifo->azulejo e os 6 contadores decimais, que rodam por tile na CPU.
+  Ou seja, o proximo passo precisa trocar trabalho por tabela/ROM, nao por menos registros.
