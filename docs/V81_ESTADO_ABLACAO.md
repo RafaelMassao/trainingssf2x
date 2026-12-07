@@ -146,3 +146,39 @@ ssf2xjr1d.zip 645F880B`. A arvore medida E o kit. A deriva procurada nao estava 
   azulejo so se confere por screenshot (`docs/V40_NOTAS.md` 12.3).
 - Armadilha do oraculo: o PREFIXO da tag escolhe o rompath (`tools/v54_med.sh:38-46`); tag que
   nao comeca com `stock|v51gfx|v49a|v55|v72|v73` nao roda nada e o FEITO vem vazio.
+
+## V83 - A ESCRITA NAO CUSTA NADA; O CALCULO ANTES DELA Custa (03:51, sonda PWRITE)
+
+Sonda: macro `PWRITE` em `tools/v37_boxes.inc`, atras de `GH_V83_PROBE` (default 0, com
+0 o chip sai byte a byte igual ao da entrega: CRC `D5AF5DF5` reproduzido ✓✓). A sonda abla
+**somente a escrita dos dois longs** de cada aresta `.v46_hline`/`.v46_vline` (8 sitios),
+mantendo o cursor do pool avancando igual - geometria, passadas, paleta, sombra e cauda
+rodam identicos. O byte fica em `0xFF7D10` (janela livre) e o oraculo pokea por
+`V38_NOWRITE` em `reversal_impl/mame_v48_engine4.lua`.
+
+Medida na arvore verificada do kit, mesmo chip, mesma ordem de fases:
+
+| modo | 00 | 10 | 01 | 11 | rec 00/10/01/11 |
+|---|---|---|---|---|---|
+| NOWRITE=0 (escrevendo) | 41 | 44 | 46 | 54 | 153 / 186 / 233 / 266 |
+| NOWRITE=1 (sem escrever) | 41 | 44 | **46** | **54** | 153 / 186 / **153** / **186** |
+
+`rec` cai exatamente os 80 registros das caixas (233 -> 153 ✓✓ prova de que a ablacao
+rodou), e `MED` nao se move **um quadro sequer**. Primeira sonda tambem passou no WREC
+(caminho que as arestas assadas NAO usam) e por isso nao mudou nada - armadilha registrada.
+
+Consequencia direta: os +7 das caixas estao no CALCULO anterior a escrita (tabelas de
+caixa dos lutadores, cinco passadas por lutador, clamp, aritmetica de nx/ny), nao na
+emissao. Isso tambem explica porque `GH_V40_BLK` (mudar azulejos por registro) e inerte:
+mudar o numero de escritas nao muda nada.
+
+## ENTREGA V83 (feita, validada)
+`delivery/v83_rom10_pg0/ssf2xjdi_training.10`, CRC `D5AF5DF5` = build
+`v49_build.sh 0 out 1 1 0` (MIR0 BLK1 TAIL1 **PG0**). Muda so a ROM10; ROM3 `CBD630E9`
+(hook `0x782A0 -> 0x382794`) e os 4 EPROMs de graficos seguem os do kit.
+Ganho: fase 11 de **55 para 51** (-4), medido duas vezes para cada chip, com o outro no
+meio, mesma arvore com CRC conferido. Fases 00/10/01 identicas (41/44/46).
+Validacao: bateria V47 inteira (stress 4000q VIVO, maxstuck 0, resets 0, ghost VIVO, menu
+sem saida de estado) + `tools/v83_flick_real.sh` (20 fotos com P1 e P2 trocando golpe em
+video real): flicker 0 (max delta 6,6 contra limiar 12), brilho 135,1 -> 135,6, 20 amostras
+com `estado=000a`.
