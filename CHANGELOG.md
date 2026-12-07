@@ -1,5 +1,20 @@
 # CHANGELOG — hack de modo de treino, SSF2X `ssf2xjr1d`
 
+## V65/V66 - diagnostico fechado: o payload e a fila de objetos, nao o nosso codigo
+
+- Amplificados e ablationados, com o hook vigiado: fonte x16 = 0, varredura do pool x4 = 0,
+  fundo zerado = 0, conteudo do texto zerado = 0, painel = 0, numeros = 0, barras = 1,
+  banner = 1, corpo = 3 (e 41 exato com o corpo fora, fila voltando a 153 registros).
+- A unica conta coerente: +33 registros na fila = +3 quadros (~0,09 quadro/registro);
+  caixas (+50..60 registros) = +5 quadros. Quem cobra o preco e o laco do PROPRIO JOGO
+  percorrendo a fila, e isso nao tem otimizacao de ciclo que resolva.
+- Arquitetura que zera: assar painel rotulos e fundo na EPROM de graficos (truque da V58,
+  ja validado por foto) e s6 para a fila apenas os valores que mudam; caixas com bloco largo
+  (nx=8) em vez de um registro por azulejo.
+- Sonda V66 (corte de 47 escritas, paga com NOP) exige ROM3 regravada: hook 0x383644.
+  Build agora so permite hook movido com `GH_V66_ALLOWHOOK=1`, escrevendo o jmp calculado.
+
+
 ## V63/V71 - "e se tirarmos o fundo e ficarmos so com o texto?" (resposta: nao ganhamos nada)
 
 - Knob `GH_V63_TXT=1` zera a grade do underlay inteira sem mudar o tamanho do binario

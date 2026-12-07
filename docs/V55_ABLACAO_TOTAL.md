@@ -258,3 +258,54 @@ Ou seja: nao vale sacrificar o enquadramento visual que o Massao pediu e validou
 Mantem-se o fundo. As alavancas reais que sobraram sao duas, e ambas trocam calculo por ROM:
 o banner (que ja foi atacado em V61: a varredura do bloco reservado) e as barras
 (os 4 pares `mulu/divu` das barras de stun, que no 1100 pagam 1 quadro).
+
+## Adendo 6 (V65/V66) - DIAGNOSTICO FECHADO: quem paga e o jogo, nao o nosso codigo
+
+Sondas novas desta rodada, todas com o hook vigiado pelo assert do build:
+
+| sonda | encaixe | resultado |
+|---|---|---|
+| fonte x16 por quadro | apendice, sem deslocar | 10=44 01=46 -> **fonte nao custa nada** |
+| varredura do pool x4 | `gh_v65_amp`, troca de rotulo | 10=44 11=53 -> **a varredura nao custa nada** |
+| dados do fundo zerados (10 blocos) | `GH_V63_TXT=1` | 41/44/46/53 -> **fundo nao custa nada** |
+| dados das 53 etiquetas zerados | `GH_V64_LAB=1` | 41/44/46/53 -> **o CONTEUDO do texto nao custa nada** |
+| painel / numeros / barras / banner | bits 1/2/3/5 do `GH_V50_ABL` | 0 / 0 / 1 / 1 |
+| corpo inteiro fora | bit 7 | **41 e 41**, fila volta a 153 registros |
+
+Fechamento: todo o NOSSO trabalho medido custa zero (inclusive varrendo 4x o pool
+e preparando a fonte 16x). O unico fato que move o cronometro e a FILA CRESCER:
+153 registros sem HUD, ~186 com HUD (+33), 41 quadros sem HUD, 44 com HUD.
++33 registros = +3 quadros, ou ~0,09 quadro por registro. E +50..60 registros das
+caixas = +5 quadros (01=46), bate com a mesma taxa. O corpo fora devolve os 41
+exatamente porque e ele que mete os registros na fila -- nao e o nosso laco, e o
+laco do JOGO, que percorre a fila dele no tempo dele e a gente nao pode ablacionar.
+
+Consequencia pratica, e a unica arquitetura que zera o payload:
+**parar de meter objeto na fila.** Nao existe otimizacao de ciclo que resolva,
+porque ciclo nao e o problema.
+
+1. ASSAR O PAINEL NA ROM DE GRAFICOS. O fundo quadriculado + os rotulos estaticos
+   (G.STRAIGHT, G.UPPER, HEADBUTT, SUPER, as legendas) viram azulejos do proprio
+   palco do treino, escritos na EPROM de graficos -- e o mesmo truco ja validado
+   da V58 (xadrez largo em 0x1C0C2..0x1C0D9, foto aprovada). Custo por quadro:
+   ZERO objetos, ZERO ciclo. Sobem para a fila apenas os valores que mudam:
+   6 cargas (2 digitos cada) e as 2 barras. De 33 registros para ~14.
+2. REDUZIR AS CAIXAS COM BLOCO LARGO, o mesmo principio. Uma linha de 2 px hoje
+   come 1 registro por azulejo; com nx=8 vira um registro para 128 px. Borda de
+   1-2 px continua, geometria nao muda. E o caminho do 01=46.
+3. Para o texto estatico nao nascer na ROM de graficos a toa: cada rotulo precisa
+   virar uma CORRENDE CONTINUA de azulejos (o bloco CPS-2 le code, code+1, ...
+   em x, e pula 0x16 tiles em y), e os glifos da fonte nativa NAO sao contiguos
+   (0x8041..0x805A espalhados) -- por isso a V58 assou tile a tile copiando do
+   mural. `tools/gfx_bake.py` (funcao bake_tiles) ja faz exatamente isso.
+
+Sondas que precisam de ROM3 regravada (hook se move): a V66 corta 47 escritas e
+paga com NOPs -- o payload cresce 1880 bytes, hook vai para 0x383644 e a ROM3
+muda. O build agora so aceita isso com `GH_V66_ALLOWHOOK=1` e grava o jmp com o
+endereco calculado, entao o par ROM3+ROM10 continua coerente. A medida dessa sonda
+nao fechou nesta rodada: a fixture `qa_v20_tree/roms_v55gfx` e o `delivery/...`
+sao restaurados ao hook velho pelo trap do `v49_build.sh` na saida, entao o chip
+novo foi medido com o ROM3 velho (fases=0). Fica anotado: para medir sondas que
+movem o hook, tem que chamar o construtor diretamente e instalar ROM3+ROM10 no
+par, sem o trap por cima. Nada da arvore ficou sujo: build padrao volta a
+reproduzir `22A1D459` e as medidas 41/44/46/53.
