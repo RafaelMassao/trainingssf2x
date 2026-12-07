@@ -90,7 +90,10 @@ def build_tiles(dec_pen):
         # (0x10000+idx, 0x10000|code) dao 128/256 pixels sujos = confete. O code de
         # DESTINO obedece outra regra (0x1cXXX -> objeto gravado como word 0xC0XXX),
         # que e o caminho ja fotografado e aprovado do xadrez da V58.
-        reg = code
+        reg = 0x10000 + (code & 0x7FFF)   # V69: a FONTE mora aqui (2 cores,
+        # caneta 0 = vazado, caneta 15 = corpo). Ler 0x8047 cru devolve arte de
+        # personagem -- foi exatamente o 'pedaco de personagem no HUD' que o
+        # Massao viu na foto, e o OR (0x10000|code) da 0x18047 = faixa de sprite.
         by_y.setdefault(y, []).append(((x & 0x1FF), reg))
     blocks = []
     for y in sorted(by_y):
@@ -126,7 +129,7 @@ def build_tiles(dec_pen):
         # nao pen 15. Com pen 15 o bloco sai como tarja branca opaca -- foi o que
         # as fotos v68c/d/e mostraram. As etiquetas nativas tambem sao transparentes:
         # e por isso o xadrez do painel aparece atras do texto.
-        t = np.zeros((nt, 16, 16), dtype=np.uint8)
+        t = np.zeros((nt, 16, 16), dtype=np.uint8) + 15   # V68h: pen 15 = fundo nativo da fonte
         for j in range(nt):
             for off in (0, 8):
                 gx = xmin + 16 * j + off
