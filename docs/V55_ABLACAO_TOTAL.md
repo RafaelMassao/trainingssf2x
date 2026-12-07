@@ -367,3 +367,51 @@ CRC CBD630E9), senao o oracao roda com hook velho e da `fases=0`.
   etiquetas zeradas `A5BA8BFA`, V67 bake `C9DB9060`, V66 lab6 `8400FAE0` (+ROM3
   `A87F406A`, hook movido).
 * Entregavel vigente: V49a intacta, ROM10 `881EF4A0`.
+
+## Adendo 8 (V68) - sonda do corte de laco: GANHO REAL DE 2 QUADROS no combinado
+
+### O que foi corrigido nesta rodada
+1. **Pagamento de NOP da V66 estava errado**: cada `nop` monta 2 bytes e a volta
+   cortada custa 40 bytes; o codigo gerava (53-n)*40 linhas de NOP = o dobro. Isso
+   e que deslocava o hook para 0x382eec/0x383644 e fazia a ROM3 mudar. Com o
+   pagamento DESLIGADO (GH_V66_PAD != 1) o payload encolhe, mas o hook continua
+   **0x382794** e a ROM3 continua **CBD630E9** - medido duas vezes. Ou seja:
+   cortar o laco das etiquetas NAO exige regravar a EPROM 3.
+2. **O MAME le os EPROMs de dentro do zip** e ignora os arquivos soltos do mesmo
+   diretorio. Tres bakes seguidos deram fotos pixel-identicas por isso. O assador
+   agora regravada as entradas do `ssf2xjr1d.zip` tambem.
+3. **A origem do glifo**: medido com criterio objetivo (3 codes amostrados,
+   contando cores, tinta e tinta na metade direita). A variante de banco
+   (0x10000|code) devolve arte suja; a identidade devolve 8 cores e ~35 px de
+   tinta - mas o fundo desse azulejo he pen 15, e nos objetos da CPS-2 pen 15 he
+   OPAICA (bloco branco). Esse he o bloqueio visual atual do bake.
+4. **Banda enderecel**: regiao 0x1F53A (942 azulejos livres no pristine) he
+   colocada no lugar certo porem com conteudo ampliado -> objetos nao alcancam
+   acima de ~0x1C200. A banda util he 0x1C000..0x1C200, onde o censo no set
+   PRISTINE confirma runs livres de 13, 13, 11 e 12 azulejos.
+
+### Medicoes (mesmo estagio, mesmo oraculo, 4 fases)
+| build | 00 | 10 (HUD) | 01 (HIT) | 11 | rec 01 | rec 11 |
+|---|---|---|---|---|---|---|
+| baseline V49a na arvore v55 | 41 | 44 | 46 | 53 | 289 | 322 |
+| **V68e = laco 6 + 6 blocos** | 41 | 44 | 46 | **51** | 233 | 266 |
+| V49a na arvore restaurada pristine | 41 | 44 | 45 | 55 | 233 | 244 |
+
+Ganho real: **-2 quadros no caso combinado** (53 -> 51), com ROM3 intacta.
+O custo do HUD sozinho (44) nao mexeu: as 53 etiquetas NAO eram o payload do HUD
+sozinho - `rec` do modo HUD continua 186 mesmo escrevendo 6 em vez de 53 registros.
+Ele so pesa quando as caixas tambem estao ligadas (disputa de espaco na fila).
+
+### Efeito colateral importante (nao esconder)
+Para assar em banda livre eu restaurei os EPROMs de graficos da arvore
+`qa_v20_tree/roms_v55gfx` para o set pristine da `baseline_romset`. Isso **apagou o
+xadrez largo assado da V58** naquela arvore (o bake nunca foi versionado). Nao afeta
+a entrega (V49a nao usa o knob GH_V58_WIDE), mas para repetir o visual da V58 e
+preciso reassar a partir do azulejo nativo do xadrez, que esta em 0xF270. Na arvore
+pristine tambem mudou a medicoes do HIT (46 -> 45) e do combinado (53 -> 55), o que
+confirma que conteudo de azulejo altera o custo do caminho das caixas.
+
+### Proximo passo real para o bake zerar o payload
+Escrever os azulejos de par com **pen 0 no fundo** (transparente) em vez de copiar
+a fonte nativa com pen 15, mantendo a tinta nos pens originais. Isso he troca de uma
+linha no `np.zeros((nt,16,16))+15` do assador.
