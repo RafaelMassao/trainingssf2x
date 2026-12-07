@@ -415,3 +415,23 @@ confirma que conteudo de azulejo altera o custo do caminho das caixas.
 Escrever os azulejos de par com **pen 0 no fundo** (transparente) em vez de copiar
 a fonte nativa com pen 15, mantendo a tinta nos pens originais. Isso he troca de uma
 linha no `np.zeros((nt,16,16))+15` do assador.
+
+## Adendo 9 (V68g) - diagnostico final do confete: BANCO do azulejo muda a paleta
+
+Medicoes desta rodada (arvore = estado exato do kit, CRCs conferidos):
+* chip `636AE033` (laço 6 + 6 blocos em runs livres do kit, fundo pen 0), hook
+  0x382794, ROM3 CBD630E9 intacta. Visual: sem as tarjas brancas (pen 0 resolveu a
+  opacidade), mas o texto ainda sai como arte de faísca colorida.
+* Causa agora fechada: as etiquetas nativas usam codes **0x8xxx** (banco 0) e eu
+  assar nos **0xCxxx** (banco 1). Na CPS-2 o banco do code tambem desloca a linha
+  de paleta aplicada aos pens, entao os mesmos pens 2,3,5,6,a..d do glifo viram
+  vermelho/laranja/amarelo no banco 1. O xadrez da V58 nao contradiz isso: ele foi
+  copiado de azulejo para azulejo dentro do MESMO banco, entao a paleta batia.
+* Correcao para a proxima tacada (uma linha no assador): assar os pares no MESMO
+  banco das etiquetas (runs livres em 0x08000..0x0C200, codes escritos como 0x8xxx)
+  OU somar o deslocamento de pens que separa as duas linhas de paleta. A primeira
+  opcao e a mais segura porque nao depende de descobrir o deslocamento.
+
+Estado da entrega: **V49a continua a ROM instalavel** (ROM10 `881EF4A0`, ROM3
+`CBD630E9`). `636AE033` tem o melhor numero ja medido no caso combinado (51 vs 53)
+mas o texto em blocos ainda nao esta legivel, entao nao foi entregue.
