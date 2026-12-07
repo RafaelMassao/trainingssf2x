@@ -435,3 +435,41 @@ Medicoes desta rodada (arvore = estado exato do kit, CRCs conferidos):
 Estado da entrega: **V49a continua a ROM instalavel** (ROM10 `881EF4A0`, ROM3
 `CBD630E9`). `636AE033` tem o melhor numero ja medido no caso combinado (51 vs 53)
 mas o texto em blocos ainda nao esta legivel, entao nao foi entregue.
+
+## Adendo 10 (V69) - o "pedaco de personagem no HUD" explicado + MIR=0 medido
+
+### Causa do artefato (e por que a observacao do Massao fechou o diagnostico)
+1. O assador de etiquetas lia a origem do glifo em `reg = code` cru. Para os codes
+   das etiquetas (0x8047, 0x8053...) isso e AZULEJO DE PERSONAGEM, nao fonte. A
+   fonte real esta em `0x10000 + (code & 0x7FFF)` = 0x10047: duas canetas, caneta 0
+   vazada e caneta 15 corpo do glifo. Corrigido no `tools/v67_apply_gfx.py`.
+2. Pior: os runs escolhidos (0x1C094, 0x1C0A5, 0x1C0B4, 0x1C0BF) **sao justamente o
+   atlas V45/V46 das caixas** - `.equ V45_B1_CODE 0xc094`, `V45_B0_CODE 0xc0b4`,
+   `V45_H1_CODE 0xc0c2`, `V45_H0_CODE 0xc0d1`. Assar ali dentro pintava tiras de
+   sprite por cima do painel. Os runs agora sao 0x1C000..0x1C038, fora do atlas.
+   REGRA NOVA gravada no assador: jamais escrever dentro do atlas.
+
+### As faixas assadas ja existiam em assembly e estavam desligadas
+`tools/v37_boxes.inc` traz `.v46_hline` / `.v46_vline`: com `GH_V40_MIR == 0` entra
+`GH_V46_BAKED = 1` e UMA borda de ate 240 px horizontal (ou 96 px vertical) custa
+UM registro (nx ate 15). O baker e `tools/gfx_atlas.py`, o bolso assado mora em
+`qa_v20_tree/roms_v45gfx` (o oraculo usa a prefixo de tag `v49a` para essa arvore).
+
+### Medicao honesta, dois chips na MESMA arvore com atlas (roms_v45gfx)
+| chip | 00 | 10 HUD | 01 HIT | 11 tudo | rec 00/10/01/11 |
+|---|---|---|---|---|---|
+| V49a (MIR=1, entrega) | 41 | 44 | 45 | 55 | 153/186/233/244 |
+| **V69 D5AF5DF5 (MIR=0 + faixas)** | **40** | 43 | 46 | **51** | 161/194/241/274 |
+
+Leitura: o pior caso (HUD+caixas) cai 55 -> 51 **sem mexer no hook** (ainda
+0x382794, ROM3 ainda CBD630E9). Porem `rec` SOBE (+8 em cada fase): com faixas
+longas o caminho velho gastava menos registros em caixas pequenas, e a fase sozinha
+de HIT nao melhorou. Ou seja, a faixa assada so paga quando combinada com o corte
+das etiquetas - o ganho vem de liberar espaco na fila, nao de reduzir a escrita.
+
+### Estado da entrega
+**Continua V49a** (ROM10 881EF4A0). Nada desta rodada foi entregue porque o texto
+em blocos ainda nao foi re-fotografado com a origem certa do glifo. Proxima tacada
+ja esta totalmente especificada: rodar `gfx_atlas.py` na arvore do kit, assar as
+etiquetas em 0x1C000..0x1C038 com origem 0x10047-style, entao medir
+`MIR=0 + GH_V66_LAB=6 + GH_V67_BAKE=1` na mesma arvore.
