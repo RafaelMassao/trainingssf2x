@@ -308,3 +308,33 @@ CONCLUSAO (validada em quatro corridas):
        uma pesquisa previa: dump da fila durante a luta para descobrir quais
        indices pertencem a decoracao e o que acontece com a ordem.
    Decisao: (b) e a linha a seguir, com (a) como redutor de custo global.
+
+## Veredito ao vivo (V71, 06/12) -- a SC2 AINDA NAO esta provada
+
+Teste decisivo rodado agora, sem escrever nada em 68k:
+`tools/v53_shot.sh /tmp/chip_v49a.bin "roms_v55gfx;..." v71mos "hud 1,sc2mos,#8" 0 0`
+O runner pintou as **4096 celulas** da camada 16x16 (sc2mos, code = idx linear) com
+as linhas de paleta copiadas na base certa (0x914000, registrador 0x80410A reescrito
+para forcar cps1_build_palette) e scroll2 zerado. **Resultado na foto: nada.** A
+tela e identica ao stock. /tmp/v71mos.png.
+
+Leitura honesta: isso nao prova que a camada e morta, prova que o caminho do Lua
+nao ache a camada no momento em que ela vale. Duas causas vivas:
+ (1) tempo -- o Lua escreve em frame_done (depois do blit) e/ou o proprio jogo
+     reconstr6i a SC2 todo quadro; os docs ja mediram que o jogo mexe em celulas
+     SC2 de idx >= 0xE00 (fora da tela) ao andar, entao existe um dono da camada.
+ (2) endereco/prioridade -- o passo code->azulejo (1024 vs 512/2048) e o bit de
+     grupo do attr ainda estao marcados como "nao provados" no proprio runner
+     (linha ~560 do mame_v51_play.lua).
+
+Consequencia para o plano: NAO vou escrever a pintura do painel em 68k sobre uma
+camada ainda nao vista ao vivo. O passo que fecha a questao, e e barato: achar no
+programa do jogo quem escreve em 0x904000 (procurar por #$9040 / movea.l absoluto
+na ROM3/ROM4) -- se houver um reconstrutor por quadro, o nosso hook tem que entrar
+DEPOIS dele, e a partir dai a pintura fica em 1 registro zero de fila. Se nao
+houver dono nenhum, entao o problema e so o passo do code e o mosaico responde.
+
+Nota de infraestrutura: o aviso /tmp/ssf2x.cmd_unknown.<cmd> dispara ate para
+comandos validos (hud/sc2dig/sc2probe) porque a condicao do runner usa MAP (mapa de
+input) em vez da lista de comandos; e ruido inofensivo, mas nao confiar na
+presenca/ausencia desse arquivo como prova de que o comando rodou.
