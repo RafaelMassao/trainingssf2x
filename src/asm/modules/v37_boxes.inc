@@ -119,6 +119,10 @@
         .equ    V47_B5_CODE,  0xc0a5   /* balde 5: caneta 12, linha 0x0c */
         .equ    V47_B5_HALF,  0xc153
         .equ    V47_B5_LINE,  0x0c
+
+/* V51 - numeros de carga para a camada de scroll (SC2): 1 celula por valor. */
+        .equ    V51_VALBASE, 0xc085   /* cadeia contigua: 2 4 6 8 10 12 */
+        .equ    V51_VALN,    6
 .endif
 /* <<<V45TILES END>>> */
 /* =====================================================================
@@ -476,12 +480,101 @@
    queda aleatoria batendo no dummy.  Agora: sombra em 0xFF7C00..0xFF7CFF, slot
    0xFF7D00, contadores 0xFF7D08, pilha privada 0xFF7D80..0xFF7EF0.  Tudo na
    pagina 0xFF7xxx, que e RAM mapeada e onde nenhum codigo do jogo encosta. */
-        .equ    GH_V40_SHA,     0x00ff7c00
-        .equ    GH_V40_SLOT,    0x00ff7d00
-        .equ    GH_V40_CNT,     0x00ff7d08  /* V40f: w+0 hit w+2 full w+4 miss  */
+       .equ    GH_V40_SHA,     0x00ff7c00
+       .equ    GH_V40_SLOT,    0x00ff7d00
+       .equ    GH_V40_CNT,     0x00ff7d08  /* V40f: w+0 hit w+2 full w+4 miss  */
+/* V83 - SONDA DE ATRIBUICAO.  O SKIP_DRAW antigo pulava GEOMETRIA e ESCRITA
+   juntas (por isso a fase 11 caia de 51 para 44 e nao sabiamos qual das duas
+   come os +7).  GH_V83_NOWRITE (0xFF7D10, janela livre em docs/ARQUITETURA.md:86)
+   faz WREC avancar o cursor e contar o registro SEM gravar os dois longs:
+   geometria, passadas, paleta, sombra e cauda seguem rodando identicos.  A
+   diferenca de MED entre knob 0 e 1 e o preco exclusivo da escrita.
+   GH_V83_PROBE=0 compila exatamente o macro da entrega (chip identico). */
+        .ifndef GH_V83_PROBE
+        .equ    GH_V83_PROBE,   0
+        .endif
+        .equ    GH_V83_NOWRITE, 0x00ff7d10
         .equ    GH_V38_YSAV,    0x00ff7fbc  /* 2x16 B: trava da caixa amarela   */
         .equ    GH_V38_YTMR,    0            /* +0 byte: quadros que restam     */
         .equ    GH_V38_YHVAL,   4            /* +4..+A hval,vval,hrad,vrad      */
+/* =====================================================================
+   V86 - CACHE DE GEOMETRIA POR POSE, POR LUTADOR.
+
+   Medido (docs/V81..V85): o preco da escrita de um registro e zero e o
+   numero de azulejos tambem; o que come quadro e a ARITMETICA antes da
+   escrita -- as 5 passadas por lutador, a indirecao nas tabelas de
+   hit/hurt da ROM do personagem, o clamp e a montagem de nx/ny.
+   Entao: se a POSE do lutador nao mudou desde o quadro anterior, ninguem
+   recalcula nada -- copiamos os registros ja resolvidos do quadro anterior
+   para a fila, num laco de poucas instrucoes por registro, e seguimos
+   EMITINDO TUDO todo quadro (regra da V40m: o que nao e escrito naquela
+   tela nao existe; foi isso que deu flicker).
+
+   Chave = o que a geometria le, nada alem disso (marcar POR ENTRADA
+   piorou: GH_V46_STAMP mediu 53 contra 51).  Sete longs:
+     K0 anim (0x1a)  K1 hbox (0x34)  K2..K4 RAM do agarrao (0x64,0x68,0x6c)
+     K5 (amarela_viva<<16)|(flip<<8)|modo   K6 porteiros (0x143,0x181,0x1a1,0x1bf)
+   Os parametros das caixas (vx,vy,rx,ry,"longe") e os ids do frame dependem
+   SO de K0/K1 (dado da ROM do personagem apontado pelo script de animacao),
+   entao estao cobertos; a pagina de paleta de cada slot e FIXA desde a
+   V38.1 (GH_V38_FIXO) e o cache e refeito quando ela muda.
+
+   POSICAO: posx/base_y NAO entram na chave -- viram um DELTA.  Enquanto o
+   clamp nao mexe em nada (toda caixa inteira na tela) um retangulo
+   transladado tem o MESMO w/h, o MESMO numero de registros e os mesmos
+   x/y transladados, entao o cache vale para qualquer posicao desde que
+   (a) no quadro gravado nenhum retangulo foi clampado ou rejeitado e
+   (b) com o deslocamento de agora a caixa continua dentro da tela.  E o
+   que faz o cache valer no pulo e no andar, nao so no parado.  O
+   empacotamento (dx<<16)|dy e exato: obj_y mora no word de baixo e nunca
+   transborda (0..0x21FF), entao carry nenhum contamina o x.  Fora dessas
+   condicoes cai no caminho cheio, que refaz e re-assina o bloco.
+   ===================================================================== */
+        .ifndef GH_V86_CACHE
+        .equ    GH_V86_CACHE,   0           /* KNOB DE COMPILACAO: 0 = chip igual a V83 */
+        .endif
+/* A dica da rodada: knob de EXECUCAO em RAM nao presta porque o jogo limpa a
+   pagina na abertura do round (e o oraculo teria de reafirmar a cada 15 quadros,
+   brigando com isso).  Cache entao e DECISAO DE COMPILACAO, igual a GH_V49_PG e
+   GH_V40_BLK: `bash tools/v86_build.sh 1 saida` liga, default 0 no fonte =>
+   `bash tools/v49_build.sh 0 out 1 1 0` continua reproduzindo D5AF5DF5 e o
+   oraculo mede DOIS CHIPS FIXOS, sem poke e sem corrida de flag. */
+/* JANELA DO CACHE: 0xFF7100..0xFF775F.  Censo V86 (reversal_impl/
+   mame_v86_ramscan.lua, chip entregue, HUD+HITBOX ligados, luta real) na
+   janela 0xFF7000..0xFF7800; a sonda historica (mame_ram_free_scan.lua,
+   0xFF7800..0xFF7FFF) ja tinha declarado limpo ate 0xFF7F7F.  Os nossos
+   modulos comecam em 0xFF7927 (rev_engine), entao nada colide aqui. */
+        .equ    GH_V86_RAM,     0x00ff7100  /* bloco do P1 (o do P2 vem depois)    */
+        .equ    GH_V86_NREC,    104          /* registros por bloco (pior caso 98)  */
+        .equ    GH_V86_HDR,     48          /* cabecalho do bloco                  */
+        .equ    GH_V86_BLK,     48+GH_V86_NREC*8   /* 880 = 0x370; 2 blocos = 1760 B */
+/* dentro do bloco: */
+        .equ    GH_V86_X0,      0           /* long: posx de tela gravado          */
+        .equ    GH_V86_Y0,      4           /* long: base_y gravado                */
+        .equ    GH_V86_KEY,     8           /* 7 longs: a chave                    */
+        .equ    GH_V86_BBOX,    36          /* 4 words: minL maxR minT maxB        */
+        .equ    GH_V86_CNT,     44          /* word: registros gravados (0 = vazio)*/
+        .equ    GH_V86_FLAG,    46          /* word: 0xA500 = pode deslocar        */
+/* apoio (0xFF7D28..0xFF7D7F, censo V86 limpo): */
+        .equ    GH_V86_KBUF,    0x00ff7d28  /* 9 longs: posx, base_y, K0..K6       */
+/* O KBUF repete a ordem dos primeiros 9 longs do bloco (posx, base_y, K0..K6):
+   guardar e copiar 9 longs retos, e a comparacao da chave sao 7 voltas do
+   MESMO offset (+8) nos dois lados. */
+        .equ    GH_V86_BB,      0x00ff7d4c  /* 4 words do bbox + sujo + ativo      */
+        .equ    GH_V86_DIRTY,   16
+        .equ    GH_V86_ACT,     17
+        .equ    GH_V86_STAT,    0x00ff7d60  /* 6 longs: hit exato, hit desloca,
+                                               miss, maior nrec, overflow, quadros */
+        .equ    GH_V86_CURBLK,    0x00ff7d78  /* long: base do bloco em andamento;
+                                               %a2 vira o cursor do espelho       */
+/* Flag efetiva: o cache so faz sentido no caminho das arestas assadas, que
+   escreve num banco so (o mesmo contrato do WREC da entrega).  Com MIR != 0
+   volta o desenho velho dos dois bancos e o cache fica de fora. */
+        .if     GH_V86_CACHE != 0 && GH_V40_MIR == 0 && GH_V46_BAKED != 0
+        .equ    GH_V86_OK,      1
+        .else
+        .equ    GH_V86_OK,      0
+        .endif
 /* Linhas proibidas para as caixas: usadas pelo NOSSO painel/HUD (0 medidor,
    7 cronometro, 8 texto, 9 preto do painel, 12/13/14 bolinhas, 21 branco) e
    as que os personagens deste jogo ocupam (6,10,11,13,16,25,26,27,28,30 -
@@ -559,15 +652,18 @@ gh_v37_boxes_v37:
         .endif
         clr.b   GH_V40_SKIP_PAL             /* V40d: knobs de leitura ficam 0   */
         clr.b   GH_V40_SKIP_DRAW            /* idem                             */
+        .if GH_V83_PROBE
+        clr.b   GH_V83_NOWRITE              /* V83: a RAM sobe 0xFF: tem de zerar */
+        .endif
         clr.w   GH_V38_PLOW                 /* idem: sem rastro no pool baixo   */
         move.b  #1,GH_V40_NOST            /* V40f: carimbo DESLIGADO: nunca   */
                                            /* acerta com o dummy animado e so    */
                                            /* gasta testes; knob liga p/ medir   */
-        clr.b   GH_V40_SLOT                 /* idem                             */
-        clr.l   GH_V40_CNT
-        clr.l   GH_V40_CNT+4
-        movea.l #GH_V40_SHA,%a0             /* V40f: nenhuma sombra vale ainda  */
-        moveq   #15,%d7
+       clr.b   GH_V40_SLOT                 /* idem                             */
+       clr.l   GH_V40_CNT
+       clr.l   GH_V40_CNT+4
+       movea.l #GH_V40_SHA,%a0             /* V40f: nenhuma sombra vale ainda  */
+       moveq   #15,%d7
 .v40f_zero:
         clr.w   10(%a0)                     /* nrec=0 -> forca o caminho cheio  */
         adda.l  #16,%a0
@@ -656,6 +752,27 @@ gh_v37_boxes_v37:
    que e o unico registrador que o desenho jura nao tocar. */
         movea.l #0,%a3                      /* passada corrente                 */
         clr.b   GH_V40_SLOT                 /* V40f: slot recomeca no quadro     */
+        .if     GH_V86_OK
+/* V86 - ordem POR LUTADOR (os sete retangulos do P1 e depois os do P2) em vez
+   da intercalacao por passada.  Motivo: o cache guarda um stream continuo de
+   registros por lutador, entao o que cada lutador desenha tem de sair junto na
+   fila.  Isso nao sacrifica nada: com as arestas assadas um retangulo inteiro
+   custa no maximo GH_V46_COST = 14 registros, 14 retangulos = 196, e o pool das
+   caixas tem 224 (GH_V38_LOWN) -- ou seja, CABEM SEMPRE e a ordem das passadas
+   deixou de decidir o que e cortado (decidia na epoca do azulejo por 16 px, em
+   que as caixas custavam +128 registros).  O unico efeito visivel e a ordem de
+   sobreposicao entre os tracos dos dois lutadores quando duas linhas se
+   cruzam: o P1 passa a ficar por cima.  Medido na fase 01 (rec) e no print.
+   Registradores: %a2 (base do cache) e %a6 (lutador) sao recarregados a cada
+   chamada porque .v37_lutador nao e obrigada a preserva-los. */
+        movea.l #GH_V86_RAM,%a2
+        movea.l #GH_V37_PL1,%a6
+        jsr     .v86_um
+        movea.l #GH_V86_RAM+GH_V86_BLK,%a2
+        movea.l #GH_V37_PL2,%a6
+        jsr     .v86_um
+        bra.w   .v37_saida_draw
+        .else
 .v37_passo:
         movea.l #GH_V37_PL1,%a6
         jsr     .v37_lutador
@@ -669,6 +786,7 @@ gh_v37_boxes_v37:
         movea.l %d7,%a3
         cmpi.l  #5,%d7
         bcs.s   .v37_passo
+        .endif
 .v37_saida_draw:
 /* Rastro do pool baixo (para o trim do proximo quadro) e devolve o cursor. */
         move.b  #6,GH_V40_BREAD             /* desenho dos dois lutadores acabou  */
@@ -998,6 +1116,40 @@ gh_v37_boxes_v37:
    bytes de code/attr (estao la do quadro anterior e nao mudaram), somam o passo
    de 16 px no campo certo e repetem ate %a2 zerar.  %a2 = n-1 (n = nt-1 ou
    nv-1 azulejos inteiros).  %d5/%d6 guardam nt/nv, entao o passo e imediato. */
+
+/* V83 - PWRITE: escreve um long e, se a sonda GH_V83_NOWRITE estiver ligada,
+   desfaz o avanco do cursor.  Serve para ablacionar S6 a ESCRITA das arestas
+   assadas (.v46_hline/.v46_vline), que sao o caminho real do build de entrega:
+   o WREC nao e usado por elas, por isso a primeira tentativa da sonda nao mudou
+   rec nem MED.  Com GH_V83_PROBE=0 o macro e um move.l puro, identico a entrega. */
+.macro  PWRITE v
+        .if GH_V83_PROBE
+        move.l  \v,(%a1)+
+        .if GH_V86_OK
+        move.l  \v,(%a2)+
+        .endif
+        tst.b   GH_V83_NOWRITE
+        beq.s   pw83fim\@
+        subq.l  #4,%a1
+pw83fim\@:
+        .else
+        move.l  \v,(%a1)+
+        .if GH_V86_OK
+/* V86 - ESPELHO.  Copiar os registros de volta LENDO o pool nao vale: a V81 ja
+   tinha provado que a leitura da fila devolve ZERO enquanto o banco esta
+   inativo, e o dump desta rodada fechou o diagnostico -- no chip novo o bloco tinha
+   `nrec=40` e `ass=a500` mas os 40 registros gravados eram TODOS ZERO, porque
+   .v86_store lia 0x701900 depois de escrever (por isso `rec` caia 233 -> 154).
+   Entao quem desenha entrega o long tambem para (%a2)+, que mora apontando
+   para o bloco deste lutador.  Custo: um store por long, e SO nos quadros que
+   recalculam (em quadro de acerto .v37_rect nem roda).  %a2 e o registrador
+   morto deste build (GH_V40_MIR=0 => o espelho GH_V38_LOWB nunca e escrito);
+   a base do bloco fica guardada em GH_V86_CURBLK porque %a2 vira o cursor. */
+        move.l  \v,(%a2)+
+        .endif
+        .endif
+.endm
+
 .macro  SRUNX
 .v40f_lx\@:
         move.l  %d7,(%a1)
@@ -1038,6 +1190,44 @@ gh_v37_boxes_v37:
         subi.w  #GH_V37_INSET,%d1          /* GH_V37_INSET px POR DENTRO da   */
         addi.w  #GH_V37_INSET,%d2          /* borda que a tabela da           */
         subi.w  #GH_V37_INSET,%d3
+        .endif
+        .if     GH_V86_OK
+/* V86 - coletor do bbox NAO CLAMPADO deste lutador (roda so quando o caminho
+   cheio esta desenhando, marca GH_V86_BB+GH_V86_ACT = 1).  Quatro comparacoes
+   e no maximo quatro stores, sem registrador nenhum de scratch: %d0..%d3 sao
+   justamente L,R,T,B e o restante do retangulo continua igual.
+   Porque o bbox sozinho ja prova a ausencia de clamp E de rejeicao:
+     clamp   L<0 -> minL<0 | R>383 -> maxR>383 | T<0 -> minT<0 | B>223 -> maxB>223
+     rejeicao R<0 => L<=R<0 cai em minL; B<0 => T<=B<0 cai em minT;
+              L>383 => R>=L>383 cai em maxR; T>223 => B>=T>223 cai em maxB.
+   Entao bloco marcado como "pode deslocar" so existe quando o quadro gravado
+   nao encostou em nenhuma borda, e a translacao e exata. */
+        tst.b   GH_V86_BB+GH_V86_ACT
+        beq.s   .v86_bb_fim
+        cmp.w   GH_V86_BB+0,%d0
+        blt.s   .v86_bb_l
+        bra.s   .v86_bb_r
+.v86_bb_l:
+        move.w  %d0,GH_V86_BB+0
+.v86_bb_r:
+        cmp.w   GH_V86_BB+2,%d1
+        bgt.s   .v86_bb_r1
+        bra.s   .v86_bb_t
+.v86_bb_r1:
+        move.w  %d1,GH_V86_BB+2
+.v86_bb_t:
+        cmp.w   GH_V86_BB+4,%d2
+        blt.s   .v86_bb_t1
+        bra.s   .v86_bb_b
+.v86_bb_t1:
+        move.w  %d2,GH_V86_BB+4
+.v86_bb_b:
+        cmp.w   GH_V86_BB+6,%d3
+        bgt.s   .v86_bb_b1
+        bra.s   .v86_bb_fim
+.v86_bb_b1:
+        move.w  %d3,GH_V86_BB+6
+.v86_bb_fim:
         .endif
         tst.w   %d1
         bmi.w   .v37_rect_out              /* R < 0: caixa a esquerda da tela */
@@ -1327,6 +1517,26 @@ gh_v37_boxes_v37:
 .macro  WREC
         .if GH_V40_MIR
         jsr     .v37_put
+        .elseif GH_V83_PROBE
+/* V83: corpo separado para nao deslocar nada do chip de entrega.  Os ramos sao
+   .w porque o bloco da sonda empurra o rotulo de saida para longe do .s. */
+        cmpa.l  GH_V38_LIM,%a1
+        bcc.w   wkp\@
+        move.l  %d0,%d7
+        swap    %d7
+        ori.l   #0xe0000000,%d7
+        move.w  %d1,%d7
+        tst.b   GH_V83_NOWRITE           /* V83: ablacao so da ESCRITA          */
+        bne.w   wk83\@
+        move.l  %d7,(%a1)+
+        move.w  %d3,(%a1)+               /* code                               */
+        move.w  %d5,(%a1)+               /* attr                               */
+        addq.b  #1,%d4
+        bra.w   wkp\@
+wk83\@:
+        addq.l  #8,%a1                   /* o pool avanca igual, so nao gravou  */
+        addq.b  #1,%d4
+wkp\@:
         .else
         cmpa.l  GH_V38_LIM,%a1           /* V40e: GUARDA DE TETO DE VOLTA      */
         bcc.s   wk\@                     /* (a V40c sem ela passou azulejo     */
@@ -1675,6 +1885,16 @@ GH_V37_TBL:
         move.b  #0,GH_V38_EST
         move.l  #0,GH_V38_MASK
         move.b  #0,GH_V38_BANK
+        .if GH_V86_OK
+/* V86c - o cache geometrico leva dentro o attr dos registros, e o attr e o
+   NUMERO DA PAGINA de paleta que estas linhas ocupam.  Aqui as paginas voltam
+   para o jogo, entao o stream gravado deixa de valer: sem isto, voltar de menu
+   ou de KO reaproveitaria caixas apontando para pagina que agora e do jogo
+   (cor errada, ou traco invisivel).  Custa duas instrucoes por TRANSICAO e
+   nunca por quadro (o bloco so roda quando EST passa de 1 para 0). */
+        clr.w   GH_V86_RAM+GH_V86_FLAG
+        clr.w   GH_V86_RAM+GH_V86_BLK+GH_V86_FLAG
+        .endif
         bra.w   .v38_ret
 .v38_on:
 /* V38.1 - PAGINAS FIXAS, SEM VARREDURA.
@@ -1948,6 +2168,11 @@ gh_v37_menotail_v37:
         move.l  #179,%d0
 .v37_menu_prev_ok:
         move.b  %d0,GH_V37_PREV
+        clr.l   GH_V49_TAILPC           /* V49: o menu mexe na fila inteira e fecha
+                                             com a varredura completa; o rastro do
+                                             painel do Boxer deixa de valer e o
+                                             primeiro quadro depois dele varre o
+                                             pool todo, como varria antes. */
         jmp     clear_overlay_tail
 
 /* =====================================================================
@@ -2005,12 +2230,12 @@ gh_v37_menotail_v37:
        swap    %d1                      /* 68000 nao faz shift immediato > 8 */
        ori.l   #0xe0000000,%d1          /* prioridade 7, como no WREC */
        add.l   %d2,%d1
-       move.l  %d1,(%a1)+
+       PWRITE %d1
         subq.l  #1,%d7
         lsl.l   #8,%d7                   /* campo nx = (nt-1) << 8 */
         move.l  %d3,%d1
         or.l    %d7,%d1
-        move.l  %d1,(%a1)+
+        PWRITE %d1
         addq.b  #1,%d4
         lsr.l   #8,%d7                   /* volta para nt-1 */
         addq.l  #1,%d7
@@ -2028,8 +2253,8 @@ gh_v37_menotail_v37:
        swap    %d1
        ori.l   #0xe0000000,%d1
         add.l   %d2,%d1
-        move.l  %d1,(%a1)+
-        move.l  %d3,(%a1)+               /* nx = ny = 0: um azulejo so */
+        PWRITE %d1
+        PWRITE %d3               /* nx = ny = 0: um azulejo so */
         addq.b  #1,%d4
 .v46_h_fim:
         rts
@@ -2066,13 +2291,13 @@ gh_v37_menotail_v37:
        ori.l   #0xe0000000,%d1
        add.l   %d2,%d1
        addi.l  #16,%d1                  /* obj_y = y + 16 */
-        move.l  %d1,(%a1)+
+        PWRITE %d1
        subq.l  #1,%d7
        lsl.l   #8,%d7                   /* campo ny = (nt-1) << 12, em dois passos */
        lsl.l   #4,%d7
        move.l  %d3,%d1
        or.l    %d7,%d1
-       move.l  %d1,(%a1)+
+       PWRITE %d1
        addq.b  #1,%d4
        lsr.l   #8,%d7
        lsr.l   #4,%d7
@@ -2092,8 +2317,339 @@ gh_v37_menotail_v37:
        add.l   %d6,%d1
        addq.l  #1,%d1                   /* obj_y = B + 1 */
         ori.l   #V45_YEXT,%d1
-        move.l  %d1,(%a1)+
-        move.l  %d3,(%a1)+
+        PWRITE %d1
+        PWRITE %d3
         addq.b  #1,%d4
 .v46_v_fim:
         rts
+
+
+        .if     GH_V86_OK
+/* =====================================================================
+   V86 - CAMINHO RAPIDO DAS CAIXAS (cache de pose por lutador).
+
+   Contrato de registrador (linha 536 deste arquivo): %a1 = cursor do pool,
+   %d4 = contador de registros e %a3 = passada estao VIVOS o quadro inteiro;
+   %a6 = bloco do lutador e %a2 = bloco de cache sao recarregados por .v86_um
+   antes de cada chamada.  As rotinas abaixo so usam %d0..%d3/%d5/%d6 e
+   %a0/%a4/%a5, que estao livres FORA do laco de desenho, e nunca tocam em
+   %a1/%d4/%a3/%a6/%a2 a nao ser onde esta dito.  .v46_hline/.v46_vline usam
+   %d6/%d7 como scratch: por isso o cache roda antes/depois delas, nunca
+   dentro.
+   ===================================================================== */
+
+        .align  2
+.v86_um:
+/* Um lutador: tenta o cache; se falhar refaz as cinco passadas e grava.
+   Entrada: %a1 = cursor do pool, %a2 = bloco de cache, %a6 = bloco do lutador.
+   Saida: %a1/%d4 avancados dos tracos deste lutador nos DOIS caminhos. */
+        jsr     .v86_try
+        tst.l   %d0
+        bne.w   .v86_um_fim
+        move.l  #0x7fff8000,GH_V86_BB        /* minL=+inf, maxR=-inf             */
+        move.l  #0x7fff8000,GH_V86_BB+4      /* minT=+inf, maxB=-inf             */
+        move.b  #1,GH_V86_BB+GH_V86_ACT      /* liga o coletor de bbox           */
+        move.l  %a2,GH_V86_CURBLK            /* .v86_store precisa da base        */
+        lea     GH_V86_HDR(%a2),%a2          /* %a2 = cursor do espelho (PWRITE)  */
+        movea.l #0,%a3                       /* passada corrente                 */
+.v86_um_p:
+        jsr     .v37_lutador                 /* usa %a6 e %a3, avanca %a1 e %d4   */
+        move.l  %a3,%d0
+        addq.l  #1,%d0
+        movea.l %d0,%a3
+        cmpi.l  #5,%d0
+        bcs.w   .v86_um_p
+        clr.b   GH_V86_BB+GH_V86_ACT         /* desliga o coletor                */
+        jmp     .v86_store
+.v86_um_fim:
+        rts
+
+        .align  2
+.v86_try:
+/* Devolve %d0 != 0 se os registros do quadro anterior foram copiados para a
+   fila (chave identica e translacao legitima); %d0 = 0 se tem de refazer.
+   Nao mexe em %a1 quando devolve zero. */
+        moveq   #0,%d0
+        move.w  GH_V86_FLAG(%a2),%d1         /* assinatura do bloco (0xA5xx)      */
+        andi.w  #0xff00,%d1
+        cmpi.w  #0xa500,%d1
+        bne.w   .v86_t_no                    /* nunca gravado / invalido          */
+        jsr     .v86_key                     /* monta KBUF (posx, base_y, K0..K6) */
+        movea.l #GH_V86_KBUF+8,%a5
+        lea     GH_V86_KEY(%a2),%a4
+        moveq   #6,%d5
+.v86_t_k:
+        move.l  (%a4)+,%d1
+        cmp.l   (%a5)+,%d1
+        bne.w   .v86_t_miss
+        dbra    %d5,.v86_t_k
+/* Chave igual: o que muda e a posicao.  dx/dy assinados; o delta empacotado
+   (dx<<16)|(dy&0xFFFF) e exato porque obj_y mora no word de baixo e nunca
+   transborda, entao o carry jamais contamina o x. */
+        move.l  GH_V86_KBUF,%d2              /* posx de tela agora                */
+        move.l  GH_V86_KBUF+4,%d3            /* base_y agora                      */
+        sub.l   GH_V86_X0(%a2),%d2           /* dx                                */
+        sub.l   GH_V86_Y0(%a2),%d3           /* dy                                */
+        move.l  %d2,%d1
+        or.l    %d3,%d1
+        bne.w   .v86_t_move
+        moveq   #0,%d6                       /* mesma posicao: copia pura, sem clamp
+                                                nenhum a conferir -- mesma entrada,
+                                                mesma saida                       */
+        bra.w   .v86_t_vivo
+.v86_t_move:
+        tst.b   GH_V86_FLAG+1(%a2)           /* byte baixo: 0 = pode deslocar     */
+        bne.w   .v86_t_miss                  /* gravado com clamp: so posicao idem*/
+        move.w  GH_V86_BBOX+0(%a2),%d1       /* minL + dx >= 0                     */
+        ext.l   %d1
+        add.l   %d2,%d1
+        bmi.w   .v86_t_miss
+        move.w  GH_V86_BBOX+2(%a2),%d1       /* maxR + dx <= 383                   */
+        ext.l   %d1
+        add.l   %d2,%d1
+        cmpi.l  #383,%d1
+        bgt.w   .v86_t_miss
+        move.w  GH_V86_BBOX+4(%a2),%d1       /* minT + dy >= 0                     */
+        ext.l   %d1
+        add.l   %d3,%d1
+        bmi.w   .v86_t_miss
+        move.w  GH_V86_BBOX+6(%a2),%d1       /* maxB + dy <= 223                   */
+        ext.l   %d1
+        add.l   %d3,%d1
+        cmpi.l  #223,%d1
+        bgt.w   .v86_t_miss
+        move.l  %d2,%d6                      /* dx: 16 voltas para o word de cima  */
+        lsl.l   #8,%d6
+        lsl.l   #8,%d6
+        and.l   #0x0000ffff,%d3
+        or.l    %d3,%d6
+.v86_t_vivo:
+/* Caixa amarela presa por trava: o caminho cheio descontaria GH_V38_YTMR a
+   cada quadro em que o campo do jogo esta zerado.  Pulando o calculo tambem
+   temos de descontar, senao a amarela ficava eterna (a fila e reemitida, mas
+   o timer e estado).  Campo vivo = o proprio jogo recarrega a trava, entao
+   aqui nao se faz nada. */
+        move.l  GH_V86_KBUF+16,%d1           /* K2 = campo 0x64 (hval,vval)         */
+        or.l    GH_V86_KBUF+20,%d1           /* K3 = campo 0x68 (hrad,vrad)         */
+        bne.w   .v86_t_tick0
+        move.l  GH_V86_KBUF+28,%d1           /* K5: bit 16 = amarela desenhada      */
+        and.l   #0x00ff0000,%d1
+        beq.w   .v86_t_tick0
+        move.l  %a6,%d1
+        sub.l   #GH_V37_PL1,%d1              /* LICAO 68000: shift imediato 1..8    */
+        lsr.l   #8,%d1
+        lsr.l   #2,%d1                       /* 0x400 -> 1                          */
+        lsl.l   #4,%d1                       /* recorde de 16 bytes                 */
+        movea.l #GH_V38_YSAV,%a0
+        adda.l  %d1,%a0
+        subq.b  #1,GH_V38_YTMR(%a0)
+.v86_t_tick0:
+        moveq   #0,%d5
+        move.w  GH_V86_CNT(%a2),%d5          /* n registros gravados                */
+        move.l  %d5,%d3
+        tst.l   %d6
+        bne.w   .v86_t_stat1
+        addq.l  #1,GH_V86_STAT+0
+        bra.w   .v86_t_stat2
+.v86_t_stat1:
+        addq.l  #1,GH_V86_STAT+4
+.v86_t_stat2:
+        lea     GH_V86_HDR(%a2),%a0          /* primeiros 8 bytes do HDR = registros*/
+        tst.l   %d5
+        beq.w   .v86_t_done
+        subq.l  #1,%d5
+.v86_t_cp:
+        move.l  (%a0)+,%d1                   /* long de coordenada                  */
+        add.l   %d6,%d1                    /* translada (dx<<16 | dy)              */
+        move.l  %d1,(%a1)+
+        move.l  (%a0)+,(%a1)+                /* long code/attr: nao muda nunca       */
+        dbra    %d5,.v86_t_cp
+        add.w   %d3,%d4                      /* contador de registros do quadro      */
+.v86_t_done:
+        moveq   #1,%d0
+        rts
+.v86_t_miss:
+        addq.l  #1,GH_V86_STAT+8
+        moveq   #0,%d0
+.v86_t_no:
+        rts
+
+        .align  2
+.v86_key:
+/* Monta GH_V86_KBUF (9 longs): posx de tela, base_y e a chave K0..K6.  So le
+   %a6, GH_V37_ESQ/TOP e a trava da amarela.  Scratch: %d0..%d2 e %a0.  A
+   formula de posicao e IDENTICA a de .v37_lutador (linhas 786..793), senao o
+   deslocamento sai errado. */
+        move.w  0x0006(%a6),%d0
+        sub.w   GH_V37_ESQ,%d0
+        ext.l   %d0
+        move.l  %d0,GH_V86_KBUF+0
+        move.w  0x000a(%a6),%d0
+        neg.w   %d0
+        addi.w  #239,%d0
+        add.w   GH_V37_TOP,%d0
+        ext.l   %d0
+        move.l  %d0,GH_V86_KBUF+4
+        move.l  0x001a(%a6),%a5              /* roteiro do frame de animacao      */
+        move.l  0x0034(%a6),GH_V86_KBUF+12   /* K1 tabelas de caixa do personagem  */
+        moveq   #0,%d7                       /* 0 = pose utilizavel, 1 = fora      */
+        move.l  %a5,%d1
+        sub.l   #0x00100000,%d1
+        cmp.l   #0x00300000,%d1
+        bcc.w   .v86_k_ruim                  /* anim fora da ROM: .v37_lutador sai */
+        move.l  GH_V86_KBUF+12,%d1
+        sub.l   #0x00100000,%d1
+        cmp.l   #0x00300000,%d1
+        bcc.w   .v86_k_ruim                  /* hbox fora da ROM: idem             */
+/* V86c - K0 sao os CINCO bytes do frame de animacao que .v37_lutador consulta
+   (tabela GH_V37_TBL: vulneros em +8/+9/+A, golpe em +0C, empurrao em +0D, e o
+   agarravel e gateado por +8/+9/+A), nao o ponteiro do frame.  Duas frames de
+   animacao diferentes com os mesmos ids dao as MESMAS caixas, entao o cache
+   passa a valer entre frames de animacao: a chave muda quando a GEOMETRIA pode
+   mudar, nao quando o roteiro avanca.  Empurrao (+0D) vai nos bits 24..31 de
+   K5.  ~100 ciclos de leitura contra ~2000 de recomeco. */
+        move.b  8(%a5),%d0
+        move.b  9(%a5),%d1
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        move.b  0x0a(%a5),%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        move.b  0x0c(%a5),%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        bra.w   .v86_k_k0
+.v86_k_ruim:
+        moveq   #1,%d7                       /* marca K5 com amarela=0xFF adiante   */
+.v86_k_k0:
+        move.l  %d0,GH_V86_KBUF+8            /* K0 ids do frame de animacao        */
+        move.l  0x0064(%a6),GH_V86_KBUF+16   /* K2 hval/vval (alcance do agarrao)   */
+        move.l  0x0068(%a6),GH_V86_KBUF+20   /* K3 hrad/vrad (alcance do agarrao)   */
+        move.l  0x006c(%a6),GH_V86_KBUF+24   /* K4 hrad/vrad do agarravel           */
+        moveq   #0,%d0
+        move.b  0x0003(%a6),%d0              /* modo do personagem                  */
+        moveq   #0,%d1
+        move.b  0x0012(%a6),%d1              /* flip_x                              */
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        move.l  GH_V86_KBUF+16,%d1
+        or.l    GH_V86_KBUF+20,%d1
+        bne.w   .v86_k_am1                   /* campo vivo: amarela desenhada       */
+        move.l  %a6,%d2
+        sub.l   #GH_V37_PL1,%d2
+        lsr.l   #8,%d2
+        lsr.l   #2,%d2
+        lsl.l   #4,%d2
+        movea.l #GH_V38_YSAV,%a0
+        adda.l  %d2,%a0
+        tst.b   GH_V38_YTMR(%a0)
+        beq.w   .v86_k_am0
+.v86_k_am1:
+        moveq   #1,%d2
+        bra.w   .v86_k_ams
+.v86_k_am0:
+        moveq   #0,%d2
+.v86_k_ams:
+        lsl.l   #8,%d2
+        lsl.l   #8,%d2
+        or.l    %d2,%d0
+        tst.l   %d7
+        bne.w   .v86_k_ruimk                  /* pose fora: nao derefere, marca K5   */
+        move.b  0x000d(%a5),%d1              /* id do empurrao                      */
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        bra.w   .v86_k_k5
+.v86_k_ruimk:
+        ori.l   #0x00ff0000,%d0              /* amarela=0xFF: chave que NUNCA casa
+                                                com bloco gravado (so vale 0 ou 1)
+                                                => pose fora da ROM refaz sempre  */
+.v86_k_k5:
+        move.l  %d0,GH_V86_KBUF+28           /* K5 modo|flip<<8|amarela<<16|emp<<24 */
+        moveq   #0,%d0
+        move.b  0x0143(%a6),%d0
+        moveq   #0,%d1
+        move.b  0x0181(%a6),%d1              /* no ar: muda o slot de cor           */
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        moveq   #0,%d1
+        move.b  0x01a1(%a6),%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        moveq   #0,%d1
+        move.b  0x01bf(%a6),%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        move.l  %d0,GH_V86_KBUF+32           /* K6 porteiros do agarravel           */
+        rts
+
+        .align  2
+.v86_store:
+/* O caminho cheio acabou de desenhar e os registros JA estao no bloco, porque
+   PWRITE espelha cada long em (%a2)+.  Aqui so fecha a contabilidade: nrec,
+   chave, posicao, bbox e assinatura.  %a2 chegou como cursor do espelho. */
+        move.l  GH_V86_CURBLK,%a4            /* base do bloco deste lutador       */
+        move.l  %a2,%d5
+        sub.l   %a4,%d5
+        sub.l   #GH_V86_HDR,%d5
+        lsr.l   #3,%d5                       /* = registros espelhados            */
+        movea.l %a4,%a2                      /* devolve %a2 = base do bloco       */
+        cmpi.l  #GH_V86_NREC,%d5
+        bls.w   .v86_st_go
+        addq.l  #1,GH_V86_STAT+16            /* estourou a capacidade do bloco    */
+.v86_st_off:
+        clr.w   GH_V86_FLAG(%a2)             /* assinatura zero => "refazer"      */
+        rts
+.v86_st_go:
+        tst.l   %d5
+        beq.w   .v86_st_off                  /* nada desenhado: nada a guardar    */
+        move.w  %d5,GH_V86_CNT(%a2)
+        cmpi.l  #64,%d5
+        bls.w   .v86_st_n0
+        addq.l  #1,GH_V86_STAT+12            /* streams acima de 64 registros     */
+.v86_st_n0:
+        jsr     .v86_key                     /* monta KBUF com o estado de agora  */
+        moveq   #8,%d6                       /* 9 longs: posx, base_y, K0..K6     */
+        movea.l #GH_V86_KBUF,%a4
+        lea     GH_V86_X0(%a2),%a5
+.v86_st_key:
+        move.l  (%a4)+,(%a5)+
+        dbra    %d6,.v86_st_key
+        move.l  GH_V86_BB+0,GH_V86_BBOX+0(%a2)
+        move.l  GH_V86_BB+4,GH_V86_BBOX+4(%a2)
+/* Direito de deslocar = nenhum retangulo encostou na borda (o bbox entrega:
+   L<0 vira minL<0, R>383 vira maxR>383, T<0 vira minT<0, B>223 vira maxB>223,
+   e toda rejeicao arrasta um destes porque L<=R e T<=B) E o guarda atomica de
+   .v37_rect nao cortou retangulo nenhum (C2 == C3). */
+        move.w  GH_V86_BB+0,%d1
+        ext.l   %d1
+        bmi.w   .v86_st_nosh
+        move.w  GH_V86_BB+2,%d1
+        ext.l   %d1
+        cmpi.l  #383,%d1
+        bgt.w   .v86_st_nosh
+        move.w  GH_V86_BB+4,%d1
+        ext.l   %d1
+        bmi.w   .v86_st_nosh
+        move.w  GH_V86_BB+6,%d1
+        ext.l   %d1
+        cmpi.l  #223,%d1
+        bgt.w   .v86_st_nosh
+        move.b  GH_V38_C2,%d1
+        cmp.b   GH_V38_C3,%d1
+        bne.w   .v86_st_nosh
+        move.w  #0xa500,GH_V86_FLAG(%a2)      /* vale deslocar tambem              */
+        bra.w   .v86_st_fim
+.v86_st_nosh:
+        move.w  #0xa501,GH_V86_FLAG(%a2)      /* so vale com posicao identica      */
+.v86_st_fim:
+        addq.l  #1,GH_V86_STAT+20            /* stores concluidos                 */
+        rts
+        .endif
