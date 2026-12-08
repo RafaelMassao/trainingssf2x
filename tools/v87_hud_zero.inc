@@ -249,7 +249,7 @@ gh_v87_nxy:
  * ========================================================================*/
         .align  2
 gh_v87_blab:
-        movem.l %d0-%d7/%a0-%a6,-(%sp)
+        movem.l %d0-%d7/%a0-%a6,-(%sp)   /* %a1 = cursor do chamador: VIVIO  */
         movea.w FONT_DRAW_WORD,%a6        /* linha viva, como no corpo atual */
         moveq   #0,%d7
         move.b  0x03df(%a2),%d7
@@ -318,15 +318,12 @@ gh_v87_blab:
         move.l  %d1,(%a0)+
         dbra    %d6,.gh_v87_bk
         moveq   #0,%d0
-        move.l  %d0,(%a0)+                /* faltam 4 registros em LAB0      */
+        moveq   #9,%d6                    /* faltam 10 registros em LAB0      */
+.gh_v87_bzk:
         move.l  %d0,(%a0)+
         move.l  %d0,(%a0)+
-        move.l  %d0,(%a0)+
-        move.l  %d0,(%a0)+
-        move.l  %d0,(%a0)+
-        move.l  %d0,(%a0)+
-        move.l  %d0,(%a0)+
-        lea     GH_V87_R2,%a0             /* e 32 em R2                      */
+        dbra    %d6,.gh_v87_bzk
+        lea     GH_V87_R2,%a0             /* e os 32 de R2                    */
         moveq   #15,%d6
 .gh_v87_bz:
         move.l  %d0,(%a0)+
@@ -345,7 +342,7 @@ gh_v87_blab:
  * ========================================================================*/
         .align  2
 gh_v87_bnum:
-        movem.l %d0-%d7/%a0/%a2-%a6,-(%sp)
+        movem.l %d0-%d7/%a0-%a6,-(%sp)   /* idem: %a1 he o cursor da fila    */
         movea.w FONT_DRAW_WORD,%a6
         moveq   #0,%d7
         move.b  0x03df(%a2),%d7
@@ -380,7 +377,7 @@ gh_v87_bnum:
         PUT87                             /* unidade                         */
         dbra    %d6,.gh_v87_nl
         addq.l  #1,GH_V87_BNUM
-        movem.l (%sp)+,%d0-%d7/%a0/%a2-%a6
+        movem.l (%sp)+,%d0-%d7/%a0-%a6
         rts
 .gh_v87_nblank:
         addq.w  #8,%d3
@@ -390,7 +387,7 @@ gh_v87_bnum:
         PUT87
         dbra    %d6,.gh_v87_nl
         addq.l  #1,GH_V87_BNUM
-        movem.l (%sp)+,%d0-%d7/%a0/%a2-%a6
+        movem.l (%sp)+,%d0-%d7/%a0-%a6
         rts
 
 /* ==========================================================================
@@ -600,8 +597,6 @@ gh_v87_hud:
         bne.w   .gh_v87_all
         cmp.l   GH_V87_SNAP+GH_V87_KLINE,%d1
         bne.w   .gh_v87_all
-        cmp.l   GH_V87_SNAP+GH_V87_KCUR,%d2
-        bne.w   .gh_v87_all
         cmp.l   GH_V87_SNAP+GH_V87_KSA,%d3
         bne.w   .gh_v87_num
         cmp.l   GH_V87_SNAP+GH_V87_KSB,%d4
@@ -617,7 +612,14 @@ gh_v87_hud:
         bra.w   .gh_v87_copia
 .gh_v87_all:
         bsr.w   .gh_v87_stash
-        move.b  #1,GH_V87_DIRTY           /* estrutura mudou: limpa rastro  */
+        move.b  #1,GH_V87_DIRTY           /* mudou personagem ou linha da
+                                             fonte: varre o rastro uma vez.
+                                             O cursor NAO esta na chave: o
+                                             bloco he sempre copiado onde %a1
+                                             aponta, entao movimento do cursor
+                                             nao pede reconstrucao (a V87c
+                                             mediau 44 na fase 1100 por causa
+                                             disso) */
         jsr     gh_v87_blab
         jsr     gh_v87_bnum
         jsr     gh_v87_btst
@@ -701,9 +703,15 @@ gh_v87_hud:
         move.l  %d0,4(%a6)
         lea     8(%a0),%a0
         lea     8(%a6),%a6
-        cmpa.l  #OBJ_END,%a0
+        cmpa.l  #GH_V37_LIMIT,%a0         /* teto do painel: pool das caixas
+                                             comeca em 0x701900, intocavel    */
         bcs.s   .gh_v87_cl
 .gh_v87_fim:
+        move.b  #GH_V87_NREC,GH_V37_PREV   /* contrato do rastro: o trim do
+                                             jogo limpa GH_V37_PREV registros
+                                             quando o painel nao desenha (o
+                                             controle anuncia 34, o bloco de
+                                             agora tem 92) */
         movem.l (%sp)+,%d0-%d7/%a0-%a6
         rts
 
