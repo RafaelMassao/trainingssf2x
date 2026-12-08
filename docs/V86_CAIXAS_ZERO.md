@@ -88,3 +88,55 @@ bash tools/v83_flick_real.sh /tmp/chip_v86.bin
 bash tools/v53_shot.sh /tmp/chip_v86.bin "roms_v55gfx;dependencia_HLE_SEM_SOM_NAO_GRAVAR" v86box "soco,forte,p2soco,p2chute" 0 1
 bash tools/qa_v47_battery.sh all /tmp/chip_v86.bin roms_v55gfx 86
 ```
+
+## MEDICAO (rodada 1 emparelhada, mesma janela, 2026-12-08 01:56)
+Chips: controle `/tmp/chip_ctrl_v86.bin` CRC `D5AF5DF5` (identico byte a byte a
+`/tmp/chip_blk1.bin`) e novo `/tmp/chip_v86.bin` CRC `EEFB3F45` (ROM3 nao muda,
+`CBD630E9`).  Arvore `roms_v55gfx`, tag `v55#v86b` / `v55#v86b0`.
+
+| fase | controle | novo | rec controle | rec novo | til controle | til novo |
+|------|----------|------|--------------|----------|--------------|----------|
+| 0000 | 41 | 41 | 153 | 153 | 39168 | 39168 |
+| 1000 | 44 | 44 | 186 | 186 | 47616 | 47616 |
+| 0100 | 46 | **43** | 233 | **233** | 59648 | **59649** |
+| 1100 | 51 | **47** | 266 | **266** | 68096 | **68096** |
+
+`rec` e `til` IGUAIS nos dois chips: prova de que o cache emite os mesmos
+registros (nao e ganho por parar de desenhar).  `PREV`/`PLOW` iguais (0/80 e
+34/80).  Estatisticas da fase 0100: `exato=797 desloca=63 miss=338 grande=0
+overflow=0 stores=340` => 72% dos quadros-por-lutador saem do cache.  Meta
+`1100<=47` ATINGIDA; `0100<=42` falta 1.
+
+## DIAGNOSTICO QUE QUASE MATOU O TRABALHO (prova)
+A primeira versao gravava o bloco LENDO o pool de volta depois do desenho.  O
+dump mostrou `nrec=40`, `ass=a500` e os 40 registros TODOS ZERO, e `rec` caindo
+233 -> 154: a leitura da fila devolve zero enquanto o banco esta inativo (fato ja
+documentado na V81: `Ler so 0x700000 devolve tudo zero (banco inativo)`).  A
+correcao e o **espelho no PWRITE**: quem escreve o long na fila tambem entrega o
+mesmo long para `(%a2)+`, que `.v86_um` aponta para o bloco do lutador.  %a2 e o
+registrador morto deste build (`GH_V40_MIR=0` => o espelho `GH_V38_LOWB` nunca e
+escrito) e a base do bloco fica em `GH_V86_CURBLK` (0xFF7D78).  Com isso `rec`
+voltou para 233/266.
+
+## CENSO DE RAM COM LUTA (prova da janela, rodada 2)
+`reversal_impl/mame_v86_ramscan.lua` com o chip entregue, HUD+HITBOX ligados,
+luta real (luta em q3458, varridos ate q4859, 1400 quadros de luta com soco,
+chute e pulo): **todos os 16 blocos de 128 B de 0xFF7000..0xFF7800 com
+`alterados=0`**.  Janela do cache entao 0xFF7100..0xFF77DF (2 blocos de 880 B,
+`GH_V86_NREC=104` > 98 que e o teto real por lutador = 7 retangulos x
+`GH_V46_COST`=14) e apoio em 0xFF7D28..0xFF7D7B (fora do alcance da pilha
+privada, que mora em 0xFF7D80..0xFF7EF0).
+
+## PROXIMO PASSO (refino da chave, ainda nao validado)
+A chave atual usa o ponteiro de animacao (`long@0x1a`) como K0.  Isso desperdica
+acertos: duas frames de animacao diferentes com os MESMOS ids dao as MESMAS
+caixas, porque .v37_lutador so le do frame de animacao os bytes `+8 +9 +0A +0C
++0D` (tabela GH_V37_TBL: golpe id em +0C, vulneros em +8/+9/+A, empurrao em +0D,
+agarravel gated por +8/+9/+A) e todo o resto vem de `long@0x34` (hbox, ja na
+chave) + dados estaticos da tabela.  Refino: K0 = os quatro bytes
+`anim[8]|anim[9]<<8|anim[0A]<<16|anim[0C]<<24` e K5 ganha `anim[0D]<<24`; quando
+anim ou hbox caem fora de 0x100000..0x400000, o campo da amarela (bits 16..23 de
+K5) recebe 0xFF, valor que nunca aparece num bloco gravado (so 0 ou 1), entao
+pose invalida nao casa com cache gravado.  Custo: 5 leitura de byte (~100 ciclos)
+no lugar de um recomeco de ~2000.  Espera-se miss cair de 28% para ~15% e a fase
+01 ir de 43 para 42.
