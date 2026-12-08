@@ -107,10 +107,11 @@ s = sub_once(s, _a87, v87_skip(8, _a87, 8), 'v87-abl-labels')
 
 # (e) os seis decimais -- bit 16
 _a87 = ''.join([
-    '        move.w  #0x00be,%d0\n        move.w  #0x%04x,%d1\n'
-    '        lea     0x%06x(%a2),%a0\n        bsr.w   fast_decimal_state_v7\n'
-    % (y, off) for y, off in ((0x40, 0xce), (0x4c, 0xd6), (0x58, 0x10e),
-                              (0x40, 0x12b), (0x4c, 0x124), (0x58, 0x122))])
+    '        move.w  #0x%04x,%%d0\n        move.w  #0x%04x,%%d1\n'
+    '        lea     0x%04x(%%a2),%%a0\n        bsr.w   fast_decimal_state_v7\n'
+    % (x, y, off) for y, off, x in ((0x40, 0xce, 0xbe), (0x4c, 0xd6, 0xbe),
+                                    (0x58, 0x10e, 0xbe), (0x40, 0x12b, 0x124),
+                                    (0x4c, 0x124, 0x124), (0x58, 0x122, 0x124))])
 s = sub_once(s, _a87, v87_skip(16, _a87, 16), 'v87-abl-dec')
 
 # (f) barras -- bit 32
