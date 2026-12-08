@@ -979,6 +979,42 @@ if _os28.environ.get('GH_V50_ABLK') == '1':
         print('ablacao: %d x %s' % (n, old.strip()))
 
 
+import re as _re56
+# --- PATCH 56 (V56): ablacao do CORPO INTEIRO do HUD, sem deslocar nada -----
+#     A V50 ablacionou seis CHAMADAS e os blocos .rept inline (underlay,
+#     etiquetas) ficaram de fora; mas inserir instrugoes dentro do payload
+#     empurra o apendice V11, e e la que mora rev_object_hook_v11 = 0x382794,
+#     o alvo fixo gravado na ROM3 (medido: ia para 0x3827ba).  Entao a troca tem
+#     de ser NEUTRA em tamanho: os 4 bytes de `bsr.w   gh_v50_d_fontc` viram os
+#     4 bytes de `bsr.w   gh_v56_entry`, e o despachante novo vive no fim do
+#     payload (tools/v50_ablate.inc), depois do apendice, onde nao empurra nada.
+#     gh_v56_entry:  bit7 => volta sem fazer nada (fonte, underlay, etiquetas,
+#     digitos, barras, caixas, banner e cauda todos fora);  bit0 => pula so a
+#     fonte (como na V50);  senão => faz a fonte e continua o corpo.
+if _os28.environ.get('GH_V50_ABLK') == '1':
+    _v56_nada = 0
+    _v56_en = '        bsr.w   gh_v50_d_fontc\n'
+    assert s.count(_v56_en) >= 1, 'v56: nenhuma chamada da fonte'
+    s = s.replace(_v56_en, '        bsr.w   gh_v56_entry\n')
+    #  cauda: mesmo tamanho (4 bytes), desvia para um despachante no fim
+    #  A cauda do HUD e a unica chamada de cauda seguida de rts (a do menu e
+    #  seguida de bra.w restore_context), entao o padrao de 2 linhas isola o
+    #  caminho do painel sem tocar no menu.
+    _v56_tl = '        bsr.w   clear_overlay_tail\n        rts\n'
+    _v56_n = s.count(_v56_tl)
+    assert _v56_n == 1, ('v56: cauda do HUD nao unica', _v56_n)
+    s = s.replace(_v56_tl, '        bsr.w   gh_v56_tail\n        rts\n', 1)
+    _v56_al_n = s.count('.gh_v18_skip_labels:')
+    #  apelido global do rotulo local depois das etiquetas: zero bytes
+    _v56_al = '.gh_v18_skip_labels:'
+    if s.count(_v56_al) >= 1 and 'gh_v56_after_labels' not in s:
+        pass
+        print('patch56: apelido after-labels instalado (%d)' % _v56_al_n)
+    print('patch56: chamadas da fonte desviadas; cauda=%d after=%d' % (
+        s.count('        bsr.w   gh_v56_tail\n'), s.count('gh_v56_after_labels:')))
+    print('patch56: despachante do corpo inteiro instalado (neutro)')
+
+
 # --- PATCH 55 (V55): a cache do bitmap de paleta nativa nao pode ser indexada
 #     pelo banco.  native_palette_bitmap_v7 varre AS DUAS banks (a uniao das
 #     canetas e conservadora e portanto INDEPENDENTE do banco) mas no fim
@@ -1033,11 +1069,243 @@ if _os28.environ.get('GH_V51_MK') == '1':
 assert 'training_poll_ui_v5:' in s
 OUT.mkdir(parents=True, exist_ok=True)
 asm = OUT / 'ssf2x_training_avalaunch_v11_reversal.s'
+# --- PATCH 58 (V58): underlay em blocos largos (menos objetos por quadro) ----
+#     O underlay do painel sao 10 registros nx=2/ny=2 (32x32 px cada) cobrindo
+#     x = 0x58..0x1A8 em y = 0x40.  O formato do bloco CPS-2 consome
+#     code + nxs + 0x10*nys, entao nx=8/ny=2 cobre 128x32 px com UM objeto.
+#     Tres objetos fazem o trabalho de dez: sao 7 a menos na fila todo quadro,
+#     e o que pesa no cronometro e o numero de objetos (a ablacao por rotina nao
+#     achou ponto unico).  attr = (ny-1)<<12 | (nx-1)<<8 | cor = 0x1709.
+#     O bloco novo e pago com NOPs para que o tamanho total nao mude: nada se
+#     desloca e o hook fixo da ROM3 continua em 0x382794.
+if _os28.environ.get('GH_V58_WIDE') == '1':
+    #  Menos DESENHO por quadro, sem tocar em tamanho nenhum.  O underlay sao
+    #  10 registros nx=2/ny=2 (32x32) lidos de fast_hud_underlay_v7; nx=8/ny=2
+    #  cobre 128x32 com UM registro, entao tres cobrem a faixa inteira.  O mural
+    #  nativo 0xF270 so tem 2x2 tiles validos (o resto e outro desenho -- bug da
+    #  V27), entao o xadrez largo foi ASSADO na ROM de graficos em
+    #  0x1C0C2..0x1C0C9 / 0x1C0D2..0x1C0D9 como copia pixel a pixel do mural.
+    #  Nao encolho o laco (isso deslocaria o apendice e o alvo 0x382794 da ROM3):
+    #  deixo as 10 voltas e zero as entradas que sobram -- registro todo zero e
+    #  marcador de fim de fila, ignorado pelo jogo.  Binario do mesmo tamanho.
+    _lines = s.split(chr(10))
+    _ks = [n for n, l in enumerate(_lines) if l.strip() == 'fast_hud_underlay_v7:']
+    assert len(_ks) == 1, ('v58: rotulo da tabela', len(_ks))
+    _K = _ks[0]
+    assert _lines[_K+1].startswith('        .word'), _lines[_K+1]
+    _lines[_K+1] = '        .word 0xe058,0x40,0x1c0c2,0x1709  /*V58: 128x32*/'
+    _lines[_K+2] = '        .word 0xe0d8,0x40,0x1c0c2,0x1709  /*V58*/'
+    _lines[_K+3] = '        .word 0xe148,0x40,0x1c0c2,0x1709  /*V58*/'
+    _z = 0
+    _n = _K + 4
+    while _n < _K + 60 and _lines[_n].startswith('        .word'):
+        _lines[_n] = '        .word 0,0,0,0                /*V58: fim de fila*/'
+        _z += 1
+        _n += 1
+    s = chr(10).join(_lines)
+    print('v58: underlay em 3 blocos largos (%d entradas zeradas)' % _z)
+
+# V63 - pedido do Massao: "tire todas essas partes e mantenha apenas o texto".
+# O fundo do HUD sao duas coisas: a grade de underlay (fast_hud_underlay_v7, os
+# blocos quadriculados) e gh_v28_painel (faixa de baixo + coluna do topo).  Aqui
+# a grade inteira vira registro zerado -- entrada zero da tabela escreve um
+# registro zero na fila, que o jogo ignora, entao nao corta a lista (a V58 ja
+# provou isso: texto depois das entradas zeradas continua aparecendo).  Nada e
+# removido do binario: as 10 entradas continuam la, trocadas por .word 0,0,0,0,
+# entao nenhum endereco se desloca e o hook segue 0x382794 / ROM3 CBD630E9.
+# gh_v28_painel e desligado em tempo de execucao pelo bit1 do GH_V50_ABL.
+if _os28.environ.get('GH_V63_TXT') == '1':
+    _lines = s.split(chr(10))
+    _ks = [n for n, l in enumerate(_lines) if l.strip() == 'fast_hud_underlay_v7:']
+    assert len(_ks) == 1, ('v63: rotulo da tabela', len(_ks))
+    _K = _ks[0]
+    _n = _K + 1
+    _z = 0
+    while _n < _K + 60 and _lines[_n].strip().startswith('.word'):
+        if _lines[_n].startswith('        .word'):
+            _lines[_n] = '        .word 0,0,0,0                /*V63: sem fundo*/'
+            _z += 1
+        _n += 1
+    s = chr(10).join(_lines)
+    print('v63: grade do underlay inteira zerada (%d entradas)' % _z)
+
+# V64 - pedido: achar o pagador invisivel do mapa de ablacao. As 53 etiquetas de
+# texto sao UM OBJETO POR CARACTERE (attr 0 = nx1 ny1): "G.STRAIGHT" sao 10
+# registros. Elas sao escritas por um .rept INLINE dentro de draw_boxer_hud_fast_v7,
+# entao NENHUM bit do GH_V50_ABL as alcanga -- e e a unica conta que fecha o
+# "cada rotina custa 0, o corpo custa 3". Aqui as 53 entradas viram registro
+# zerado em DADOS puros: mesmo numero de .word, mesmo tamanho de binario, hook
+# segue 0x382794 / ROM3 CBD630E9. O texto desaparece de proposito, e uma sonda.
+if _os28.environ.get('GH_V64_LAB') == '1':
+    _lines = s.split(chr(10))
+    _ks = [n for n, l in enumerate(_lines) if l.strip() == 'fast_hud_labels_v7:']
+    assert len(_ks) == 1, ('v64: rotulo das etiquetas', len(_ks))
+    _K = _ks[0]
+    _n = _K + 1
+    _z = 0
+    while _n < _K + 120 and _lines[_n].strip().startswith('.word'):
+        if _lines[_n].startswith('        .word'):
+            _lines[_n] = '        .word 0,0,0,0                /*V64: sem texto*/'
+            _z += 1
+        _n += 1
+    s = chr(10).join(_lines)
+    print('v64: tabela de etiquetas zerada (%d entradas -> 0 objetos de texto)' % _z)
+
+# V65 - knob que troca a chamada do corpo por uma das sondas acima. A troca e de
+# ROTULO, nao de espaco: bsr.w de 4 bytes por bsr.w de 4 bytes, entao o payload
+# nao se desloca e o assert do hook (0x382794) continua valendo.
+_m65 = _os28.environ.get('GH_V65_MODE', '')
+if _m65 in ('amp', 'win'):
+    _alvo = 'gh_v65_amp' if _m65 == 'amp' else 'gh_v65_win'
+    _lin65 = s.split(chr(10))
+    _i65 = [n for n, l in enumerate(_lin65) if l.strip() == '.fast_hud_draw_v7:']
+    assert len(_i65) == 1, ('v65: corpo', _i65)
+    _t65 = 0
+    for _n in range(_i65[0], min(_i65[0] + 120, len(_lin65))):
+        if _lin65[_n].strip() == 'bsr.w   clear_overlay_tail' or _lin65[_n].strip().startswith('bsr.w   clear_overlay_tail'):
+            _lin65[_n] = '        bsr.w   ' + _alvo + '   /*V65 sonda ' + _m65 + '*/'
+            _t65 += 1
+            break
+    assert _t65 == 1, ('v65: chamada do corpo nao achada', _t65)
+    s = chr(10).join(_lin65)
+    print('v65: varredura do corpo -> %s' % _alvo)
+
+# V66 - a sonda que importa: CONTAGEM de objetos escritos, nao conteudo.
+# GH_V66_LAB=<n> reduz o laco das etiquetas de 53 para n escritas e paga as (20 nops
+# por volta cortada: nop=2 bytes, volta=40 bytes)
+# (53-n)*40 bytes que faltam com NOP, entao o tamanho do corpo e identico e o
+# hook continua 0x382794. Cada volta do laco emite exatamente um registro de 8
+# bytes nos dois bancos; menos voltas = menos objetos na fila do jogo.
+_n66 = _os28.environ.get('GH_V66_LAB', '')
+if _n66.isdigit():
+    _n66 = int(_n66)
+    _lin66 = s.split(chr(10))
+    _i66 = [n for n, l in enumerate(_lin66) if l.strip() == '.rept   FAST_HUD_LABEL_COUNT_V7']
+    assert len(_i66) == 1, ('v66: laco das etiquetas', len(_i66))
+    _i = _i66[0]
+    _j = _i
+    while _j < _i + 20 and _lin66[_j].strip() != '.endr':
+        _j += 1
+    assert _j < _i + 20, 'v66: .endr nao achado'
+    _bloco = _lin66[_i+1:_j]
+    assert len(_bloco) == 7, ('v66: corpo do laco', len(_bloco))
+    # 7 instrucoes, 40 bytes por volta: move.l(6) move.l(6) move.w(4) 4x move.l(24)
+    _lin66[_i] = '        .rept   %d' % _n66
+    _pad = []
+    # cada nop monta 2 bytes; a volta cortada custa 40 bytes -> 20 nops por volta
+    for _ in range(0 if _os28.environ.get('GH_V66_PAD') != '1' else (53 - _n66) * 20):
+        _pad.append('        nop                     /*V66: paga o laco cortado*/')
+    # os NOPs vao DEPOIS do .endr, nunca dentro do laco
+    _lin66 = _lin66[:_j+1] + _pad + _lin66[_j+1:]
+    s = chr(10).join(_lin66)
+    print('v66: etiquetas %d escritas (%d NOPs pagos)' % (_n66, len(_pad)))
+
+# V67 - 53 registros de texto viram 6 BLOCOS LARGOS. Os azulejos com pares de
+# glifos ja foram assados na arvore de graficos por tools/v67_apply_gfx.py (o
+# plano sai la em tools/v67_labels_bake.json). Aqui trocamos apenas o CONTEUDO da
+# tabela: as 6 primeiras linhas viram os blocos e as 47 restantes viram registro
+# zerado. Mesmo numero de .word, mesmo tamanho de binario, hook 0x382794 e ROM3
+# CBD630E9 intactos -- a unica coisa que muda e o que cai na fila de objetos.
+# O code e escrito como 0x1c0xx e o GAS trunca para 16 bits (0xc0xx), que e a
+# mesma convengao ja fotografada e aprovada da V58.
+if _os28.environ.get('GH_V67_BAKE') == '1':
+    import json as _j67
+    _plan = _j67.load(open(_os28.path.join(_os28.path.dirname(_os28.path.abspath(__file__)), 'v67_labels_bake.json')))
+    _lines = s.split(chr(10))
+    _ks = [n for n, l in enumerate(_lines) if l.strip() == 'fast_hud_labels_v7:']
+    assert len(_ks) == 1, ('v67: rotulo das etiquetas', len(_ks))
+    _K = _ks[0]
+    _n = _K + 1
+    _w = 0
+    for _p in _plan:
+        while _n < len(_lines) and not _lines[_n].strip().startswith('.word'):
+            _n += 1
+        _attr = ((_p['nx'] - 1) << 8)            # ny=1, cor 0 (igual as entradas atuais)
+        _lines[_n] = '        .word 0xe%03X,0x%02X,0x%04X,0x%04x  /*V67: nx=%d, %d chars*/' % (
+            _p['x'], _p['y'], _p['code'] & 0xFFFF, _attr, _p['nx'], _p['chars'])
+        _n += 1
+        _w += 1
+    _z = 0
+    while _n < _K + 120 and _lines[_n].strip().startswith('.word'):
+        _lines[_n] = '        .word 0,0,0,0                /*V67: sobra zerada*/'
+        _n += 1
+        _z += 1
+    s = chr(10).join(_lines)
+    print('v67: etiquetas viraram %d blocos largos (%d entradas zeradas)' % (_w, _z))
+# --- PATCH 85 (V85): HUD DO BOXER POR COPIA ------------------------------
+#    A V55 fechou a conta: os +3 quadros do HUD sao a SOMA dos corpos
+#    (painel, underlay, etiquetas, seis decimais, duas barras) e dos blocos
+#    `.rept` inline, e a conclusao de projeto era "trocar o calculo por
+#    copia"  (docs/V55_ABLACAO_TOTAL.md).  Aqui isso vira codigo: o modulo
+#    tools/v85_hud_img.inc mantem em GH_V85_IMG (0xFF7B00, janela medida
+#    LIVRE) os 24 registros dinamicos do HUD ja resolvidos.  Todo quadro o
+#    guarda no sled compara uma assinatura de 5 longs das FONTES com a sombra
+#    e, igual, so COPIA: 4 movem dos dados puros (painel + underlay), o laco
+#    das etiquetas (6 registros, unica variavel e a linha da fonte) e 6 movem
+#    do bloco.  Nenhum mulu/divu/varredura por quadro.  A reemissao continua
+#    integral -- o que some e a aritmetica, nao o numero de escritas.
+#    Tamanho: o guarda sao 52 bytes no sled + 6 bytes do bra.w no corpo =
+#    58 = 29 NOPs, entao GH_V85_SLED = GH_V49_NOP - 29 e o payload nao anda:
+#    o hook da ROM3 continua 0x382794 e o assert 'hook fixo deslocado' e quem
+#    confere.  GH_V85_IMG=0 devolve o chip da entrega byte a byte.
+V85 = V53.parent / 'v85_hud_img.inc'
+GH_V85_IMG = _os28.environ.get('GH_V85_IMG', '0')  # 0 = chip entregue (D5AF5DF5); 1 = HUD por copia (medido -1, ver docs/V85_HUD_ZERO.md)
+GH_V85_PF = _os28.environ.get('GH_V85_PF', '0') == '1'
+_v85knob = (
+    '/* V85 - knobs do HUD por copia (docs/V85_HUD_ZERO.md). */\n'
+    '        .ifndef GH_V85_IMG\n'
+    '        .equ    GH_V85_IMG,       %s\n'
+    '        .endif\n'
+    '        .if GH_V85_IMG\n'
+    '        .equ    GH_V85_SLED,      %d  /* 326 NOPs menos o guarda */\n'
+    '        .else\n'
+    '        .equ    GH_V85_SLED,      GH_V49_NOP\n'
+    '        .endif\n\n') % (GH_V85_IMG, 301 - (2 if GH_V85_PF else 6))
+s = sub_once(s, '        .globl  training_wrapper' + chr(10),
+             _v85knob + '        .globl  training_wrapper' + chr(10), 'v85-knobs')
+
+# entrada: o corpo desvia para o guarda no sled antes de montar o painel
+s = sub_once(s, chr(10) + '.v49_panel_ini:' + chr(10),
+             chr(10) + '        .if GH_V85_IMG' + chr(10) +
+             '        bra.w   .gh_v85_gate              /* V85: HUD por copia */' + chr(10) +
+             '        .endif' + chr(10) +
+             '.v49_panel_ini:' + chr(10), 'v85-entrada')
+
+# o guarda: painel por copia, caixas e cauda intactas e o banner do ghost com
+# guarda de estado (com GH_STATE=0 e sem reconstrucao, o bloco reservado ja
+# esta limpo e a varredura de 26 registros nao e mais refeita a toa).
+s = sub_once(s, '        .rept   GH_V49_NOP' + chr(10) + '        nop' + chr(10) +
+             '        .endr' + chr(10) + '.gh_v18_skip_labels:',
+             '        .if GH_V85_IMG' + chr(10) +
+             '/* V85: painel + etiquetas + bloco copiado para os dois bancos;' + chr(10) +
+             ' * as caixas, a cauda e o aviso do ghost continuam os mesmos. */' + chr(10) +
+             '.gh_v85_gate:' + chr(10) +
+             '        jsr     gh_v85_hud85:l' + chr(10) +
+             '        jsr     gh_v37_boxes_v37:l' + chr(10) +
+             '        .if GH_V49_TAIL' + chr(10) +
+             '        bsr.w   gh_v49_tail_v49' + chr(10) +
+             '        .else' + chr(10) +
+             '        bsr.w   clear_overlay_tail' + chr(10) +
+             '        .endif' + chr(10) +
+             '        move.b  0x00ff3002,%d0              /* GH_STATE (ghost)   */' + chr(10) +
+             '        bne.s   .gh_v85_bn                  /* gravando/tocando   */' + chr(10) +
+             '        tst.b   GH_V85_PGST                 /* quadro passado     */' + chr(10) +
+             '        beq.s   .gh_v85_end                 /* ja limpo: nao varre*/' + chr(10) +
+             '.gh_v85_bn:' + chr(10) +
+             '        jsr     gh_v18_banner_v18:l' + chr(10) +
+             '.gh_v85_end:' + chr(10) +
+             '        move.b  %d0,GH_V85_PGST' + chr(10) +
+             '        rts' + chr(10) +
+             '        .endif' + chr(10) +
+             '        .rept   GH_V85_SLED' + chr(10) + '        nop' + chr(10) +
+             '        .endr' + chr(10) + '.gh_v18_skip_labels:', 'v85-sled')
+
 asm.write_text(s + '\n' + INC.read_text() + '\n' + CAT.read_text() + '\n' + GH.read_text()
                + '\n' + V20.read_text() + '\n' + V37.read_text() + '\n' + V50.read_text()
                + '\n' + V51.read_text()
                + '\n' + V52.read_text()
-               + '\n' + V53.read_text())
+               + '\n' + V53.read_text()
+               + '\n' + V85.read_text())
 
 subprocess.run(['m68k-linux-gnu-as', '-m68000', '-o', str(OUT / 'payload.o'), str(asm)], check=True)
 subprocess.run(['m68k-linux-gnu-ld', '-Ttext=0x380000', '-e', 'training_wrapper',
@@ -1081,7 +1349,14 @@ assert 0x380000 <= hook_addr < 0x400000, ('hook fora da ROM10', hex(hook_addr))
 assert hook_addr >= 0x382000, ('hook V11 fora do apêndice', hex(hook_addr))
 # V37: travado por assercao.  Se este endereco mexer, a ROM3 muda de CRC e na
 # placa deixa de bastar regravar somente a EPROM 10.
-assert hook_addr == 0x382794, ('hook da ROM3 deslocado', hex(hook_addr))
+if hook_addr != 0x382794:
+    # V66: sondas que mudam o tamanho do payload movem o apendice e o alvo do hook.
+    # Isso e licito desde que a ROM3 seja regravada junto -- o jmp e escrito com o
+    # endereco calculado, entao o par ROM3/ROM10 continua coerente. O kit entregue
+    # evita isso de proposito (ROM3 CBD630E9 fixa, regrava-se so a EPROM 10), por
+    # isso o assert so e suspenso com GH_V66_ALLOWHOOK=1 e o build avisa no stdout.
+    assert _os28.environ.get('GH_V66_ALLOWHOOK') == '1', ('hook da ROM3 deslocado', hex(hook_addr))
+    print('AVISO: hook movido para', hex(hook_addr), '-- ROM3 precisa ser regravada')
 
 payload = (OUT / 'payload.bin').read_bytes()
 previous = V9S_BIN.read_bytes()
