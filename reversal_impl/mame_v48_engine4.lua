@@ -170,6 +170,29 @@ local function fecha()
   if tonumber(os.getenv('V86_DUMP') or '0') ~= 0 then
     local n, o = 0, {}
     for i = 0, 223 do if prog:read_u16(0x701900 + i * 8 + 6) ~= 0 then n = n + 1 end end
+    -- ASSINATURA DOS REGISTROS: a prova de que o cache emite exatamente o mesmo
+    -- que o caminho cheio.  varre os 224 registros do pool nos DOIS bancos e
+    -- acumula um hash posicional (x, y, code, attr).  Comparar novo vs controle
+    -- no mesmo quadro da fase: se o hash bater, cada traco esta no mesmo pixel,
+    -- com a mesma cor -- nao sobra duvida de "caixa a mais / caixa velha".
+    local function poolhash(base)
+      local h, k = 0, 0
+      for i = 0, 223 do
+        local x = prog:read_u16(base + i * 8)
+        local y = prog:read_u16(base + i * 8 + 2)
+        local c = prog:read_u16(base + i * 8 + 4)
+        local a = prog:read_u16(base + i * 8 + 6)
+        k = (k + (x ~= 0 or y ~= 0 or c ~= 0 or a ~= 0) and 1 or 0) % 1000000007
+        h = (h * 31 + x) % 4294967296
+        h = (h * 31 + y) % 4294967296
+        h = (h * 31 + c) % 4294967296
+        h = (h * 31 + a) % 4294967296
+      end
+      return h, k
+    end
+    local hA, kA = poolhash(0x701900)
+    local hB, kB = poolhash(0x709900)
+    say(string.format('%s V86HASH %s A=%08x/%d B=%08x/%d\n', TAG, s.c, hA, kA, hB, kB))
     for i = 0, 3 do
       o[#o + 1] = string.format('r%d=%04x %04x %04x %04x', i, prog:read_u16(0x701900 + i * 8),
         prog:read_u16(0x701900 + i * 8 + 2), prog:read_u16(0x701900 + i * 8 + 4),
@@ -178,6 +201,7 @@ local function fecha()
         prog:read_u16(0x701900 + 320 + i * 8 + 2), prog:read_u16(0x701900 + 320 + i * 8 + 4),
         prog:read_u16(0x701900 + 320 + i * 8 + 6))
     end
+    say(string.format('%s V86ACC %s pool_acumulado=%08x\n', TAG, s.c, (V86H or {})[s.c] or 0))
     say(string.format('%s V86DUMP %s pool_naozero=%d PLOW=%d PBEG=%06x SUSE=%d ass=%04x/%04x nrec=%d/%d kbuf=%08x,%08x | %s\n',
         TAG, s.c, n, w(0x00ff7fb8), prog:read_u32(0x00ff7d78), prog:read_u32(0x00ff7d80),
         prog:read_u16(0x00ff7100 + 46), prog:read_u16(0x00ff7470 + 46),
@@ -231,6 +255,22 @@ emu.register_frame_done(function()
   prog:write_u32(CALLS, 0); prog:write_u32(TILES, 0)
   do local r, t = azulejos() st.r = st.r or {}; st.t2 = st.t2 or {}
      if st.n > 30 then st.r[#st.r+1] = r; st.t2[#st.t2+1] = t end end
+  -- V86-PROVA: acumula um hash do CONTEUDO dos 224 registros do pool (banco B,
+  -- que e onde eles aparecem no fim do quadro) a cada 5 quadros.  Dois chips com
+  -- acumulador igual desenharam o MESTRA stream de registros no MESMO quadro,
+  -- com a mesma cor e o mesmo pixel -- prova muito mais forte que rec/til.
+  if tonumber(os.getenv('V86_DUMP') or '0') ~= 0 and st.n % 5 == 0 then
+    V86H = V86H or {}
+    local hb = 0
+    for i = 0, 223 do
+      local b0 = 0x709900 + i * 8
+      hb = (hb * 31 + prog:read_u16(b0)) % 4294967296
+      hb = (hb * 31 + prog:read_u16(b0 + 2)) % 4294967296
+      hb = (hb * 31 + prog:read_u16(b0 + 4)) % 4294967296
+      hb = (hb * 31 + prog:read_u16(b0 + 6)) % 4294967296
+    end
+    V86H[s.c] = ((V86H[s.c] or 0) * 31 + hb) % 4294967296
+  end
   if st.n % 15 == 0 then
     prog:write_u8(HUD_ON, st.h); prog:write_u8(HIT_ON, st.t)
     prog:write_u8(SKIP_PAL, st.pl); prog:write_u8(SKIP_DRAW, st.dr)
