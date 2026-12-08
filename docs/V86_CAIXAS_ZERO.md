@@ -140,3 +140,25 @@ K5) recebe 0xFF, valor que nunca aparece num bloco gravado (so 0 ou 1), entao
 pose invalida nao casa com cache gravado.  Custo: 5 leitura de byte (~100 ciclos)
 no lugar de um recomeco de ~2000.  Espera-se miss cair de 28% para ~15% e a fase
 01 ir de 43 para 42.
+
+## V86c - CHAVE POR GEOMETRIA (ids do frame), RESULTADO
+Trocar K0 (ponteiro do roteiro) pelos cinco bytes do frame de animacao que
+.v37_lutador consulta (+8/+9/+A/+0C no K0 e +0D nos bits 24..31 de K5), com
+pose fora de 0x100000..0x400000 marcada por amarela=0xFF (valor que nunca existe
+num bloco gravado, entao nunca casa):
+
+rodada emparelhada 2026-12-08 02:07, chip `/tmp/chip_v86c.bin` CRC `9B47E3B6`
+vs controle `D5AF5DF5`:
+
+| fase | controle | V86b (chave-ponteiro) | V86c (chave-ids) |
+|------|----------|----------------------|------------------|
+| 0000 | 41 | 41 | 41 |
+| 1000 | 44 | 44 | 44 |
+| 0100 | 46 | 43 | **42** |
+| 1100 | 51 | 47 | **45** |
+
+`rec`/`til` identicos ao controle em todas as fases (153/186/233/266 e
+39168/47616/59648/68096) => desenha tudo, sempre.  Estatisticas V86c na fase
+0100: `exato=1119 desloca=71 miss=8 stores=10` (99,3% de acerto; 8 misses em
+1200).  Na fase 1100: `exato=2234 desloca=148 miss=16`.  Metas `0100<=42` e
+`1100<=47` ATINGIDAS com folga de 2 na fase jogada.
