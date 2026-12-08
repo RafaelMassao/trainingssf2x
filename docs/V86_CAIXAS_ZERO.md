@@ -1,0 +1,90 @@
+# V86 - caixas com cache de pose por lutador (andamento)
+
+Meta pedida: fase `0100` (so caixas) cair de 46 para <= 42 e `1100` de 51 para
+<= 47, com as seis caixas precisas e sem flicker. Baseline/controle:
+`41/44/46/51`, chip `/tmp/chip_blk1.bin` CRC `D5AF5DF5`. O build default
+(`bash tools/v49_build.sh 0 out 1 1 0`) com as edicoes desta sessao continua
+reproduzindo `D5AF5DF5` (conferido: `/tmp/chip_ctrl_v86b.bin`).
+
+## O que ja estava provado (nao redescobrir)
+- Escrever registro na fila = gratis (sonda PWRITE: `rec` 233->153 e MED parado).
+- Numero de azulejos por registro nao compra nada (BLK 1/4/8 identicos).
+- Marcar POR ENTRADA piorou (53 vs 51): a chave tem de ser por POSE.
+- Ablacao das tarefas nativas e das classes de objetos nativos libera zero quadro.
+- A fila nao persiste: tem de reemitir tudo todo quadro (senao flicker).
+- Custo esta na aritmetica antes da escrita (tabelas, 5 passadas, clamp, nx/ny).
+
+## Implementacao desta rodada (tools/v37_boxes.inc)
+Knob novo `GH_V86_POSE` (default **0** => chip continua `D5AF5DF5`), knob de
+execucao `GH_V86_ON` em `0xFF7A3C` (piado por ENV), janela do cache
+`0xFF7100..0xFF775F`, apoio em `0xFF7D28..0xFF7D7B`.
+
+Blocos (por lutador, `GH_V86_BLK` = 816 B = 48 de cabecalho + 96 registros):
+`+0 posx`, `+4 base_y`, `+8..35 K0..K6`, `+36..43 bbox (minL,maxR,minT,maxB)`,
+`+44 nrec`, `+46 assinatura`.
+
+Chave (o que a geometria le, nada alem): K0 anim `0x1a`, K1 hbox `0x34`,
+K2 campo `0x64`, K3 campo `0x68`, K4 campo `0x6c`,
+K5 = amarela_viva<<16 | flip(0x12)<<8 | modo(0x03),
+K6 = 0x143 | 0x181<<8 | 0x1a1<<16 | 0x1bf<<24.
+
+Posicao NAO esta na chave: vira um delta `(dx<<16)|(dy&0xFFFF)` somado ao long de
+coordenada de cada registro (o long de code/attr e copiado reto). So pode
+deslocar bloco gravado sem nenhum clamp/rejeicao (o bbox prova: L<0 => minL<0,
+R>383 => maxR>383, T<0 => minT<0, B>223 => maxB>223, e rejeicao arrasta um
+destes porque L<=R e T<=B) **e** `GH_V38_C2 == GH_V38_C3` (guarda atomica nao
+cortou retangulo). Com `dx=dy=0` o hit e exato e o clamp nao importa.
+
+Ordem de desenho mudou de intercalada-por-passada para POR LUTADOR (P1 e depois
+P2) para o stream de cada lutador sair contiguo na fila. Justificativa medida:
+com arestas assadas 14 retangulos x `GH_V46_COST`=14 = 196 <= `GH_V38_LOWN`=224,
+entao a ordem das passadas deixou de sacrificar retangulo (unico efeito: quando
+duas linhas se cruzam, o traco do P1 fica por cima).
+
+`GH_V86_OK` = POSE != 0 && MIR == 0 && BAKED != 0. Amarela: no hit, se o campo do
+jogo (`0x64/0x68`) esta zerado e a trava estava viva, `.v86_try` desconta
+`GH_V38_YTMR` para a caixa amarela nao virar eterna.
+
+## Censo de RAM (prova da janela)
+- Historico (`reversal_impl/mame_ram_free_scan.lua`, 0xFF7800..0xFF7FFF): LIMPO
+  de 0xFF7800 ate 0xFF7F7E, sujo so em 0xFF7F00..0xFF7F7E (flags).
+- Novo (`reversal_impl/mame_v86_ramscan.lua`, 0xFF7000..0xFF7800, chip entregue):
+  a 1a rodada nao chegou a luta (`luta_em=nil`, varreu so boot/attract); os 16
+  blocos de 128 B sairam limpos mas SEM prova de luta. Roteiro corrigido (moeda
+  1100/1120, 1P 1160, 2P 1240, personagens forcados em 1250, HUD+HITBOX a cada
+  15q, soco/chute/pulo, reporte em 1400q de luta). **PENDENTE**: relancar e
+  conferir 0xFF7100..0xFF775F limpos DURANTE a luta. Se sujo, mover a janela
+  (candidatos limpos: 0xFF7800..0xFF7926, 0xFF7970..0xFF79FF,
+  0xFF7A40..0xFF7ABF, 0xFF7C00..0xFF7CFF = sombra morta do carimbo) e reduzir
+  `GH_V86_NREC`.
+
+## Estado do build (pendencia imediata)
+1. Default com as edicoes: **OK**, `D5AF5DF5` reproduzido.
+2. Variante ON falhou no assembler; causas achadas:
+   - `lsl.l #16` / `lsl.l #24` nao existem no 68000 (shift imediato 1..8) ->
+     trocar por duas/tres voltas de `lsl.l #8`.
+   - ramo sem sufixo virava `.s` e estourava -> 30 ramos ja trocados para `.w`.
+   - o init que eu pus no caminho da sentinela (110 B) estourou o `beq.s
+     .v37_vivo` da V36 -> init reduzido a `clr.b GH_V86_ON`; a validade do bloco
+     passou a morar na assinatura `GH_V86_FLAG` (0xA500 = pode deslocar, 0xA501 =
+     so posicao exata; RAM sobe 0xFF no boot => bloco ja nasce invalido) e os
+     contadores de diagnostico viraram todos `addq.l #1` (0xFFFFFFFF vira 0 na
+     primeira volta, entao o lixo do boot se cura sozinho).
+3. Depois de montar: medir com oraculo emparelhado (mesmo chip, ENV 0 vs 1)
+   acrescentando o 6o digito do codigo de fase em
+   `reversal_impl/mame_v48_engine4.lua` (funcao `abre`, junto do poke de
+   `0xff7d10`), entao flick real, print de precisao e bateria V47; so depois
+   tocar `delivery/`.
+
+## Como medir (comandos exatos)
+```
+bash tools/v86_build.sh 1 /tmp/chip_v86.bin             # variante com o cache
+bash tools/v49_build.sh 0 /tmp/chip_ctrl_v86.bin 1 1 0  # controle D5AF5DF5
+# no lua do oraculo, dentro de abre():
+#   prog:write_u8(0xff7a3c, tonumber(os.getenv('V86_POSE') or '0')
+#                 + 16*(tonumber(c:sub(6,6)) or 0))
+V51_CHIP=/tmp/chip_v86.bin V54_FASES="0000,1000,0100,1100" timeout 900 bash tools/v54_med.sh "v55#v86a"
+bash tools/v83_flick_real.sh /tmp/chip_v86.bin
+bash tools/v53_shot.sh /tmp/chip_v86.bin "roms_v55gfx;dependencia_HLE_SEM_SOM_NAO_GRAVAR" v86box "soco,forte,p2soco,p2chute" 0 1
+bash tools/qa_v47_battery.sh all /tmp/chip_v86.bin roms_v55gfx 86
+```
