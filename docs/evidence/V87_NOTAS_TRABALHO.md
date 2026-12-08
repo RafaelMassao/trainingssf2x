@@ -72,3 +72,21 @@ Janela escolhida para o bloco do HUD: **0xFF7B00..0xFF7CFF (512 B)** + sombra/di
    dispensada em regime: tamanho do bloco constante, portanto nada alem mexe.
 5. Etiquetas por personagem com a fonte do jogo (1 registro por glifo, 8 px),
    montadas na ROM10 como dados ASCII por personagem a partir do catalogo.
+
+## Checkpoint 2 (censo de RAM e hiptese da chave)
+- Censo: `reversal_impl/probe/ramscan_v86/scan.csv` (sonda do V86, janela
+  0xFF7000..0xFF77FF, 1024 words, luta completa com HUD+HITBOX) = **zero
+  alteraes em 2047 bytes inteiros**. o nico endereo dessa janela citado em
+  cdigo `0x00ff7100` (usado como leitura de assinatura), e as duas leituras
+  da sonda (`0xff7100+46`, `0xff7470+46`) nunca mudaram. Janela escolhida
+  para o V87: bloco em 0xFF7200 (800 B = 100 registros), sombra em 0xFF7600,
+  diagnosis em 0xFF7640.
+- Hiptese do por que a V85 s ganhou 1 quadro: ela manteve (a) a cauda
+  `gh_v49_tail_v49` e (b) a chave com `V21_P2_STEP`/`GH20_P2M/L` inteiros,
+  o que dispara reconstruo secativa quase todo quadro. O V87 troca a chave
+  pelo **limite resolvido** (leitura da tabela) e dispensa a cauda.
+- Harness de ablao novo (os despachantes `V38_ABL` esto inertes):
+  `tools/v87_patch.py` injeta PATCH 87 com knob de montagem `GH_V87_ABL`
+  (1 prepare_font, 2 painel, 4 underlay, 8 etiquetas, 16 decimais,
+  32 barras, 64 caixas, 128 cauda, 256 banner); cada pulo um `bra.w` de
+  4 B pago pelo sled do prprio HUD, com conta por diferena de rtulos.
