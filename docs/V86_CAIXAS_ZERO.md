@@ -162,3 +162,15 @@ vs controle `D5AF5DF5`:
 0100: `exato=1119 desloca=71 miss=8 stores=10` (99,3% de acerto; 8 misses em
 1200).  Na fase 1100: `exato=2234 desloca=148 miss=16`.  Metas `0100<=42` e
 `1100<=47` ATINGIDAS com folga de 2 na fase jogada.
+
+## ENTREGA V86 (2026-12-08 02:39)
+Chip `255D11D3` entregue em `delivery/v86_rom10_caixas/ssf2xjdi_training.10` com
+`LEIA-ME_V86.txt` do lado.  So ROM10 muda; nenhuma EPROM de grafica foi tocada;
+ROM3 continua `CBD630E9`.  Default do fonte reproduz `D5AF5DF5` (knob de
+compilacao `GH_V86_CACHE` desligado).
+
+Validado: 4 rodadas emparelhadas (41/44/42/45 vs 41/44/46/51, rec/til/PREV/PLOW
+identicos), flick real APROVADO nos dois chips, foto das caixas correta e
+simetrica.  Bateria v47 rodou as 12 sondas sem abort nem reset, mas os vereditos
+de texto das sondas (stress/ghost/menu) nao sairam nos logs desta rodada -
+pendencia formal registrada no LEIA-ME.
