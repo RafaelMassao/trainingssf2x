@@ -376,6 +376,12 @@ gh_v87_bnum:
         moveq   #0,%d4
         move.w  (%a5)+,%d4                /* offset do campo deste personagem*/
         move.b  (%a2,%d4.w),%d4           /* valor 0..255                    */
+        andi.w  #0x00ff,%d4               /* V89: `move.b` NAO limpa o byte
+                                             alto; sem isto o offset (0x10e,
+                                             0x124, 0x122...) fica como 0x01XX
+                                             e o indice da tabela de digitos
+                                             sai da tabela (glifo 'i'/'j' no
+                                             lugar do numero).               */
         move.w  (%a3)+,%d3                /* x                               */
         move.w  (%a3)+,%d1                /* y                               */
         lsl.l   #1,%d4                    /* x2 na tabela de digitos         */
@@ -395,11 +401,13 @@ gh_v87_bnum:
         movem.l (%sp)+,%d0-%d7/%a0-%a6
         rts
 .gh_v87_nblank:
-        addq.w  #8,%d3
-        ZAP87
         moveq   #0,%d2
         move.b  1(%a1),%d2
-        PUT87
+        PUT87                             /* V89: como no nativo, o digito de
+                                             um algarismo he a COLUNA DA
+                                             DEZENA (esquerda); o slot sobra-
+                                             te vira registro zerado.        */
+        ZAP87
         dbra    %d6,.gh_v87_nl
         addq.l  #1,GH_V87_BNUM
         movem.l (%sp)+,%d0-%d7/%a0-%a6
@@ -500,11 +508,10 @@ gh_v87_btst:
         PUT87
         rts
 .gh_v87_fblank:
-        addq.w  #8,%d3
-        ZAP87
         moveq   #0,%d2
         move.b  1(%a1),%d2
-        PUT87
+        PUT87                             /* V89: mesma regra da linha acima */
+        ZAP87
         rts
 
 /* uma barra de stun em dois registros (par + rabo impar), como .gh_v47_bar */
@@ -596,6 +603,7 @@ gh_v87_hud:
         moveq   #0,%d5
         move.w  (%a4)+,%d5                /* offset do campo                   */
         move.b  (%a2,%d5.w),%d5           /* valor no ator                     */
+        andi.w  #0x00ff,%d5               /* V89: idem move.b (ver .gh_v87_nl) */
         lsl.l   #8,%d3
         or.l    %d5,%d3
         dbra    %d6,.gh_v87_k1
@@ -605,6 +613,7 @@ gh_v87_hud:
         moveq   #0,%d5
         move.w  (%a4)+,%d5
         move.b  (%a2,%d5.w),%d5
+        andi.w  #0x00ff,%d5               /* V89: idem move.b (ver .gh_v87_nl) */
         lsl.l   #8,%d4
         or.l    %d5,%d4
         dbra    %d6,.gh_v87_k2

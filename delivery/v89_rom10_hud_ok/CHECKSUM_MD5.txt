@@ -1,0 +1,2 @@
+5fde3532cc9aa2d3b6bf004da40fa7d3  ssf2xjdi_training.10  crc32=255D11D3  size=524288
+15762e7f1305aa48c712f4f0b193521d  FOTO_V89_PAINEL.png  crc32=BDD6EB1B  size=74360

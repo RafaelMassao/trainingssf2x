@@ -32,7 +32,7 @@ def parse(p):
         L=L.strip()
         if not L: continue
         if L.startswith('#'):
-            bank=L.split()[-1]; out[bank]=[]; continue
+            bank=L.split()[-1]; out.setdefault(bank, []); continue
         f=L.split()
         if len(f)==5: out[bank].append(tuple(f))
     return out
