@@ -97,3 +97,84 @@ abaixo do `0xFF7800` que o HUD da V87 usa. Apoio `0xFF7D28..0xFF7D7B`
 
 Nenhuma EPROM de grafica foi tocada: as caixas continuam usando o bolso assado
 da V45/V46 (`0x1C0xx`), entao o kit de grafica segue o do V83/V86/V87.
+
+## 6. Fechamento da sessao (entrega V88)
+
+Chip entregue: `delivery/v88_rom10_caixas_zero/ssf2xjdi_training.10`,
+CRC32 **505B413A**, MD5 `c1b9ff1629493c03b09755936bd0b061`. ROM3/ROM4 e os
+EPROMs de grafica nao mudam (CBD630E9 / F7CD4133 / kit `roms_v55gfx`).
+
+### 6.1 MED emparelhado, duas rodadas, mesma janela (`tools/v88_paired.sh`)
+
+| chip | 0000 | 1000 | 0100 | 1100 | rec 01/11 | PLOW 01/11 |
+|---|---|---|---|---|---|---|
+| controle V86 `255D11D3` | 41 | 44 | 42 | 46 | 233 / 266 | 80 / 80 |
+| V87-HUD-only `8F66E5ED` | 41 | 41 | 46 | 47 | 233 / 303 | 80 / 80 |
+| **V88 `505B413A`** | **41** | **41** | **42** | **42** | 233 / 303 | 80 / 80 |
+| combo ED093EC5 (V86+V87 sem a chave crua) | 41 | 41 | 42 | 43 | 233 / 303 | 80 / 80 |
+
+R1 e R2 deram os mesmos numeros (0100/1100 = 42/42 no entregue, 42/46 no
+controle). `til` identico ao do controle nas duas fases de caixas (59648 /
+77568) → o stream desenhado e o mesmo; `rec` 233/303 e `PLOW=80` → o cache
+nunca parou de desenhar. **Ganho: fase 1100 de 46 para 42 (-4), fase 0100 de
+46 para 42 (-4); o HUD continua 41 (V87) e o 1000 continua 41.**
+
+### 6.2 Gates lidos
+
+* flick (`tools/v83_flick_real.sh`): **VEREDITO: APROVADO** — 20 fotos,
+  brilho 134.0→135.6 (min 134.0, max 135.9, QUEDA 1.6), 0/19 fotos com
+  delta>12, `estado=000a` nas 20 amostras (DISTINTOS=1).
+* bateria (`tools/qa_v47_battery.sh all 505B413A roms_v55gfx 88`): `pgrep -c
+  -f 'mame ssf2xjr1d'` = **0**; `st88 >>> VIVO <<< FIM maxstuck=0 fora=0
+  timeovers=7`; `rp88 >>> VIVO <<< resets=0 stuck=0`; `gh88 >>> GHOST VIVO
+  <<<`; `mc88`/`dk88`/`fk88`/`rec88`/`mf88` com `estado=000a` (menu abre,
+  painel vivo, sem escurecimento).
+* foto real com P2 atacando (`tools/v53_shot.sh`, `hud=1 hit=1`):
+  FOTO_V88.png e FOTO_V88_CAIXAS.png conferidas visualmente — hurtbox azul e
+  colide verde nos **dois** lutadores, agarrno chao branca, linha fina de
+  1-2 px para dentro, painel com o mesmo conteudo da foto aceita do V87
+  (nenhuma faixa preta, nenhum glifo corrompido).
+
+### 6.3 O que ainda falta para o 41 da fase 0100
+
+A sonda de budget (`GH_V88_SPIN`) calibrou o orcamento: ~5.400 ciclos extras
+no ponto do gancho valem +1 no MED, e com o cache de pose a fase 0100 esta
+meio quadro acima do limiar. As ablacoes mostram que o ultimo quadro esta
+todo dentro de construir a chave:
+
+* DIAG&1 (copia sem escrever) = 42 → escrever na fila e grtis (confirma V83);
+* DIAG&4 (copia sem somar o delta) = 42 → os `add.l` nao pesam;
+* DIAG&2 (pula a chave inteira) = **41**;
+* DIAG&8 (nao ler o frame de animacao em ROM) = 42;
+* DIAG&16 (nao ler os quatro bytes porteiros) = 42;
+* DIAG&32 (nao conferir o translado/bbox) = 42;
+* DIAG&56 (as tres juntas) = **41**.
+
+Ou seja: nenhuma das tres partes compra o quadro sozinha; a soma delas custa.
+O passo seguinte ja esta escrito no fonte (knob `GH_V88_KEY=1`, rotinas
+`.v88_ck`/`.v88_fill` "ponteiro primeiro" + translado em duas contas sem sinal
++ trava da amarela descontada uma vez), builda (`87BD58C6`) e **nao liga o
+cache em runtime**: o MED sai 41/41/46/47 e os contadores de `GH_V86_STAT`
+ficam em zero, o que quer dizer que `.v86_try` nunca e chamado. Como o
+payload cresceu (27.744 contra 27.664 bytes) e o `GH_V86_HDR` passou de 48
+para 68 (dois blocos = 1.800 B, `0xFF7100..0xFF77FB`, ainda dentro do censo
+limpo), a suspeita e conflito de janela/`assert` silencioso no caminho de
+montagem, nao a.asm. **Pendencia aberta: depurar por que `GH_V88_KEY=1` nao
+ativa e remedir — o teto esperado e 41/41/41/42.** Enquanto isso o chip
+entregue e a variante da chave crua que funcionou (HDR 52, `.v88_ck` campo por
+campo com os dois longs de animacao lidos em ROM), medida acima.
+
+### 6.4 Reproducao
+
+* `bash tools/v88_build.sh gate  out` → D5AF5DF5 (default do fonte, gate de
+  integridade ✓ medido nesta sessao)
+* `bash tools/v88_build.sh v86   out` → 255D11D3 (reproduz a V86 byte a byte ✓)
+* `bash tools/v88_build.sh combo out` → ED093EC5 (V86+V87)
+* `bash tools/v88_diag.sh 0 0 out 1 1` → **87BD58C6** com a arvore atual
+  (chave v2 "ponteiro primeiro", que ainda nao liga o cache). O chip entregue
+  **505B413A** e da chave crua **v1** (cabecalho 52 B), montada antes de
+  `tools/v88_routine.py` rodar: o binario esta versionado em
+  `delivery/v88_rom10_caixas_zero/` com MD5, e re-gera-lo a partir do fonte
+  pede reverter o patcher (item 1 da lista de pendencias).
+* `bash tools/v88_paired.sh` → tabela 6.1; `bash tools/v88_validate.sh` → os
+  tres gates (log em `/tmp/v88/val.log`).
