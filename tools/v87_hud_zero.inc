@@ -158,7 +158,9 @@ gh_v87_dec:
         .endr
 
 /* --- seis campos do ator por personagem (passo 8) ------------------------ *
- * byte 6: bit 1 = usa os azulejos digrafos de rotulo ja assados (Boxer). */
+ * word 6 (bytes 12 e 13 da linha): bit 1 = usa os azulejos digrafos de
+ * rotulo ja assados (Boxer).  V89: `dc.w 2` poe o bit 1 no BYTE 13
+ * (big-endian; o byte 12 e o alto, sempre 0), por isso o teste le o 13. */
         .align  2
 gh_v87_off:
         .rept   10                          /* ids 0..9: ryu..sagat        */
@@ -272,7 +274,13 @@ gh_v87_blab:
         lsl.l   #6,%d0                    /* passo 64                        */
         lea     gh_v87_lut,%a1
         adda.l  %d0,%a1
-        btst    #1,12(%a5)                 /* Boxer: usa os digrafos assados  */
+        btst    #1,13(%a5)                /* Boxer: digrafos assados. V89: a
+                                             flag e a WORD 6 (`dc.w 2`), entao
+                                             o bit esta no BYTE 13.  Com 12 o
+                                             Boxer caia no caminho generico de
+                                             um glifo por caractere e o painel
+                                             saia entrelacado/truncado
+                                             (docs/V89_HUD_REGRESSAO.md).    */
         bne.w   .gh_v87_baked
         lea     gh_v87_ldst,%a4
         lea     gh_v87_lxy,%a3
