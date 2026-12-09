@@ -15,6 +15,10 @@
 #                      docs/V89_HUD_REGRESSAO.md secao 6) + cache de pose.
 #                      GH_V87_CHAR=0: sem painel para nao-Boxer (o caminho
 #                      generico ainda desenha escalonado; ver secao 6.4).
+#   modo = v90      -> entrega V90: painel por personagem para os 16 lutadores
+#                      (GH_V90_CHAR=1: tabelas geradas por tools/v90_hud_chars.py,
+#                      portao por faixa de id 0..15, laco de rotulos com as oito
+#                      voltas certas, numero por familia armada no canal).
 
 # Todo knob GH_V86_* e aplicado por sed no tools/v37_boxes.inc ANTES do build
 # (o trap de restauracao do v49_build.sh copia o arquivo como ele estava quando
@@ -33,6 +37,7 @@ case "$MODE" in
   gate)  bash tools/v49_build.sh 0 "$OUT" 1 1 0; RC=$? ;;
   v86)   bash tools/v86_build.sh 1 "$OUT"; RC=$? ;;
   v89)   GH_V87_HUD=1 GH_V87_CHAR=0 bash tools/v86_build.sh 1 "$OUT"; RC=$? ;;
+  v90)   GH_V87_HUD=1 GH_V90_CHAR=1 bash tools/v86_build.sh 1 "$OUT"; RC=$? ;;
   v87)   GH_V87_HUD=1 GH_V87_CHAR=1 bash tools/v49_build.sh 0 "$OUT" 1 1 0; RC=$? ;;
   combo) GH_V87_HUD=1 GH_V87_CHAR=1 bash tools/v86_build.sh 1 "$OUT"; RC=$? ;;
   *)     GH_V87_HUD=1 GH_V87_CHAR=1 bash tools/v86_build.sh "${MODE}" "$OUT"; RC=$? ;;

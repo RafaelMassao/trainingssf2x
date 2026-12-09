@@ -1250,6 +1250,7 @@ if _os28.environ.get('GH_V67_BAKE') == '1':
 #    confere.  GH_V85_IMG=0 devolve o chip da entrega byte a byte.
 V85 = V53.parent / 'v85_hud_img.inc'
 V87 = V53.parent / 'v87_hud_zero.inc'
+V90 = V53.parent / 'v90_hud_chars.inc'   # V90: tabelas por personagem
 GH_V85_IMG = _os28.environ.get('GH_V85_IMG', '0')  # 0 = chip entregue (D5AF5DF5); 1 = HUD por copia (medido -1, ver docs/V85_HUD_ZERO.md)
 GH_V85_PF = _os28.environ.get('GH_V85_PF', '0') == '1'
 _v85knob = (
@@ -1309,6 +1310,8 @@ GH_V87_ABL = int(_os28.environ.get('GH_V87_ABL', '0'), 0)
 GH_V87_HUD = _os28.environ.get('GH_V87_HUD', '0')
 GH_V87_CHAR = _os28.environ.get('GH_V87_CHAR', '0')
 GH_V87_TAIL = _os28.environ.get('GH_V87_TAIL', '0')
+# --- PATCH 90 (V90): knob do painel para todos os personagens ----------------
+GH_V90_CHAR = _os28.environ.get('GH_V90_CHAR', '0')
 GH_V87_POP = bin(GH_V87_ABL).count('1')      # cada pulo custa 2 NOPs
 _v87knob = (
     '/* V87 - knobs da sonda de ablacao e do HUD por copia. */\n'
@@ -1323,7 +1326,11 @@ _v87knob = (
     '        .endif\n'
     '        .ifndef GH_V87_TAIL\n'
     '        .equ    GH_V87_TAIL,      %s\n'
-    '        .endif\n\n') % (GH_V87_ABL, GH_V87_HUD, GH_V87_CHAR, GH_V87_TAIL)
+    '        .endif\n'
+    '        .ifndef GH_V90_CHAR\n'
+    '        .equ    GH_V90_CHAR,      %s\n'
+    '        .endif\n\n') % (GH_V87_ABL, GH_V87_HUD, GH_V87_CHAR, GH_V87_TAIL,
+                            GH_V90_CHAR)
 s = sub_once(s, '        .globl  training_wrapper' + chr(10),
              _v87knob + '        .globl  training_wrapper' + chr(10), 'v87-knobs')
 
@@ -1451,18 +1458,32 @@ _a87_new = (
     '.gh_v18_skip_labels:')
 s = sub_once(s, _a87, _a87_new, 'v87-sled')
 
-# (j) meta B: o portao do painel deixa de exigir Boxer
+# (j) meta B: o portao do painel deixa de exigir Boxer.
+#     V90: `tst.b` NAO serve de discriminador -- o Ryu he o id 0 e virava
+#     "slot vazio" (docs/V89_HUD_REGRESSAO.md 6.4).  O portao passa a testar a
+#     FAIXA do id (cmpi.b #16 / bcs), que he a flag explicita de lutador
+#     valido: todo id 0..15 desenha, 16..255 (slot vazio, modo atracao) nao.
+#     cmpi.b #16,abs.w = 6 bytes e bcs.s = 4, entao o bloco continua com os
+#     mesmos 20 bytes do portao Boxer-only e o payload nao se desloca.
 _a87 = ('        cmpi.b  #0x0a,0x00ff87df\n'
         '        beq.s   .fast_hud_p1_v7\n'
         '        cmpi.b  #0x0a,0x00ff8bdf\n'
         '        beq.s   .fast_hud_p2_v7\n')
 _a87_new = (
+    '        .if GH_V90_CHAR' + chr(10) +
+    '        cmpi.b  #16,0x00ff87df  /* V90: Ryu (id 0) he lutador valido.    */' + chr(10) +
+    '        bcs.s   .fast_hud_p1_v7  /* id 16..255 = slot vazio / atracao:   */' + chr(10) +
+    '        cmpi.b  #16,0x00ff8bdf  /* nao desenha, exatamente como o controle */' + chr(10) +
+    '        bcs.s   .fast_hud_p2_v7' + chr(10) +
+    '        .else' + chr(10) +
     '        .if GH_V87_CHAR' + chr(10) +
-    '        move.b  0x00ff87df,%d0              /* V87: qualquer lutador  */' + chr(10) +
-    '        bne.s   .fast_hud_p1_v7' + chr(10) +
-    '        move.b  0x00ff8bdf,%d0' + chr(10) +
+    '        tst.b   0x00ff87df  /* V87: qualquer lutador; tst.b absoluto tem */' + chr(10) +
+    '        bne.s   .fast_hud_p1_v7  /* os mesmos 6 bytes de cmpi.b #0x0a,e  */' + chr(10) +
+    '        tst.b   0x00ff8bdf  /* nao toca registrador vivo do chamador.   */' + chr(10) +
     '        bne.s   .fast_hud_p2_v7' + chr(10) +
+    '        nop' + chr(10) + '        nop' + chr(10) +
     '        .else' + chr(10) + _a87 +
+    '        .endif' + chr(10) +
     '        .endif' + chr(10))
 s = sub_once(s, _a87, _a87_new, 'v87-portao')
 
@@ -1472,7 +1493,8 @@ asm.write_text(s + '\n' + INC.read_text() + '\n' + CAT.read_text() + '\n' + GH.r
                + '\n' + V52.read_text()
                + '\n' + V53.read_text()
                + '\n' + V85.read_text()
-               + '\n' + V87.read_text())
+               + '\n' + V87.read_text()
+               + '\n' + V90.read_text())
 
 subprocess.run(['m68k-linux-gnu-as', '-m68000', '-o', str(OUT / 'payload.o'), str(asm)], check=True)
 subprocess.run(['m68k-linux-gnu-ld', '-Ttext=0x380000', '-e', 'training_wrapper',

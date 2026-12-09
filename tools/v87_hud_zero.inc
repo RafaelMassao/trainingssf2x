@@ -161,6 +161,11 @@ gh_v87_dec:
  * word 6 (bytes 12 e 13 da linha): bit 1 = usa os azulejos digrafos de
  * rotulo ja assados (Boxer).  V89: `dc.w 2` poe o bit 1 no BYTE 13
  * (big-endian; o byte 12 e o alto, sempre 0), por isso o teste le o 13. */
+/* V90: com GH_V90_CHAR=1 as tres tabelas vm de tools/v90_hud_chars.inc
+ * (gerado por tools/v90_hud_chars.py), com um rotulo de especial real por
+ * personagem.  O bloco abaixo he o que a V89 entregou: com o knob desligado
+ * ele continua montando o chip 04208527 byte a byte. */
+        .if GH_V90_CHAR == 0
         .align  2
 gh_v87_off:
         .rept   10                          /* ids 0..9: ryu..sagat        */
@@ -184,6 +189,7 @@ gh_v87_lut:
         .ascii  "GOLPE   FORCA   FLAG    SUPER   DIZZY   STUN    "
         .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
         .endr
+        .endif  /* GH_V90_CHAR == 0 */
 
 /* destinos dos seis rotulos: dois no bloco de baixo, quatro no de cima */
         .align  2
@@ -305,14 +311,41 @@ gh_v87_blab:
 .gh_v87_bs:
         addq.w  #8,%d3                    /* espaco/fim: avanca sem emitir   */
         ZAP87
+        .if GH_V90_CHAR
+        dbra    %d5,.gh_v87_bc            /* V90: oito voltas exatas.  A V89
+                                             tinha `subq.w #1,%d5 / bne.s`
+                                             com %d5 = GH_V87_LN-1 = 7, ou
+                                             seja SETE voltas: o oitavo
+                                             caractere do rotulo nunca era
+                                             lido, %a1 (cursor do texto) e
+                                             %a0 (slot do bloco) atrasavam um
+                                             por rotulo e o x, que so he
+                                             recarregado no comeco da linha,
+                                             saia escalonada (+8 px por
+                                             rotulo).  E a causa real do
+                                             "SUPE / R / DIZ / ZY" dos ids
+                                             nao-Boxer (docs/V89_HUD_REGRESSAO
+                                             .md secao 6.4 dizia que era
+                                             caminho nativo residual: nao era,
+                                             eram estes registros na fila, com
+                                             attr = linha da fonte 0x001a/
+                                             0x001b, que o filtro de caneta do
+                                             gate da V89 nao deixava ver).    */
+        .else
         subq.w  #1,%d5
-        bne.s   .gh_v87_bc
+        bne.s   .gh_v87_bc                /* V89: sete voltas (comportamento
+                                             congelado para o knob desligado)  */
+        .endif
         bra.s   .gh_v87_bnext
 .gh_v87_bg:
         andi.w  #0x00ff,%d2
         PUT87
+        .if GH_V90_CHAR
+        dbra    %d5,.gh_v87_bc            /* V90: idem                        */
+        .else
         subq.w  #1,%d5
         bne.s   .gh_v87_bc
+        .endif
 .gh_v87_bnext:
         dbra    %d6,.gh_v87_bl
         addq.l  #1,GH_V87_BLAB
@@ -365,8 +398,116 @@ gh_v87_bnum:
         bcs.s   .gh_v87_nbid
         moveq   #0,%d7
 .gh_v87_nbid:
-        lea     gh_v87_off,%a5
+        .if GH_V90_CHAR
+/* --------------------------------------------------------------------------
+ * V90 - os seis numeros por PERSONAGEM, com a tabela gerada.
+ *   gh_v87_off[id]  : seis bytes do ator que alimentam a CHAVE (ja lidos em
+ *                     .gh_v87_k1/.gh_v87_k2); word 6 bit 1 = digrafos assados.
+ *   gh_v90_fam[id]  : por slot, 0x00..0x7f = familia do especial daquele
+ *                     personagem, 0xfe = medidor de super (+0x20A),
+ *                     0xff = slot sem uso.
+ * Regra do numero (nada de digito solto):
+ *   slot de familia -> mostra a FORCA armada (+0x16B) se +0x16A casa com a
+ *   familia do slot E o canal esta ligado (+0x169 <> 0); senao traco '-'.
+ *   slot 0xfe       -> numero direto do medidor de super do ator.
+ *   slot 0xff       -> dois registros zerados (sem especial naquele slot).
+ * Boxer (flag 2) mantem os seis campos de carga de sempre, byte a byte o
+ * golden da V89.  Tudo aqui so roda na RECONSTRUCAO (chave mudou), nunca no
+ * caminho de todo quadro.
+ * ------------------------------------------------------------------------*/
         move.l  %d7,%d0
+        lsl.l   #4,%d0
+        lea     gh_v87_off,%a5
+        adda.l  %d0,%a5
+        move.b  13(%a5),%d6               /* flags da linha (bit 1 = assado)  */
+        move.l  %d7,%d0
+        lsl.l   #3,%d0
+        lea     gh_v90_fam,%a1
+        adda.l  %d0,%a1
+        lea     GH_V87_R3,%a0             /* registros 0..11 do bloco         */
+        lea     gh_v87_nxy,%a3            /* x,y dos seis campos              */
+        btst    #1,%d6
+        beq.s   .gh_v90_gen
+        moveq   #5,%d4                    /* BOXER: seis campos diretos       */
+.gh_v90_nk:
+        move.w  (%a5)+,%d0
+        move.b  (%a2,%d0.w),%d0
+        andi.w  #0x00ff,%d0               /* V89: move.b nao limpa o alto     */
+        move.w  (%a3)+,%d3
+        move.w  (%a3)+,%d1
+        bsr.w   .gh_v90_n2
+        dbra    %d4,.gh_v90_nk
+        bra.w   .gh_v90_fim
+.gh_v90_gen:
+        move.b  0x0169(%a2),%d6           /* flag do canal de reversao        */
+        andi.w  #0x00ff,%d6
+        beq.s   .gh_v90_noarm
+        move.b  0x016a(%a2),%d6           /* familia armada no canal          */
+        andi.w  #0x00ff,%d6
+        bra.s   .gh_v90_arm
+.gh_v90_noarm:
+        moveq   #-1,%d6                   /* 0xffffffff: byte baixo ff, e
+                                             nenhuma familia 0x00..0x7f casa   */
+.gh_v90_arm:
+        move.b  0x016b(%a2),%d7           /* forca armada (0/2/4)             */
+        andi.w  #0x00ff,%d7
+        moveq   #5,%d4
+.gh_v90_gn:
+        move.b  (%a1)+,%d5                /* quem rege este slot              */
+        move.w  (%a3)+,%d3
+        move.w  (%a3)+,%d1
+        cmpi.b  #0xff,%d5
+        beq.s   .gh_v90_vazio
+        cmpi.b  #0xfe,%d5
+        beq.s   .gh_v90_super
+        cmp.b   %d6,%d5
+        bne.s   .gh_v90_traco
+        move.l  %d7,%d0                   /* forca do especial armado         */
+        bsr.w   .gh_v90_n2
+        bra.s   .gh_v90_next
+.gh_v90_super:
+        move.b  0x020a(%a2),%d0           /* medidor de super do ator         */
+        andi.w  #0x00ff,%d0
+        bsr.w   .gh_v90_n2
+        bra.s   .gh_v90_next
+.gh_v90_traco:
+        moveq   #0x2d,%d2                 /* '-': disponibilidade desconhecida */
+        PUT87
+        bra.s   .gh_v90_next
+.gh_v90_vazio:
+        ZAP87
+        ZAP87
+.gh_v90_next:
+        dbra    %d4,.gh_v90_gn
+.gh_v90_fim:
+        addq.l  #1,GH_V87_BNUM
+        movem.l (%sp)+,%d0-%d7/%a0-%a6
+        rts
+/* um numero em dois glifos pela tabela gh_v87_dec (sem divu, digito unico na
+ * coluna da dezena -- mesma regra do nativo, causa 3 da V89) */
+.gh_v90_n2:
+        lsl.l   #1,%d0
+        lea     gh_v87_dec,%a4
+        adda.l  %d0,%a4
+        moveq   #0,%d2
+        move.b  (%a4),%d2
+        cmpi.w  #0xff,%d2
+        beq.s   .gh_v90_n2b
+        andi.w  #0x00ff,%d2
+        PUT87                             /* dezena                           */
+        moveq   #0,%d2
+        move.b  1(%a4),%d2
+        PUT87                             /* unidade                          */
+        rts
+.gh_v90_n2b:
+        moveq   #0,%d2
+        move.b  1(%a4),%d2
+        PUT87
+        ZAP87
+        rts
+        .else
+        lea     gh_v87_off,%a5            /* V89: seis campos diretos por    */
+        move.l  %d7,%d0                   /* personagem, sem regra de familia */
         lsl.l   #4,%d0
         adda.l  %d0,%a5
         lea     GH_V87_R3,%a0             /* registros 0..11                 */
@@ -412,6 +553,7 @@ gh_v87_bnum:
         addq.l  #1,GH_V87_BNUM
         movem.l (%sp)+,%d0-%d7/%a0-%a6
         rts
+        .endif  /* GH_V90_CHAR (corpo antigo de gh_v87_bnum) */
 
 /* ==========================================================================
  * gh_v87_btst - barras de stun do P2 (4 registros), terceira linha (7),
