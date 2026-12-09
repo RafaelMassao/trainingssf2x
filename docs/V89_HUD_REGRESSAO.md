@@ -163,3 +163,103 @@ a foto só para conferência humana.
    chave v1 reconstituída.
 4. Deixar `bash tools/v88_build.sh <saida>` (um argumento, sem knob) gerar o
    chip da entrega (convenção de argumento novo; `combo` continua com dois).
+
+## 6. RESULTADO — as três causas corrigidas e as provas
+
+### 6.1 Causas (todas em `tools/v87_hud_zero.inc`)
+
+1. **Flag dos dígrafos assados lida no byte errado.** A linha do Boxer em
+   `gh_v87_off` é `dc.w 0x0ce,0x0d6,0x10e,0x12b,0x124,0x122,2,0`; o bit 1 mora
+   na *word* 6, que em big-endian é o **byte 13**. O teste era
+   `btst #1,12(%a5)` (byte alto, sempre 0) ⇒ **Boxer caía no caminho genérico**
+   de "um glifo ASCII por caractere", cuja tabela não comporta rótulos de 10
+   caracteres ("G STRAIGHT"/"UPPER DASH"). Efeito visto: rótulos truncados e
+   entrelaçados (`G STRAI`, `ER HEAD`) e coluna do meio começando em `B U T T`.
+2. **`move.b (%a2,%d4.w),%d4` não limpa o byte alto de `%d4`.** Para campos com
+   offset ≥ `0x100` (Boxer usa `0x10e`, `0x12b`, `0x124`, `0x122`) o "valor"
+   virava `0x01XX`; o índice da tabela de dígitos (`lsl #1` ⇒ até `0x2d4`)
+   saía dos 512 bytes de `gh_v87_dec` e lia os bytes da própria `gh_v87_off`
+   (`01 6a`, `01 69`) ⇒ os glifos `1i`/`1j` no lugar dos números. Corrigido com
+   `andi.w #0x00ff` (nos dois laços de chave `k1`/`k2` e em `.gh_v87_nl`).
+3. **Dígito único alinhado a uma coluna à direita.** No caminho nativo um valor
+   < 10 desenha o dígito na **coluna da dezena**; o bloco emitia
+   `ZAP87`+dígito, jogando o número 8 px para a direita ("2STRAIGHT" colado).
+   Corrigido em `.gh_v87_nblank`/`.gh_v87_fblank` (dígito primeiro, slot vazio
+   depois, mantendo os 2 registros por campo).
+
+### 6.2 Chips
+
+| chip | como foi montado | CRC32 | painel |
+|---|---|---|---|
+| controle (V86) | `tools/v88_build.sh v86` | `255D11D3` | correto (caminho nativo) |
+| c1 (só causa 1)  | `tools/v88_build.sh combo` | `64AFED9B` | rótulos certos, números colados/`1i` |
+| c2 (causas 1+2+3) | `tools/v88_build.sh combo` | `4BA7C471` | **igual ao golden glifo a glifo** |
+| c3 (c2 + portão Boxer-only) | `GH_V87_HUD=1 GH_V87_CHAR=0 tools/v86_build.sh 1` | `04208527` | **entregue como V89** |
+
+Gate estrutural (`tools/v89_hud_check.sh`, golden =
+`reversal_impl/qa/v89/painel_golden.txt` despejado do controle):
+
+* V88 `505B413A` ⇒ `VEREDITO: REPROVADO` — 36 registros de letra ASCII solta nas
+  linhas do painel e só 3 dígrafos assados (golden tem 7).
+* c2 `4BA7C471` ⇒ `VEREDITO: OK` — 0 letras soltas, 8 dígrafos (⊇ golden).
+
+Leitura glifo a glifo (`tools/v89_hud_print.py`, sem depender de foto):
+
+```
+golden : linha 1: x066[{c06b}] x0be[2] x0ce[{c171}] x124[2]
+         linha 3: x066[[df08]] x0be[2] x0ce[{c161}] x124[2]
+         linha 5: x058[{c0b5}] x066[{c131}] x0be[0] x0ce[{c141}] x108[{c094}]
+                  x124[2] x14e[0] x156[/] x15e[3] x166[0] x17e[0]
+c2     : idêntico, glifo por glifo (x13e[{c120}] a mais = faixa do "0/50")
+V88    : linha 1: G . S T R A I | 2 | B U T T S T R | 1 i
+         linha 5: E R | H E A D | 1 j | P E R D S | 1 i
+```
+
+### 6.3 MED emparelhada (mesma janela, 2 rodadas, controle V86 `255D11D3`)
+
+| fase | o que está ligado | controle | c2 `4BA7C471` |
+|---|---|---|---|
+| 0000 | nada | 41 | 41 |
+| 1000 | só HUD | **44** | **41** (−3) |
+| 0100 | só caixas | 42 | 42 |
+| 1100 | HUD + caixas | **45** | **43** (−2) |
+
+As duas rodadas deram números idênticos chip a chip. Prova de que as caixas
+continuam desenhando: fase 0100 com `rec=233`, `til=59648`, `PLOW=80` nos dois
+chips (e `PREV=0` no candidato — a cauda do painel deixou de existir, que é o
+ganho). Na fase 1000 o candidato tem `rec=187`/`til=47872` contra
+186/47616 do controle: +1 registro e +256 azulejos = os 92 registros do bloco
+fixo espelhados nos dois bancos, sem custo de tempo mensurável.
+
+### 6.4 Portão de personagem e a TAREFA C (estado real)
+
+O `GH_V87_CHAR=1` abre o painel para qualquer lutador (`tst.b 0x00ff87df`), mas
+a prova por personagem mostrou:
+
+* **Boxer (id 10)**: painel completo e idêntico ao golden ✓ (foto e glifos).
+* **não-Boxer (testados id 4 "Guile", id 6 "Zangief", id 0 "Ryu")**: os
+  rótulos genéricos (`GOLPE / FORCA / FLAG / SUPER / DIZZY / STUN`) saem com
+  layout escalonado — `SUPE` na linha 0, `R` na linha 1, `DIZ`/`ZY` pulando
+  linha (`/tmp/v89/sw_chunli.png`); nos despejos da fila essas letras nem
+  aparecem nas linhas do painel, ou seja, **não é o bloco do V89 que desenha
+  aquilo** (é caminho nativo residual), e o `gh_v87_lut` genérico nunca foi
+  conferido contra a mesa real de cada lutador.
+* **id 0 (Ryu)**: nem isso — `tst.b` interpreta 0 como "slot vazio" e o painel
+  não entra (`/tmp/v89/sw_ryu.png` sem texto nenhum).
+
+Como o controle V86 **não desenha painel para nenhum não-Boxer**, a entrega da
+V89 usa `GH_V87_CHAR=0` (chip `04208527`): ganha os 3/2 quadros do HUD com o
+painel do Boxer correto e **não introduz o lixo escalonado nos outros
+lutadores**. Fica registrado como trabalho aberto da TAREFA C: (a) descobrir
+quem desenha o painel escalonado nos não-Boxer, (b) conferir os seis campos por
+lutador em `gh_v87_off`/`gh_v87_lut`, (c) discriminator para o id 0.
+
+### 6.5 Gates da entrega
+
+* Flick: `bash tools/v83_flick_real.sh <chip>` ⇒ `VEREDITO: APROVADO (sem
+  flicker, sem escurecimento, sem reset)` (20 fotos, brilho 135.1→135.2,
+  `diff_painel` mediana 3.36 / máx 5.90, 0/19 fotos acima de 12, ALTERR=0).
+* Bateria `tools/qa_v47_battery.sh all <chip> roms_v55gfx 89`:
+  `st89 >>> VIVO <<<` (n=4000 maxstuck=0 fora=0), `rp89 >>> VIVO <<<`
+  (stuck=0 resets=0), `gh89 >>> GHOST VIVO <<<` (st_final=1 banner_visto=1),
+  `mf89 ... estado=000a`.
