@@ -122,3 +122,9 @@ v87r2v87 / v87r2v86`, log `/tmp/v87/meds.log`)
 2. `bash tools/v83_flick_real.sh <chip>` → `APROVADO`.
 3. Foto real com P2 atacando em 3 personagens (`V38_CHAR=10,3,5`).
 4. `delivery/v87_rom10_hud_zero/` + `LEIA-ME_V87.txt`.
+
+## 6. Fechamento (sessao seguinte, chip reconstruido do fonte commitado)
+Build default reproduz D5AF5DF5 (gate de integridade ok). Os dois chips do subagente
+(0ECB2C01 / 8D3B1B63) nao sairam byte a byte na recomposicao (sai C0E1A4BB / 8F66E5ED)
+por causa do knob de throttle/divisor acrescentado no fim; entao re-medi o chip
+reconstruido no oraculo e validei flicker/foto/bateria NELE. Ver logs/V87_VALIDACAO.txt.

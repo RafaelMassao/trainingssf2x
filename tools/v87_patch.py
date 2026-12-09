@@ -186,10 +186,11 @@ _a87 = ('        cmpi.b  #0x0a,0x00ff87df\n'
         '        beq.s   .fast_hud_p2_v7\n')
 _a87_new = (
     '        .if GH_V87_CHAR' + chr(10) +
-    '        move.b  0x00ff87df,%d0              /* V87: qualquer lutador  */' + chr(10) +
-    '        bne.s   .fast_hud_p1_v7' + chr(10) +
-    '        move.b  0x00ff8bdf,%d0' + chr(10) +
+    '        tst.b   0x00ff87df  /* V87: qualquer lutador; tst.b absoluto tem */' + chr(10) +
+    '        bne.s   .fast_hud_p1_v7  /* os mesmos 6 bytes de cmpi.b #0x0a,e  */' + chr(10) +
+    '        tst.b   0x00ff8bdf  /* nao toca registrador vivo do chamador.   */' + chr(10) +
     '        bne.s   .fast_hud_p2_v7' + chr(10) +
+    '        nop' + chr(10) + '        nop' + chr(10) +
     '        .else' + chr(10) + _a87 +
     '        .endif' + chr(10))
 s = sub_once(s, _a87, _a87_new, 'v87-portao')

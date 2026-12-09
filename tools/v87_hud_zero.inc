@@ -78,6 +78,13 @@
         .equ    GH_V87_PGST,    0x00ff7908  /* byte: GH_STATE do quadro atras */
         .equ    GH_V87_DIRTY,   0x00ff7909  /* byte: varrer o rastro uma vez  */
         .equ    GH_V87_TIC,     0x00ff790a  /* word: reforcador periodico     */
+        .equ    GH_V87_HALF,    0x00ff790d  /* byte: contador do throttle     */
+        .equ    GH_V87_DIV,     2           /* rebuild das secoes rapidas a
+                                               cada DIV quadros (2, 4 ou 8).
+                                               Compilacao, como GH_V86_CACHE
+                                               e GH_V49_PG: o default do
+                                               fonte he 2 e a bancada mede os
+                                               chips fixos.                    */
         .equ    GH_V87_BFULL,   0x00ff7910  /* long: reconstrucoes completas  */
         .equ    GH_V87_BNUM,    0x00ff7914  /* long: secao dos numeros        */
         .equ    GH_V87_BTST,    0x00ff7918  /* long: secao barras+texto       */
@@ -561,7 +568,15 @@ gh_v87_hud:
         moveq   #0,%d0
         move.b  0x03df(%a2),%d0           /* id do personagem               */
         move.l  %a4,%d1                   /* linha viva da fonte            */
-        move.l  %a1,%d2                   /* cursor do jogo                 */
+        move.l  %a1,%d2                   /* cursor (so copiado adiante)    */
+        moveq   #0,%d2                    /* throttle: %d2 = 0 -> reconstrói  */
+        move.b  GH_V87_HALF,%d2
+        addq.b  #1,%d2
+        cmpi.b  #GH_V87_DIV,%d2
+        bcs.s   .gh_v87_thr
+        moveq   #0,%d2
+.gh_v87_thr:
+        move.b  %d2,GH_V87_HALF
         movea.l #gh_v87_off,%a5
         move.l  %d0,%d6
         lsl.l   #4,%d6                    /* passo 16                         */
@@ -627,11 +642,22 @@ gh_v87_hud:
         move.w  #255,GH_V87_TIC
         bra.w   .gh_v87_copia
 .gh_v87_num:
+        /* Throttle: com o P2 atacando as seis fontes mudam em quase todo
+         * quadro.  Reconstruir a secao a cada DOIS quadros corta o custo da
+         * fase com hitbox sem tirar o painel da tela em quadro nenhum -- o
+         * bloco inteiro continua copiado todo quadro (nada de flicker); so
+         * atrasa um quadro a troca de digito/barra.  A sombra so he gravada
+         * quando reconstruimos de verdade: no quadro pulado a chave continua
+         * diferente e o rebuild acontece no quadro seguinte. */
+        tst.b   %d2
+        bne.s   .gh_v87_copia
         bsr.w   .gh_v87_stash
         jsr     gh_v87_bnum
         move.w  #255,GH_V87_TIC
         bra.w   .gh_v87_copia
 .gh_v87_bar:
+        tst.b   %d2                       /* mesmo throttle das barras      */
+        bne.s   .gh_v87_copia
         bsr.w   .gh_v87_stash
         jsr     gh_v87_btst
         move.w  #255,GH_V87_TIC
