@@ -16,11 +16,18 @@ De onde vem o conteudo
   * Slot 5 de todo nao-Boxer e "SUPER" = numero direto no medidor do ator
     (ATOR+0x20A, que ja e a quarta fonte da chave).
 
-V91 (missao 2): a celula de rotulo passou de 8 para 10 glifos (GH_V91_LAB=1) e
-  os nomes truncados viraram nomes inteiros, tirados do `move_family` do
-  catalogo, com abreviatura so onde o nome real nao cabe em 10.  O passo da
-  linha continua 64 bytes (6 x 10 = 60 + 4 de folga), entao o `lsl.l #6` de
-  gh_v87_blab nao muda.
+V91 (missao 2): a celula de rotulo e knob de montagem (`GH_V91_LN` no
+  tools/v87_hud_zero.inc).  Este arquivo gera as DUAS variantes da tabela de
+  rotulos, entao o mesmo fonte reproduz a V90 entregue (GH_V91_LN=8, CRC
+  6F04A141) e os chips largos (9 ou 10 glifos) sem regenerar nada:
+
+    GH_V91_LN=8  -> gh_v87_lut com a tabela da V90, 6 x 8 + 16 de folga
+    GH_V91_LN>=9 -> gh_v87_lut com os nomes inteiros, 6 x LN + folga ate 64
+
+  Passo da linha = 64 bytes nas duas (o `lsl.l #6` de gh_v87_blab nao muda).
+  Nomes com mais de LN caracteres sao recusados no assert; o teto de 10 vem da
+  geometria (rotulo A em 0x66 + 10*8 = 0xB6, numero A em 0xBE; rotulo B em 0xCE
+  + 80 = 0x11E, numero B em 0x124 -- 11 glifos ja encostaria no numero).
 
 Uso: python3 tools/v90_hud_chars.py
 """
@@ -31,7 +38,9 @@ ROOT = pathlib.Path('/home/ubuntu/work/ssf2x_analysis')
 SRC = ROOT / 'reversal_base/CATALOGO_REVERSAL.json'
 OUT = ROOT / 'tools/v90_hud_chars.inc'
 
-LN = 10          # caracteres por rotulo (GH_V87_LN com GH_V91_LAB=1)
+ROW = 64         # passo da linha de rotulos (lsl.l #6 em gh_v87_blab)
+LN8 = 8          # celula da V90 entregue (6F04A141)
+LN9 = 10         # celula da V91 (teto geometrico: 10 glifos de 8 px)
 NFAM = 0xfe      # numero direto no ator
 NVAZIO = 0xff    # slot sem uso
 
@@ -40,8 +49,46 @@ NOME = {0: 'RYU', 1: 'EHONDA', 2: 'BLANKA', 3: 'GUILE', 4: 'KEN', 5: 'CHUNLI',
         11: 'CLAW', 12: 'CAMMY', 13: 'THAWK', 14: 'FEILONG', 15: 'DEEJAY'}
 
 # cinco slots de especial por personagem; o sexto he SUPER (gerado).
-# (rotulo no video <= LN, familia do catalogo)  -- '' + None = slot vazio
-PAINEL = {
+# (rotulo no video, familia do catalogo)  -- '' + None = slot vazio
+PAINEL8 = {
+ 0: [('HADOKEN', 0x00), ('SHORYU', 0x04), ('TATSUMAK', 0x02),
+     ('REDHADOU', 0x06), ('SHINKHAD', 0x08)],
+ 1: [('FLYHEADB', 0x00), ('BUTTDROP', 0x04), ('DBLHEADB', 0x06),
+     ('HANDS', 0x02), ('OICHTHRO', 0x08)],
+ 2: [('ROLLING', 0x00), ('VERTROLL', 0x04), ('ELECTRIC', 0x02),
+     ('RAINBOWR', 0x06), ('SHAVEROL', 0x08)],
+ 3: [('SONICBOO', 0x00), ('FLASHKIC', 0x02), ('DBLSOMER', 0x04),
+     ('', None), ('', None)],
+ 4: [('HADOKEN', 0x00), ('SHORYU', 0x04), ('TATSUMAK', 0x02),
+     ('CRAZYKCK', 0x08), ('', None)],
+ 5: [('SPINNING', 0x00), ('HYAKURET', 0x02), ('KIKOUKEN', 0x04),
+     ('UPKICKS', 0x06), ('SENRETSU', 0x08)],
+ 6: [('SPINPILE', 0x02), ('BEARGRAB', 0x04), ('LARIAT', 0x00),
+     ('FINALATM', 0x08), ('BANISHFL', 0x0a)],
+ 7: [('YOGAFIRE', 0x00), ('YOGAFLAM', 0x02), ('YGATELEP', 0x04),
+     ('YOGABLST', 0x08), ('', None)],
+ 8: [('PSYCHOCR', 0x00), ('SCISSORK', 0x02), ('HEADSTMP', 0x04),
+     ('DEVILREV', 0x06), ('KNEEPRES', 0x08)],
+ 9: [('TIGERSHT', 0x00), ('TIGERUPP', 0x02), ('TIGERLOW', 0x04),
+     ('TIGERKNE', 0x06), ('', None)],
+10: [('G.STRAIG', 0x00), ('G.UPPER', 0x02), ('HEADBUTT', 0x06),
+     ('STRAIGHT', 0x00), ('UPPERDAS', 0x02)],
+11: [('CRYSTFLS', 0x00), ('WALLDIVK', 0x02), ('BACKFLIP', 0x04),
+     ('FLIPKICK', 0x0c), ('IZUNAROL', 0x0a)],
+12: [('CANNONSP', 0x00), ('SPIRALAR', 0x02), ('SPINKNUK', 0x04),
+     ('SPINDRIV', 0x06), ('HOOLIGAN', 0x08)],
+13: [('TOMAHOAK', 0x00), ('MEXTYPHO', 0x04), ('DBLTYPHO', 0x06),
+     ('', None), ('', None)],
+14: [('REKKA', 0x00), ('FLAMEKIC', 0x02), ('REKKASIN', 0x04),
+     ('CHICKWNG', 0x06), ('', None)],
+15: [('SOBATKIC', 0x00), ('MACHGUNN', 0x02), ('AIRSLASH', 0x04),
+     ('JACKKNIF', 0x06), ('SOBATCAR', 0x08)],
+}
+
+# V91: nomes inteiros, tirados do `move_family` do catalogo.  Onde o nome real
+# nao cabe em 10 glifos ele e abreviado em limite de silaba (SHINKU HAD,
+# CANNON SPK, ...); espaco existe e avanca o cursor sem emitir azulejo.
+PAINEL10 = {
  0: [('HADOKEN', 0x00), ('SHORYUKEN', 0x04), ('TATSUMAKI', 0x02),
      ('RED HADOU', 0x06), ('SHINKU HAD', 0x08)],
  1: [('FLY HEADBT', 0x00), ('BUTT DROP', 0x04), ('DBL HEADB', 0x06),
@@ -76,8 +123,6 @@ PAINEL = {
      ('JACK KNIFE', 0x06), ('SOBAT CAR', 0x08)],
 }
 
-SUPER = 'SUPER     '[:LN]
-
 # A ordem das seis fontes so importa para a chave (o empacotamento em dois
 # longs); ela vai parada em GH_V87_SNAP e o slot 5 do painel nao-Boxer he
 # SUPER, que le a SEXTA fonte -- por isso 0x20a fecha a lista.
@@ -85,22 +130,24 @@ CHAVE_GENERICA = [0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x5f]
 CHAVE_BOXER = [0x0ce, 0x0d6, 0x10e, 0x12b, 0x124, 0x122]
 
 
-def linha_txt(cid):
-    """a linha de 6*LN caracteres do personagem `cid` (identica ao .inc)."""
-    txt = ''.join(((r if f is not None else '') + ' ' * LN)[:LN]
-                  for r, f in PAINEL.get(cid, PAINEL[0]))
-    return (txt + SUPER)[:6 * LN]
+def linha_txt(cid, ln, tab):
+    """a linha de 6*ln caracteres do personagem `cid` (identica ao .inc)."""
+    txt = ''.join(((r if f is not None else '') + ' ' * ln)[:ln]
+                  for r, f in tab.get(cid, tab[0]))
+    return (txt + 'SUPER' + ' ' * (6 * ln - len(txt) - 5))[:6 * ln]
 
 
-def labels(cid):
-    """as 6 strings de LN caracteres da linha `cid`."""
-    txt = linha_txt(cid)
-    return [txt[i * LN:(i + 1) * LN] for i in range(6)]
+def labels(cid, ln=LN9, tab=None):
+    """as 6 strings de `ln` caracteres da linha `cid`."""
+    tab = tab or (PAINEL8 if ln == 8 else PAINEL10)
+    txt = linha_txt(cid, ln, tab)
+    return [txt[i * ln:(i + 1) * ln] for i in range(6)]
 
 
-def fams(cid):
+def fams(cid, tab=None):
+    tab = tab or PAINEL10
     out = []
-    for _, fam in PAINEL.get(cid, PAINEL[0]):
+    for _, fam in tab.get(cid, tab[0]):
         if cid == 10:
             out.append(NFAM)
         elif fam is None:
@@ -125,13 +172,17 @@ for key, v in chars.items():
                 continue
             d[nid] = a.get('move_family') or a['name']
     cat[cid] = d
+for tab, ln in ((PAINEL8, LN8), (PAINEL10, LN9)):
+    for cid in range(16):
+        for rot, fam in tab[cid]:
+            if fam is None:
+                continue
+            assert fam in cat[cid], (cid, rot, fam, sorted(cat[cid]))
+            assert 1 <= len(rot) <= ln, (cid, rot, len(rot))
+            assert rot.replace('.', '').replace(' ', '').isalnum(), (cid, rot)
+# as familias das duas tabelas tem de ser as mesmas (so o nome muda)
 for cid in range(16):
-    for rot, fam in PAINEL[cid]:
-        if fam is None:
-            continue
-        assert fam in cat[cid], (cid, rot, fam, sorted(cat[cid]))
-        assert 1 <= len(rot) <= LN, (cid, rot)
-        assert rot.replace('.', '').replace(' ', '').isalnum(), (cid, rot)
+    assert [f for _, f in PAINEL8[cid]] == [f for _, f in PAINEL10[cid]], cid
 
 # ------------------------------------------------------------------- gera .inc
 L = []
@@ -141,8 +192,9 @@ A(' * GERADO POR tools/v90_hud_chars.py -- NAO editar a mao.')
 A(' * Painel do HUD por personagem (V90/V91).')
 A(' *   gh_v87_off  17 x 16 B : 6 words = fontes da chave; word6 bit1 =')
 A(' *                          digrafos assados (Boxer); word7 = 0')
-A(' *   gh_v87_lut  17 x 64 B : 6 rotulos de %d caracteres + %d B de folga'
-  % (LN, 64 - LN * 6))
+A(' *   gh_v87_lut  17 x 64 B : 6 rotulos; a variante segue GH_V91_LN')
+A(' *                          (8 = V90 entregue, %d = nomes inteiros da V91)'
+  % LN9)
 A(' *   gh_v90_fam  17 x  8 B : familia do especial por slot, 0xfe = numero')
 A(' *                          direto no ator, 0xff = slot vazio')
 A(' *   gh_v90_lab  17 x  8 B : 1 = numero he a forca da familia armada')
@@ -160,20 +212,23 @@ for cid in range(17):
       ', %d, 0             /* %2d %-8s */' % (flag, cid, NOME.get(cid, 'RESERVA')))
 
 A('')
-A('        .align  2')
-A('gh_v87_lut:')
-for cid in range(17):
-    txt = linha_txt(cid)
-    assert len(txt) == LN * 6, (cid, len(txt))
-    A('        .ascii  "%s"' % txt)
-    A('        .byte   ' + ','.join('0' * 1 for _ in range(64 - LN * 6)) +
-      '   /* %2d %-8s */' % (cid, NOME.get(cid, 'RESERVA')))
-
-A('')
+for ln, tab in ((LN8, PAINEL8), (LN9, PAINEL10)):
+    A('        .if     GH_V91_LN %s 8        /* %s: celula de %d glifos      */'
+      % ('==' if ln == LN8 else '!=', 'V90' if ln == LN8 else 'V91', ln))
+    A('        .align  2')
+    A('gh_v87_lut:')
+    for cid in range(17):
+        txt = linha_txt(cid, ln, tab)
+        assert len(txt) == ln * 6, (cid, len(txt))
+        A('        .ascii  "%s"' % txt)
+        A('        .byte   ' + ','.join('0' for _ in range(ROW - ln * 6)) +
+          '   /* %2d %-8s */' % (cid, NOME.get(cid, 'RESERVA')))
+    A('        .endif')
+    A('')
 A('        .align  2')
 A('gh_v90_fam:')
 for cid in range(17):
-    slots = PAINEL.get(cid, PAINEL[0])
+    slots = PAINEL10.get(cid, PAINEL10[0])
     fs = []
     for rot, fam in slots:
         if cid == 10:
@@ -190,7 +245,7 @@ A('')
 A('        .align  2')
 A('gh_v90_lab:')
 for cid in range(17):
-    slots = PAINEL.get(cid, PAINEL[0])
+    slots = PAINEL10.get(cid, PAINEL10[0])
     ks = [0 if (cid == 10 or fam is None) else 1 for _, fam in slots]
     ks.append(0)                            # SUPER = direto
     A('        .byte   ' + ', '.join(str(k) for k in ks) +
@@ -204,8 +259,7 @@ if __name__ == '__main__':
     # ------------------------------------------------------------------ relatorio
     print('gerado %s (%d B)' % (OUT, OUT.stat().st_size))
     for cid in range(16):
-        txt = linha_txt(cid)
-        lab = ' | '.join(txt[i * LN:(i + 1) * LN].strip() or '--'
-                         for i in range(6))
-        print('  id %2d %-8s %s' % (cid, NOME[cid], lab))
+        t8 = ' | '.join(x.strip() or '--' for x in labels(cid, LN8, PAINEL8))
+        t9 = ' | '.join(x.strip() or '--' for x in labels(cid, LN9, PAINEL10))
+        print('  id %2d %-8s\n     V90: %s\n     V91: %s' % (cid, NOME[cid], t8, t9))
     print('V90_HUD_CHARS OK')

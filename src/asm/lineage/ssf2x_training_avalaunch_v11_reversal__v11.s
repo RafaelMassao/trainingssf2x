@@ -91,7 +91,7 @@
         .equ    GH_V87_ABL,       0
         .endif
         .ifndef GH_V87_HUD
-        .equ    GH_V87_HUD,       0
+        .equ    GH_V87_HUD,       1
         .endif
         .ifndef GH_V87_CHAR
         .equ    GH_V87_CHAR,      0
@@ -100,7 +100,7 @@
         .equ    GH_V87_TAIL,      0
         .endif
         .ifndef GH_V90_CHAR
-        .equ    GH_V90_CHAR,      0
+        .equ    GH_V90_CHAR,      1
         .endif
 
         .globl  training_wrapper
@@ -6444,7 +6444,7 @@ gh_v49_tail_v49:
    condicoes cai no caminho cheio, que refaz e re-assina o bloco.
    ===================================================================== */
         .ifndef GH_V86_CACHE
-        .equ    GH_V86_CACHE,   0           /* KNOB DE COMPILACAO: 0 = chip igual a V83 */
+        .equ    GH_V86_CACHE,   1           /* KNOB DE COMPILACAO: 0 = chip igual a V83 */
         .endif
 /* A dica da rodada: knob de EXECUCAO em RAM nao presta porque o jogo limpa a
    pagina na abertura do round (e o oraculo teria de reafirmar a cada 15 quadros,
@@ -10028,9 +10028,12 @@ gh_v85_hud85:
                                                censada limpa 0xFF7000..0xFF70FF;
                                                0xFF7100 ja e o cache das
                                                caixas, nao encostamos).        */
-/* V91: a celula de rotulo de 10 glifos vale no caminho por personagem
- * (GH_V90_CHAR=1).  Com GH_V90_CHAR=0 tudo abaixo congela a V89, que o build
- * default tem de reproduzir byte a byte (CRC 04208527).                         */
+/* V91 - KNOB DA CELULA DE ROTULO.  8 = exatamente a V90 entregue (6F04A141,
+ * celula de 8 glifos, rotulos 0,1 no LAB0 e 2..5 no R2).  9 ou 10 = celula
+ * larga com os nomes inteiros e layout simetrico (0,1,2 no LAB0 e 3,4,5 no
+ * R2).  O teto geometrico he 10: rotulo A em 0x66 + 10*8 = 0xB6 contra numero
+ * A em 0xBE, e rotulo B em 0xCE + 80 = 0x11E contra numero B em 0x124.        */
+        .equ    GH_V91_LN,      10
         .equ    GH_V87_PGST,    0x00ff7908  /* byte: GH_STATE do quadro atras */
         .equ    GH_V87_DIRTY,   0x00ff7909  /* byte: varrer o rastro uma vez  */
         .equ    GH_V87_TIC,     0x00ff790a  /* word: reforcador periodico     */
@@ -10046,8 +10049,10 @@ gh_v85_hud85:
         .equ    GH_V87_BTST,    0x00ff7918  /* long: secao barras+texto       */
         .equ    GH_V87_BLAB,    0x00ff791c  /* long: secao de rotulos         */
         .equ    GH_V87_GST,     0x00ff3002  /* byte: estado do ghost (banner) */
-        .if     GH_V90_CHAR
+        .if     GH_V91_LN == 10
         .equ    GH_V87_NREC,    104         /* 16 + 30 + 30 + 28 (V91)       */
+        .elseif GH_V91_LN == 9
+        .equ    GH_V87_NREC,    98          /* 16 + 27 + 27 + 28             */
         .else
         .equ    GH_V87_NREC,    92          /* 16 + 16 + 32 + 28 (V90)       */
         .endif
@@ -10066,10 +10071,10 @@ gh_v85_hud85:
         .equ    GH_V87_LXB,     0x00ce
         .equ    GH_V87_NXA,     0x00be
         .equ    GH_V87_NXB,     0x0124
-        .if     GH_V90_CHAR
-        .equ    GH_V87_LN,      10          /* V91: TATSUMAKI/SONIC BOOM cabem */
+        .if     GH_V91_LN != 8
+        .equ    GH_V87_LN,      GH_V91_LN   /* V91: nomes inteiros            */
         .else
-        .equ    GH_V87_LN,      8           /* V90: oito glifos (congelado)    */
+        .equ    GH_V87_LN,      8           /* V89/V90: oito glifos           */
         .endif
 
 /* --- dados puros: painel (6) + underlay (10) ------------------------------ *
@@ -10158,7 +10163,7 @@ gh_v87_lut:
 /* destinos dos seis rotulos: dois no bloco de baixo, quatro no de cima */
         .align  2
 gh_v87_ldst:
-        .if     GH_V90_CHAR
+        .if     GH_V91_LN == 10
 /* V91: celula de 10 registros (80 B).  Rotulos 0,1,2 no bloco de baixo
  * (0xFF7000..0xFF70DF, dentro da janela censada limpa) e 3,4,5 no de cima
  * (0xFF7B00..0xFF7B8F).  30 + 30 = 60 registros de rotulo, sem folga: cada
@@ -10169,6 +10174,13 @@ gh_v87_ldst:
         dc.l    GH_V87_R2
         dc.l    GH_V87_R2 + 10 * 8
         dc.l    GH_V87_R2 + 20 * 8
+        .elseif GH_V91_LN == 9
+        dc.l    GH_V87_LAB0
+        dc.l    GH_V87_LAB0 + 9 * 8
+        dc.l    GH_V87_LAB0 + 18 * 8
+        dc.l    GH_V87_R2
+        dc.l    GH_V87_R2 + 9 * 8
+        dc.l    GH_V87_R2 + 18 * 8
         .else
         dc.l    GH_V87_LAB0
         dc.l    GH_V87_LAB0 + 8 * 8
@@ -10343,8 +10355,10 @@ gh_v87_blab:
         move.l  %d1,(%a0)+
         dbra    %d6,.gh_v87_bk
         moveq   #0,%d0
-        .if     GH_V90_CHAR
+        .if     GH_V91_LN == 10
         moveq   #23,%d6                   /* V91: faltam 24 dos 30 de LAB0     */
+        .elseif GH_V91_LN == 9
+        moveq   #20,%d6                   /* V91: faltam 21 dos 27 de LAB0     */
         .else
         moveq   #9,%d6                    /* faltam 10 registros em LAB0       */
         .endif
@@ -10353,8 +10367,10 @@ gh_v87_blab:
         move.l  %d0,(%a0)+
         dbra    %d6,.gh_v87_bzk
         lea     GH_V87_R2,%a0             /* e os de R2                        */
-        .if     GH_V90_CHAR
+        .if     GH_V91_LN == 10
         moveq   #14,%d6                   /* V91: 30 registros = 15 voltas     */
+        .elseif GH_V91_LN == 9
+        moveq   #12,%d6                   /* V91: 26 dos 27; falta 1 abaixo   */
         .else
         moveq   #15,%d6                   /* V90: 32 registros = 16 voltas     */
         .endif
@@ -10364,6 +10380,10 @@ gh_v87_blab:
         move.l  %d0,(%a0)+
         move.l  %d0,(%a0)+
         dbra    %d6,.gh_v87_bz
+        .if     GH_V91_LN == 9
+        move.l  %d0,(%a0)+                /* 27 e impar: o ultimo registro     */
+        move.l  %d0,(%a0)+
+        .endif
         addq.l  #1,GH_V87_BLAB
         movem.l (%sp)+,%d0-%d7/%a0-%a6
         rts
@@ -10837,9 +10857,11 @@ gh_v87_hud:
         lea     32(%a1),%a1
         lea     32(%a3),%a3
         dbra    %d7,.gh_v87_c1
-        lea     GH_V87_LAB0,%a0           /* 16 (V89) / 30 (V91) registros   */
-        .if     GH_V90_CHAR
-        moveq   #6,%d7                    /* V91: 7 grupos de 4 = 28         */
+        lea     GH_V87_LAB0,%a0           /* 16 (V90) / 27 (LN9) / 30 (LN10) */
+        .if     GH_V91_LN == 10
+        moveq   #6,%d7                    /* 7 grupos de 4 = 28, +2 abaixo   */
+        .elseif GH_V91_LN == 9
+        moveq   #5,%d7                    /* 6 grupos de 4 = 24, +3 abaixo   */
         .else
         moveq   #3,%d7                    /* V89: 4 grupos = 16              */
         .endif
@@ -10850,16 +10872,24 @@ gh_v87_hud:
         lea     32(%a1),%a1
         lea     32(%a3),%a3
         dbra    %d7,.gh_v87_c2
-        .if     GH_V90_CHAR               /* V91: +2 registros = 30          */
+        .if     GH_V91_LN == 10           /* sobram 2 registros = 30         */
         movem.l (%a0)+,%d0-%d3
         movem.l %d0-%d3,(%a1)
         movem.l %d0-%d3,(%a3)
         lea     16(%a1),%a1
         lea     16(%a3),%a3
+        .elseif GH_V91_LN == 9            /* sobram 3 registros = 27         */
+        movem.l (%a0)+,%d0-%d5
+        movem.l %d0-%d5,(%a1)
+        movem.l %d0-%d5,(%a3)
+        lea     24(%a1),%a1
+        lea     24(%a3),%a3
         .endif
-        lea     GH_V87_R2,%a0             /* 32 (V89) / 30 (V91) registros   */
-        .if     GH_V90_CHAR
-        moveq   #6,%d7                    /* V91: 7 grupos de 4 = 28         */
+        lea     GH_V87_R2,%a0             /* 32 (V90) / 27 (LN9) / 30 (LN10) */
+        .if     GH_V91_LN == 10
+        moveq   #6,%d7                    /* 7 grupos de 4 = 28, +2 abaixo   */
+        .elseif GH_V91_LN == 9
+        moveq   #5,%d7                    /* 6 grupos de 4 = 24, +3 abaixo   */
         .else
         moveq   #7,%d7                    /* V89: 8 grupos = 32              */
         .endif
@@ -10870,12 +10900,18 @@ gh_v87_hud:
         lea     32(%a1),%a1
         lea     32(%a3),%a3
         dbra    %d7,.gh_v87_c3
-        .if     GH_V90_CHAR               /* V91: +2 registros = 30          */
+        .if     GH_V91_LN == 10           /* sobram 2 registros = 30         */
         movem.l (%a0)+,%d0-%d3
         movem.l %d0-%d3,(%a1)
         movem.l %d0-%d3,(%a3)
         lea     16(%a1),%a1
         lea     16(%a3),%a3
+        .elseif GH_V91_LN == 9            /* sobram 3 registros = 27         */
+        movem.l (%a0)+,%d0-%d5
+        movem.l %d0-%d5,(%a1)
+        movem.l %d0-%d5,(%a3)
+        lea     24(%a1),%a1
+        lea     24(%a3),%a3
         .endif
         lea     GH_V87_R3,%a0             /* 28 registros: restos do bloco  */
         moveq   #6,%d7
@@ -10922,7 +10958,8 @@ gh_v87_hud:
  * Painel do HUD por personagem (V90/V91).
  *   gh_v87_off  17 x 16 B : 6 words = fontes da chave; word6 bit1 =
  *                          digrafos assados (Boxer); word7 = 0
- *   gh_v87_lut  17 x 64 B : 6 rotulos de 10 caracteres + 4 B de folga
+ *   gh_v87_lut  17 x 64 B : 6 rotulos; a variante segue GH_V91_LN
+ *                          (8 = V90 entregue, 10 = nomes inteiros da V91)
  *   gh_v90_fam  17 x  8 B : familia do especial por slot, 0xfe = numero
  *                          direto no ator, 0xff = slot vazio
  *   gh_v90_lab  17 x  8 B : 1 = numero he a forca da familia armada
@@ -10951,6 +10988,46 @@ gh_v87_off:
         dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /* 15 DEEJAY   */
         dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /* 16 RESERVA  */
 
+        .if     GH_V91_LN == 8        /* V90: celula de 8 glifos      */
+        .align  2
+gh_v87_lut:
+        .ascii  "HADOKEN SHORYU  TATSUMAKREDHADOUSHINKHADSUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /*  0 RYU      */
+        .ascii  "FLYHEADBBUTTDROPDBLHEADBHANDS   OICHTHROSUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /*  1 EHONDA   */
+        .ascii  "ROLLING VERTROLLELECTRICRAINBOWRSHAVEROLSUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /*  2 BLANKA   */
+        .ascii  "SONICBOOFLASHKICDBLSOMER                SUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /*  3 GUILE    */
+        .ascii  "HADOKEN SHORYU  TATSUMAKCRAZYKCK        SUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /*  4 KEN      */
+        .ascii  "SPINNINGHYAKURETKIKOUKENUPKICKS SENRETSUSUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /*  5 CHUNLI   */
+        .ascii  "SPINPILEBEARGRABLARIAT  FINALATMBANISHFLSUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /*  6 ZANGIEF  */
+        .ascii  "YOGAFIREYOGAFLAMYGATELEPYOGABLST        SUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /*  7 DHALSIM  */
+        .ascii  "PSYCHOCRSCISSORKHEADSTMPDEVILREVKNEEPRESSUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /*  8 DICTATOR */
+        .ascii  "TIGERSHTTIGERUPPTIGERLOWTIGERKNE        SUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /*  9 SAGAT    */
+        .ascii  "G.STRAIGG.UPPER HEADBUTTSTRAIGHTUPPERDASSUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /* 10 BOXER    */
+        .ascii  "CRYSTFLSWALLDIVKBACKFLIPFLIPKICKIZUNAROLSUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /* 11 CLAW     */
+        .ascii  "CANNONSPSPIRALARSPINKNUKSPINDRIVHOOLIGANSUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /* 12 CAMMY    */
+        .ascii  "TOMAHOAKMEXTYPHODBLTYPHO                SUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /* 13 THAWK    */
+        .ascii  "REKKA   FLAMEKICREKKASINCHICKWNG        SUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /* 14 FEILONG  */
+        .ascii  "SOBATKICMACHGUNNAIRSLASHJACKKNIFSOBATCARSUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /* 15 DEEJAY   */
+        .ascii  "HADOKEN SHORYU  TATSUMAKREDHADOUSHINKHADSUPER   "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /* 16 RESERVA  */
+        .endif
+
+        .if     GH_V91_LN != 8        /* V91: celula de 10 glifos      */
         .align  2
 gh_v87_lut:
         .ascii  "HADOKEN   SHORYUKEN TATSUMAKI RED HADOU SHINKU HADSUPER     "
@@ -10987,6 +11064,7 @@ gh_v87_lut:
         .byte   0,0,0,0   /* 15 DEEJAY   */
         .ascii  "HADOKEN   SHORYUKEN TATSUMAKI RED HADOU SHINKU HADSUPER     "
         .byte   0,0,0,0   /* 16 RESERVA  */
+        .endif
 
         .align  2
 gh_v90_fam:
