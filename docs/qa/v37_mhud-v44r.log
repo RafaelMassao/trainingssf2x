@@ -1,0 +1,8 @@
+v44r chip /tmp/chip_v44fix.bin
+v44r inicio
+v44r LUTA 3526 HUD=0 HIT=0
+v44r hud-off  n=61  jogo=0 painel421=110 menu621=0 caixas774=0
+v44r>> HUD=1
+v44r hud-on   n=61  jogo=0 painel421=110 menu621=0 caixas774=0
+v44r DELTA  jogo=0 painel421=0 menu621=0 caixas774=0
+v44r FIM

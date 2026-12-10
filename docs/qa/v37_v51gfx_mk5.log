@@ -1,0 +1,16 @@
+v51gfx_mk5 chip /tmp/chip_v51e.bin 524288B
+v51gfx_mk5 inicio
+v51gfx_mk5 LUTA 3457
+v51gfx_mk5 FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v51gfx_mk5 RES 00 MED=41 DEC=0/600 PREV=0 PLOW=0 AZU rec=153 til=39168
+v51gfx_mk5 MARK 00 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=620 nz=153 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v51gfx_mk5 FASE 10(soHUD) HUD=1 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v51gfx_mk5 RES 10 MED=45 DEC=0/600 PREV=34 PLOW=0 AZU rec=153 til=39168
+v51gfx_mk5 MARK 10 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=620 nz=153 | DBG ent=600 ini=701a00 ach=0 mar=0 mka=701900 mkb=0
+v51gfx_mk5 FASE 01(soHIT) HUD=0 HIT=1 SKIPPAL=0 SKIPDRAW=0
+v51gfx_mk5 RES 01 MED=46 DEC=0/600 PREV=0 PLOW=80 AZU rec=233 til=59648
+v51gfx_mk5 MARK 01 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=879 nz=233 | DBG ent=600 ini=701a00 ach=0 mar=0 mka=701900 mkb=0
+v51gfx_mk5 FASE 11(junto) HUD=1 HIT=1 SKIPPAL=0 SKIPDRAW=0
+v51gfx_mk5 RES 11 MED=54 DEC=0/600 PREV=34 PLOW=80 AZU rec=233 til=59648
+v51gfx_mk5 MARK 11 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=879 nz=233 | DBG ent=1200 ini=701a00 ach=0 mar=0 mka=701900 mkb=0
+v51gfx_mk5 FIM

@@ -1,0 +1,11 @@
+dk90 chip /tmp/chip_v90b.bin
+dk90 inicio
+dk90 LUTA 3454 SHA[ffff ffff ffff ffff ffff ffff ffff ffff]
+dk90 n=300 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk90 n=600 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk90 n=900 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk90 n=1200 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk90 n=1800 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk90 n=2100 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk90 n=2400 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk90 FIM n=2400 estado=000a

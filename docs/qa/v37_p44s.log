@@ -1,0 +1,4 @@
+p44s chip /tmp/chip_v44fix.bin 524288B
+p44s inicio
+p44s LUTA 3521
+p44s FIM shots=45 n=195

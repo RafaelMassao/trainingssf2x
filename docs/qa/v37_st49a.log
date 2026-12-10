@@ -1,0 +1,12 @@
+st49a chip /tmp/chip_v49a.bin
+st49a inicio
+st49a LUTA 3457
+st49a n=360 tick=3138846756 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st49a n=960 tick=330235940 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st49a n=1560 tick=1800601636 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st49a n=2160 tick=3287023652 estado=000a HUD=1 HIT=0 MENU=1 PREV=53 PLOW=0 fora=0
+st49a n=2760 tick=461176868 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st49a n=3360 tick=1930887204 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st49a n=3960 tick=3417636900 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st49a FIM n=4000 maxstuck=0 fora=0 timeovers=7 tick=4091543588 estado=000a
+st49a >>> VIVO <<<

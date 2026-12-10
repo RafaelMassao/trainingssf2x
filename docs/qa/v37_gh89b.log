@@ -1,0 +1,13 @@
+gh89b chip /tmp/v89/v89_c3.bin
+gh89b inicio
+gh89b LUTA 3454
+gh89b gravando       st=1 flags=01 err=0 banner=1 len=25 pos=24 prev=0 x2=571
+gh89b gravando       st=1 flags=01 err=0 banner=1 len=55 pos=54 prev=0 x2=571
+gh89b gravando       st=1 flags=01 err=0 banner=1 len=75 pos=74 prev=0 x2=571
+gh89b tocando        st=2 flags=01 err=0 banner=1 len=96 pos=28 prev=0 x2=654
+gh89b tocando        st=2 flags=01 err=0 banner=1 len=96 pos=68 prev=0 x2=580
+gh89b tocando        st=2 flags=01 err=0 banner=1 len=96 pos=32 prev=0 x2=523
+gh89b depois-2toque  st=0 flags=01 err=0 banner=0 len=96 pos=63 prev=0 x2=462
+gh89b regravando     st=1 flags=01 err=0 banner=1 len=35 pos=34 prev=0 x2=479
+gh89b fim            st=1 flags=01 err=0 banner=1 len=55 pos=54 prev=0 x2=447
+gh89b VEREDITO st_final=1 banner_visto=1 len=55 shots=7 >>> GHOST VIVO <<<

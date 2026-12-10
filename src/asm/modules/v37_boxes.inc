@@ -546,15 +546,28 @@
    modulos comecam em 0xFF7927 (rev_engine), entao nada colide aqui. */
         .equ    GH_V86_RAM,     0x00ff7100  /* bloco do P1 (o do P2 vem depois)    */
         .equ    GH_V86_NREC,    104          /* registros por bloco (pior caso 98)  */
-        .equ    GH_V86_HDR,     48          /* cabecalho do bloco                  */
-        .equ    GH_V86_BLK,     48+GH_V86_NREC*8   /* 880 = 0x370; 2 blocos = 1760 B */
-/* dentro do bloco: */
+/* Layout do cabecalho.  Com GH_V88_KEY=0 e o da V86 (28 B de chave), que
+   reproduz o chip entregue; com 1 e o da chave crua (32 B de chave, campos de
+   1 byte, saida antecipada) -- docs/V88_CAIXAS_ZERO.md. */
+        .ifndef GH_V88_KEY
+        .equ    GH_V88_KEY,     0
+        .endif
         .equ    GH_V86_X0,      0           /* long: posx de tela gravado          */
         .equ    GH_V86_Y0,      4           /* long: base_y gravado                */
-        .equ    GH_V86_KEY,     8           /* 7 longs: a chave                    */
-        .equ    GH_V86_BBOX,    36          /* 4 words: minL maxR minT maxB        */
-        .equ    GH_V86_CNT,     44          /* word: registros gravados (0 = vazio)*/
-        .equ    GH_V86_FLAG,    46          /* word: 0xA500 = pode deslocar        */
+        .equ    GH_V86_KEY,     8           /* a chave comeca no mesmo lugar        */
+        .if     GH_V88_KEY
+        .equ    GH_V86_RNG,     44          /* 4 longs: dxlo spanx dylo spany      */
+        .equ    GH_V86_CNT,     60          /* word: registros gravados (0 = vazio)*/
+        .equ    GH_V86_FLAG,    62          /* word: 0xA500 = pode deslocar        */
+        .equ    GH_V86_YPTR,    64          /* long: endereco da trava do lutador  */
+        .equ    GH_V86_HDR,     68
+        .else
+        .equ    GH_V86_BBOX,    36
+        .equ    GH_V86_CNT,     44
+        .equ    GH_V86_FLAG,    46
+        .equ    GH_V86_HDR,     48
+        .endif
+        .equ    GH_V86_BLK,     GH_V86_HDR+GH_V86_NREC*8   /* 880 (V86) / 884 (V88) */
 /* apoio (0xFF7D28..0xFF7D7F, censo V86 limpo): */
         .equ    GH_V86_KBUF,    0x00ff7d28  /* 9 longs: posx, base_y, K0..K6       */
 /* O KBUF repete a ordem dos primeiros 9 longs do bloco (posx, base_y, K0..K6):
@@ -575,6 +588,63 @@
         .else
         .equ    GH_V86_OK,      0
         .endif
+/* =====================================================================
+   V88 - INSTRUMENTOS DE ATRIBUICAO (default 0 => chip identico ao da V86/V87).
+
+   GH_V88_SPIN: N iteracoes de um `dbra` (~6 ciclos cada) na entrada do modulo,
+   DEPOIS dos tres gates e ANTES do teste de SKIP_DRAW.  Serve para converter
+   "quadro do MED" em ciclos: com o desenho ablado (fase 0101 = 41) o numero de
+   iteracoes que leva o MED a 42 e o orcamento que sobra naquele ponto do
+   quadro.  Nao e para dentro do kit.
+
+   GH_V88_DIAG: mascara de ablacoes dentro do caminho quente do cache.
+     1 = roda o laco de copia SEM escrever (%a1 e %a0 avancam igual; o pool
+         guarda os registros do quadro anterior, entao `rec` nao cai e as
+         caixas continuam visiveis, so ficam uma quadro atras na posicao)
+     2 = pula a construcao da chave e a comparacao: assume ACERTO com delta 0
+     4 = mantem chave e comparacao, mas copia sem somar o delta
+   Com 0 o texto montado e byte a byte o do chip combinado.
+   ===================================================================== */
+        .ifndef GH_V88_SPIN
+        .equ    GH_V88_SPIN,    0
+        .endif
+        .ifndef GH_V88_DIAG
+        .equ    GH_V88_DIAG,    0
+        .endif
+/* =====================================================================
+   V88 - CHAVE CRUA DAS CAIXAS (GH_V88_KEY).
+
+   Atribuicao medida (docs/V88_CAIXAS_ZERO.md): com o cache de pose ligado, o
+   +1 que sobra na fase 0100 NAO esta na copia nem na escrita -- esta na
+   CONSTRUCAO DA CHAVE.  A chave da V86 le cinco BYTES do frame de animacao
+   (ROM) e empacota cada campo com `lsl.l #8` antes de guardar nove longs no
+   KBUF e comparar sete.  A chave crua faz o contrario: compara campo por campo
+   direto contra o bloco, com saida antecipada, e le o frame de animacao em
+   DOIS LONGS (8..B e C..F) em vez de cinco bytes + sete instrucoes de
+   empacotamento.  Nada e empacotado, nada e guardado em espelho: o que sobra
+   no KBUF sao os tres campos que o resto do modulo ja consumia (posx, base_y,
+   campo 0x64/0x68 e o bit da amarela).
+
+   Layout novo do cabecalho (so com o knob ligado; com 0 fica o da V86 e o chip
+   reproduz o da entrega): chave em 8..39 (32 B), bbox 40..47, nrec 48,
+   assinatura 50, HDR 52 => BLK 884, dois blocos 0xFF7100..0xFF77EB (dentro da
+   janela censurada limpa, abaixo do 0xFF7800 que e do HUD da V87).
+     +0  long   0x34(%a6)  tabelas de caixa do personagem
+     +4  long   0x64(%a6)  alcance horizontal do agarrao (viva/morta)
+     +8  long   0x68(%a6)  alcance vertical do agarrao
+     +12 long   0x6c(%a6)  raio do agarravel
+     +16 long   anim+8     ids vulnero x2 + golpe + byte vizinho
+     +20 long   anim+0C    id do golpe + empurrao + dois vizinhos
+     +24 byte   0x03       modo
+     +25 byte   0x12       flip_x
+     +26 byte   0x143      porteiro do agarravel
+     +27 byte   0x181      no ar
+     +28 byte   0x1a1      porteiro
+     +29 byte   0x1bf      porteiro
+     +30 byte   amarela viva (0/1)
+   Vizinhos de anim+8/+0C que a geometria nao le entram na chave: isso pode
+   custar acerto (medido pelo contador de misses), mas nunca caixa errada.
+   ===================================================================== */
 /* Linhas proibidas para as caixas: usadas pelo NOSSO painel/HUD (0 medidor,
    7 cronometro, 8 texto, 9 preto do painel, 12/13/14 bolinhas, 21 branco) e
    as que os personagens deste jogo ocupam (6,10,11,13,16,25,26,27,28,30 -
@@ -696,6 +766,14 @@ gh_v37_boxes_v37:
         cmpi.w  #0x000a,0x00ff8008
         bne.w   .v37_saida_off              /* fora da luta: nao ha lutadores   */
         move.b  #4,GH_V40_BREAD             /* passou nos tres gates: vai desenhar*/
+        .if     GH_V88_SPIN
+/* V88 - calibragem de orcamento: queima GH_V88_SPIN*6 ciclos aqui, com o
+   desenho ligado OU ablado (o knob roda antes do teste de SKIP_DRAW), para o
+   oraculo dizer em quantos ciclos o MED vira 42. */
+        move.l  #GH_V88_SPIN,%d3
+.v88_spin:
+        dbra    %d3,.v88_spin
+        .endif
         tst.b   GH_V40_SKIP_DRAW            /* V40d: so paleta, sem desenhar    */
         bne.w   .v37_saida                   /* a1 AINDA e o cursor do jogo aqui */
                                             /* (o swap para o pool baixo vem     */
@@ -2374,6 +2452,21 @@ gh_v37_menotail_v37:
         andi.w  #0xff00,%d1
         cmpi.w  #0xa500,%d1
         bne.w   .v86_t_no                    /* nunca gravado / invalido          */
+        .if     GH_V88_DIAG & 2
+/* V88 - ablacao 2: pula .v86_key e os sete cmp.l, assume acerto com delta zero
+   (desenha os registros gravados na posicao de quando foram gravados). */
+        moveq   #0,%d6
+        bra.w   .v86_t_vivo
+        .endif
+        .if     GH_V88_KEY
+/* V88 - chave crua v2: devolve %d0=1 com %d6 = delta empacotado ja pronto para a
+   copia (e a trava da amarela ja descontada).  Nao existe laco de comparacao,
+   nao existe espelho no KBUF e nao existe leitura de ROM no caminho rapido. */
+        jsr     .v88_ck
+        tst.l   %d0
+        beq.w   .v86_t_miss
+        bra.w   .v86_t_vivo
+        .else
         jsr     .v86_key                     /* monta KBUF (posx, base_y, K0..K6) */
         movea.l #GH_V86_KBUF+8,%a5
         lea     GH_V86_KEY(%a2),%a4
@@ -2383,6 +2476,15 @@ gh_v37_menotail_v37:
         cmp.l   (%a5)+,%d1
         bne.w   .v86_t_miss
         dbra    %d5,.v86_t_k
+        .endif
+        .if     GH_V88_DIAG & 32
+/* V88 - ablacao 32: chave feita; pula a conta do delta e as quatro confericoes
+   de bbox (copia na posicao gravada).  Isola o custo da VALIDACAO do
+   translade, que e o que sobra depois da chave. */
+        moveq   #0,%d6
+        bra.w   .v86_t_vivo
+        .endif
+        .if     GH_V88_KEY == 0
 /* Chave igual: o que muda e a posicao.  dx/dy assinados; o delta empacotado
    (dx<<16)|(dy&0xFFFF) e exato porque obj_y mora no word de baixo e nunca
    transborda, entao o carry jamais contamina o x. */
@@ -2423,7 +2525,13 @@ gh_v37_menotail_v37:
         lsl.l   #8,%d6
         and.l   #0x0000ffff,%d3
         or.l    %d3,%d6
+        .endif
 .v86_t_vivo:
+        .if     GH_V88_KEY == 0
+        .if     GH_V88_DIAG & 4
+/* V88 - ablacao 4: so o `add.l` do delta sai (copia pura na posicao gravada). */
+        moveq   #0,%d6
+        .endif
 /* Caixa amarela presa por trava: o caminho cheio descontaria GH_V38_YTMR a
    cada quadro em que o campo do jogo esta zerado.  Pulando o calculo tambem
    temos de descontar, senao a amarela ficava eterna (a fila e reemitida, mas
@@ -2443,6 +2551,7 @@ gh_v37_menotail_v37:
         movea.l #GH_V38_YSAV,%a0
         adda.l  %d1,%a0
         subq.b  #1,GH_V38_YTMR(%a0)
+        .endif
 .v86_t_tick0:
         moveq   #0,%d5
         move.w  GH_V86_CNT(%a2),%d5          /* n registros gravados                */
@@ -2459,11 +2568,17 @@ gh_v37_menotail_v37:
         beq.w   .v86_t_done
         subq.l  #1,%d5
 .v86_t_cp:
+        .if     GH_V88_DIAG & 1
+        adda.l  #8,%a0                      /* V88 - ablacao 1: roda o laco sem */
+        adda.l  #8,%a1                      /* escrever nada: o pool fica com os */
+        dbra    %d5,.v86_t_cp                /* registros do quadro anterior.     */
+        .else
         move.l  (%a0)+,%d1                   /* long de coordenada                  */
         add.l   %d6,%d1                    /* translada (dx<<16 | dy)              */
         move.l  %d1,(%a1)+
         move.l  (%a0)+,(%a1)+                /* long code/attr: nao muda nunca       */
         dbra    %d5,.v86_t_cp
+        .endif
         add.w   %d3,%d4                      /* contador de registros do quadro      */
 .v86_t_done:
         moveq   #1,%d0
@@ -2475,6 +2590,248 @@ gh_v37_menotail_v37:
         rts
 
         .align  2
+        .if     GH_V88_KEY
+.v88_ck:
+/* =====================================================================
+   V88 - CHAVE CRUA v2 (GH_V88_KEY=1): PONTEIRO PRIMEIRO.
+
+   Atribuicao medida nesta sessao (docs/V88_CAIXAS_ZERO.md, sondas
+   GH_V88_DIAG 1/2/4/8/16/32/56 e orcamento calibrado com GH_V88_SPIN): com o
+   cache da V86 ligado o +1 que sobra na fase 0100 esta na CONSTRUCAO DA CHAVE,
+   e dentro dela pesam tres coisas -- a leitura do frame de animacao em ROM, os
+   quatro bytes porteiros e a conta+conferencia do translado.  Cada uma sozinha
+   nao compra nada; as tres juntas compram (DIAG=56 -> 41).  Esta chave ataca as
+   tres:
+
+     1. PONTEIRO ANTES DOS IDS.  O frame de animacao mora em ROM e ROM nao muda
+        nunca: se o ponteiro 0x1a do lutador e o mesmo do quadro gravado, os ids
+        sao iguais por construcao e NENHUMA leitura de ROM acontece.  Quando o
+        ponteiro mudou, leem-se os dois longs do frame (8..B e C..F); se os ids
+        casarem, o ponteiro novo e adotado no bloco e o proximo quadro cai no
+        caminho rapido.  Mantem a taxa de acerto da chave-ponteiro da V86c sem
+        pagar ROM em ~3/4 dos quadros.
+     2. CAMPO POR CAMPO, 1 BYTE ONDE BASTA 1 BYTE, com saida antecipada: nada de
+        empacotar com `lsl.l #8` e nada de espelho de nove longs no KBUF.
+     3. TRANSLADO EM DUAS CONTAS.  No lugar de quatro conferencias assinadas de
+        borda, o assar guarda dxlo/spanx/dylo/spany e o quadro quente faz
+        `sub.l` + `cmp.l` + `bhi` por eixo: delta negativo vira gigante sem
+        sinal e cai fora junto.
+     4. A TRAVA DA AMARELA DESCONTA AQUI, UMA VEZ.  A V86 recalculava o endereco
+        da trava duas vezes por quadro; aqui o endereco vem pronto no bloco
+        (GH_V86_YPTR) e so e tocado quando a amarela do bloco esta viva e o
+        campo do jogo morreu.
+
+   Devolve %d0=1 com %d6 = (dx<<16 | dy) pronto para a copia, ou %d0=0 (quem
+   conta o miss e o rotulo .v86_t_miss de .v86_try, como na V86).  Scratch:
+   %d0..%d3, %d5, %d6, %a0, %a4, %a5.  Nao toca %a1, %a3, %d4 nem %a2.
+   ===================================================================== */
+        move.w  0x0006(%a6),%d2
+        sub.w   GH_V37_ESQ,%d2
+        ext.l   %d2
+        sub.l   GH_V86_X0(%a2),%d2           /* dx agora                           */
+        move.w  0x000a(%a6),%d3
+        neg.w   %d3
+        addi.w  #239,%d3
+        add.w   GH_V37_TOP,%d3
+        ext.l   %d3
+        sub.l   GH_V86_Y0(%a2),%d3           /* dy agora                           */
+        move.l  0x001a(%a6),%d1
+        cmp.l   GH_V86_KEY+16(%a2),%d1
+        beq.s   .v88_ck_ram                  /* mesmo frame de ROM: ids iguais     */
+        .if     GH_V88_DIAG & 8
+        bra.w   .v88_ck_no
+        .endif
+        move.l  %d1,%d5
+        sub.l   #0x00100000,%d5
+        cmp.l   #0x00300000,%d5
+        bcc.w   .v88_ck_no                   /* pose fora da ROM: refaz sempre     */
+        movea.l %d1,%a4
+        move.l  8(%a4),%d5
+        cmp.l   GH_V86_KEY+20(%a2),%d5
+        bne.w   .v88_ck_no
+        move.l  0x000c(%a4),%d5
+        cmp.l   GH_V86_KEY+24(%a2),%d5
+        bne.w   .v88_ck_no
+        move.l  %d1,GH_V86_KEY+16(%a2)       /* adota o ponteiro novo              */
+.v88_ck_ram:
+        move.l  0x0034(%a6),%d1
+        cmp.l   GH_V86_KEY+0(%a2),%d1
+        bne.w   .v88_ck_no
+        move.l  0x0064(%a6),%d1
+        cmp.l   GH_V86_KEY+4(%a2),%d1
+        bne.w   .v88_ck_no
+        move.l  0x0068(%a6),%d5
+        cmp.l   GH_V86_KEY+8(%a2),%d5
+        bne.w   .v88_ck_no
+        or.l    %d5,%d1                      /* %d1 vivo => campo do agarrao vivo  */
+        move.l  0x006c(%a6),%d6
+        cmp.l   GH_V86_KEY+12(%a2),%d6
+        bne.w   .v88_ck_no
+        move.b  0x0003(%a6),%d6
+        cmp.b   GH_V86_KEY+28(%a2),%d6
+        bne.w   .v88_ck_no
+        move.b  0x0012(%a6),%d6
+        cmp.b   GH_V86_KEY+29(%a2),%d6
+        bne.w   .v88_ck_no
+        .if     GH_V88_DIAG & 16
+/* V88 - ablacao 16: pula os quatro bytes porteiros. */
+        bra.w   .v88_ck_port
+        .endif
+        move.b  0x0143(%a6),%d6
+        cmp.b   GH_V86_KEY+30(%a2),%d6
+        bne.w   .v88_ck_no
+        move.b  0x0181(%a6),%d6
+        cmp.b   GH_V86_KEY+31(%a2),%d6
+        bne.w   .v88_ck_no
+        move.b  0x01a1(%a6),%d6
+        cmp.b   GH_V86_KEY+32(%a2),%d6
+        bne.w   .v88_ck_no
+        move.b  0x01bf(%a6),%d6
+        cmp.b   GH_V86_KEY+33(%a2),%d6
+        bne.w   .v88_ck_no
+.v88_ck_port:
+/* amarela viva (0/1): mesma regra da V86 -- campo vivo OU trava viva. */
+        moveq   #1,%d5
+        tst.l   %d1
+        bne.s   .v88_ck_ams
+        movea.l GH_V86_YPTR(%a2),%a0
+        tst.b   GH_V38_YTMR(%a0)
+        bne.s   .v88_ck_ams
+        moveq   #0,%d5
+.v88_ck_ams:
+        cmp.b   GH_V86_KEY+34(%a2),%d5
+        bne.w   .v88_ck_no
+/* translado em duas contas sem sinal */
+        move.l  %d2,%d5
+        or.l    %d3,%d5
+        beq.w   .v88_ck_igual
+        tst.b   GH_V86_FLAG+1(%a2)           /* gravado com clamp: so posicao idem */
+        bne.w   .v88_ck_no
+        move.l  %d2,%d5
+        sub.l   GH_V86_RNG+0(%a2),%d5
+        cmp.l   GH_V86_RNG+4(%a2),%d5
+        bhi.w   .v88_ck_no
+        move.l  %d3,%d5
+        sub.l   GH_V86_RNG+8(%a2),%d5
+        cmp.l   GH_V86_RNG+12(%a2),%d5
+        bhi.w   .v88_ck_no
+        move.l  %d2,%d6
+        lsl.l   #8,%d6
+        lsl.l   #8,%d6                       /* LICAO 68000: shift imediato 1..8   */
+        and.l   #0x0000ffff,%d3
+        or.l    %d3,%d6
+        bra.s   .v88_ck_tick
+.v88_ck_igual:
+        moveq   #0,%d6
+.v88_ck_tick:
+/* Se o bloco gravou a amarela e o campo do jogo morreu, o caminho cheio teria
+   descontado a trava neste quadro.  Descontar aqui, uma vez so, para a amarela
+   nao virar eterna no cache. */
+        tst.l   %d1
+        bne.s   .v88_ck_fim
+        tst.b   GH_V86_KEY+34(%a2)
+        beq.s   .v88_ck_fim
+        movea.l GH_V86_YPTR(%a2),%a0
+        subq.b  #1,GH_V38_YTMR(%a0)
+.v88_ck_fim:
+        moveq   #1,%d0
+        rts
+.v88_ck_no:
+        moveq   #0,%d0
+        rts
+
+        .align  2
+.v88_fill:
+/* V88 - assa a chave crua no bloco no caminho cheio (~0,7% dos quadros).  %a2 =
+   base do bloco; %d5 (nrec) e %a1/%a3 NAO sao tocados.  %a6 e recarregado a
+   partir de GH_V86_CURBLK porque .v37_lutador nao promete preserva-lo.  Pose
+   fora da ROM grava 0xFFFFFFFF no ponteiro: nenhum frame de dentro da ROM vale
+   isso, entao o bloco nunca casa (a V86 forçava o mesmo pelo teste de faixa). */
+        move.l  GH_V86_CURBLK,%d0
+        cmpi.l  #GH_V86_RAM,%d0
+        bne.s   .v88_f_p2
+        movea.l #GH_V37_PL1,%a6
+        move.l  #GH_V38_YSAV,GH_V86_YPTR(%a2)
+        bra.s   .v88_f_lut
+.v88_f_p2:
+        movea.l #GH_V37_PL2,%a6
+        move.l  #GH_V38_YSAV+16,GH_V86_YPTR(%a2)
+.v88_f_lut:
+        move.w  0x0006(%a6),%d0
+        sub.w   GH_V37_ESQ,%d0
+        ext.l   %d0
+        move.l  %d0,GH_V86_X0(%a2)
+        move.w  0x000a(%a6),%d0
+        neg.w   %d0
+        addi.w  #239,%d0
+        add.w   GH_V37_TOP,%d0
+        ext.l   %d0
+        move.l  %d0,GH_V86_Y0(%a2)
+        move.l  0x0034(%a6),GH_V86_KEY+0(%a2)
+        move.l  0x0064(%a6),%d0
+        move.l  %d0,GH_V86_KEY+4(%a2)
+        move.l  0x0068(%a6),%d1
+        move.l  %d1,GH_V86_KEY+8(%a2)
+        move.l  0x006c(%a6),GH_V86_KEY+12(%a2)
+        move.b  0x0003(%a6),GH_V86_KEY+28(%a2)
+        move.b  0x0012(%a6),GH_V86_KEY+29(%a2)
+        move.b  0x0143(%a6),GH_V86_KEY+30(%a2)
+        move.b  0x0181(%a6),GH_V86_KEY+31(%a2)
+        move.b  0x01a1(%a6),GH_V86_KEY+32(%a2)
+        move.b  0x01bf(%a6),GH_V86_KEY+33(%a2)
+        move.l  0x001a(%a6),%d2
+        move.l  %d2,GH_V86_KEY+16(%a2)
+        movea.l %d2,%a4
+        sub.l   #0x00100000,%a4
+        cmp.l   #0x00300000,%a4
+        bcs.s   .v88_f_anim
+        move.l  #0xffffffff,GH_V86_KEY+16(%a2)
+        bra.s   .v88_f_am
+.v88_f_anim:
+        move.l  8(%a4),GH_V86_KEY+20(%a2)
+        move.l  0x000c(%a4),GH_V86_KEY+24(%a2)
+.v88_f_am:
+        move.l  GH_V86_KEY+4(%a2),%d0
+        or.l    GH_V86_KEY+8(%a2),%d0
+        bne.s   .v88_f_am1
+        movea.l GH_V86_YPTR(%a2),%a5
+        tst.b   GH_V38_YTMR(%a5)
+        beq.s   .v88_f_am0
+.v88_f_am1:
+        move.b  #1,GH_V86_KEY+34(%a2)
+        bra.s   .v88_f_rng
+.v88_f_am0:
+        clr.b   GH_V86_KEY+34(%a2)
+.v88_f_rng:
+/* dxlo = -minL e spanx = 383 - (maxR - minL); dylo = -minT e
+   spany = 223 - (maxB - minT).  Boxe encostado na borda foi rejeitado la em
+   .v37_rect, entao os dois spans sao >= 0 quando a assinatura diz "pode
+   deslocar"; se algum for negativo, nenhuma delta passa e o bloco refaz. */
+        move.w  GH_V86_BB+0,%d0
+        ext.l   %d0
+        move.l  %d0,%d1
+        neg.l   %d1
+        move.l  %d1,GH_V86_RNG+0(%a2)
+        move.w  GH_V86_BB+2,%d1
+        ext.l   %d1
+        sub.l   %d1,%d0
+        addi.l  #383,%d0
+        move.l  %d0,GH_V86_RNG+4(%a2)
+        move.w  GH_V86_BB+4,%d0
+        ext.l   %d0
+        move.l  %d0,%d1
+        neg.l   %d1
+        move.l  %d1,GH_V86_RNG+8(%a2)
+        move.w  GH_V86_BB+6,%d1
+        ext.l   %d1
+        sub.l   %d1,%d0
+        addi.l  #223,%d0
+        move.l  %d0,GH_V86_RNG+12(%a2)
+        rts
+        .endif
+
+        .align  2
+        .if     GH_V88_KEY == 0
 .v86_key:
 /* Monta GH_V86_KBUF (9 longs): posx de tela, base_y e a chave K0..K6.  So le
    %a6, GH_V37_ESQ/TOP e a trava da amarela.  Scratch: %d0..%d2 e %a0.  A
@@ -2589,6 +2946,7 @@ gh_v37_menotail_v37:
         or.l    %d1,%d0
         move.l  %d0,GH_V86_KBUF+32           /* K6 porteiros do agarravel           */
         rts
+        .endif
 
         .align  2
 .v86_store:
@@ -2615,6 +2973,11 @@ gh_v37_menotail_v37:
         bls.w   .v86_st_n0
         addq.l  #1,GH_V86_STAT+12            /* streams acima de 64 registros     */
 .v86_st_n0:
+        .if     GH_V88_KEY
+/* V88 - com a chave crua nao existe espelho de nove longs: a chave vai direto
+   do lutador para o bloco.  %d5 (nrec) e %a1/%a3 nao sao tocados. */
+        bsr.w   .v88_fill
+        .else
         jsr     .v86_key                     /* monta KBUF com o estado de agora  */
         moveq   #8,%d6                       /* 9 longs: posx, base_y, K0..K6     */
         movea.l #GH_V86_KBUF,%a4
@@ -2622,8 +2985,11 @@ gh_v37_menotail_v37:
 .v86_st_key:
         move.l  (%a4)+,(%a5)+
         dbra    %d6,.v86_st_key
+        .endif
+        .if     GH_V88_KEY == 0
         move.l  GH_V86_BB+0,GH_V86_BBOX+0(%a2)
         move.l  GH_V86_BB+4,GH_V86_BBOX+4(%a2)
+        .endif
 /* Direito de deslocar = nenhum retangulo encostou na borda (o bbox entrega:
    L<0 vira minL<0, R>383 vira maxR>383, T<0 vira minT<0, B>223 vira maxB>223,
    e toda rejeicao arrasta um destes porque L<=R e T<=B) E o guarda atomica de

@@ -1,0 +1,18 @@
+rec89 chip /tmp/v89/v89_c2.bin 524288B nf=90
+rec89 inicio
+rec89>> fase nada
+rec89 LUTA 3521
+rec89 nada    n=91 min=109 med=109 max=109 delta=0
+rec89>> fase hud
+rec89 hud     n=91 min=164 med=164 max=164 delta=55
+rec89>> fase hit
+rec89 hit     n=91 min=189 med=189 max=189 delta=80
+rec89>> fase juntos
+rec89 juntos  n=91 min=244 med=244 max=244 delta=135
+rec89>> fase menu
+rec89 nada    n=91 min=109 med=109 max=109 delta=0
+rec89 hud     n=91 min=164 med=164 max=164 delta=55
+rec89 hit     n=91 min=189 med=189 max=189 delta=80
+rec89 juntos  n=91 min=244 med=244 max=244 delta=135
+rec89 menu    n=90 min=250 med=250 max=250 delta=141
+rec89 FIM estado=000a

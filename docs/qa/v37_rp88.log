@@ -1,0 +1,19 @@
+rp88 chip /tmp/v88/key1.bin 524288B
+rp88 inicio
+rp88 LUTA 3457 HUD=1 HIT=1
+rp88 snap A_80 true nil
+rp88 snap A_81 true nil
+rp88 >>> HUD DESLIGADO n=320 (HITBOX continua ligada)
+rp88 snap B_541 true nil
+rp88 snap B_542 true nil
+rp88 snap B_544 true nil
+rp88 snap B_545 true nil
+rp88 snap B_546 true nil
+rp88 snap B_547 true nil
+rp88 >>> HUD RELIGADO n=720
+rp88 snap C_940 true nil
+rp88 snap C_941 true nil
+rp88 snap C_942 true nil
+rp88 snap C_943 true nil
+rp88 FIM tick=3409838112 stuck=0 resets=0 estado=000a PREV=0 PLOW=0 HUD=1 HIT=0
+rp88 >>> VIVO <<<

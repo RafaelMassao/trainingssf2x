@@ -1,0 +1,8 @@
+v47_jump00 chip /tmp/chip_v47.bin 524288B
+v47_jump00 inicio
+v47_jump00 LUTA 3457
+v47_jump00 FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v47_jump00 RES 00 luta=600/600 quadros_host=599 saltos=[40,40] MED=40 DEC=0/600 PREV=0 PLOW=0 CAR 0/0 0/0/0/0/0/0
+v47_jump00 FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v47_jump00 RES 00 luta=600/600 quadros_host=600 saltos=[40,41] MED=40 DEC=0/600 PREV=0 PLOW=0 CAR 0/0 0/0/0/0/0/0
+v47_jump00 FIM

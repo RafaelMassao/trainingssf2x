@@ -1,0 +1,19 @@
+rp87b chip /tmp/chip_v87c.bin 524288B
+rp87b inicio
+rp87b LUTA 3457 HUD=1 HIT=1
+rp87b snap A_80 true nil
+rp87b snap A_81 true nil
+rp87b >>> HUD DESLIGADO n=320 (HITBOX continua ligada)
+rp87b snap B_541 true nil
+rp87b snap B_542 true nil
+rp87b snap B_544 true nil
+rp87b snap B_545 true nil
+rp87b snap B_546 true nil
+rp87b snap B_547 true nil
+rp87b >>> HUD RELIGADO n=720
+rp87b snap C_940 true nil
+rp87b snap C_941 true nil
+rp87b snap C_942 true nil
+rp87b snap C_943 true nil
+rp87b FIM tick=3409838112 stuck=0 resets=0 estado=000a PREV=0 PLOW=0 HUD=1 HIT=0
+rp87b >>> VIVO <<<

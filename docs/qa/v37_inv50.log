@@ -1,0 +1,61 @@
+inv50 chip /tmp/chip_v49a.bin
+inv50 inicio
+inv50 LUTA 3457
+inv50 PREV=34 PLOW=0
+A RESUMO registros=0 azulejos=0 blocos: 
+B r0   @709368 x=e058 y=2058 code=c0b5 col=0a09 nx=11 ny=1 pal=09 az=11
+B r1   @709370 x=e108 y=2058 code=c094 col=0409 nx=5 ny=1 pal=09 az=5
+B r2   @709378 x=e158 y=0058 code=f270 col=0109 nx=2 ny=1 pal=09 az=2
+B r3   @709380 x=e178 y=0058 code=f270 col=0109 nx=2 ny=1 pal=09 az=2
+B r4   @709388 x=e198 y=0058 code=f270 col=0109 nx=2 ny=1 pal=09 az=2
+B r5   @709390 x=e198 y=0038 code=f270 col=1109 nx=2 ny=2 pal=09 az=4
+B r6   @709398 x=e058 y=0038 code=f270 col=1109 nx=2 ny=2 pal=09 az=4
+B r7   @7093a0 x=e078 y=0038 code=f270 col=1109 nx=2 ny=2 pal=09 az=4
+B r8   @7093a8 x=e098 y=0038 code=f270 col=1109 nx=2 ny=2 pal=09 az=4
+B r9   @7093b0 x=e0b8 y=0038 code=f270 col=1109 nx=2 ny=2 pal=09 az=4
+B r10  @7093b8 x=e0d8 y=0038 code=f270 col=1109 nx=2 ny=2 pal=09 az=4
+B r11  @7093c0 x=e0f8 y=0038 code=f270 col=1109 nx=2 ny=2 pal=09 az=4
+B r12  @7093c8 x=e118 y=0038 code=f270 col=1109 nx=2 ny=2 pal=09 az=4
+B r13  @7093d0 x=e138 y=0038 code=f270 col=1109 nx=2 ny=2 pal=09 az=4
+B r14  @7093d8 x=e158 y=0038 code=f270 col=1109 nx=2 ny=2 pal=09 az=4
+B r15  @7093e0 x=e178 y=0038 code=f270 col=1109 nx=2 ny=2 pal=09 az=4
+B r16  @7093e8 x=e066 y=2040 code=c06b col=041a nx=5 ny=1 pal=26 az=5
+B r17  @7093f0 x=e066 y=204c code=df08 col=031a nx=4 ny=1 pal=26 az=4
+B r18  @7093f8 x=e066 y=2058 code=c131 col=031a nx=4 ny=1 pal=26 az=4
+B r19  @709400 x=e0ce y=2040 code=c171 col=031a nx=4 ny=1 pal=26 az=4
+B r20  @709408 x=e0ce y=204c code=c161 col=041a nx=5 ny=1 pal=26 az=5
+B r21  @709410 x=e0ce y=2058 code=c141 col=021a nx=3 ny=1 pal=26 az=3
+B r22  @709418 x=e0be y=0040 code=8002 col=001a nx=1 ny=1 pal=26 az=1
+B r23  @709420 x=e0be y=004c code=8002 col=001a nx=1 ny=1 pal=26 az=1
+B r24  @709428 x=e0be y=0058 code=8000 col=001a nx=1 ny=1 pal=26 az=1
+B r25  @709430 x=e124 y=0040 code=8002 col=001a nx=1 ny=1 pal=26 az=1
+B r26  @709438 x=e124 y=004c code=8002 col=001a nx=1 ny=1 pal=26 az=1
+B r27  @709440 x=e124 y=0058 code=8002 col=001a nx=1 ny=1 pal=26 az=1
+B r28  @709448 x=e14e y=0058 code=8000 col=001a nx=1 ny=1 pal=26 az=1
+B r29  @709450 x=e156 y=0058 code=802f col=001a nx=1 ny=1 pal=26 az=1
+B r30  @709458 x=e15e y=0058 code=8003 col=001a nx=1 ny=1 pal=26 az=1
+B r31  @709460 x=e166 y=0058 code=8000 col=001a nx=1 ny=1 pal=26 az=1
+B r32  @709468 x=e17e y=0058 code=8000 col=001a nx=1 ny=1 pal=26 az=1
+B r179 @709900 x=e0a7 y=205e code=c0d1 col=0011 nx=1 ny=1 pal=17 az=1
+B r180 @709908 x=e0b2 y=205e code=c0d1 col=0011 nx=1 ny=1 pal=17 az=1
+B r181 @709910 x=e0a7 y=2076 code=c0d1 col=0011 nx=1 ny=1 pal=17 az=1
+B r182 @709918 x=e0b2 y=2076 code=c0d1 col=0011 nx=1 ny=1 pal=17 az=1
+B r183 @709920 x=e0a7 y=206d code=c120 col=0011 nx=1 ny=1 pal=17 az=1
+B r184 @709928 x=e0a7 y=2076 code=c120 col=0011 nx=1 ny=1 pal=17 az=1
+B r185 @709930 x=e0c1 y=206d code=c120 col=0011 nx=1 ny=1 pal=17 az=1
+B r186 @709938 x=e0c1 y=2076 code=c120 col=0011 nx=1 ny=1 pal=17 az=1
+B r187 @709940 x=e093 y=2070 code=c0d1 col=0111 nx=2 ny=1 pal=17 az=2
+B r188 @709948 x=e0b2 y=2070 code=c0d1 col=0011 nx=1 ny=1 pal=17 az=1
+B r189 @709950 x=e093 y=20a2 code=c0d1 col=0111 nx=2 ny=1 pal=17 az=2
+B r190 @709958 x=e0b2 y=20a2 code=c0d1 col=0011 nx=1 ny=1 pal=17 az=1
+B r191 @709960 x=e093 y=207f code=c120 col=2011 nx=1 ny=3 pal=17 az=3
+B r192 @709968 x=e093 y=20a2 code=c120 col=0011 nx=1 ny=1 pal=17 az=1
+B r193 @709970 x=e0c1 y=207f code=c120 col=2011 nx=1 ny=3 pal=17 az=3
+B r194 @709978 x=e0c1 y=20a2 code=c120 col=0011 nx=1 ny=1 pal=17 az=1
+B r195 @709980 x=e093 y=20a3 code=c0d1 col=0111 nx=2 ny=1 pal=17 az=2
+B r196 @709988 x=e0b2 y=20a3 code=c0d1 col=0011 nx=1 ny=1 pal=17 az=1
+B r197 @709990 x=e093 y=20c9 code=c0d1 col=0111 nx=2 ny=1 pal=17 az=2
+B r198 @709998 x=e0b2 y=20c9 code=c0d1 col=0011 nx=1 ny=1 pal=17 az=1
+B r199 @7099a0 x=e093 y=20b2 code=c120 col=1011 nx=1 ny=2 pal=17 az=2
+B RESUMO registros=54 azulejos=132 blocos: 11x1=1 1x1=25 1x2=1 1x3=2 2x1=7 2x2=11 3x1=1 4x1=3 5x1=3
+inv50 FIM

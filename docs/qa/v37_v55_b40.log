@@ -1,0 +1,10 @@
+v55_b40 chip /tmp/chip_v71abl.bin 524288B
+v55_b40 inicio
+v55_b40 LUTA 3457
+v55_b40 FASE 1000(?) HUD=1 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v55_b40 RES 1000 MED=43 DEC=0/600 PREV=28 PLOW=0 AZU rec=181 til=46336
+v55_b40 MARK 1000 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=648 nz=182 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v55_b40 FASE 1100(?) HUD=1 HIT=1 SKIPPAL=0 SKIPDRAW=0
+v55_b40 RES 1100 MED=53 DEC=0/600 PREV=28 PLOW=136 AZU rec=317 til=81152
+v55_b40 MARK 1100 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=935 nz=317 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v55_b40 FIM

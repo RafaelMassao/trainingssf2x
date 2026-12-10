@@ -1,0 +1,18 @@
+rec83 chip /tmp/chip_blk1.bin 524288B nf=90
+rec83 inicio
+rec83>> fase nada
+rec83 LUTA 3521
+rec83 nada    n=91 min=109 med=109 max=109 delta=0
+rec83>> fase hud
+rec83 hud     n=91 min=109 med=109 max=109 delta=0
+rec83>> fase hit
+rec83 hit     n=91 min=189 med=189 max=189 delta=80
+rec83>> fase juntos
+rec83 juntos  n=91 min=189 med=189 max=189 delta=80
+rec83>> fase menu
+rec83 nada    n=91 min=109 med=109 max=109 delta=0
+rec83 hud     n=91 min=109 med=109 max=109 delta=0
+rec83 hit     n=91 min=189 med=189 max=189 delta=80
+rec83 juntos  n=91 min=189 med=189 max=189 delta=80
+rec83 menu    n=90 min=250 med=250 max=250 delta=141
+rec83 FIM estado=000a

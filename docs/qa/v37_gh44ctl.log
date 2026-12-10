@@ -1,0 +1,13 @@
+gh44ctl chip /tmp/chip_v44fix.bin
+gh44ctl inicio
+gh44ctl LUTA 3454
+gh44ctl gravando       st=1 flags=01 err=0 banner=1 len=25 pos=24 prev=113 x2=571
+gh44ctl gravando       st=1 flags=01 err=0 banner=1 len=55 pos=54 prev=113 x2=571
+gh44ctl gravando       st=1 flags=01 err=0 banner=1 len=75 pos=74 prev=113 x2=571
+gh44ctl tocando        st=2 flags=01 err=0 banner=1 len=96 pos=28 prev=113 x2=618
+gh44ctl tocando        st=2 flags=01 err=0 banner=1 len=96 pos=68 prev=113 x2=646
+gh44ctl tocando        st=2 flags=01 err=0 banner=1 len=96 pos=32 prev=113 x2=624
+gh44ctl depois-2toque  st=0 flags=01 err=0 banner=0 len=96 pos=63 prev=113 x2=558
+gh44ctl regravando     st=1 flags=01 err=0 banner=1 len=35 pos=34 prev=113 x2=542
+gh44ctl fim            st=1 flags=01 err=0 banner=1 len=55 pos=54 prev=113 x2=515
+gh44ctl VEREDITO st_final=1 banner_visto=1 len=55 shots=7 >>> GHOST VIVO <<<

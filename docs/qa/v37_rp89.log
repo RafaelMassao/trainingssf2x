@@ -1,0 +1,19 @@
+rp89 chip /tmp/v89/v89_c2.bin 524288B
+rp89 inicio
+rp89 LUTA 3457 HUD=1 HIT=1
+rp89 snap A_80 true nil
+rp89 snap A_81 true nil
+rp89 >>> HUD DESLIGADO n=320 (HITBOX continua ligada)
+rp89 snap B_541 true nil
+rp89 snap B_542 true nil
+rp89 snap B_544 true nil
+rp89 snap B_545 true nil
+rp89 snap B_546 true nil
+rp89 snap B_547 true nil
+rp89 >>> HUD RELIGADO n=720
+rp89 snap C_940 true nil
+rp89 snap C_941 true nil
+rp89 snap C_942 true nil
+rp89 snap C_943 true nil
+rp89 FIM tick=3409969184 stuck=0 resets=0 estado=000a PREV=0 PLOW=0 HUD=1 HIT=0
+rp89 >>> VIVO <<<

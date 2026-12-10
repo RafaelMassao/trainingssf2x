@@ -1,0 +1,8 @@
+mc49a chip /tmp/chip_v49a.bin hud=1 hit=1 luta=1
+mc49a inicio
+mc49a LUTA 3521
+mc49a MENU-ABRIU n=281 PREV=61 PLOW=0
+mc49a m000 n=320 MENU=1 HUD=1 HIT=0 PREV=53 PLOW=0 estado=000a
+mc49a m020 n=340 MENU=1 HUD=1 HIT=0 PREV=61 PLOW=0 estado=000a
+mc49a m040 n=360 MENU=1 HUD=1 HIT=0 PREV=61 PLOW=0 estado=000a
+mc49a FIM shots=60 n=379 MENU=1 estado=000a

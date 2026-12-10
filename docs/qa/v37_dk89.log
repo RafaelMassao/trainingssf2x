@@ -1,0 +1,11 @@
+dk89 chip /tmp/v89/v89_c2.bin
+dk89 inicio
+dk89 LUTA 3454 SHA[ffff ffff ffff ffff ffff ffff ffff ffff]
+dk89 n=300 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk89 n=600 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk89 n=900 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk89 n=1200 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk89 n=1800 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk89 n=2100 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk89 n=2400 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk89 FIM n=2400 estado=000a

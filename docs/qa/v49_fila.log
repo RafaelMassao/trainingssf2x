@@ -1,0 +1,95 @@
+fila inicio
+fila --- SEM_OVERLAY banco 700000
+fila  marcador_em_registro=-1 (addr 6ffff8)
+fila  registros_nao_zerados=0 zerados=1024
+fila   [ 728] x=0000 y=0000 code=0000 attr=0000
+fila   [ 729] x=0000 y=0000 code=0000 attr=0000
+fila   [ 730] x=0000 y=0000 code=0000 attr=0000
+fila   [ 731] x=0000 y=0000 code=0000 attr=0000
+fila   [ 732] x=0000 y=0000 code=0000 attr=0000
+fila   [ 733] x=0000 y=0000 code=0000 attr=0000
+fila   [ 734] x=0000 y=0000 code=0000 attr=0000
+fila   [ 735] x=0000 y=0000 code=0000 attr=0000
+fila   [ 736] x=0000 y=0000 code=0000 attr=0000
+fila   [ 737] x=0000 y=0000 code=0000 attr=0000
+fila   [ 738] x=0000 y=0000 code=0000 attr=0000
+fila   [ 739] x=0000 y=0000 code=0000 attr=0000
+fila   [ 740] x=0000 y=0000 code=0000 attr=0000
+fila   POOL [ 796] x=0000 y=0000 code=0000 attr=0000
+fila   POOL [ 830] x=0000 y=0000 code=0000 attr=0000
+fila --- HUD_HIT_ON banco 700000
+fila  marcador_em_registro=-1 (addr 6ffff8)
+fila  registros_nao_zerados=0 zerados=1024
+fila   [ 728] x=0000 y=0000 code=0000 attr=0000
+fila   [ 729] x=0000 y=0000 code=0000 attr=0000
+fila   [ 730] x=0000 y=0000 code=0000 attr=0000
+fila   [ 731] x=0000 y=0000 code=0000 attr=0000
+fila   [ 732] x=0000 y=0000 code=0000 attr=0000
+fila   [ 733] x=0000 y=0000 code=0000 attr=0000
+fila   [ 734] x=0000 y=0000 code=0000 attr=0000
+fila   [ 735] x=0000 y=0000 code=0000 attr=0000
+fila   [ 736] x=0000 y=0000 code=0000 attr=0000
+fila   [ 737] x=0000 y=0000 code=0000 attr=0000
+fila   [ 738] x=0000 y=0000 code=0000 attr=0000
+fila   [ 739] x=0000 y=0000 code=0000 attr=0000
+fila   [ 740] x=0000 y=0000 code=0000 attr=0000
+fila   POOL [ 796] x=0000 y=0000 code=0000 attr=0000
+fila   POOL [ 830] x=0000 y=0000 code=0000 attr=0000
+fila --- HUD_HIT_ON_B banco 708000
+fila  marcador_em_registro=-1 (addr 707ff8)
+fila  registros_nao_zerados=243 zerados=781
+fila   regs  384.. 447 usados=20
+fila   regs  448.. 511 usados=54
+fila   regs  512.. 575 usados=40
+fila   regs  576.. 639 usados=30
+fila   regs  640.. 703 usados=11
+fila   regs  768.. 831 usados=32
+fila   regs  832.. 895 usados=56
+fila   [ 728] x=0000 y=0000 code=0000 attr=0000
+fila   [ 729] x=0000 y=0000 code=0000 attr=0000
+fila   [ 730] x=0000 y=0000 code=0000 attr=0000
+fila   [ 731] x=0000 y=0000 code=0000 attr=0000
+fila   [ 732] x=0000 y=0000 code=0000 attr=0000
+fila   [ 733] x=0000 y=0000 code=0000 attr=0000
+fila   [ 734] x=0000 y=0000 code=0000 attr=0000
+fila   [ 735] x=0000 y=0000 code=0000 attr=0000
+fila   [ 736] x=0000 y=0000 code=0000 attr=0000
+fila   [ 737] x=0000 y=0000 code=0000 attr=0000
+fila   [ 738] x=0000 y=0000 code=0000 attr=0000
+fila   [ 739] x=0000 y=0000 code=0000 attr=0000
+fila   [ 740] x=0000 y=0000 code=0000 attr=0000
+fila   POOL [ 796] x=0000 y=0000 code=0000 attr=0000
+fila   POOL [ 800] x=e10f y=2024 code=c0d1 attr=0011
+fila   POOL [ 801] x=e11c y=2024 code=c0d1 attr=0011
+fila   POOL [ 802] x=e10f y=2036 code=c0d1 attr=0011
+fila   POOL [ 803] x=e11c y=2036 code=c0d1 attr=0011
+fila   POOL [ 804] x=e10f y=2033 code=c120 attr=0011
+fila   POOL [ 805] x=e10f y=2036 code=c120 attr=0011
+fila   POOL [ 806] x=e12b y=2033 code=c120 attr=0011
+fila   POOL [ 807] x=e12b y=2036 code=c120 attr=0011
+fila   POOL [ 808] x=e102 y=2034 code=c0d1 attr=0111
+fila   POOL [ 809] x=e11b y=2034 code=c0d1 attr=0011
+fila   POOL [ 810] x=e102 y=205e code=c0d1 attr=0111
+fila   POOL [ 811] x=e11b y=205e code=c0d1 attr=0011
+fila   POOL [ 812] x=e102 y=2043 code=c120 attr=1011
+fila   POOL [ 813] x=e102 y=205e code=c120 attr=0011
+fila   POOL [ 814] x=e12a y=2043 code=c120 attr=1011
+fila   POOL [ 815] x=e12a y=205e code=c120 attr=0011
+fila   POOL [ 816] x=e102 y=2057 code=c0d1 attr=0111
+fila   POOL [ 817] x=e11b y=2057 code=c0d1 attr=0011
+fila   POOL [ 818] x=e102 y=2071 code=c0d1 attr=0111
+fila   POOL [ 819] x=e11b y=2071 code=c0d1 attr=0011
+fila   POOL [ 820] x=e102 y=2066 code=c120 attr=0011
+fila   POOL [ 821] x=e102 y=2071 code=c120 attr=0011
+fila   POOL [ 822] x=e12a y=2066 code=c120 attr=0011
+fila   POOL [ 823] x=e12a y=2071 code=c120 attr=0011
+fila   POOL [ 824] x=e0fc y=2085 code=c0d1 attr=0011
+fila   POOL [ 825] x=e107 y=2085 code=c0d1 attr=0011
+fila   POOL [ 826] x=e0fc y=209b code=c0d1 attr=0011
+fila   POOL [ 827] x=e107 y=209b code=c0d1 attr=0011
+fila   POOL [ 828] x=e0fc y=2094 code=c120 attr=0011
+fila   POOL [ 829] x=e0fc y=209b code=c120 attr=0011
+fila   POOL [ 830] x=e116 y=2094 code=c120 attr=0011
+fila  PREV=0 PLOW=88
+fila  SAVE=701368
+fila FIM

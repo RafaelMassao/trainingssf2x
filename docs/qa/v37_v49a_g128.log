@@ -1,0 +1,10 @@
+v49a_g128 chip /tmp/chip_v57pg.bin 524288B
+v49a_g128 inicio
+v49a_g128 LUTA 3457
+v49a_g128 FASE 0000(?) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v49a_g128 RES 0000 MED=41 DEC=0/600 PREV=0 PLOW=0 AZU rec=153 til=39168
+v49a_g128 MARK 0000 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=620 nz=153 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_g128 FASE 1000(?) HUD=1 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v49a_g128 RES 1000 MED=41 DEC=0/600 PREV=0 PLOW=0 AZU rec=153 til=39168
+v49a_g128 MARK 1000 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=620 nz=153 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_g128 FIM

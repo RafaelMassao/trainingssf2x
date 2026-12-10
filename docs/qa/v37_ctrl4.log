@@ -1,0 +1,6 @@
+ctrl4 chip /tmp/chip_v49a.bin 524288B
+ctrl4 inicio
+ctrl4 LUTA 3457
+ctrl4 FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+ctrl4 RES 00 MED=41 DEC=0/200 PREV=0 PLOW=0 AZU rec=153 til=39168
+ctrl4 FIM

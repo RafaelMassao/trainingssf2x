@@ -1,0 +1,18 @@
+rec90 chip /tmp/chip_v90b.bin 524288B nf=90
+rec90 inicio
+rec90>> fase nada
+rec90 LUTA 3521
+rec90 nada    n=91 min=109 med=109 max=109 delta=0
+rec90>> fase hud
+rec90 hud     n=91 min=180 med=180 max=180 delta=71
+rec90>> fase hit
+rec90 hit     n=91 min=189 med=189 max=189 delta=80
+rec90>> fase juntos
+rec90 juntos  n=91 min=260 med=260 max=260 delta=151
+rec90>> fase menu
+rec90 nada    n=91 min=109 med=109 max=109 delta=0
+rec90 hud     n=91 min=180 med=180 max=180 delta=71
+rec90 hit     n=91 min=189 med=189 max=189 delta=80
+rec90 juntos  n=91 min=260 med=260 max=260 delta=151
+rec90 menu    n=90 min=250 med=250 max=250 delta=141
+rec90 FIM estado=000a

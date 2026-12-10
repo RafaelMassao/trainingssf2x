@@ -1,0 +1,12 @@
+st90 chip /tmp/chip_v90b.bin
+st90 inicio
+st90 LUTA 3457
+st90 n=360 tick=3141074980 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=88 fora=0
+st90 n=960 tick=318963748 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st90 n=1560 tick=1807876132 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st90 n=2160 tick=3280011300 estado=000a HUD=1 HIT=0 MENU=1 PREV=53 PLOW=0 fora=0
+st90 n=2760 tick=458031140 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st90 n=3360 tick=1930887204 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st90 n=3960 tick=3419734052 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st90 FIM n=4000 maxstuck=0 fora=0 timeovers=7 tick=4077191204 estado=000a
+st90 >>> VIVO <<<

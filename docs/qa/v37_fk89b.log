@@ -1,0 +1,4 @@
+fk89b chip /tmp/v89/v89_c3.bin
+fk89b inicio
+fk89b LUTA 3457
+fk89b FIM shots=140 HUD=1 HIT=0 estado=000a

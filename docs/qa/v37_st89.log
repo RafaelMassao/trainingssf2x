@@ -1,0 +1,12 @@
+st89 chip /tmp/v89/v89_c2.bin
+st89 inicio
+st89 LUTA 3457
+st89 n=360 tick=3141074980 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=88 fora=0
+st89 n=960 tick=319160356 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st89 n=1560 tick=1808203812 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st89 n=2160 tick=3280470052 estado=000a HUD=1 HIT=0 MENU=1 PREV=53 PLOW=0 fora=0
+st89 n=2760 tick=458293284 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st89 n=3360 tick=1930952740 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st89 n=3960 tick=3419930660 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st89 FIM n=4000 maxstuck=0 fora=0 timeovers=7 tick=4077453348 estado=000a
+st89 >>> VIVO <<<

@@ -1,0 +1,12 @@
+st83 chip /tmp/chip_blk1.bin
+st83 inicio
+st83 LUTA 3457
+st83 n=360 tick=3139567652 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st83 n=960 tick=331939876 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st83 n=1560 tick=1803092004 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st83 n=2160 tick=3273785380 estado=000a HUD=1 HIT=0 MENU=1 PREV=53 PLOW=0 fora=0
+st83 n=2760 tick=465698852 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st83 n=3360 tick=1936130084 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st83 n=3960 tick=3407085604 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st83 FIM n=4000 maxstuck=0 fora=0 timeovers=7 tick=4081057828 estado=000a
+st83 >>> VIVO <<<

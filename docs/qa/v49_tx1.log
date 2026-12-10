@@ -1,0 +1,17 @@
+tx1 inicio
+tx1 ATRASDA_LUTA OBJ=0000@900000 SC1=0000@900000 SC2=0000@900000 TX=0000@900000 OTHER=0000@900000 PAL=0000@900000
+tx1  regs2 x/y: SC1=0000,0000 SC2=0000,0000 TX=0000,0000 vidctl=0000
+tx1  out: OBJBASE=7080 UNK1=807d PRI=4650 UNK2=1101 XOFF=0040 YOFF=0010
+tx1  SC1 celulas_usadas=1152 codes_distintos=298 primeira=0
+tx1  SC2 celulas_usadas=1152 codes_distintos=298 primeira=0
+tx1  TX celulas_usadas=1152 codes_distintos=298 primeira=0
+tx1 SC1[0..15]=ff24 f700 f0a0 fa00 fe11 ff81 ffc5 ffff f111 ffb8 fc86 f643 f556 f334 f112 ffd0
+tx1 SC2[0..15]=ff24 f700 f0a0 fa00 fe11 ff81 ffc5 ffff f111 ffb8 fc86 f643 f556 f334 f112 ffd0
+tx1 TX[0..15]=ff24 f700 f0a0 fa00 fe11 ff81 ffc5 ffff f111 ffb8 fc86 f643 f556 f334 f112 ffd0
+tx1 GUARDEI 32 + 32 celulas
+tx1 RABISQUEI sc2+tx
+tx1 SOBREVIVEU sc2=16/32 tx=32/32
+tx1 pos-rabisco SC2 x/y=0000,0000 TX x/y=0000,0000
+tx1 DEPOIS_DE_ANDAR SC2 x/y=0000,0000 TX x/y=0000,0000 usadas sc2=1152 tx=1152
+tx1 RESTAUREI
+tx1 FIM

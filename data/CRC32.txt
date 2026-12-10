@@ -3,6 +3,6 @@
 51D96FAA  md5=d255b326fb5a8d6b5bc8d0672e2b7548   524288  delivery/v42_rom10_painel_espelhado/ssf2xjdi_training.10
 CBD630E9  md5=b604b5053592274375702b2d1c132d11   524288  delivery/v42_rom10_painel_espelhado/sfxjd.03c
 F7CD4133  md5=ffc3a1f7ad4b4e25164df91c1db26454   524288  delivery/v42_rom10_painel_espelhado/sfxjd.04a
-A3D0B23B  md5=cff7fc2b7a2efda5fa82ea4ebf785ee9   524288  delivery/avalaunch_v11_reversal_pilot/ssf2xjdi_training.10
+636AE033  md5=02fe00ac52a25a8f1bc6cfafb04a67bb   524288  delivery/avalaunch_v11_reversal_pilot/ssf2xjdi_training.10
 CBD630E9  md5=b604b5053592274375702b2d1c132d11   524288  delivery/avalaunch_v11_reversal_pilot/sfxjd.03c
 F7CD4133  md5=ffc3a1f7ad4b4e25164df91c1db26454   524288  delivery/avalaunch_v11_reversal_pilot/sfxjd.04a

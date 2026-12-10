@@ -1,0 +1,13 @@
+gh49a chip /tmp/chip_v49a.bin
+gh49a inicio
+gh49a LUTA 3454
+gh49a gravando       st=1 flags=01 err=0 banner=1 len=25 pos=24 prev=34 x2=571
+gh49a gravando       st=1 flags=01 err=0 banner=1 len=55 pos=54 prev=34 x2=571
+gh49a gravando       st=1 flags=01 err=0 banner=1 len=75 pos=74 prev=34 x2=571
+gh49a tocando        st=2 flags=01 err=0 banner=1 len=96 pos=28 prev=34 x2=622
+gh49a tocando        st=2 flags=01 err=0 banner=1 len=96 pos=68 prev=34 x2=639
+gh49a tocando        st=2 flags=01 err=0 banner=1 len=96 pos=32 prev=34 x2=624
+gh49a depois-2toque  st=0 flags=01 err=0 banner=0 len=96 pos=63 prev=34 x2=558
+gh49a regravando     st=1 flags=01 err=0 banner=1 len=35 pos=34 prev=34 x2=542
+gh49a fim            st=1 flags=01 err=0 banner=1 len=55 pos=54 prev=34 x2=517
+gh49a VEREDITO st_final=1 banner_visto=1 len=55 shots=7 >>> GHOST VIVO <<<

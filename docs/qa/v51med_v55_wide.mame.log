@@ -1,0 +1,12 @@
+ALSA lib seq_hw.c:528:(snd_seq_hw_open) open /dev/snd/seq failed: No such file or directory
+sfxjd.03c NOT FOUND (tried in ssf2xjr1d ssf2t)
+sfxjd.04a NOT FOUND (tried in ssf2xjr1d ssf2t)
+sfxd.09 NOT FOUND (tried in ssf2xjr1d ssf2t)
+sfx.21m NOT FOUND (tried in ssf2xjr1d ssf2t)
+sfx.23m NOT FOUND (tried in ssf2xjr1d ssf2t)
+sfx.25m NOT FOUND (tried in ssf2xjr1d ssf2t)
+sfx.27m NOT FOUND (tried in ssf2xjr1d ssf2t)
+dl-1425.bin WRONG CHECKSUMS:
+    EXPECTED: CRC(d6cf5ef5) SHA1(555f50fe5cdf127619da7d854c03f4a244a0c501)
+       FOUND: CRC(6ebed2ee) SHA1(ebdd38b69cd5b9f2d00d273c981e16960fbbb4f7)
+Fatal error: Required files are missing, the machine cannot be run.

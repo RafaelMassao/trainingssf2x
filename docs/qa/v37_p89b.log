@@ -1,0 +1,9 @@
+p89b chip /tmp/v89/v89_c3.bin 524288B
+p89b inicio
+p89b LUTA 3521
+p89b p0 n=63 PLOW=80 estado=000a
+p89b p10 n=93 PLOW=88 estado=000a
+p89b p20 n=123 PLOW=78 estado=000a
+p89b p30 n=153 PLOW=88 estado=000a
+p89b p40 n=183 PLOW=96 estado=000a
+p89b FIM shots=45 n=195

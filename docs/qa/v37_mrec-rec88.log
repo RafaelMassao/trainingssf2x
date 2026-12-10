@@ -1,0 +1,18 @@
+rec88 chip /tmp/v88/key1.bin 524288B nf=90
+rec88 inicio
+rec88>> fase nada
+rec88 LUTA 3521
+rec88 nada    n=91 min=109 med=109 max=109 delta=0
+rec88>> fase hud
+rec88 hud     n=91 min=168 med=168 max=168 delta=59
+rec88>> fase hit
+rec88 hit     n=91 min=189 med=189 max=189 delta=80
+rec88>> fase juntos
+rec88 juntos  n=91 min=248 med=248 max=248 delta=139
+rec88>> fase menu
+rec88 nada    n=91 min=109 med=109 max=109 delta=0
+rec88 hud     n=91 min=168 med=168 max=168 delta=59
+rec88 hit     n=91 min=189 med=189 max=189 delta=80
+rec88 juntos  n=91 min=248 med=248 max=248 delta=139
+rec88 menu    n=90 min=250 med=250 max=250 delta=141
+rec88 FIM estado=000a

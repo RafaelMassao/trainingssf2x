@@ -1,0 +1,10 @@
+v55_ablcodeE chip /tmp/chip_v49a.bin 524288B
+v55_ablcodeE inicio
+v55_ablcodeE LUTA 3457
+v55_ablcodeE FASE 0000(?) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v55_ablcodeE RES 0000 MED=41 DEC=0/600 PREV=0 PLOW=0 AZU rec=153 til=39168
+v55_ablcodeE MARK 0000 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=620 nz=153 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v55_ablcodeE FASE 1100(?) HUD=1 HIT=1 SKIPPAL=0 SKIPDRAW=0
+v55_ablcodeE RES 1100 MED=55 DEC=0/600 PREV=34 PLOW=80 AZU rec=244 til=62464
+v55_ablcodeE MARK 1100 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=879 nz=267 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v55_ablcodeE FIM

@@ -1,0 +1,16 @@
+v49a_lean chip /tmp/chip_v55lean.bin 524288B
+v49a_lean inicio
+v49a_lean LUTA 3457
+v49a_lean FASE 00(nada) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v49a_lean RES 00 MED=41 DEC=0/600 PREV=0 PLOW=0 AZU rec=153 til=39168
+v49a_lean MARK 00 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=620 nz=153 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_lean FASE 10(soHUD) HUD=1 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v49a_lean RES 10 MED=44 DEC=0/600 PREV=34 PLOW=0 AZU rec=186 til=47616
+v49a_lean MARK 10 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=653 nz=186 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_lean FASE 01(soHIT) HUD=0 HIT=1 SKIPPAL=0 SKIPDRAW=0
+v49a_lean RES 01 MED=46 DEC=0/600 PREV=0 PLOW=80 AZU rec=233 til=59648
+v49a_lean MARK 01 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=879 nz=233 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_lean FASE 11(junto) HUD=1 HIT=1 SKIPPAL=0 SKIPDRAW=0
+v49a_lean RES 11 MED=51 DEC=0/600 PREV=34 PLOW=80 AZU rec=266 til=68096
+v49a_lean MARK 11 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=879 nz=266 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_lean FIM

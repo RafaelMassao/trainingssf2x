@@ -1,0 +1,9 @@
+p83 chip /tmp/chip_blk1.bin 524288B
+p83 inicio
+p83 LUTA 3521
+p83 p0 n=63 PLOW=80 estado=000a
+p83 p10 n=93 PLOW=78 estado=000a
+p83 p20 n=123 PLOW=88 estado=000a
+p83 p30 n=153 PLOW=80 estado=000a
+p83 p40 n=183 PLOW=88 estado=000a
+p83 FIM shots=45 n=195

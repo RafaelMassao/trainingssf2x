@@ -1,0 +1,4 @@
+fk49b chip /tmp/chip_v49b.bin
+fk49b inicio
+fk49b LUTA 3457
+fk49b FIM shots=140 HUD=1 HIT=0 estado=000a

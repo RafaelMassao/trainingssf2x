@@ -1,0 +1,9 @@
+p47 chip /tmp/chip_v47.bin 524288B
+p47 inicio
+p47 LUTA 3526
+p47 p0 n=63 PLOW=80 estado=000a
+p47 p10 n=93 PLOW=78 estado=000a
+p47 p20 n=123 PLOW=88 estado=000a
+p47 p30 n=153 PLOW=88 estado=000a
+p47 p40 n=183 PLOW=80 estado=000a
+p47 FIM shots=45 n=195

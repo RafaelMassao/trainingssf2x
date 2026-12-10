@@ -1,0 +1,8 @@
+mc89 chip /tmp/v89/v89_c2.bin hud=1 hit=1 luta=1
+mc89 inicio
+mc89 LUTA 3521
+mc89 MENU-ABRIU n=281 PREV=61 PLOW=0
+mc89 m000 n=320 MENU=1 HUD=1 HIT=0 PREV=53 PLOW=0 estado=000a
+mc89 m020 n=340 MENU=1 HUD=1 HIT=0 PREV=61 PLOW=0 estado=000a
+mc89 m040 n=360 MENU=1 HUD=1 HIT=0 PREV=61 PLOW=0 estado=000a
+mc89 FIM shots=60 n=379 MENU=1 estado=000a

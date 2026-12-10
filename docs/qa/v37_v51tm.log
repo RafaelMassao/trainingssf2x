@@ -1,0 +1,7 @@
+v51tm tilemaps ok=false
+nenhuma tilemap acessivel por nome
+palette=false
+screen=sol.screen_device*: 0xaaab01947958
+  bitmap=nil
+  wh=384x224
+v51tm FIM

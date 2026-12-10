@@ -1,0 +1,8 @@
+mc87b chip /tmp/chip_v87c.bin hud=1 hit=1 luta=1
+mc87b inicio
+mc87b LUTA 3521
+mc87b MENU-ABRIU n=281 PREV=61 PLOW=0
+mc87b m000 n=320 MENU=1 HUD=1 HIT=0 PREV=53 PLOW=0 estado=000a
+mc87b m020 n=340 MENU=1 HUD=1 HIT=0 PREV=61 PLOW=0 estado=000a
+mc87b m040 n=360 MENU=1 HUD=1 HIT=0 PREV=61 PLOW=0 estado=000a
+mc87b FIM shots=60 n=379 MENU=1 estado=000a

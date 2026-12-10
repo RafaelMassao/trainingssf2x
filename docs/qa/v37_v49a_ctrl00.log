@@ -1,0 +1,16 @@
+v49a_ctrl00 chip /tmp/chip_abl.bin 524288B
+v49a_ctrl00 inicio
+v49a_ctrl00 LUTA 3457
+v49a_ctrl00 FASE 0000(?) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v49a_ctrl00 RES 0000 MED=41 DEC=0/600 PREV=0 PLOW=0 AZU rec=153 til=39168
+v49a_ctrl00 MARK 0000 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=620 nz=153 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_ctrl00 FASE 0000(?) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v49a_ctrl00 RES 0000 MED=41 DEC=0/600 PREV=0 PLOW=0 AZU rec=153 til=39168
+v49a_ctrl00 MARK 0000 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=620 nz=153 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_ctrl00 FASE 0000(?) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v49a_ctrl00 RES 0000 MED=41 DEC=0/600 PREV=0 PLOW=0 AZU rec=153 til=39168
+v49a_ctrl00 MARK 0000 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=620 nz=153 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_ctrl00 FASE 0000(?) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v49a_ctrl00 RES 0000 MED=41 DEC=0/600 PREV=0 PLOW=0 AZU rec=153 til=39168
+v49a_ctrl00 MARK 0000 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=620 nz=154 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_ctrl00 FIM

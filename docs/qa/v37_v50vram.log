@@ -1,0 +1,16 @@
+v50vram chip /tmp/chip_v49a.bin 524288B
+v50vram inicio
+v50vram LUTA 3457
+v50vram quadros=600 palavras=98304 estaveis=95666 sujas=1224
+v50vram ESTAVEL w=1 33045 palavras (0x9103b6..0x9205de)  ini: 0015 0000 0000 0000 0000 0000 0000 0000
+v50vram ESTAVEL w=2 25616 palavras (0x9237e0..0x92fffe)  ini: 0000 0000 0000 0000 0000 0000 0000 0000
+v50vram ESTAVEL w=3 13655 palavras (0x900a7e..0x90752a)  ini: f00f f05f f06e f07d f07c f07b f07a f079
+v50vram ESTAVEL w=4 8819 palavras (0x90bb96..0x91007a)  ini: 0009 5600 0010 5600 0010 5b49 0004 5b51
+v50vram ESTAVEL w=5 7074 palavras (0x9082e8..0x90ba2a)  ini: 5600 0000 5600 0000 5600 0000 5600 0000
+v50vram ESTAVEL w=6 1792 palavras (0x9227e0..0x9235de)  ini: 0000 0000 0000 0000 0000 0000 0000 0000
+v50vram ESTAVEL w=7 1792 palavras (0x9217e0..0x9225de)  ini: 0000 0000 0000 0000 0000 0000 0000 0000
+v50vram ESTAVEL w=8 1792 palavras (0x9207e0..0x9215de)  ini: 0000 0000 0000 0000 0000 0000 0000 0000
+v50vram ESTAVEL w=9 1281 palavras (0x900000..0x900a00)  ini: ff24 ffff f700 f007 f0a0 f00a fa00 f008
+v50vram ESTAVEL w=10 501 palavras (0x907eee..0x9082d6)  ini: 0013 2ea4 0020 2eac 0020 2eb4 0020 2eb4
+v50vram ESTAVEL w=11 299 palavras (0x91007e..0x9102d2)  ini: 000d e0bc 0010 80d0 000d e0c8 0010 80cf
+v50vram FIM

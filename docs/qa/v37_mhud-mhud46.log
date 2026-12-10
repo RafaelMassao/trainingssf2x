@@ -1,0 +1,8 @@
+mhud46 chip /tmp/chip_v46.bin
+mhud46 inicio
+mhud46 LUTA 3521 HUD=0 HIT=0
+mhud46 hud-off  n=61  jogo=0 painel421=109 menu621=0 caixas774=0
+mhud46>> HUD=1
+mhud46 hud-on   n=61  jogo=0 painel421=109 menu621=0 caixas774=0
+mhud46 DELTA  jogo=0 painel421=0 menu621=0 caixas774=0
+mhud46 FIM

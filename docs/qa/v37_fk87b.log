@@ -1,0 +1,4 @@
+fk87b chip /tmp/chip_v87c.bin
+fk87b inicio
+fk87b LUTA 3457
+fk87b FIM shots=140 HUD=1 HIT=0 estado=000a

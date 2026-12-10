@@ -89,24 +89,3 @@ Fontes consultadas nesta sessao (03/12, 12h20-12h35 local), com URLs:
   (21m/23m/25m/27m) mudam** na placa; grupo A/B fica com o set original.
 - Registrador `0x8040E0` bit 0 = troca de banco de objetos: existe caminho de hardware para
   a ideia "escrever 1x so" (ver PLANO_V45_REESCRITA.md item A).
-
-## Correcao medida em bancada de emulacao (03/12, 13h08) -- ORDEM DOS BITS
-
-O round-trip `decode/encode` lossless **NAO prova a ordem dos bits**: se decode e encode
-sao inversos um do outro, o erro aparece so quando algo e PINTADO. Medido pintando uma
-linha no tile e olhando a tela:
-
-* linha pintada em `x=0` apareceu em `x=55` (=48+7) e em `x=15` apareceu em `x=328` (=320+8);
-* dentro de cada grupo de 8 colunas a imagem sai **invertida**: a coluna `c` do array cai em
-  `7-c` (e `c+8` em `15-c`).
-
-Conclusao: o MAME le o byte com **bit 7 = x=0** (MSB primeiro), conforme
-`cps1_layout16x16 = {16,16,4,{24,16,8,0},{STEP8(0,1),STEP8(32,1)},{STEP16(0,4*16)},4*16*16}`
-em `src/mame/capcom/cps1.cpp` + `readbit` MSB-first em `src/lib/formats/gfxdecode.cpp`.
-As linhas sao diretas (8 bytes por linha, planos nos bytes 3,2,1,0; meio baixo = colunas 0-7,
-meio alto = colunas 8-15).
-
-Fix: decode `>> (7 - np.arange(8))`, encode `col << (7 - x)`, e o novo
-`python3 tools/gfx_bake.py selftest` (101 codigos) que agora verifica **as duas coisas**:
-round-trip byte a byte **e** "pixel pintado em x=k volta em x=k". Rodar o selftest antes de
-confiar em qualquer tile assado.

@@ -119,6 +119,10 @@
         .equ    V47_B5_CODE,  0xc0a5   /* balde 5: caneta 12, linha 0x0c */
         .equ    V47_B5_HALF,  0xc153
         .equ    V47_B5_LINE,  0x0c
+
+/* V51 - numeros de carga para a camada de scroll (SC2): 1 celula por valor. */
+        .equ    V51_VALBASE, 0xc085   /* cadeia contigua: 2 4 6 8 10 12 */
+        .equ    V51_VALN,    6
 .endif
 /* <<<V45TILES END>>> */
 
@@ -548,7 +552,14 @@ gh_v20_decay_v20:
         .ifndef GH_V40_PG
         .equ    GH_V40_PG,      0
         .endif
-        .equ    GH_V40_SIGB,    0x00ff7f60  /* 0..f assinatura, 10 tick, 14 cursor, 18 sentinela. 0xFF8220 nao servia: o jogo zerava a area e a sombra voltava zerada. */
+        .equ    GH_V40_SIGB,    0x00ff7a00  /* V49: 0..f assinatura, 10 tick, 14 cursor de ENTRADA,
+                                             * 18 cursor de SAIDA do painel, 1c rastro da cauda.  A
+                                             * janela he a 0xFF7A00..0xFF7A1F, medida LIVRE pela
+                                             * sonda reversal_impl/mame_v49_ram.lua (870 quadros de
+                                             * luta com HUD+HITBOX).  Antes ficava em 0xFF7F60 --
+                                             * que he FONT_GREEN_BACKUP (32 bytes) no fonte mestre:
+                                             * a sombra da V40j pisava no backup da fonte verde, o
+                                             * que sozinho ja bastava para o guarda nao funcionar. */
 
 gh_v21_bars_v21:
         movem.l %d0-%d7/%a0/%a2/%a4-%a6,-(%sp)
@@ -803,6 +814,13 @@ gh_v21_bars_v21:
    montado a partir do bloco do P2, a assinatura nao vale: desenha sempre. */
 gh_v40_sig:
         movem.l %d0-%d3/%d7,-(%sp)
+/* V49 - CURSOR IGUAL.  A assinatura diz que NINGUEM PEDIU desenho novo; isto diz
+ * que a fila do jogo tambem esta no mesmo lugar.  Sem este teste o pula-
+ * -desenho e cego: se outro sistema (explosao, round novo, menu) empurrar o
+ * cursor, os nossos registros deixam de estar onde o guarda jura que estao e a
+ * cauda nao e mais reancorada.  Cursor diferente => desenha. */
+        cmpa.l  GH_V40_SIGB+20,%a1
+        bne.w   .gh_v40_sig_dif
         cmpi.b  #0x0a,0x00ff87df
         beq.s   .gh_v40_sig_p1
         moveq   #1,%d7
@@ -1103,6 +1121,7 @@ gh_v28_painel:
         move.l  #0xf2701109,(%a1)+       /* nx2 ny2 */
         move.l  #0xe1980038,(%a3)+
         move.l  #0xf2701109,(%a3)+
+.gh_v40_pain_out:                       /* V49: o rótulo que faltava na V40j */
         movem.l (%sp)+,%a0/%a2-%a3/%a5-%a6/%d0-%d1/%d7
         rts
 /* ---------------------------------------------------------------------------
@@ -1459,3 +1478,56 @@ gh_v35_always_v35:
         jmp     0x0007f074          /* rts nativo: nao acumula nada */
 .v35_natural_go:
         jmp     0x0007f076
+
+/* ---------------------------------------------------------------------------
+ * V49 - CAUDA COM DELTA (GH_V49_TAIL).  Fica no apendice de proposito: o corpo
+ * mestre tem hooks de endereco travado na ROM3, entao codigo novo nao pode
+ * empurrar nada; aqui nada se desloca.
+ *
+ * O que a versao antiga fazia: clear_overlay_tail andava de %a1 ate OBJ_END
+ * gravando 8 zeros em cada banco, todo quadro.  Com o painel em ~34 registros
+ * sao ~145 registros x 2 longs x 2 bancos ~= 1160 longs (~5 mil ciclos de
+ * 68000) para apagar todo dia exatamente a mesma coisa -- e esse he o grosso dos
+ * +4 quadros de pulo que o HUD custava (medicao em V49_NOTAS_BANCADA.md).
+ *
+ * Invariante: depois de rodar, tudo em [GH_V49_TAILPC,OBJ_END) esta zerado nos
+ * dois bancos.  Vale porque (a) o jogo escreve sempre ABAIXO do cursor que
+ * entrega para nos (CMAX = registro 621 = OBJ_FIRST, medido), entao nada alem do
+ * nosso fim he escrito por outra mao; (b) quando outra mao mexe na fila inteira
+ * (menu), gh_v37_menotail_v37 zera GH_V49_TAILPC e o proximo quadro varre tudo,
+ * como a V47 ja fazia.
+ * Entrada: %a1 = cursor de saida do desenho.  Saida: %a1 no fim da fila desenhada
+ * (ate o teto), %d1/%a0 preservados.
+ * ------------------------------------------------------------------------- */
+gh_v49_tail_v49:
+        move.l  %d1,-(%sp)
+        move.l  %a0,-(%sp)
+        move.l  GH_V49_TAILPC,%d1       /* onde a fila parou no ultimo quadro */
+        beq.s   .v49_tail_first
+        cmpi.l  #OBJ_END,%d1            /* rastro so vale ate o teto da cauda */
+        bcs.s   .v49_tail_go
+.v49_tail_first:
+        move.l  #OBJ_END,%d1            /* sem rastro valido: varre o pool todo */
+.v49_tail_go:
+        cmpa.l  %d1,%a1                 /* fila cresceu? acima ja estava limpo */
+        bcc.s   .v49_tail_save
+.v49_tail_lp:
+        cmpa.l  %d1,%a1                 /* teto = fim do quadro anterior */
+        bcc.s   .v49_tail_save
+        clr.l   (%a1)
+        clr.l   4(%a1)
+        movea.l %a1,%a0
+        adda.l  #0x8000,%a0
+        clr.l   (%a0)
+        clr.l   4(%a0)
+        adda.l  #8,%a1
+        bra.s   .v49_tail_lp
+.v49_tail_save:
+        cmpa.l  #OBJ_END,%a1            /* nunca guarda rastro acima do teto */
+        bcs.s   .v49_tail_ok
+        movea.l #OBJ_END,%a1
+.v49_tail_ok:
+        move.l  %a1,GH_V49_TAILPC
+        move.l  (%sp)+,%a0
+        move.l  (%sp)+,%d1
+        rts

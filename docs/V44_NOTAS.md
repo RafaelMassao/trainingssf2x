@@ -110,3 +110,24 @@ Artefatos de medicao descartados no caminho (nao sao bugs do hack):
 
 ROM da entrega: `delivery/v44_rom10_menu_espelhado/ssf2xjdi_training.10`
 CRC32 **248E997A**, md5 `0aaeaa9e9bcd96141db49c424e7d1bd6`.
+
+## Prova visual e reprodutibilidade (03/12 04h48)
+
+- Montagem lado a lado, mesmos indices de quadro:
+  `reversal_impl/qa/v37/v44_menu_antes_depois.png`. V42 m001/m014: sem fundo quadriculado e
+  sem moldura (a grade do palco e as laranjas aparecem por inteiro, sobram apenas as letras);
+  V44 m001/m014: caixa completa, moldura de 1 px fechada.
+- Reprodutibilidade provada: `bash tools/v40_build.sh 0 /tmp/chip_v44rev.bin 1 0 0 0` com os
+  fontes sem sonda (`grep -c GH_V44` = 0 nos dois .inc) -> **0 bytes diferentes** do chip
+  validado; ROM10 CRC32 **248E997A**, md5 `0aaeaa9e9bcd96141db49c424e7d1bd6`. Log conferido
+  com `grep -c "Error|Traceback"` = 0, porque o builder NAO aborta se o python falhar
+  (roda em pipe com `| tail`) — armadilha desta sessao, ja registrada na PARTE 26.
+- Entrega: `delivery/v44_rom10_menu_espelhado/ssf2xjdi_training.10` + `README.md` com a
+  tabela antes/depois e a instrucao de slot 10 (ROM3/ROM4 inalteradas).
+- GitHub: commit **1e58883** em `RafaelMassao/trainingssf2x` (branch main, 177 arquivos).
+  `tools/make_repo_snapshot.sh` agora preserva o `.git` e le os manuais de `docs_publicas/`.
+- Cenario "menu + caixas" (o que o Massao cobra como prioridade): abrir o menu zera
+  `GH_V37_HIT_ON` (unico `clr.b` em `tools/v37_boxes.inc:415`), entao `PLOW` fica 0 enquanto
+  o menu esta aberto — comportamento identico ao da V42, nao alterado. Para medir mesmo
+  assim, o cinto aceita `V38_REASSERT=1` (`reversal_impl/mame_v44_mprobe.lua`): resultado
+  1/140 quadro fora, e e exatamente o quadro em que o menu abre (tambem presente na V42).

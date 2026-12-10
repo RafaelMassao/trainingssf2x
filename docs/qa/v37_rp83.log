@@ -1,0 +1,19 @@
+rp83 chip /tmp/chip_blk1.bin 524288B
+rp83 inicio
+rp83 LUTA 3457 HUD=1 HIT=1
+rp83 snap A_80 true nil
+rp83 snap A_81 true nil
+rp83 >>> HUD DESLIGADO n=320 (HITBOX continua ligada)
+rp83 snap B_541 true nil
+rp83 snap B_542 true nil
+rp83 snap B_544 true nil
+rp83 snap B_545 true nil
+rp83 snap B_546 true nil
+rp83 snap B_547 true nil
+rp83 >>> HUD RELIGADO n=720
+rp83 snap C_940 true nil
+rp83 snap C_941 true nil
+rp83 snap C_942 true nil
+rp83 snap C_943 true nil
+rp83 FIM tick=3406168096 stuck=0 resets=0 estado=000a PREV=34 PLOW=0 HUD=1 HIT=0
+rp83 >>> VIVO <<<

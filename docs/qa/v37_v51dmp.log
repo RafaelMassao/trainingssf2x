@@ -1,0 +1,11 @@
+campo right=true
+v51dmp inicio
+v51dmp LUTA 3457
+dump d0 palavras=98304
+save state ok=true nil
+anda pra frente
+dump d1 palavras=98304
+dump d2 palavras=98304
+parou
+dump d3 palavras=98304
+v51dmp FIM

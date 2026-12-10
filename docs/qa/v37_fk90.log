@@ -1,0 +1,4 @@
+fk90 chip /tmp/chip_v90b.bin
+fk90 inicio
+fk90 LUTA 3457
+fk90 FIM shots=140 HUD=1 HIT=0 estado=000a

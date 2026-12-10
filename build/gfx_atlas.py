@@ -73,6 +73,15 @@ FONT_BASE = 0x8000
 BALL_BASE = 0xF08A
 GEOM_YEXTV = 0x2000             # bit 13 do y = bit 16 do code (bolso >= 0x10000)
 
+# V51 - NUMEROS DE CARGA PARA A CAMADA DE SCROLL (SC2, celula 16x16).
+# Na SC2 nao existe nx/ny: cada celula e UM azulejo de 16 px, entao o valor
+# "10"/"12" (dois digitos de 8 px) cabe EXATAMENTE numa celula -- mesma tecnica
+# dos rotulos.  A cadeia contigua da `val` faz code = BASE + indice, e o indice
+# e (valor >> 1) - 1  (2->0, 4->1, 6->2, 8->3, 10->4, 12->5): o caminho de
+# HUD vira UMA comparacao + UMA escrita de palavra, sem fila de objetos.
+V51_VAL = ['2', '4', '6', '8', '10', '12']
+
+
 
 class Pool:
     def __init__(self, dec):
@@ -237,9 +246,23 @@ def build(dec):
         tiles[h1] = half
         dots.append([int(base), int(h1), int(p)])
 
+    # 6) V51 - NUMEROS DE CARGA (um azulejo por valor, cadeia contigua).  Mesma
+    #    montagem dos rotulos: digito esquerda nas colunas 0..7, direita 8..15.
+    val_base = pool.chain('V51_VAL', len(V51_VAL))
+    for i, s in enumerate(V51_VAL):
+        t = np.full((16, 16), 15, dtype=np.uint8)
+        for half in (0, 1):
+            k = half          # UM azulejo = no maximo 2 digitos (esq./dir.)
+            if k >= len(s):
+                continue
+            g = gb.decode_tiles(dec, FONT_BASE | ord(s[k]), FONT_BASE | ord(s[k]))[0]
+            t[:, 8 * half:8 * half + 8] = g[:, 0:8]
+        tiles[val_base + i] = t
+
     meta = dict(body=[list(s) for s in body], hl=[list(s) for s in hl],
                 vcol=[int(c) for c in vcol], blank=int(b0), v1=int(v1),
                 lab=lab, dots=dots, bucket=[list(b) for b in V47_BUCKET],
+                val=[int(val_base), len(V51_VAL), [s for s in V51_VAL]],
                 dotchain=V47_DOTCHAIN)
     return pool, tiles, meta
 
@@ -321,6 +344,13 @@ def emit_inc(path, meta, pool):
                  % (i, d[0] & 0xFFFF, i, p, line))
         L.append('        .equ    V47_B%d_HALF,  0x%04x' % (i, d[1] & 0xFFFF))
         L.append('        .equ    V47_B%d_LINE,  0x%02x' % (i, line))
+    L.append('')
+    # --- V51: base da cadeia de numeros (code = BASE + (valor>>1)-1) ---------
+    vb, vn, vtxt = meta['val']
+    L.append('/* V51 - numeros de carga para a camada de scroll (SC2): 1 celula por valor. */')
+    L.append('        .equ    V51_VALBASE, 0x%04x   /* cadeia contigua: %s */'
+             % (vb & 0xFFFF, ' '.join(vtxt)))
+    L.append('        .equ    V51_VALN,    %d' % vn)
     L.append('')
     open(path, 'w').write('\n'.join(L) + '\n')
 

@@ -1,0 +1,19 @@
+v49a_caixa chip /tmp/chip_v55lean.bin 524288B
+v49a_caixa inicio
+v49a_caixa LUTA 3457
+v49a_caixa FASE 0000(?) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v49a_caixa RES 0000 MED=41 DEC=0/600 PREV=0 PLOW=0 AZU rec=153 til=39168
+v49a_caixa MARK 0000 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=620 nz=153 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_caixa FASE 0100(?) HUD=0 HIT=1 SKIPPAL=0 SKIPDRAW=0
+v49a_caixa RES 0100 MED=46 DEC=0/600 PREV=0 PLOW=80 AZU rec=233 til=59648
+v49a_caixa MARK 0100 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=879 nz=234 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_caixa FASE 0110(?) HUD=0 HIT=1 SKIPPAL=1 SKIPDRAW=0
+v49a_caixa RES 0110 MED=45 DEC=0/600 PREV=0 PLOW=80 AZU rec=233 til=59648
+v49a_caixa MARK 0110 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=879 nz=233 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_caixa FASE 0101(?) HUD=0 HIT=1 SKIPPAL=0 SKIPDRAW=1
+v49a_caixa RES 0101 MED=42 DEC=0/600 PREV=0 PLOW=80 AZU rec=233 til=59648
+v49a_caixa MARK 0101 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=879 nz=234 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_caixa FASE 0111(?) HUD=0 HIT=1 SKIPPAL=1 SKIPDRAW=1
+v49a_caixa RES 0111 MED=41 DEC=0/600 PREV=0 PLOW=80 AZU rec=233 til=59648
+v49a_caixa MARK 0111 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=879 nz=233 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v49a_caixa FIM

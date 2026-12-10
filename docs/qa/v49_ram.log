@@ -1,0 +1,23 @@
+ram inicio
+ram plantado em quadro 4472 (15 janelas)
+ram  VIOLACAO base=ff7950 off=00 esperado=dead achou=0000 (quadro 4473, 1a vez)
+ram  VIOLACAO base=ff7fb0 off=08 esperado=1234 achou=0000 (quadro 4473, 1a vez)
+ram  VIOLACAO base=ff7950 off=00 esperado=dead achou=0000 (quadro 4492, 20a vez)
+ram  VIOLACAO base=ff7fb0 off=08 esperado=1234 achou=0000 (quadro 4492, 20a vez)
+ram resultado (870 quadros conferidos, HUD+HITBOX ligados, lutando):
+ram  ff78e0  violacoes=0  LIVRE
+ram  ff7900  violacoes=0  LIVRE
+ram  ff7950  violacoes=809  usadas
+ram  ff7970  violacoes=0  LIVRE
+ram  ff79a0  violacoes=0  LIVRE
+ram  ff7a00  violacoes=0  LIVRE
+ram  ff7a40  violacoes=0  LIVRE
+ram  ff7a80  violacoes=0  LIVRE
+ram  ff7aa0  violacoes=0  LIVRE
+ram  ff7b00  violacoes=0  LIVRE
+ram  ff7b40  violacoes=0  LIVRE
+ram  ff7b80  violacoes=0  LIVRE
+ram  ff7bc0  violacoes=0  LIVRE
+ram  ff7f60  violacoes=0  LIVRE
+ram  ff7fb0  violacoes=809  usadas
+ram FIM

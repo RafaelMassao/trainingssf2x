@@ -1,0 +1,4 @@
+v46f chip /tmp/chip_v46.bin
+v46f inicio
+v46f LUTA 3457
+v46f FIM shots=140 HUD=1 HIT=0 estado=000a

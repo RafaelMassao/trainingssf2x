@@ -118,3 +118,7 @@
         .equ    V47_B5_HALF,  0xc153
         .equ    V47_B5_LINE,  0x0c
 
+/* V51 - numeros de carga para a camada de scroll (SC2): 1 celula por valor. */
+        .equ    V51_VALBASE, 0xc085   /* cadeia contigua: 2 4 6 8 10 12 */
+        .equ    V51_VALN,    6
+

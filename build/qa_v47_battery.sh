@@ -49,7 +49,10 @@ fi
 if [ "$GRUP" = 3 ] || [ "$GRUP" = all ]; then
   mame_run "st$SUF"  mame_v40_stress.lua  400
   mame_run "rp$SUF"  mame_v40_repro.lua   240
-  mame_run "gh$SUF"  mame_v21_ghost43.lua 300 V21_TAG=$SUF V20_OUT=$O/
+  # V49: a sonda antiga (v21_ghost43) estourava em campo inexistente e devolvia
+  # st=0/len=0 para qualquer chip; a que vale e a v47_ghost, que fala direto com
+  # as portas e fotografa os tres estados do ghost.
+  mame_run "gh$SUF"  mame_v47_ghost.lua  300 V38_TAG=gh$SUF
   mame_run "rec$SUF" mame_v45_mrec.lua    200 V38_NF=90
   wait
 fi

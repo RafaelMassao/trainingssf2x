@@ -53,6 +53,56 @@
         .equ    OBJ_FIRST,      0x00701368   /* 0x700000 + 621 * 8 */
         .equ    OBJ_END,        0x00701900   /* V20: 800 slots (era 702) */   /* 81 slots, stops before original terminator 702 */
 
+/* V49 - knobs de custo zero (V49_NOTAS_BANCADA.md).  A sombra do guarda mora
+ * em 0xFF7A00..0xFF7A1F, janela comprovadamente livre pela sonda
+ * reversal_impl/mame_v49_ram.lua; o include (GH_V40_SIGB) aponta para a
+ * mesma base -- antes ela ficava em 0xFF7F60 = FONT_GREEN_BACKUP.
+ * O codigo do guarda pago pelo sled de NOPs da V47: 56 bytes = 28 NOPs. */
+        .equ    GH_V49_SIGIN,     0x00ff7a14 /* cursor do jogo na entrada  */
+        .equ    GH_V49_SIGOUT,    0x00ff7a18 /* cursor na saida do painel   */
+        .equ    GH_V49_TAILPC,    0x00ff7a1c /* fim da fila do ultimo quadro*/
+        .ifndef GH_V49_TAIL
+        .equ    GH_V49_TAIL,      1
+        .endif
+        .ifndef GH_V49_PG
+        .equ    GH_V49_PG,        0
+        .endif
+        .ifndef GH_V49_FONTC
+        .equ    GH_V49_FONTC,     0
+        .endif
+        .if GH_V49_PG
+        .equ    GH_V49_NOP,       298
+        .else
+        .equ    GH_V49_NOP,       326
+        .endif
+
+/* V85 - knobs do HUD por copia (docs/V85_HUD_ZERO.md). */
+        .ifndef GH_V85_IMG
+        .equ    GH_V85_IMG,       0
+        .endif
+        .if GH_V85_IMG
+        .equ    GH_V85_SLED,      295  /* 326 NOPs menos o guarda */
+        .else
+        .equ    GH_V85_SLED,      GH_V49_NOP
+        .endif
+
+/* V87 - knobs da sonda de ablacao e do HUD por copia. */
+        .ifndef GH_V87_ABL
+        .equ    GH_V87_ABL,       0
+        .endif
+        .ifndef GH_V87_HUD
+        .equ    GH_V87_HUD,       0
+        .endif
+        .ifndef GH_V87_CHAR
+        .equ    GH_V87_CHAR,      0
+        .endif
+        .ifndef GH_V87_TAIL
+        .equ    GH_V87_TAIL,      0
+        .endif
+        .ifndef GH_V90_CHAR
+        .equ    GH_V90_CHAR,      0
+        .endif
+
         .globl  training_wrapper
 training_wrapper:
         /* Preserve the original IRQ helper before applying the training options. */
@@ -665,8 +715,8 @@ native_palette_bitmap_v7:
         bne.s   .bitmap_refresh_v7
         tst.b   FONT_MASK_VALID
         beq.s   .bitmap_refresh_v7
-        cmp.b   FONT_MASK_BANK,%d4
-        bne.s   .bitmap_refresh_v7
+        tst.b   FONT_MASK_VALID    /*V55: mesma forma, 10 bytes*/
+        beq.s   .bitmap_refresh_v7 /*V55: cache nao morre mais no banco*/
         move.l  FONT_NATIVE_MASK,%d7
         move.w  (%sp)+,%sr
         rts
@@ -1067,17 +1117,33 @@ retire_green_palette_v7:
 .retire_green_done_v7:
         rts
 
-        .equ FAST_HUD_LABEL_COUNT_V7,53
+        .equ FAST_HUD_LABEL_COUNT_V7,6   /*V47: uma volta por STRING*/
 /* Same native glyphs, positions and underlay as v6/v7. All writes remain
  * confined to overlay621..701 in both banks. Static labels use a ROM object
  * template rather than repeating ASCII parsing and BSR/RTS for every glyph.
  * A2 remains the selected Boxer actor. A4 holds the borrowed font palette.
  */
 draw_boxer_hud_fast_v7:
+        .if GH_V90_CHAR
+        cmpi.b  #16,0x00ff87df  /* V90: Ryu (id 0) he lutador valido.    */
+        bcs.s   .fast_hud_p1_v7  /* id 16..255 = slot vazio / atracao:   */
+        cmpi.b  #16,0x00ff8bdf  /* nao desenha, exatamente como o controle */
+        bcs.s   .fast_hud_p2_v7
+        .else
+        .if GH_V87_CHAR
+        tst.b   0x00ff87df  /* V87: qualquer lutador; tst.b absoluto tem */
+        bne.s   .fast_hud_p1_v7  /* os mesmos 6 bytes de cmpi.b #0x0a,e  */
+        tst.b   0x00ff8bdf  /* nao toca registrador vivo do chamador.   */
+        bne.s   .fast_hud_p2_v7
+        nop
+        nop
+        .else
         cmpi.b  #0x0a,0x00ff87df
         beq.s   .fast_hud_p1_v7
         cmpi.b  #0x0a,0x00ff8bdf
         beq.s   .fast_hud_p2_v7
+        .endif
+        .endif
         jmp     gh_v20_banner_rts_v20:l
 .fast_hud_p1_v7:
         movea.l #0x00ff8400,%a2
@@ -1085,10 +1151,41 @@ draw_boxer_hud_fast_v7:
 .fast_hud_p2_v7:
         movea.l #0x00ff8800,%a2
 .fast_hud_draw_v7:
+        .if GH_V49_FONTC
+        .else
+        .if (GH_V87_ABL & 1)
+        bra.w   .gh_v87_k1
+        .endif
         bsr.w   training_prepare_font_v7
+        .if (GH_V87_ABL & 1)
+.gh_v87_k1:
+        .endif
+        .endif
+        .if GH_V49_PG
+        bra.w   .gh_v49_gate              /* V49: o guarda mora no sled */
+        .endif
+        .if GH_V85_IMG
+        bra.w   .gh_v85_gate              /* V85: HUD por copia */
+        .endif
+        .if GH_V87_HUD
+        bra.w   .gh_v87_gate              /* V87: painel por bloco */
+        .endif
+.v49_panel_ini:
+        .if GH_V49_FONTC
+        bsr.w   training_prepare_font_v7  /* V49c: so quando se desenha */
+        .endif
+        .if (GH_V87_ABL & 2)
+        bra.w   .gh_v87_k2
+        .endif
         bsr.w   gh_v28_painel
-        lea     0x007093C8,%a3
+        .if (GH_V87_ABL & 2)
+.gh_v87_k2:
+        .endif
+        lea     0x00709398,%a3
         lea     fast_hud_underlay_v7,%a0
+        .if (GH_V87_ABL & 4)
+        bra.w   .gh_v87_k4
+        .endif
         .rept   10
         move.l  (%a0)+,%d0
         move.l  (%a0)+,%d1
@@ -1097,17 +1194,101 @@ draw_boxer_hud_fast_v7:
         move.l  %d0,(%a3)+
         move.l  %d1,(%a3)+
         .endr
+        .if (GH_V87_ABL & 4)
+.gh_v87_k4:
+        .endif
+        move.l  %a4,%d3              /*V47: linha viva p/ registro de dados*/
         lea     fast_hud_labels_v7,%a0
+        .if (GH_V87_ABL & 8)
+        bra.w   .gh_v87_k8
+        .endif
         .rept   FAST_HUD_LABEL_COUNT_V7
         move.l  (%a0)+,%d0
         move.l  (%a0)+,%d1
-        move.w  %a4,%d1
+        or.w    %d3,%d1              /*V47: so a LINHA; o nx do bloco fica*/
         move.l  %d0,(%a1)+
         move.l  %d1,(%a1)+
         move.l  %d0,(%a3)+
         move.l  %d1,(%a3)+
         .endr
+        .if (GH_V87_ABL & 8)
+.gh_v87_k8:
+        .endif
+        bra.w   .gh_v18_skip_labels  /*V47: pula a folga devolvida*/
+        .if GH_V49_PG
+/* O painel so he desenhado quando alguma entrada muda.  Cursor do jogo
+ * diferente (gh_v40_sig compara GH_V40_SIGB+20 com %a1) tambem desenha,
+ * porque ai a faixa do painel pode ter sido reescrita por outro sistema.
+ * No pula-pula as caixas, a cauda e o aviso seguem rodando: eles tem
+ * conteudo proprio; o que fica quieto he o painel, cujos registros ja
+ * estao na camada e ninguem mais escreve acima do cursor do jogo. */
+.gh_v49_gate:
+        jsr     gh_v40_sig:l
+        beq.w   .gh_v49_skip
+        move.l  %a1,GH_V49_SIGIN
+        jmp     .v49_panel_ini:l
+.gh_v49_skip:
+        movea.l GH_V49_SIGOUT,%a1
+        jsr     gh_v37_boxes_v37:l
+        .if GH_V49_TAIL
+        bsr.w   gh_v49_tail_v49
+        .else
+        bsr.w   clear_overlay_tail
+        .endif
+        jsr     gh_v18_banner_v18:l
+        rts
+        .endif
+        .if GH_V85_IMG
+/* V85: painel + etiquetas + bloco copiado para os dois bancos;
+ * as caixas, a cauda e o aviso do ghost continuam os mesmos. */
+.gh_v85_gate:
+        jsr     gh_v85_hud85:l
+        jsr     gh_v37_boxes_v37:l
+        .if GH_V49_TAIL
+        bsr.w   gh_v49_tail_v49
+        .else
+        bsr.w   clear_overlay_tail
+        .endif
+        move.b  0x00ff3002,%d0              /* GH_STATE (ghost)   */
+        bne.s   .gh_v85_bn                  /* gravando/tocando   */
+        tst.b   GH_V85_PGST                 /* quadro passado     */
+        beq.s   .gh_v85_end                 /* ja limpo: nao varre*/
+.gh_v85_bn:
+        jsr     gh_v18_banner_v18:l
+.gh_v85_end:
+        move.b  %d0,GH_V85_PGST
+        rts
+        .endif
+        .if GH_V87_HUD
+/* V87: o painel he um bloco resolvido; as caixas e o aviso do ghost * continuam os mesmos.  GH_V87_TAIL=1 mantem a cauda andando (para * medir quanto ela custa); =0 dispensa a cauda porque o bloco tem * tamanho fixo e cai sempre no mesmo lugar da fila. */
+.gh_v87_gate:
+        jsr     gh_v87_hud:l
+        jsr     gh_v37_boxes_v37:l
+        .if GH_V87_TAIL
+        bsr.w   gh_v49_tail_v49
+        .endif
+        move.b  0x00ff3002,%d0              /* GH_STATE (ghost)    */
+        bne.s   .gh_v87_bn                  /* gravando/tocando    */
+        tst.b   GH_V87_PGST                 /* estado do quadro atras */
+        beq.s   .gh_v87_end                 /* ja limpo: nao varre */
+.gh_v87_bn:
+        jsr     gh_v18_banner_v18:l
+.gh_v87_end:
+        move.b  %d0,GH_V87_PGST
+        rts
+.gh_v87_gate_end:
+        .rept   GH_V85_SLED - ((.gh_v87_gate_end - .gh_v87_gate) / 2) - 2 - 0 * 2
+        nop
+        .endr
+        .else
+        .rept   GH_V85_SLED
+        nop
+        .endr
+        .endif
 .gh_v18_skip_labels:
+        .if (GH_V87_ABL & 16)
+        bra.w   .gh_v87_k16
+        .endif
         move.w  #0x00be,%d0
         move.w  #0x0040,%d1
         lea     0x00ce(%a2),%a0
@@ -1132,10 +1313,44 @@ draw_boxer_hud_fast_v7:
         move.w  #0x0058,%d1
         lea     0x0122(%a2),%a0
         bsr.w   fast_decimal_state_v7
+        .if (GH_V87_ABL & 16)
+.gh_v87_k16:
+        .endif
+        .if (GH_V87_ABL & 32)
+        bra.w   .gh_v87_k32
+        .endif
         jsr     gh_v21_bars_v21
+        .if (GH_V87_ABL & 32)
+.gh_v87_k32:
+        .endif
+        .if GH_V49_PG
+        move.l  %a1,GH_V49_SIGOUT         /* saida do painel, antes das caixas */
+        .endif
+        .if (GH_V87_ABL & 64)
+        bra.w   .gh_v87_k64
+        .endif
         jsr     gh_v37_boxes_v37
+        .if (GH_V87_ABL & 64)
+.gh_v87_k64:
+        .endif
+        .if (GH_V87_ABL & 128)
+        bra.w   .gh_v87_k128
+        .endif
+        .if GH_V49_TAIL
+        bsr.w   gh_v49_tail_v49
+        .else
         bsr.w   clear_overlay_tail
+        .endif
+        .if (GH_V87_ABL & 128)
+.gh_v87_k128:
+        .endif
+        .if (GH_V87_ABL & 256)
+        bra.w   .gh_v87_k256
+        .endif
         jsr     gh_v18_banner_v18:l
+        .if (GH_V87_ABL & 256)
+.gh_v87_k256:
+        .endif
         rts
 
 /* Shortcut only the mathematically identical single-digit case. The complete
@@ -1162,59 +1377,59 @@ fast_hud_underlay_v7:
         .word 0xe158,0x38,0xf270,0x1109
         .word 0xe178,0x38,0xf270,0x1109
 fast_hud_labels_v7:
-        .word 0xe066,0x40,0x8047,0x0
-        .word 0xe06e,0x40,0x802e,0x0
-        .word 0xe076,0x40,0x8053,0x0
-        .word 0xe07e,0x40,0x8054,0x0
-        .word 0xe086,0x40,0x8052,0x0
-        .word 0xe08e,0x40,0x8041,0x0
-        .word 0xe096,0x40,0x8049,0x0
-        .word 0xe09e,0x40,0x8047,0x0
-        .word 0xe0a6,0x40,0x8048,0x0
-        .word 0xe0ae,0x40,0x8054,0x0
-        .word 0xe066,0x4c,0x8047,0x0
-        .word 0xe06e,0x4c,0x802e,0x0
-        .word 0xe076,0x4c,0x8055,0x0
-        .word 0xe07e,0x4c,0x8050,0x0
-        .word 0xe086,0x4c,0x8050,0x0
-        .word 0xe08e,0x4c,0x8045,0x0
-        .word 0xe096,0x4c,0x8052,0x0
-        .word 0xe066,0x58,0x8048,0x0
-        .word 0xe06e,0x58,0x8045,0x0
-        .word 0xe076,0x58,0x8041,0x0
-        .word 0xe07e,0x58,0x8044,0x0
-        .word 0xe086,0x58,0x8042,0x0
-        .word 0xe08e,0x58,0x8055,0x0
-        .word 0xe096,0x58,0x8054,0x0
-        .word 0xe09e,0x58,0x8054,0x0
-        .word 0xe0ce,0x40,0x8053,0x0
-        .word 0xe0d6,0x40,0x8054,0x0
-        .word 0xe0de,0x40,0x8052,0x0
-        .word 0xe0e6,0x40,0x8041,0x0
-        .word 0xe0ee,0x40,0x8049,0x0
-        .word 0xe0f6,0x40,0x8047,0x0
-        .word 0xe0fe,0x40,0x8048,0x0
-        .word 0xe106,0x40,0x8054,0x0
-        .word 0xe0ce,0x4c,0x8055,0x0
-        .word 0xe0d6,0x4c,0x8050,0x0
-        .word 0xe0de,0x4c,0x8050,0x0
-        .word 0xe0e6,0x4c,0x8045,0x0
-        .word 0xe0ee,0x4c,0x8052,0x0
-        .word 0xe0fe,0x4c,0x8044,0x0
-        .word 0xe106,0x4c,0x8041,0x0
-        .word 0xe10e,0x4c,0x8053,0x0
-        .word 0xe116,0x4c,0x8048,0x0
-        .word 0xe0ce,0x58,0x8053,0x0
-        .word 0xe0d6,0x58,0x8055,0x0
-        .word 0xe0de,0x58,0x8050,0x0
-        .word 0xe0e6,0x58,0x8045,0x0
-        .word 0xe0ee,0x58,0x8052,0x0
-        .word 0xe160,0x40,0x8020,0x0
-        .word 0xe168,0x40,0x8020,0x0
-        .word 0xe170,0x40,0x8020,0x0
-        .word 0xe160,0x4c,0x8020,0x0
-        .word 0xe168,0x4c,0x8020,0x0
-        .word 0xe170,0x4c,0x8020,0x0
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x204c,0xdf08,0x0300
+        .word 0xe066,0x2058,0xc131,0x0300
+        .word 0xe0ce,0x2040,0xc171,0x0300
+        .word 0xe0ce,0x204c,0xc161,0x0400
+        .word 0xe0ce,0x2058,0xc141,0x0200
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
+        .word 0xe066,0x2040,0xc06b,0x0400
 
 /* V8 input latch. Only the four directional bits in the high byte of IN0
  * are overridden. P1, P2 attacks, IN1 and coin/start stay native.
@@ -4161,6 +4376,135 @@ gh_v18_txt_s:
 gh_v18_txt_loop_on:
         .asciz " LOOP"
 
+
+/* <<<V45TILES BEGIN (gerado por tools/gfx_atlas.py - nao editar a mao)>>> */
+.ifndef V45_YEXT
+/* V45 - azulejos ASSADOS nas EPROMs graficas (grupo C: 21m/23m/25m/27m). */
+/* gerado por tools/gfx_atlas.py -- NAO editar a mao.                    */
+/* malha/tracos copiados 1:1 de 0xF270/0xF271/0xF273/0xF2A8: mesma cor,  */
+/* zero escrita de paleta.  caneta 15 = vazado, caneta 0 = traco (09).   */
+
+        .equ    V45_YEXT,    0x2000   /* bit13 do y: vale o bit16 do code */
+        .equ    V45_PEN,     0x09     /* linha de paleta do painel (09) */
+
+/* segmento 0 de B: 12 tiles (192 px), cod. 0x1c0b4 */
+        .equ    V45_B0_CODE, 0xc0b4
+        .equ    V45_B0_ATTR, 0x0b09
+        .equ    V45_B0_L1,   0xc0b40b09
+        .equ    V45_B0_XW,   0xe070
+        .equ    V45_B0_XB,   0xe0700000   /* long0 sem o y */
+        .equ    V45_B0_NT,   12
+/* segmento 1 de B: 6 tiles (96 px), cod. 0x1c094 */
+        .equ    V45_B1_CODE, 0xc094
+        .equ    V45_B1_ATTR, 0x0509
+        .equ    V45_B1_L1,   0xc0940509
+        .equ    V45_B1_XW,   0xe130
+        .equ    V45_B1_XB,   0xe1300000   /* long0 sem o y */
+        .equ    V45_B1_NT,   6
+        .equ    V45_BTOT,   18      /* tiles da faixa inteira */
+        .equ    V45_BSEG,   2      /* registros por faixa */
+
+/* segmento 0 de H: 15 tiles (240 px), cod. 0x1c0d1 */
+        .equ    V45_H0_CODE, 0xc0d1
+        .equ    V45_H0_ATTR, 0x0e09
+        .equ    V45_H0_L1,   0xc0d10e09
+        .equ    V45_H0_XW,   0xe070
+        .equ    V45_H0_XB,   0xe0700000   /* long0 sem o y */
+        .equ    V45_H0_NT,   15
+/* segmento 1 de H: 3 tiles (48 px), cod. 0x1c0c2 */
+        .equ    V45_H1_CODE, 0xc0c2
+        .equ    V45_H1_ATTR, 0x0209
+        .equ    V45_H1_L1,   0xc0c20209
+        .equ    V45_H1_XW,   0xe160
+        .equ    V45_H1_XB,   0xe1600000   /* long0 sem o y */
+        .equ    V45_H1_NT,   3
+        .equ    V45_HTOT,   18      /* tiles da faixa inteira */
+        .equ    V45_HSEG,   2      /* registros por faixa */
+
+        .equ    V45_VCOL,    0xc120   /* traco vertical, stride 0x10 x6 */
+        .equ    V45_VCOLN,   6
+        .equ    V45_HNT,     15      /* teto de tiles numa faixa H */
+        .equ    V45_V1,      0xc121
+        .equ    V45_BLANK,   0xc122
+        .equ    V45_MX0,     0x0070   /* obj x do corpo (screen 48) */
+        .equ    V45_MY0,     0x0040   /* obj y da 1a fileira (screen 48) */
+        .equ    V45_HLTOP,   0x0030   /* obj y do hairline de cima */
+        .equ    V45_MRECMAX, 14      /* (2*5 fileiras) + 2 molduras */
+
+/* V47 - rotulos do painel: 1 registro por string (digrafos de 2 letras). */
+        .equ    V47_L0_CODE, 0xc06b   /* G.STRAIGHT: 5 azulejos = 80 px */
+        .equ    V47_L0_NT,   5
+        .equ    V47_L0_XW,   0xe066   /* obj x do 1o caractere */
+        .equ    V47_L0_YB,   0x2040   /* obj y | V45_YEXT */
+        .equ    V47_L0_L0,   0xe0662040   /* w0|w1 prontos */
+        .equ    V47_L0_L1,   0xc06b0400   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L1_CODE, 0xdf08   /* G.UPPER: 4 azulejos = 64 px */
+        .equ    V47_L1_NT,   4
+        .equ    V47_L1_XW,   0xe066   /* obj x do 1o caractere */
+        .equ    V47_L1_YB,   0x204c   /* obj y | V45_YEXT */
+        .equ    V47_L1_L0,   0xe066204c   /* w0|w1 prontos */
+        .equ    V47_L1_L1,   0xdf080300   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L2_CODE, 0xc131   /* HEADBUTT: 4 azulejos = 64 px */
+        .equ    V47_L2_NT,   4
+        .equ    V47_L2_XW,   0xe066   /* obj x do 1o caractere */
+        .equ    V47_L2_YB,   0x2058   /* obj y | V45_YEXT */
+        .equ    V47_L2_L0,   0xe0662058   /* w0|w1 prontos */
+        .equ    V47_L2_L1,   0xc1310300   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L3_CODE, 0xc171   /* STRAIGHT: 4 azulejos = 64 px */
+        .equ    V47_L3_NT,   4
+        .equ    V47_L3_XW,   0xe0ce   /* obj x do 1o caractere */
+        .equ    V47_L3_YB,   0x2040   /* obj y | V45_YEXT */
+        .equ    V47_L3_L0,   0xe0ce2040   /* w0|w1 prontos */
+        .equ    V47_L3_L1,   0xc1710300   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L4_CODE, 0xc161   /* UPPER DASH: 5 azulejos = 80 px */
+        .equ    V47_L4_NT,   5
+        .equ    V47_L4_XW,   0xe0ce   /* obj x do 1o caractere */
+        .equ    V47_L4_YB,   0x204c   /* obj y | V45_YEXT */
+        .equ    V47_L4_L0,   0xe0ce204c   /* w0|w1 prontos */
+        .equ    V47_L4_L1,   0xc1610400   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L5_CODE, 0xc141   /* SUPER: 3 azulejos = 48 px */
+        .equ    V47_L5_NT,   3
+        .equ    V47_L5_XW,   0xe0ce   /* obj x do 1o caractere */
+        .equ    V47_L5_YB,   0x2058   /* obj y | V45_YEXT */
+        .equ    V47_L5_L0,   0xe0ce2058   /* w0|w1 prontos */
+        .equ    V47_L5_L1,   0xc1410200   /* code<<16 | nx=NT-1, linha 0 */
+
+/* V47 - barras: V47_D<caneta> = cadeia de 6 azulejos de 2 bolinhas;
+           V47_DH<caneta> = azulejo de 1 bolinha (rabo impar). */
+        .equ    V47_D04,     0xc07a   /* cadeia de 6 pares */
+        .equ    V47_DH04,    0xc123   /* bolinha na metade esquerda */
+        .equ    V47_D06,     0xdef7   /* cadeia de 6 pares */
+        .equ    V47_DH06,    0xc151   /* bolinha na metade esquerda */
+        .equ    V47_D0A,     0xdf01   /* cadeia de 6 pares */
+        .equ    V47_DH0A,    0xc152   /* bolinha na metade esquerda */
+        .equ    V47_D0C,     0xc0a5   /* cadeia de 6 pares */
+        .equ    V47_DH0C,    0xc153   /* bolinha na metade esquerda */
+        .equ    V47_DCHAIN,  6
+        .equ    V47_B0_CODE,  0xc07a   /* balde 0: caneta 4, linha 0x00 */
+        .equ    V47_B0_HALF,  0xc123
+        .equ    V47_B0_LINE,  0x00
+        .equ    V47_B1_CODE,  0xdef7   /* balde 1: caneta 6, linha 0x0c */
+        .equ    V47_B1_HALF,  0xc151
+        .equ    V47_B1_LINE,  0x0c
+        .equ    V47_B2_CODE,  0xdf01   /* balde 2: caneta 10, linha 0x0c */
+        .equ    V47_B2_HALF,  0xc152
+        .equ    V47_B2_LINE,  0x0c
+        .equ    V47_B3_CODE,  0xdf01   /* balde 3: caneta 10, linha 0x0e */
+        .equ    V47_B3_HALF,  0xc152
+        .equ    V47_B3_LINE,  0x0e
+        .equ    V47_B4_CODE,  0xdef7   /* balde 4: caneta 6, linha 0x0e */
+        .equ    V47_B4_HALF,  0xc151
+        .equ    V47_B4_LINE,  0x0e
+        .equ    V47_B5_CODE,  0xc0a5   /* balde 5: caneta 12, linha 0x0c */
+        .equ    V47_B5_HALF,  0xc153
+        .equ    V47_B5_LINE,  0x0c
+
+/* V51 - numeros de carga para a camada de scroll (SC2): 1 celula por valor. */
+        .equ    V51_VALBASE, 0xc085   /* cadeia contigua: 2 4 6 8 10 12 */
+        .equ    V51_VALN,    6
+.endif
+/* <<<V45TILES END>>> */
+
 /* ===========================================================================
  * V21 - PAINEL CONDENSADO NO LADO DO P1 + DUAS BARRAS FINAS SO DO BONECO
  * ---------------------------------------------------------------------------
@@ -4366,12 +4710,6 @@ wf\@:
  * espelhado em 0 de 240 quadros (menuEmB=0), enquanto o painel -- que ja espelha --
  * nunca flickou.  Custo: +2 move.l e +1 addq por registro (~26 ciclos), so com o
  * menu aberto.  %a3 precisa ser inicializado pelo chamador. */
-        .ifndef GH_V44_MBCAL
-        .equ    GH_V44_MBCAL,   0x00ff7d10
-        .equ    GH_V44_CLIP,    0x00ff7d11
-        .equ    GH_V44_R0,      0x00ff7d12
-        .equ    GH_V44_R1,      0x00ff7d14
-        .endif
 .macro  WREC2M
         .if GH_V40_PCUT
         cmpa.l  #(OBJ_FIRST + 8 * GH_V40_PCUT),%a1
@@ -4392,9 +4730,109 @@ wf\@:
         move.l  %d3,4(%a3)
         addq.l  #8,%a1
         addq.l  #8,%a3
-wg\@:   move.b  #0xff,GH_V44_CLIP
+wg\@:
 .endm
 
+
+/* ---------------------------------------------------------------------------
+ * V47 - PAINEL ASSADO (GH_V47_BAKED).  Mesma linha das V45/V46: em vez de um
+ * registro por azulejo, um registro por FAIXA de azulejos contiguos (nx).  O
+ * custo em ciclo de CPU de uma passada do painel cai porque o numero de
+ * registros cai junto, e o tetos do pool (OBJ_END / GH_V38_LIM) deixam folga
+ * para as caixas.  Prova de que o desenho e IDENTICO ao caminho atual, pixel a
+ * pixel, em tools/v47_proof.py (rABn: 6 cadeias, 0 px; barras: canetas
+ * {4,6,10,12} x k=0..12, 0 px).  Nada aqui grava paleta.
+ *
+ * Ganhos medidos/alvo (PREV = registros do painel por quadro):
+ *   etiquetas .s        53 ->  6   (digrafos: 2 letras por azulejo)
+ *   barras            24 ->  2-4   (cadeia de %d pares + rabo impar)
+ *   divisoria          3 ->   1    (VCOL com ny=2)
+ *   gh_v28_painel     12 ->   6    (BODY limpo + pares nativos 0xF270/71)
+ * -------------------------------------------------------------------------*/
+        .equ    GH_V47_BAKED,   1       /* 0 = motor velho da V46 (controle) */
+        .equ    GH_V28_RECS,    6       /* registros de gh_v28_painel (12 no motor velho) */
+
+/* Balde -> (codigo da cadeia de pares, linha de paleta, azulejo do rabo).
+ * Vem do mesmo par (caneta,linha) medido em GH_V30_TAB; os codigos nascem do
+ * atlas (tools/gfx_atlas.py, bloco splicado acima). */
+GH_V47_TAB:
+        .word   V47_B0_CODE, V47_B0_LINE, V47_B0_HALF
+        .word   V47_B1_CODE, V47_B1_LINE, V47_B1_HALF
+        .word   V47_B2_CODE, V47_B2_LINE, V47_B2_HALF
+        .word   V47_B3_CODE, V47_B3_LINE, V47_B3_HALF
+        .word   V47_B4_CODE, V47_B4_LINE, V47_B4_HALF
+        .word   V47_B5_CODE, V47_B5_LINE, V47_B5_HALF
+        .align  2
+
+/* Uma barra ASSADA: %d4 = valor, %d5 = limite (>0), %d7 = x da trilha (V21_X),
+ * %d1 = y.  k = valor*12/limite pastilhas;  pares = k/2 azulejos de duas
+ * bolinhas viram UM registro (nx = pares-1) e, se k for impar, mais um registro
+ * com a bolinha da metade esquerda.  A trilha vazia nao e desenhada: o fundo do
+ * painel ja e o mesmo xadrez 0xF270 na mesma linha de paleta (09), entao aquelas
+ * 12 pastilhas eram repaint de background.  A posicao sai identica porque a
+ * bolinha nativa mora nas colunas 4..11 do azulejo e a assada nas 0..7 e
+ * 8..15: basta comecar a faixa em x = V21_X+4.  Prova: tools/v47_proof.py.
+ * WREC2 usa %d3 como arranho (medido no macro), entao a linha de paleta mora em
+ * %a0 durante toda a rotina. */
+.gh_v47_bar:
+        move.l  %d4,%d0
+        mulu.w  #V21_SEG,%d0
+        divu.w  %d5,%d0
+        move.w  %d0,%d6                 /* k = valor*12/limite          */
+        cmpi.w  #V21_SEG,%d6
+        bcs.s   .gh_v47_k_ok
+        moveq   #V21_SEG,%d6            /* valor >= limite: barra cheia */
+.gh_v47_k_ok:
+        move.l  %d4,%d0
+        mulu.w  #V30_RAMPC,%d0
+        divu.w  %d5,%d0
+        move.w  %d0,%d4                 /* balde = valor*6/limite       */
+        cmpi.w  #V30_RAMPC-1,%d4
+        bcs.s   .gh_v47_b_ok
+        moveq   #V30_RAMPC-1,%d4
+.gh_v47_b_ok:
+        tst.w   %d6
+        beq.w   .gh_v47_b_ret           /* nada aceso: so o xadrez do fundo */
+        ori.w   #V45_YEXT,%d1           /* bolso >= 0x10000: bit16 via y  */
+        moveq   #0,%d0
+        move.w  %d4,%d0                 /* balde                        */
+        add.l   %d0,%d0
+        move.l  %d0,%d2
+        add.l   %d0,%d0                 /* *4                           */
+        add.l   %d2,%d0                 /* *6 = stride da tabela        */
+        lea     GH_V47_TAB,%a2
+        adda.l  %d0,%a2
+        movea.l %a2,%a0                 /* %a0 survive ao WREC2         */
+        move.w  (%a0),%d5               /* codigo da cadeia de pares    */
+        move.w  4(%a0),%d4              /* azulejo do rabo impar        */
+        move.l  %d7,%a2                 /* x = V21_X + 4 (coluna 0 da   */
+        addq.l  #4,%a2                  /*V47: addi.n nao aceita %aN     */
+        move.w  %d6,%d0
+        lsr.w   #1,%d0                  /* pares                        */
+        beq.s   .gh_v47_b_tail
+        move.l  %d0,%d2
+        subq.l  #1,%d2
+        lsl.l   #8,%d2                  /* nx = pares-1                 */
+        move.w  2(%a0),%d3              /* linha (d3 so e arranho DENTRO */
+        andi.l  #0xff,%d3               /*  do WREC2; aqui ainda e meu)  */
+        or.l    %d3,%d2
+        movea.l %d2,%a4                 /* attr = nx<<8 | linha         */
+        move.l  %a2,%d0                 /* x                            */
+        move.l  %d5,%d2                 /* code                         */
+        WREC2
+        move.l  %d6,%d2
+        lsr.l   #1,%d2
+        lsl.l   #4,%d2                  /* pares*16                     */
+        add.l   %d2,%a2
+.gh_v47_b_tail:
+        btst    #0,%d6                  /* k impar -> uma bolinha so    */
+        beq.s   .gh_v47_b_ret
+        move.w  2(%a0),%a4              /* attr = linha (nx=0, ny=0)    */
+        move.l  %a2,%d0
+        move.l  %d4,%d2
+        WREC2
+.gh_v47_b_ret:
+        rts
 
 /* ---------------------------------------------------------------------------
  * 1) STUN = NUNCA com barra viva.  Substitui o corpo de .stun_never dentro de
@@ -4493,7 +4931,14 @@ gh_v20_decay_v20:
         .ifndef GH_V40_PG
         .equ    GH_V40_PG,      0
         .endif
-        .equ    GH_V40_SIGB,    0x00ff7f60  /* 0..f assinatura, 10 tick, 14 cursor, 18 sentinela. 0xFF8220 nao servia: o jogo zerava a area e a sombra voltava zerada. */
+        .equ    GH_V40_SIGB,    0x00ff7a00  /* V49: 0..f assinatura, 10 tick, 14 cursor de ENTRADA,
+                                             * 18 cursor de SAIDA do painel, 1c rastro da cauda.  A
+                                             * janela he a 0xFF7A00..0xFF7A1F, medida LIVRE pela
+                                             * sonda reversal_impl/mame_v49_ram.lua (870 quadros de
+                                             * luta com HUD+HITBOX).  Antes ficava em 0xFF7F60 --
+                                             * que he FONT_GREEN_BACKUP (32 bytes) no fonte mestre:
+                                             * a sombra da V40j pisava no backup da fonte verde, o
+                                             * que sozinho ja bastava para o guarda nao funcionar. */
 
 gh_v21_bars_v21:
         movem.l %d0-%d7/%a0/%a2/%a4-%a6,-(%sp)
@@ -4521,7 +4966,11 @@ gh_v21_bars_v21:
         move.l  #V21_ATTR_M,%d6
         move.l  #V21_X,%d7
         move.w  #V21_Y_M,%d1
+        .if GH_V47_BAKED
+        jsr     .gh_v47_bar             /* V47: faixa de bolinhas assadas */
+        .else
         jsr     .gh_v21_bar
+        .endif
         /* janela: escala fixa de 128 quadros */
         moveq   #0,%d4
         move.b  GH20_P2L,%d4
@@ -4529,7 +4978,11 @@ gh_v21_bars_v21:
         move.l  #V21_ATTR_L,%d6
         move.l  #V21_X,%d7
         move.w  #V21_Y_L,%d1
+        .if GH_V47_BAKED
+        jsr     .gh_v47_bar
+        .else
         jsr     .gh_v21_bar
+        .endif
         /* terceira linha: "medidor/limite" e, mais a direita, a janela */
         move.w  (%sp),%a4               /* PEEK: a saida .gh_v21_out_pop e quem devolve os 2 bytes.
                                              * Na V21 isto estava como (%sp)+ e a saida ainda fazia
@@ -4563,6 +5016,16 @@ gh_v21_bars_v21:
          * apareceram inteiros sobre o quadriculado), entao se saidisse em
          * gh_v28_painel (antes do underlay) o xadrez do topo a cobriria.  Usado
          * %d5 como contador porque .gh_v21_solid rouba %d3 como scratch. */
+        .if GH_V47_BAKED
+        /* V47: a MESMA traco vertical 0xF2A8 virou cadeia de stride 0x10 no
+         * bolso (V45_VCOL), entao ny=2 no atributo empilha 3 azulejos = os 48 px
+         * da divisoria em UM registro (eram 3). */
+        movea.w #(0x2000 + (V33_DIV_ATTR & 0xff)),%a4   /* | e comentario */
+        move.l  #V33_DIV_X,%d0
+        move.w  #(V33_DIV_Y + V45_YEXT),%d1
+        move.l  #V45_VCOL,%d2
+        WREC2
+        .else
         movea.w #V33_DIV_ATTR,%a4       /* linha 09 = preto, sem gravar paleta */
         move.l  #V33_DIV_X,%d0
         move.w  #V33_DIV_Y,%d1
@@ -4572,6 +5035,7 @@ gh_v21_bars_v21:
         WREC2
         addi.w  #16,%d1
         dbra    %d5,.gh_v33_divisa
+        .endif
         .if GH_V40_PG
         move.l  %a1,GH_V40_SIGB+20
         .endif
@@ -4729,6 +5193,13 @@ gh_v21_bars_v21:
    montado a partir do bloco do P2, a assinatura nao vale: desenha sempre. */
 gh_v40_sig:
         movem.l %d0-%d3/%d7,-(%sp)
+/* V49 - CURSOR IGUAL.  A assinatura diz que NINGUEM PEDIU desenho novo; isto diz
+ * que a fila do jogo tambem esta no mesmo lugar.  Sem este teste o pula-
+ * -desenho e cego: se outro sistema (explosao, round novo, menu) empurrar o
+ * cursor, os nossos registros deixam de estar onde o guarda jura que estao e a
+ * cauda nao e mais reancorada.  Cursor diferente => desenha. */
+        cmpa.l  GH_V40_SIGB+20,%a1
+        bne.w   .gh_v40_sig_dif
         cmpi.b  #0x0a,0x00ff87df
         beq.s   .gh_v40_sig_p1
         moveq   #1,%d7
@@ -4968,17 +5439,52 @@ gh_v23_pal:
  * espelho legivel fica em %a1+0x8000 (banco B, como em clear_overlay_  *
  * tail).  %a4 (paleta) e %d3-%d7 nao sao tocados.                       *
  * ------------------------------------------------------------------ */
+/* V47 - contantes da faixa do fundo (derivadas do atlas, nada a mao): */
+        .equ    V47_PX0,   0x0058              /* obj x = screen 24        */
+        .equ    V47_PY,    0x0058 + V45_YEXT   /* obj y = screen 72 (| e' comentario no GAS) */
+        .equ    V47_P1W,   V45_B0_NT - 1       /* 11 azulejos LIMPPOS do   */
+        .equ    V47_P2W,   V45_B1_NT - 1       /* corpo (as pontas tem a   */
+        .equ    V47_PX1,   V47_PX0 + V47_P1W*16/* borda escada do menu)    */
+        .equ    V47_PX2,   V47_PX1 + V47_P2W*16
 gh_v28_painel:
         movem.l %a0/%a2-%a3/%a5-%a6/%d0-%d1/%d7,-(%sp)
         .if GH_V40_PG
         jsr     gh_v40_sig
         bne.s   .gh_v40_pain_go
-        adda.l  #96,%a1
+        adda.l  #(GH_V28_RECS*8),%a1
         bra.w   .gh_v40_pain_out
 .gh_v40_pain_go:
         .endif
         movea.l %a1,%a3
         adda.l  #0x8000,%a3             /* espelho do banco B */
+        .if GH_V47_BAKED
+        /* Cinco registros cobrem os mesmos 352 px que antes custavam 11:
+         * 11 + 5 azulejos limpos da cadeia do corpo e tres pares nativos
+         * 0xF270/0xF271 (o xadrez do proprio jogo, 32 px por registro).  A
+         * ultima coluna do topo (screen 344..375, y 40..71) fica igual. */
+        move.l  #(((0xE000 + V47_PX0) << 16) + V47_PY),%d0
+        move.l  #((((V45_B0_CODE + 1) & 0xffff) << 16) + ((V47_P1W - 1) << 8) + V45_PEN),%d1
+        move.l  %d0,(%a1)+
+        move.l  %d1,(%a1)+
+        move.l  %d0,(%a3)+
+        move.l  %d1,(%a3)+
+        move.l  #(((0xE000 + V47_PX1) << 16) + V47_PY),%d0
+        move.l  #(((V45_B1_CODE & 0xffff) << 16) + ((V47_P2W - 1) << 8) + V45_PEN),%d1
+        move.l  %d0,(%a1)+
+        move.l  %d1,(%a1)+
+        move.l  %d0,(%a3)+
+        move.l  %d1,(%a3)+
+        move.l  #(0xf2700109),%d1
+        move.l  #(((0xE000 + V47_PX2) << 16) + 0x0058),%d0
+        moveq   #2,%d7
+.gh_v47_pnat:
+        move.l  %d0,(%a1)+
+        move.l  %d1,(%a1)+
+        move.l  %d0,(%a3)+
+        move.l  %d1,(%a3)+
+        addi.l  #0x00200000,%d0         /* x (metade alta do longo) +32 px */
+        dbra    %d7,.gh_v47_pnat
+        .else
         move.l  #0xe0580058,%d0          /* w0 = obj x 0x58 (screen 24) | w1 = 0x58 */
         move.l  #0xf2700109,%d1          /* w2 = 0xF270 | w3 = nx2 ny1, caneta 9 */
         moveq   #10,%d7                 /* 11 colunas */
@@ -4989,11 +5495,12 @@ gh_v28_painel:
         move.l  %d1,(%a3)+
         addi.l  #0x00200000,%d0         /* x (metade alta do longo) +32 px */
         dbra    %d7,.gh_v28_low
+        .endif
         move.l  #0xe1980038,(%a1)+       /* topo: ultima coluna 344..376, y 40..71 */
         move.l  #0xf2701109,(%a1)+       /* nx2 ny2 */
         move.l  #0xe1980038,(%a3)+
         move.l  #0xf2701109,(%a3)+
-.gh_v40_pain_out:
+.gh_v40_pain_out:                       /* V49: o rótulo que faltava na V40j */
         movem.l (%sp)+,%a0/%a2-%a3/%a5-%a6/%d0-%d1/%d7
         rts
 /* ---------------------------------------------------------------------------
@@ -5214,89 +5721,91 @@ gh_v30_scan:
         .equ V34_FR_W1,   0x0070       /* obj x do 1o traco horizontal = screen 48 */
         .equ V34_FR_SEG,  17           /* 18 segmentos de 16 px = 288 px (48..335) */
 
+/* V45 - fundo + moldura do menu com AZULEJOS ASSADOS NA ROM GRAFICA.
+ * ---------------------------------------------------------------------------
+ * Mesma etiqueta, mesma contratatura (entra com %a1 no cursor do overlay e sai
+ * com %a1/%a3 avancados), mas o desenho nao calcula nada por azulejo: cada
+ * registro e um par de longs prontos, derivados de tools/v45_tiles.inc.
+ *
+ * Por que isso e quase de graca (medido em 03/12):
+ *   - a CPS-2 NAO tem zoom de objeto, mas o campo nx/ny do atribulo faz um
+ *     registro valer (nx+1)x(ny+1) AZULEJOES consecutivos da folha.  Os tiles
+ *     consecutivos originais eram lixo (foi a licao da V34), entao ASSAMOS os
+ *     nossos no bolso livre do grupo C (0x1C0xx, 4 EPROMs de 1 MB) -- provado
+ *     em emulacao: 44 codigos gravados, 60 fotos do jogo original comparem em
+ *     0 pixels de diferenca, ou seja, nenhum azulejo nosso e usado pelo jogo.
+ *   - caneta 15 = vazado e caneta 0 = o preto do painel (linha 09): os tiles
+ *     sao copiados 1:1 de 0xF270/0xF271 (malha), 0xF273 (traco na fileira 15)
+ *     e 0xF2A8 (traco na coluna 0).  Cor nao custa ciclo: e so o atribulo.
+ *   - as bordas verticais vao EMBUTIDAS nos tiles das pontas da faixa, entao
+ *     a moldura lateral sai junto com o fundo, no mesmo registro.
+ *
+ * Custo por quadro, aba TREINO (N=5):  2N+4 = 14 registros  (era 11N+36 = 91).
+ * DUMMY/MISC (N=4): 12 (era 80).  Captura de manche (N=3): 10 (era 69).
+ * Ciclos: ~52 por registro com as faixas em par (eram ~102 no WREC2M), ou
+ * seja ~780 contra ~9.300 -- e metade dos acessos ao RAM de objetos, que e o
+ * que halta o 68000 na varredura de video.
+ * -------------------------------------------------------------------------*/
+
+/* Um par de registros (duas faixas do mesmo y) nos dois bancos. %d0/%d1 =
+ * long0 com y; %d2/%d3 = long1 (code<<16|attr); %a1/%a3 avancam sozinhos. */
+.macro  V45PAIR
+        move.w  %d6,%d0
+        move.w  %d6,%d1
+        move.l  %d0,(%a1)+
+        move.l  %d0,(%a3)+
+        move.l  %d2,(%a1)+
+        move.l  %d2,(%a3)+
+        move.l  %d1,(%a1)+
+        move.l  %d1,(%a3)+
+        move.l  %d3,(%a1)+
+        move.l  %d3,(%a3)+
+.endm
+
 gh_v34_menu_bg_v34:
         movem.l %d0-%d7/%a0/%a2-%a4,-(%sp)
-        move.l  %a1,%d0
-        subi.l  #OBJ_FIRST,%d0
-        lsr.l   #3,%d0
-        move.w  %d0,GH_V44_R0               /* sonda: 1o registro         */
-        moveq   #0,%d0
-        movea.l %a1,%a3
-        adda.l   #0x8000,%a3   /* V44: cursor do banco espelhado  */
-        moveq   #5,%d6                  /* aba TREINO: 4 linhas visiveis */
+        moveq   #5,%d7                  /* N: aba TREINO, 4 linhas visiveis */
         tst.b   MENU_TAB
-        beq.s   .gh_v34_rows
-        moveq   #4,%d6                  /* aba DUMMY: 3 linhas */
+        beq.s   .gh_v45_rows
+        moveq   #4,%d7                  /* DUMMY */
         cmpi.b  #1,MENU_TAB
-        beq.s   .gh_v34_rows
-        moveq   #4,%d6                  /* V37 aba MISC: HUD + HITBOX = 2 linhas */
-.gh_v34_rows:
+        beq.s   .gh_v45_rows
+        moveq   #4,%d7                  /* MISC */
+.gh_v45_rows:
         tst.b   DIR_CAPTURE_V8
-        beq.s   .gh_v34_cap
-        moveq   #3,%d6                  /* captura de manche: 1 linha visivel */
-.gh_v34_cap:
-        move.w  %d6,%d7                 /* N guardado para a moldura */
-        subq.w  #1,%d6                  /* contador do dbra das fileiras */
-        /* ---- 1) fundo quadriculado: N fileiras x 9 colunas de 32x16 ---- */
-        movea.w #V34_BG_ATTR,%a4
-        move.l  #0xf270,%d2
-        move.w  #V34_BG_Y0,%d1
-.gh_v34_row:
-        move.l  #V34_BG_X0,%d0
-        moveq   #8,%d5
-.gh_v34_col:
-        WREC2M
-        addi.w  #32,%d0
-        dbra    %d5,.gh_v34_col
-        addi.w  #16,%d1
-        dbra    %d6,.gh_v34_row
-        move.b  #0x11,GH_V44_MBCAL
-        /* ---- 2) moldura horizontal de cima: 18 azulejos de 16 px ---- */
-        movea.w #V34_FR_ATTR,%a4
-        move.l  #0xf273,%d2
-        move.w  #V34_FR_TOP,%d1
-        move.l  #V34_FR_W1,%d0
-        moveq   #V34_FR_SEG,%d5
-.gh_v34_top:
-        WREC2M
-        addi.w  #16,%d0
-        dbra    %d5,.gh_v34_top
-        move.b  #0x22,GH_V44_MBCAL
-        /* ---- 3) moldura horizontal de baixo: mesmo x, obj y = 49 + 16N ---- */
-        move.l  %d7,%d1
-        lsl.w   #4,%d1                  /* 16 px por fileira */
-        addi.w  #0x31,%d1               /* +49: o traco cai em screen 48+16N */
-        move.l  #V34_FR_W1,%d0
-        moveq   #V34_FR_SEG,%d5
-.gh_v34_bot:
-        WREC2M
-        addi.w  #16,%d0
-        dbra    %d5,.gh_v34_bot
-        move.b  #0x33,GH_V44_MBCAL
-        /* ---- 4) laterais: N azulejos de 0xF2A8 em cada lado ---- */
-        move.l  #0xf2a8,%d2
-        move.w  %d7,%d5
-        subq.w  #1,%d5
-        move.w  #V34_BG_Y0,%d1
-        move.l  #V34_FR_XL,%d0
-.gh_v34_left:
-        WREC2M
-        addi.w  #16,%d1
-        dbra    %d5,.gh_v34_left
-        move.w  %d7,%d5
-        subq.w  #1,%d5
-        move.w  #V34_BG_Y0,%d1
-        move.l  #V34_FR_XR,%d0
-.gh_v34_right:
-        WREC2M
-        addi.w  #16,%d1
-        dbra    %d5,.gh_v34_right
-        move.b  #0x44,GH_V44_MBCAL
-        move.l  %a1,%d0
-        subi.l  #OBJ_FIRST,%d0
-        lsr.l   #3,%d0
-        move.w  %d0,GH_V44_R1               /* sonda: fim    */
-        moveq   #0,%d0
+        beq.s   .gh_v45_go
+        moveq   #3,%d7                  /* captura de manche: 1 linha */
+.gh_v45_go:
+        movea.l %a1,%a3
+        adda.l  #0x8000,%a3             /* espelho do banco B (regra da V44) */
+        cmpa.l  #(OBJ_END - 8 * V45_MRECMAX),%a1
+        bhi.w   .gh_v45_out             /* sem teto atingido: nada e escrito */
+        /* ---- 1) corpo: N fileiras de (12+6) tiles, bordas ja dentro ---- */
+        move.l  #V45_B0_XB,%d0
+        move.l  #V45_B1_XB,%d1
+        move.l  #V45_B0_L1,%d2
+        move.l  #V45_B1_L1,%d3
+        move.l  #(V45_MY0 + V45_YEXT),%d6   /* | e comentario no GAS: soma os bits */
+        move.l  %d7,%d4
+        subq.w  #1,%d4
+.gh_v45_row:
+        V45PAIR
+        addi.w  #16,%d6
+        dbra    %d4,.gh_v45_row
+        /* ---- 2) moldura de cima: 15+3 tiles, traco na fileira 15 ---- */
+        move.l  #V45_H0_XB,%d0
+        move.l  #V45_H1_XB,%d1
+        move.l  #V45_H0_L1,%d2
+        move.l  #V45_H1_L1,%d3
+        move.l  #(V45_HLTOP + V45_YEXT),%d6
+        V45PAIR
+        /* ---- 3) moldura de baixo: obj y = 49 + 16N ---- */
+        move.l  %d7,%d6
+        lsl.w   #4,%d6
+        addi.w  #0x31,%d6
+        ori.w   #V45_YEXT,%d6
+        V45PAIR
+.gh_v45_out:
         movem.l (%sp)+,%d0-%d7/%a0/%a2-%a4
         rts
 
@@ -5349,6 +5858,186 @@ gh_v35_always_v35:
 .v35_natural_go:
         jmp     0x0007f076
 
+/* ---------------------------------------------------------------------------
+ * V49 - CAUDA COM DELTA (GH_V49_TAIL).  Fica no apendice de proposito: o corpo
+ * mestre tem hooks de endereco travado na ROM3, entao codigo novo nao pode
+ * empurrar nada; aqui nada se desloca.
+ *
+ * O que a versao antiga fazia: clear_overlay_tail andava de %a1 ate OBJ_END
+ * gravando 8 zeros em cada banco, todo quadro.  Com o painel em ~34 registros
+ * sao ~145 registros x 2 longs x 2 bancos ~= 1160 longs (~5 mil ciclos de
+ * 68000) para apagar todo dia exatamente a mesma coisa -- e esse he o grosso dos
+ * +4 quadros de pulo que o HUD custava (medicao em V49_NOTAS_BANCADA.md).
+ *
+ * Invariante: depois de rodar, tudo em [GH_V49_TAILPC,OBJ_END) esta zerado nos
+ * dois bancos.  Vale porque (a) o jogo escreve sempre ABAIXO do cursor que
+ * entrega para nos (CMAX = registro 621 = OBJ_FIRST, medido), entao nada alem do
+ * nosso fim he escrito por outra mao; (b) quando outra mao mexe na fila inteira
+ * (menu), gh_v37_menotail_v37 zera GH_V49_TAILPC e o proximo quadro varre tudo,
+ * como a V47 ja fazia.
+ * Entrada: %a1 = cursor de saida do desenho.  Saida: %a1 no fim da fila desenhada
+ * (ate o teto), %d1/%a0 preservados.
+ * ------------------------------------------------------------------------- */
+gh_v49_tail_v49:
+        move.l  %d1,-(%sp)
+        move.l  %a0,-(%sp)
+        move.l  GH_V49_TAILPC,%d1       /* onde a fila parou no ultimo quadro */
+        beq.s   .v49_tail_first
+        cmpi.l  #OBJ_END,%d1            /* rastro so vale ate o teto da cauda */
+        bcs.s   .v49_tail_go
+.v49_tail_first:
+        move.l  #OBJ_END,%d1            /* sem rastro valido: varre o pool todo */
+.v49_tail_go:
+        cmpa.l  %d1,%a1                 /* fila cresceu? acima ja estava limpo */
+        bcc.s   .v49_tail_save
+.v49_tail_lp:
+        cmpa.l  %d1,%a1                 /* teto = fim do quadro anterior */
+        bcc.s   .v49_tail_save
+        clr.l   (%a1)
+        clr.l   4(%a1)
+        movea.l %a1,%a0
+        adda.l  #0x8000,%a0
+        clr.l   (%a0)
+        clr.l   4(%a0)
+        adda.l  #8,%a1
+        bra.s   .v49_tail_lp
+.v49_tail_save:
+        cmpa.l  #OBJ_END,%a1            /* nunca guarda rastro acima do teto */
+        bcs.s   .v49_tail_ok
+        movea.l #OBJ_END,%a1
+.v49_tail_ok:
+        move.l  %a1,GH_V49_TAILPC
+        move.l  (%sp)+,%a0
+        move.l  (%sp)+,%d1
+        rts
+
+/* <<<V45TILES BEGIN (gerado por tools/gfx_atlas.py - nao editar a mao)>>> */
+.ifndef V45_YEXT
+/* V45 - azulejos ASSADOS nas EPROMs graficas (grupo C: 21m/23m/25m/27m). */
+/* gerado por tools/gfx_atlas.py -- NAO editar a mao.                    */
+/* malha/tracos copiados 1:1 de 0xF270/0xF271/0xF273/0xF2A8: mesma cor,  */
+/* zero escrita de paleta.  caneta 15 = vazado, caneta 0 = traco (09).   */
+
+        .equ    V45_YEXT,    0x2000   /* bit13 do y: vale o bit16 do code */
+        .equ    V45_PEN,     0x09     /* linha de paleta do painel (09) */
+
+/* segmento 0 de B: 12 tiles (192 px), cod. 0x1c0b4 */
+        .equ    V45_B0_CODE, 0xc0b4
+        .equ    V45_B0_ATTR, 0x0b09
+        .equ    V45_B0_L1,   0xc0b40b09
+        .equ    V45_B0_XW,   0xe070
+        .equ    V45_B0_XB,   0xe0700000   /* long0 sem o y */
+        .equ    V45_B0_NT,   12
+/* segmento 1 de B: 6 tiles (96 px), cod. 0x1c094 */
+        .equ    V45_B1_CODE, 0xc094
+        .equ    V45_B1_ATTR, 0x0509
+        .equ    V45_B1_L1,   0xc0940509
+        .equ    V45_B1_XW,   0xe130
+        .equ    V45_B1_XB,   0xe1300000   /* long0 sem o y */
+        .equ    V45_B1_NT,   6
+        .equ    V45_BTOT,   18      /* tiles da faixa inteira */
+        .equ    V45_BSEG,   2      /* registros por faixa */
+
+/* segmento 0 de H: 15 tiles (240 px), cod. 0x1c0d1 */
+        .equ    V45_H0_CODE, 0xc0d1
+        .equ    V45_H0_ATTR, 0x0e09
+        .equ    V45_H0_L1,   0xc0d10e09
+        .equ    V45_H0_XW,   0xe070
+        .equ    V45_H0_XB,   0xe0700000   /* long0 sem o y */
+        .equ    V45_H0_NT,   15
+/* segmento 1 de H: 3 tiles (48 px), cod. 0x1c0c2 */
+        .equ    V45_H1_CODE, 0xc0c2
+        .equ    V45_H1_ATTR, 0x0209
+        .equ    V45_H1_L1,   0xc0c20209
+        .equ    V45_H1_XW,   0xe160
+        .equ    V45_H1_XB,   0xe1600000   /* long0 sem o y */
+        .equ    V45_H1_NT,   3
+        .equ    V45_HTOT,   18      /* tiles da faixa inteira */
+        .equ    V45_HSEG,   2      /* registros por faixa */
+
+        .equ    V45_VCOL,    0xc120   /* traco vertical, stride 0x10 x6 */
+        .equ    V45_VCOLN,   6
+        .equ    V45_HNT,     15      /* teto de tiles numa faixa H */
+        .equ    V45_V1,      0xc121
+        .equ    V45_BLANK,   0xc122
+        .equ    V45_MX0,     0x0070   /* obj x do corpo (screen 48) */
+        .equ    V45_MY0,     0x0040   /* obj y da 1a fileira (screen 48) */
+        .equ    V45_HLTOP,   0x0030   /* obj y do hairline de cima */
+        .equ    V45_MRECMAX, 14      /* (2*5 fileiras) + 2 molduras */
+
+/* V47 - rotulos do painel: 1 registro por string (digrafos de 2 letras). */
+        .equ    V47_L0_CODE, 0xc06b   /* G.STRAIGHT: 5 azulejos = 80 px */
+        .equ    V47_L0_NT,   5
+        .equ    V47_L0_XW,   0xe066   /* obj x do 1o caractere */
+        .equ    V47_L0_YB,   0x2040   /* obj y | V45_YEXT */
+        .equ    V47_L0_L0,   0xe0662040   /* w0|w1 prontos */
+        .equ    V47_L0_L1,   0xc06b0400   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L1_CODE, 0xdf08   /* G.UPPER: 4 azulejos = 64 px */
+        .equ    V47_L1_NT,   4
+        .equ    V47_L1_XW,   0xe066   /* obj x do 1o caractere */
+        .equ    V47_L1_YB,   0x204c   /* obj y | V45_YEXT */
+        .equ    V47_L1_L0,   0xe066204c   /* w0|w1 prontos */
+        .equ    V47_L1_L1,   0xdf080300   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L2_CODE, 0xc131   /* HEADBUTT: 4 azulejos = 64 px */
+        .equ    V47_L2_NT,   4
+        .equ    V47_L2_XW,   0xe066   /* obj x do 1o caractere */
+        .equ    V47_L2_YB,   0x2058   /* obj y | V45_YEXT */
+        .equ    V47_L2_L0,   0xe0662058   /* w0|w1 prontos */
+        .equ    V47_L2_L1,   0xc1310300   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L3_CODE, 0xc171   /* STRAIGHT: 4 azulejos = 64 px */
+        .equ    V47_L3_NT,   4
+        .equ    V47_L3_XW,   0xe0ce   /* obj x do 1o caractere */
+        .equ    V47_L3_YB,   0x2040   /* obj y | V45_YEXT */
+        .equ    V47_L3_L0,   0xe0ce2040   /* w0|w1 prontos */
+        .equ    V47_L3_L1,   0xc1710300   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L4_CODE, 0xc161   /* UPPER DASH: 5 azulejos = 80 px */
+        .equ    V47_L4_NT,   5
+        .equ    V47_L4_XW,   0xe0ce   /* obj x do 1o caractere */
+        .equ    V47_L4_YB,   0x204c   /* obj y | V45_YEXT */
+        .equ    V47_L4_L0,   0xe0ce204c   /* w0|w1 prontos */
+        .equ    V47_L4_L1,   0xc1610400   /* code<<16 | nx=NT-1, linha 0 */
+        .equ    V47_L5_CODE, 0xc141   /* SUPER: 3 azulejos = 48 px */
+        .equ    V47_L5_NT,   3
+        .equ    V47_L5_XW,   0xe0ce   /* obj x do 1o caractere */
+        .equ    V47_L5_YB,   0x2058   /* obj y | V45_YEXT */
+        .equ    V47_L5_L0,   0xe0ce2058   /* w0|w1 prontos */
+        .equ    V47_L5_L1,   0xc1410200   /* code<<16 | nx=NT-1, linha 0 */
+
+/* V47 - barras: V47_D<caneta> = cadeia de 6 azulejos de 2 bolinhas;
+           V47_DH<caneta> = azulejo de 1 bolinha (rabo impar). */
+        .equ    V47_D04,     0xc07a   /* cadeia de 6 pares */
+        .equ    V47_DH04,    0xc123   /* bolinha na metade esquerda */
+        .equ    V47_D06,     0xdef7   /* cadeia de 6 pares */
+        .equ    V47_DH06,    0xc151   /* bolinha na metade esquerda */
+        .equ    V47_D0A,     0xdf01   /* cadeia de 6 pares */
+        .equ    V47_DH0A,    0xc152   /* bolinha na metade esquerda */
+        .equ    V47_D0C,     0xc0a5   /* cadeia de 6 pares */
+        .equ    V47_DH0C,    0xc153   /* bolinha na metade esquerda */
+        .equ    V47_DCHAIN,  6
+        .equ    V47_B0_CODE,  0xc07a   /* balde 0: caneta 4, linha 0x00 */
+        .equ    V47_B0_HALF,  0xc123
+        .equ    V47_B0_LINE,  0x00
+        .equ    V47_B1_CODE,  0xdef7   /* balde 1: caneta 6, linha 0x0c */
+        .equ    V47_B1_HALF,  0xc151
+        .equ    V47_B1_LINE,  0x0c
+        .equ    V47_B2_CODE,  0xdf01   /* balde 2: caneta 10, linha 0x0c */
+        .equ    V47_B2_HALF,  0xc152
+        .equ    V47_B2_LINE,  0x0c
+        .equ    V47_B3_CODE,  0xdf01   /* balde 3: caneta 10, linha 0x0e */
+        .equ    V47_B3_HALF,  0xc152
+        .equ    V47_B3_LINE,  0x0e
+        .equ    V47_B4_CODE,  0xdef7   /* balde 4: caneta 6, linha 0x0e */
+        .equ    V47_B4_HALF,  0xc151
+        .equ    V47_B4_LINE,  0x0e
+        .equ    V47_B5_CODE,  0xc0a5   /* balde 5: caneta 12, linha 0x0c */
+        .equ    V47_B5_HALF,  0xc153
+        .equ    V47_B5_LINE,  0x0c
+
+/* V51 - numeros de carga para a camada de scroll (SC2): 1 celula por valor. */
+        .equ    V51_VALBASE, 0xc085   /* cadeia contigua: 2 4 6 8 10 12 */
+        .equ    V51_VALN,    6
+.endif
+/* <<<V45TILES END>>> */
 /* =====================================================================
    V37-LITE - VISUALIZADOR DE CAIXAS (empurrao + golpe)
    =====================================================================
@@ -5442,6 +6131,24 @@ gh_v35_always_v35:
         .equ    GH_V37_TOP,     0x00ff8ed6  /* screen_top   (word)           */
         .equ    GH_V37_TH,      0xf273      /* traco: pinta a LINHA 15       */
         .equ    GH_V37_TV,      0xf2a8      /* traco: pinta a COLUNA 0       */
+/* V46 - ARESTAS ASSADAS (0 = volta exatamente ao desenho da V37/V44).
+   O azulejo ORIGINAL de traco (0xF273 / 0xF2A8) nao pode ser agrupado: nx/ny nao
+   replica azulejo, ele CONSUME os codigos vizinhos, e os vizinhos do jogo sao
+   outros desenhos -- foi a licao da V34 e a causa de GH_V40_BLK ter morrido em 1.
+   No bolso assado (tools/gfx_atlas.py -> 21m/23m/25m/27m) os 15 codigos a partir de
+   0x1C0D1 SAO tracos horizontais e os 6 codigos 0x1C120+0x10*k SAO tracos verticais,
+   entao UMA borda de ate 240 px (horizontal) ou 96 px (vertical) custa UM registro.
+   Medido com mame_v45_mrec.lua no quadro cheio (HUD+HITBOX, 2 lutadores):
+   +128 registros por quadro para as caixas; alvo = ~1/4 disso.
+   Custo pior caso de um retangulo: 2 bordas H (2+2) + 2 bordas V (3+3) = 14. */
+        .if     GH_V40_MIR == 0           /* o caminho assado escreve num banco
+                                             so, igual ao WREC da entrega; com
+                                             MIR != 0 volta ao desenho velho */
+        .equ    GH_V46_BAKED,   1
+        .else
+        .equ    GH_V46_BAKED,   0
+        .endif
+        .equ    GH_V46_COST,    14
 /* V37c - TETO REAL das caixas (registro 774 = 0x00701830).  Medido com
    mame_v37_fila.lua no caso Boxer/Boxer com o painel LIGADO (v37c1): saimos do
    gancho com PREV=164, ou seja, escrevemos ate o registro 785, mas o ultimo
@@ -5686,12 +6393,171 @@ gh_v35_always_v35:
    queda aleatoria batendo no dummy.  Agora: sombra em 0xFF7C00..0xFF7CFF, slot
    0xFF7D00, contadores 0xFF7D08, pilha privada 0xFF7D80..0xFF7EF0.  Tudo na
    pagina 0xFF7xxx, que e RAM mapeada e onde nenhum codigo do jogo encosta. */
-        .equ    GH_V40_SHA,     0x00ff7c00
-        .equ    GH_V40_SLOT,    0x00ff7d00
-        .equ    GH_V40_CNT,     0x00ff7d08  /* V40f: w+0 hit w+2 full w+4 miss  */
+       .equ    GH_V40_SHA,     0x00ff7c00
+       .equ    GH_V40_SLOT,    0x00ff7d00
+       .equ    GH_V40_CNT,     0x00ff7d08  /* V40f: w+0 hit w+2 full w+4 miss  */
+/* V83 - SONDA DE ATRIBUICAO.  O SKIP_DRAW antigo pulava GEOMETRIA e ESCRITA
+   juntas (por isso a fase 11 caia de 51 para 44 e nao sabiamos qual das duas
+   come os +7).  GH_V83_NOWRITE (0xFF7D10, janela livre em docs/ARQUITETURA.md:86)
+   faz WREC avancar o cursor e contar o registro SEM gravar os dois longs:
+   geometria, passadas, paleta, sombra e cauda seguem rodando identicos.  A
+   diferenca de MED entre knob 0 e 1 e o preco exclusivo da escrita.
+   GH_V83_PROBE=0 compila exatamente o macro da entrega (chip identico). */
+        .ifndef GH_V83_PROBE
+        .equ    GH_V83_PROBE,   0
+        .endif
+        .equ    GH_V83_NOWRITE, 0x00ff7d10
         .equ    GH_V38_YSAV,    0x00ff7fbc  /* 2x16 B: trava da caixa amarela   */
         .equ    GH_V38_YTMR,    0            /* +0 byte: quadros que restam     */
         .equ    GH_V38_YHVAL,   4            /* +4..+A hval,vval,hrad,vrad      */
+/* =====================================================================
+   V86 - CACHE DE GEOMETRIA POR POSE, POR LUTADOR.
+
+   Medido (docs/V81..V85): o preco da escrita de um registro e zero e o
+   numero de azulejos tambem; o que come quadro e a ARITMETICA antes da
+   escrita -- as 5 passadas por lutador, a indirecao nas tabelas de
+   hit/hurt da ROM do personagem, o clamp e a montagem de nx/ny.
+   Entao: se a POSE do lutador nao mudou desde o quadro anterior, ninguem
+   recalcula nada -- copiamos os registros ja resolvidos do quadro anterior
+   para a fila, num laco de poucas instrucoes por registro, e seguimos
+   EMITINDO TUDO todo quadro (regra da V40m: o que nao e escrito naquela
+   tela nao existe; foi isso que deu flicker).
+
+   Chave = o que a geometria le, nada alem disso (marcar POR ENTRADA
+   piorou: GH_V46_STAMP mediu 53 contra 51).  Sete longs:
+     K0 anim (0x1a)  K1 hbox (0x34)  K2..K4 RAM do agarrao (0x64,0x68,0x6c)
+     K5 (amarela_viva<<16)|(flip<<8)|modo   K6 porteiros (0x143,0x181,0x1a1,0x1bf)
+   Os parametros das caixas (vx,vy,rx,ry,"longe") e os ids do frame dependem
+   SO de K0/K1 (dado da ROM do personagem apontado pelo script de animacao),
+   entao estao cobertos; a pagina de paleta de cada slot e FIXA desde a
+   V38.1 (GH_V38_FIXO) e o cache e refeito quando ela muda.
+
+   POSICAO: posx/base_y NAO entram na chave -- viram um DELTA.  Enquanto o
+   clamp nao mexe em nada (toda caixa inteira na tela) um retangulo
+   transladado tem o MESMO w/h, o MESMO numero de registros e os mesmos
+   x/y transladados, entao o cache vale para qualquer posicao desde que
+   (a) no quadro gravado nenhum retangulo foi clampado ou rejeitado e
+   (b) com o deslocamento de agora a caixa continua dentro da tela.  E o
+   que faz o cache valer no pulo e no andar, nao so no parado.  O
+   empacotamento (dx<<16)|dy e exato: obj_y mora no word de baixo e nunca
+   transborda (0..0x21FF), entao carry nenhum contamina o x.  Fora dessas
+   condicoes cai no caminho cheio, que refaz e re-assina o bloco.
+   ===================================================================== */
+        .ifndef GH_V86_CACHE
+        .equ    GH_V86_CACHE,   0           /* KNOB DE COMPILACAO: 0 = chip igual a V83 */
+        .endif
+/* A dica da rodada: knob de EXECUCAO em RAM nao presta porque o jogo limpa a
+   pagina na abertura do round (e o oraculo teria de reafirmar a cada 15 quadros,
+   brigando com isso).  Cache entao e DECISAO DE COMPILACAO, igual a GH_V49_PG e
+   GH_V40_BLK: `bash tools/v86_build.sh 1 saida` liga, default 0 no fonte =>
+   `bash tools/v49_build.sh 0 out 1 1 0` continua reproduzindo D5AF5DF5 e o
+   oraculo mede DOIS CHIPS FIXOS, sem poke e sem corrida de flag. */
+/* JANELA DO CACHE: 0xFF7100..0xFF775F.  Censo V86 (reversal_impl/
+   mame_v86_ramscan.lua, chip entregue, HUD+HITBOX ligados, luta real) na
+   janela 0xFF7000..0xFF7800; a sonda historica (mame_ram_free_scan.lua,
+   0xFF7800..0xFF7FFF) ja tinha declarado limpo ate 0xFF7F7F.  Os nossos
+   modulos comecam em 0xFF7927 (rev_engine), entao nada colide aqui. */
+        .equ    GH_V86_RAM,     0x00ff7100  /* bloco do P1 (o do P2 vem depois)    */
+        .equ    GH_V86_NREC,    104          /* registros por bloco (pior caso 98)  */
+/* Layout do cabecalho.  Com GH_V88_KEY=0 e o da V86 (28 B de chave), que
+   reproduz o chip entregue; com 1 e o da chave crua (32 B de chave, campos de
+   1 byte, saida antecipada) -- docs/V88_CAIXAS_ZERO.md. */
+        .ifndef GH_V88_KEY
+        .equ    GH_V88_KEY,     0
+        .endif
+        .equ    GH_V86_X0,      0           /* long: posx de tela gravado          */
+        .equ    GH_V86_Y0,      4           /* long: base_y gravado                */
+        .equ    GH_V86_KEY,     8           /* a chave comeca no mesmo lugar        */
+        .if     GH_V88_KEY
+        .equ    GH_V86_RNG,     44          /* 4 longs: dxlo spanx dylo spany      */
+        .equ    GH_V86_CNT,     60          /* word: registros gravados (0 = vazio)*/
+        .equ    GH_V86_FLAG,    62          /* word: 0xA500 = pode deslocar        */
+        .equ    GH_V86_YPTR,    64          /* long: endereco da trava do lutador  */
+        .equ    GH_V86_HDR,     68
+        .else
+        .equ    GH_V86_BBOX,    36
+        .equ    GH_V86_CNT,     44
+        .equ    GH_V86_FLAG,    46
+        .equ    GH_V86_HDR,     48
+        .endif
+        .equ    GH_V86_BLK,     GH_V86_HDR+GH_V86_NREC*8   /* 880 (V86) / 884 (V88) */
+/* apoio (0xFF7D28..0xFF7D7F, censo V86 limpo): */
+        .equ    GH_V86_KBUF,    0x00ff7d28  /* 9 longs: posx, base_y, K0..K6       */
+/* O KBUF repete a ordem dos primeiros 9 longs do bloco (posx, base_y, K0..K6):
+   guardar e copiar 9 longs retos, e a comparacao da chave sao 7 voltas do
+   MESMO offset (+8) nos dois lados. */
+        .equ    GH_V86_BB,      0x00ff7d4c  /* 4 words do bbox + sujo + ativo      */
+        .equ    GH_V86_DIRTY,   16
+        .equ    GH_V86_ACT,     17
+        .equ    GH_V86_STAT,    0x00ff7d60  /* 6 longs: hit exato, hit desloca,
+                                               miss, maior nrec, overflow, quadros */
+        .equ    GH_V86_CURBLK,    0x00ff7d78  /* long: base do bloco em andamento;
+                                               %a2 vira o cursor do espelho       */
+/* Flag efetiva: o cache so faz sentido no caminho das arestas assadas, que
+   escreve num banco so (o mesmo contrato do WREC da entrega).  Com MIR != 0
+   volta o desenho velho dos dois bancos e o cache fica de fora. */
+        .if     GH_V86_CACHE != 0 && GH_V40_MIR == 0 && GH_V46_BAKED != 0
+        .equ    GH_V86_OK,      1
+        .else
+        .equ    GH_V86_OK,      0
+        .endif
+/* =====================================================================
+   V88 - INSTRUMENTOS DE ATRIBUICAO (default 0 => chip identico ao da V86/V87).
+
+   GH_V88_SPIN: N iteracoes de um `dbra` (~6 ciclos cada) na entrada do modulo,
+   DEPOIS dos tres gates e ANTES do teste de SKIP_DRAW.  Serve para converter
+   "quadro do MED" em ciclos: com o desenho ablado (fase 0101 = 41) o numero de
+   iteracoes que leva o MED a 42 e o orcamento que sobra naquele ponto do
+   quadro.  Nao e para dentro do kit.
+
+   GH_V88_DIAG: mascara de ablacoes dentro do caminho quente do cache.
+     1 = roda o laco de copia SEM escrever (%a1 e %a0 avancam igual; o pool
+         guarda os registros do quadro anterior, entao `rec` nao cai e as
+         caixas continuam visiveis, so ficam uma quadro atras na posicao)
+     2 = pula a construcao da chave e a comparacao: assume ACERTO com delta 0
+     4 = mantem chave e comparacao, mas copia sem somar o delta
+   Com 0 o texto montado e byte a byte o do chip combinado.
+   ===================================================================== */
+        .ifndef GH_V88_SPIN
+        .equ    GH_V88_SPIN,    0
+        .endif
+        .ifndef GH_V88_DIAG
+        .equ    GH_V88_DIAG,    0
+        .endif
+/* =====================================================================
+   V88 - CHAVE CRUA DAS CAIXAS (GH_V88_KEY).
+
+   Atribuicao medida (docs/V88_CAIXAS_ZERO.md): com o cache de pose ligado, o
+   +1 que sobra na fase 0100 NAO esta na copia nem na escrita -- esta na
+   CONSTRUCAO DA CHAVE.  A chave da V86 le cinco BYTES do frame de animacao
+   (ROM) e empacota cada campo com `lsl.l #8` antes de guardar nove longs no
+   KBUF e comparar sete.  A chave crua faz o contrario: compara campo por campo
+   direto contra o bloco, com saida antecipada, e le o frame de animacao em
+   DOIS LONGS (8..B e C..F) em vez de cinco bytes + sete instrucoes de
+   empacotamento.  Nada e empacotado, nada e guardado em espelho: o que sobra
+   no KBUF sao os tres campos que o resto do modulo ja consumia (posx, base_y,
+   campo 0x64/0x68 e o bit da amarela).
+
+   Layout novo do cabecalho (so com o knob ligado; com 0 fica o da V86 e o chip
+   reproduz o da entrega): chave em 8..39 (32 B), bbox 40..47, nrec 48,
+   assinatura 50, HDR 52 => BLK 884, dois blocos 0xFF7100..0xFF77EB (dentro da
+   janela censurada limpa, abaixo do 0xFF7800 que e do HUD da V87).
+     +0  long   0x34(%a6)  tabelas de caixa do personagem
+     +4  long   0x64(%a6)  alcance horizontal do agarrao (viva/morta)
+     +8  long   0x68(%a6)  alcance vertical do agarrao
+     +12 long   0x6c(%a6)  raio do agarravel
+     +16 long   anim+8     ids vulnero x2 + golpe + byte vizinho
+     +20 long   anim+0C    id do golpe + empurrao + dois vizinhos
+     +24 byte   0x03       modo
+     +25 byte   0x12       flip_x
+     +26 byte   0x143      porteiro do agarravel
+     +27 byte   0x181      no ar
+     +28 byte   0x1a1      porteiro
+     +29 byte   0x1bf      porteiro
+     +30 byte   amarela viva (0/1)
+   Vizinhos de anim+8/+0C que a geometria nao le entram na chave: isso pode
+   custar acerto (medido pelo contador de misses), mas nunca caixa errada.
+   ===================================================================== */
 /* Linhas proibidas para as caixas: usadas pelo NOSSO painel/HUD (0 medidor,
    7 cronometro, 8 texto, 9 preto do painel, 12/13/14 bolinhas, 21 branco) e
    as que os personagens deste jogo ocupam (6,10,11,13,16,25,26,27,28,30 -
@@ -5769,15 +6635,18 @@ gh_v37_boxes_v37:
         .endif
         clr.b   GH_V40_SKIP_PAL             /* V40d: knobs de leitura ficam 0   */
         clr.b   GH_V40_SKIP_DRAW            /* idem                             */
+        .if GH_V83_PROBE
+        clr.b   GH_V83_NOWRITE              /* V83: a RAM sobe 0xFF: tem de zerar */
+        .endif
         clr.w   GH_V38_PLOW                 /* idem: sem rastro no pool baixo   */
         move.b  #1,GH_V40_NOST            /* V40f: carimbo DESLIGADO: nunca   */
                                            /* acerta com o dummy animado e so    */
                                            /* gasta testes; knob liga p/ medir   */
-        clr.b   GH_V40_SLOT                 /* idem                             */
-        clr.l   GH_V40_CNT
-        clr.l   GH_V40_CNT+4
-        movea.l #GH_V40_SHA,%a0             /* V40f: nenhuma sombra vale ainda  */
-        moveq   #15,%d7
+       clr.b   GH_V40_SLOT                 /* idem                             */
+       clr.l   GH_V40_CNT
+       clr.l   GH_V40_CNT+4
+       movea.l #GH_V40_SHA,%a0             /* V40f: nenhuma sombra vale ainda  */
+       moveq   #15,%d7
 .v40f_zero:
         clr.w   10(%a0)                     /* nrec=0 -> forca o caminho cheio  */
         adda.l  #16,%a0
@@ -5810,6 +6679,14 @@ gh_v37_boxes_v37:
         cmpi.w  #0x000a,0x00ff8008
         bne.w   .v37_saida_off              /* fora da luta: nao ha lutadores   */
         move.b  #4,GH_V40_BREAD             /* passou nos tres gates: vai desenhar*/
+        .if     GH_V88_SPIN
+/* V88 - calibragem de orcamento: queima GH_V88_SPIN*6 ciclos aqui, com o
+   desenho ligado OU ablado (o knob roda antes do teste de SKIP_DRAW), para o
+   oraculo dizer em quantos ciclos o MED vira 42. */
+        move.l  #GH_V88_SPIN,%d3
+.v88_spin:
+        dbra    %d3,.v88_spin
+        .endif
         tst.b   GH_V40_SKIP_DRAW            /* V40d: so paleta, sem desenhar    */
         bne.w   .v37_saida                   /* a1 AINDA e o cursor do jogo aqui */
                                             /* (o swap para o pool baixo vem     */
@@ -5866,6 +6743,27 @@ gh_v37_boxes_v37:
    que e o unico registrador que o desenho jura nao tocar. */
         movea.l #0,%a3                      /* passada corrente                 */
         clr.b   GH_V40_SLOT                 /* V40f: slot recomeca no quadro     */
+        .if     GH_V86_OK
+/* V86 - ordem POR LUTADOR (os sete retangulos do P1 e depois os do P2) em vez
+   da intercalacao por passada.  Motivo: o cache guarda um stream continuo de
+   registros por lutador, entao o que cada lutador desenha tem de sair junto na
+   fila.  Isso nao sacrifica nada: com as arestas assadas um retangulo inteiro
+   custa no maximo GH_V46_COST = 14 registros, 14 retangulos = 196, e o pool das
+   caixas tem 224 (GH_V38_LOWN) -- ou seja, CABEM SEMPRE e a ordem das passadas
+   deixou de decidir o que e cortado (decidia na epoca do azulejo por 16 px, em
+   que as caixas custavam +128 registros).  O unico efeito visivel e a ordem de
+   sobreposicao entre os tracos dos dois lutadores quando duas linhas se
+   cruzam: o P1 passa a ficar por cima.  Medido na fase 01 (rec) e no print.
+   Registradores: %a2 (base do cache) e %a6 (lutador) sao recarregados a cada
+   chamada porque .v37_lutador nao e obrigada a preserva-los. */
+        movea.l #GH_V86_RAM,%a2
+        movea.l #GH_V37_PL1,%a6
+        jsr     .v86_um
+        movea.l #GH_V86_RAM+GH_V86_BLK,%a2
+        movea.l #GH_V37_PL2,%a6
+        jsr     .v86_um
+        bra.w   .v37_saida_draw
+        .else
 .v37_passo:
         movea.l #GH_V37_PL1,%a6
         jsr     .v37_lutador
@@ -5879,6 +6777,7 @@ gh_v37_boxes_v37:
         movea.l %d7,%a3
         cmpi.l  #5,%d7
         bcs.s   .v37_passo
+        .endif
 .v37_saida_draw:
 /* Rastro do pool baixo (para o trim do proximo quadro) e devolve o cursor. */
         move.b  #6,GH_V40_BREAD             /* desenho dos dois lutadores acabou  */
@@ -6208,6 +7107,40 @@ gh_v37_boxes_v37:
    bytes de code/attr (estao la do quadro anterior e nao mudaram), somam o passo
    de 16 px no campo certo e repetem ate %a2 zerar.  %a2 = n-1 (n = nt-1 ou
    nv-1 azulejos inteiros).  %d5/%d6 guardam nt/nv, entao o passo e imediato. */
+
+/* V83 - PWRITE: escreve um long e, se a sonda GH_V83_NOWRITE estiver ligada,
+   desfaz o avanco do cursor.  Serve para ablacionar S6 a ESCRITA das arestas
+   assadas (.v46_hline/.v46_vline), que sao o caminho real do build de entrega:
+   o WREC nao e usado por elas, por isso a primeira tentativa da sonda nao mudou
+   rec nem MED.  Com GH_V83_PROBE=0 o macro e um move.l puro, identico a entrega. */
+.macro  PWRITE v
+        .if GH_V83_PROBE
+        move.l  \v,(%a1)+
+        .if GH_V86_OK
+        move.l  \v,(%a2)+
+        .endif
+        tst.b   GH_V83_NOWRITE
+        beq.s   pw83fim\@
+        subq.l  #4,%a1
+pw83fim\@:
+        .else
+        move.l  \v,(%a1)+
+        .if GH_V86_OK
+/* V86 - ESPELHO.  Copiar os registros de volta LENDO o pool nao vale: a V81 ja
+   tinha provado que a leitura da fila devolve ZERO enquanto o banco esta
+   inativo, e o dump desta rodada fechou o diagnostico -- no chip novo o bloco tinha
+   `nrec=40` e `ass=a500` mas os 40 registros gravados eram TODOS ZERO, porque
+   .v86_store lia 0x701900 depois de escrever (por isso `rec` caia 233 -> 154).
+   Entao quem desenha entrega o long tambem para (%a2)+, que mora apontando
+   para o bloco deste lutador.  Custo: um store por long, e SO nos quadros que
+   recalculam (em quadro de acerto .v37_rect nem roda).  %a2 e o registrador
+   morto deste build (GH_V40_MIR=0 => o espelho GH_V38_LOWB nunca e escrito);
+   a base do bloco fica guardada em GH_V86_CURBLK porque %a2 vira o cursor. */
+        move.l  \v,(%a2)+
+        .endif
+        .endif
+.endm
+
 .macro  SRUNX
 .v40f_lx\@:
         move.l  %d7,(%a1)
@@ -6249,6 +7182,44 @@ gh_v37_boxes_v37:
         addi.w  #GH_V37_INSET,%d2          /* borda que a tabela da           */
         subi.w  #GH_V37_INSET,%d3
         .endif
+        .if     GH_V86_OK
+/* V86 - coletor do bbox NAO CLAMPADO deste lutador (roda so quando o caminho
+   cheio esta desenhando, marca GH_V86_BB+GH_V86_ACT = 1).  Quatro comparacoes
+   e no maximo quatro stores, sem registrador nenhum de scratch: %d0..%d3 sao
+   justamente L,R,T,B e o restante do retangulo continua igual.
+   Porque o bbox sozinho ja prova a ausencia de clamp E de rejeicao:
+     clamp   L<0 -> minL<0 | R>383 -> maxR>383 | T<0 -> minT<0 | B>223 -> maxB>223
+     rejeicao R<0 => L<=R<0 cai em minL; B<0 => T<=B<0 cai em minT;
+              L>383 => R>=L>383 cai em maxR; T>223 => B>=T>223 cai em maxB.
+   Entao bloco marcado como "pode deslocar" so existe quando o quadro gravado
+   nao encostou em nenhuma borda, e a translacao e exata. */
+        tst.b   GH_V86_BB+GH_V86_ACT
+        beq.s   .v86_bb_fim
+        cmp.w   GH_V86_BB+0,%d0
+        blt.s   .v86_bb_l
+        bra.s   .v86_bb_r
+.v86_bb_l:
+        move.w  %d0,GH_V86_BB+0
+.v86_bb_r:
+        cmp.w   GH_V86_BB+2,%d1
+        bgt.s   .v86_bb_r1
+        bra.s   .v86_bb_t
+.v86_bb_r1:
+        move.w  %d1,GH_V86_BB+2
+.v86_bb_t:
+        cmp.w   GH_V86_BB+4,%d2
+        blt.s   .v86_bb_t1
+        bra.s   .v86_bb_b
+.v86_bb_t1:
+        move.w  %d2,GH_V86_BB+4
+.v86_bb_b:
+        cmp.w   GH_V86_BB+6,%d3
+        bgt.s   .v86_bb_b1
+        bra.s   .v86_bb_fim
+.v86_bb_b1:
+        move.w  %d3,GH_V86_BB+6
+.v86_bb_fim:
+        .endif
         tst.w   %d1
         bmi.w   .v37_rect_out              /* R < 0: caixa a esquerda da tela */
         tst.w   %d3
@@ -6277,7 +7248,7 @@ gh_v37_boxes_v37:
         move.w  %d1,8(%sp)
         move.w  %d2,6(%sp)
         move.w  %d3,4(%sp)
-        .if     GH_V40_MIR == 0
+        .if     GH_V40_MIR == 0 && GH_V46_BAKED == 0
 /* Se a FORMA nao mudou (mesmos W, H e attr), o mesmo azulejo cai no MESMO
    offset do pool todo quadro, porque o cursor do pool recomeca no mesmo ponto.
    Entao reescrevemos so o longword da coordenada nesses offsets (~36 ciclos)
@@ -6422,6 +7393,12 @@ gh_v37_boxes_v37:
         sub.l   %a1,%d7
         bcs.w   .v37_rect_out             /* %a1 ja passou do teto: nada      */
         lsr.l   #3,%d7                    /* registros livres ate o teto       */
+        .if     GH_V46_BAKED
+/* Com as faixas assadas o retangulo inteiro cabe em GH_V46_COST registros, seja
+   qual for o tamanho (bordas de ate 240 px / 96 px por registro).  A formula
+   velha contava UM azulejo por 16 px, que e o custo real do caminho antigo. */
+        moveq   #GH_V46_COST,%d6
+        .else
         move.w  %d1,%d6
         sub.w   %d0,%d6
         addi.w  #16,%d6                   /* (R-L+1)+15                        */
@@ -6434,6 +7411,7 @@ gh_v37_boxes_v37:
         lsr.w   #4,%d6                    /* ceil(altura/16)                   */
         add.w   %d6,%d6                   /* duas colunas                      */
         add.w   %d5,%d6                   /* custo total do retangulo          */
+        .endif
         cmp.w   %d7,%d6
         bgt.w   .v37_rect_out
         addq.b  #1,GH_V38_C3
@@ -6441,23 +7419,39 @@ gh_v37_boxes_v37:
         move.w  10(%sp),%d0
         move.w  8(%sp),%d6
         move.w  6(%sp),%d2
+        .if     GH_V46_BAKED
+        jsr     .v46_hline
+        .else
         jsr     .v37_hline
+        .endif
         move.l  #GH_V37_TH,%d5             /* V40e: o laco deixou o ATTR em %d5 */
         move.w  10(%sp),%d0                /* ---- borda de baixo ----         */
         move.w  8(%sp),%d6
         move.w  4(%sp),%d2
+        .if     GH_V46_BAKED
+        jsr     .v46_hline
+        .else
         jsr     .v37_hline
+        .endif
         move.l  #GH_V37_TV,%d5             /* ---- lateral esquerda ----       */
         move.w  10(%sp),%d0
         move.w  6(%sp),%d2
         move.w  4(%sp),%d6
+        .if     GH_V46_BAKED
+        jsr     .v46_vline
+        .else
         jsr     .v37_vline
+        .endif
         move.l  #GH_V37_TV,%d5             /* V40e: idem, senao a lateral usa   */
                                            /* o attr como azulejo = XADREZ      */
         move.w  8(%sp),%d0                 /* ---- lateral direita ----        */
         move.w  6(%sp),%d2
         move.w  4(%sp),%d6
+        .if     GH_V46_BAKED
+        jsr     .v46_vline
+        .else
         jsr     .v37_vline
+        .endif
 .v37_rect_out:
 /* V40f - atualiza a sombra desta chamada.  Vale para os DOIS caminhos (cheio e
    carimbado) e para o retangulo rejeitado: nrec = 0 desliga o carimbo do slot
@@ -6514,6 +7508,26 @@ gh_v37_boxes_v37:
 .macro  WREC
         .if GH_V40_MIR
         jsr     .v37_put
+        .elseif GH_V83_PROBE
+/* V83: corpo separado para nao deslocar nada do chip de entrega.  Os ramos sao
+   .w porque o bloco da sonda empurra o rotulo de saida para longe do .s. */
+        cmpa.l  GH_V38_LIM,%a1
+        bcc.w   wkp\@
+        move.l  %d0,%d7
+        swap    %d7
+        ori.l   #0xe0000000,%d7
+        move.w  %d1,%d7
+        tst.b   GH_V83_NOWRITE           /* V83: ablacao so da ESCRITA          */
+        bne.w   wk83\@
+        move.l  %d7,(%a1)+
+        move.w  %d3,(%a1)+               /* code                               */
+        move.w  %d5,(%a1)+               /* attr                               */
+        addq.b  #1,%d4
+        bra.w   wkp\@
+wk83\@:
+        addq.l  #8,%a1                   /* o pool avanca igual, so nao gravou  */
+        addq.b  #1,%d4
+wkp\@:
         .else
         cmpa.l  GH_V38_LIM,%a1           /* V40e: GUARDA DE TETO DE VOLTA      */
         bcc.s   wk\@                     /* (a V40c sem ela passou azulejo     */
@@ -6862,6 +7876,16 @@ GH_V37_TBL:
         move.b  #0,GH_V38_EST
         move.l  #0,GH_V38_MASK
         move.b  #0,GH_V38_BANK
+        .if GH_V86_OK
+/* V86c - o cache geometrico leva dentro o attr dos registros, e o attr e o
+   NUMERO DA PAGINA de paleta que estas linhas ocupam.  Aqui as paginas voltam
+   para o jogo, entao o stream gravado deixa de valer: sem isto, voltar de menu
+   ou de KO reaproveitaria caixas apontando para pagina que agora e do jogo
+   (cor errada, ou traco invisivel).  Custa duas instrucoes por TRANSICAO e
+   nunca por quadro (o bloco so roda quando EST passa de 1 para 0). */
+        clr.w   GH_V86_RAM+GH_V86_FLAG
+        clr.w   GH_V86_RAM+GH_V86_BLK+GH_V86_FLAG
+        .endif
         bra.w   .v38_ret
 .v38_on:
 /* V38.1 - PAGINAS FIXAS, SEM VARREDURA.
@@ -7135,4 +8159,2873 @@ gh_v37_menotail_v37:
         move.l  #179,%d0
 .v37_menu_prev_ok:
         move.b  %d0,GH_V37_PREV
+        clr.l   GH_V49_TAILPC           /* V49: o menu mexe na fila inteira e fecha
+                                             com a varredura completa; o rastro do
+                                             painel do Boxer deixa de valer e o
+                                             primeiro quadro depois dele varre o
+                                             pool todo, como varria antes. */
         jmp     clear_overlay_tail
+
+/* =====================================================================
+   V46 -- ARESTAS ASSADAS (chamadas por .v37_rect quando GH_V46_BAKED = 1).
+
+   Registro de objeto CPS-2 = [x, y, code, attr] e o bloco consome
+   code + nxs + 0x10*nys (MAME cps2.cpp:909), com nx = ((attr>>8)&15)+1 e
+   ny = ((attr>>12)&15)+1.  No bolso assado do grupo C os 15 codigos a partir
+   de 0x1C0D1 SAO tracos horizontais consecutivos e os 6 codigos
+   0x1C120 + 0x10*k SAO tracos verticais, entao
+
+       borda horizontal de ate 240 px  ->  1 registro
+       borda vertical   de ate  96 px  ->  1 registro
+
+   contra 1 registro a cada 16 px no caminho velho (medido com
+   reversal_impl/mame_v45_mrec.lua: as caixas custavam +128 registros/quadro).
+   Codigos >= 0x10000 precisam do bit 16, que so existe no bit 13 do Y -> todo
+   registro assado usa V45_YEXT (0x2000 no campo y).
+
+   Registradores: %d0 x, %d2 y, %d3 long1 base, %d5 resto, %d6 R/B, %d7 campo
+   nx/ny, %d1 scratch, %a1 cursor do pool, %a4 linha de paleta, %d4 contador de
+   registros do quadro -- exatamente o contrato do WREC com GH_V40_MIR = 0.
+   =====================================================================*/
+        .align  2
+.v46_hline:
+/* Entrada: %d0 = L, %d6 = R, %d2 = y (tela), %a4 = attr.  Mesma regra de
+   precisao da V37b: NENHUM pixel passa de R.  Os azulejos inteiros avancam de
+   L; o que sobra (< 16 px) e UM azulejo alinhado na DIREITA, entao a sobra
+   vaza para tras, por dentro do boneco, nunca para o alcance do golpe. */
+        andi.l  #0xffff,%d0
+        andi.l  #0xffff,%d6
+        andi.l  #0xffff,%d2
+       move.l  %d6,%d5
+       sub.l   %d0,%d5
+       blt     .v46_h_fim               /* R < L: nao ha o que desenhar (rotulo longe) */
+       addq.l  #1,%d5                   /* w = R - L + 1 */
+        addi.l  #64,%d0                  /* obj_x = screen_x + 64 */
+       addq.l  #1,%d2                   /* obj_y: o traco pinta a linha 15 */
+       ori.l   #V45_YEXT,%d2            /* bit16 do code mora no bit13 do y */
+       move.l  #(V45_H0_CODE << 16),%d3
+       move.l  %a4,%d7                  /* AND/OR/EOR nao aceitam %aN direto */
+       or.l    %d7,%d3                  /* long1 = (code<<16)|linha, sem nx */
+.v46_h_lp:
+        cmpi.l  #16,%d5
+        bcs.s   .v46_h_rabo              /* falta menos de um azulejo */
+        move.l  %d5,%d7
+        lsr.l   #4,%d7                   /* nt = w / 16 azulejos inteiros */
+        cmpi.l  #V45_HNT,%d7
+        bcs.s   .v46_h_go
+        moveq   #V45_HNT,%d7             /* teto da faixa: 15 azulejos */
+.v46_h_go:
+        cmpa.l  GH_V38_LIM,%a1           /* guarda de teto: nunca escreve fora */
+        bcc.s   .v46_h_fim
+       move.l  %d0,%d1
+       swap    %d1                      /* 68000 nao faz shift immediato > 8 */
+       ori.l   #0xe0000000,%d1          /* prioridade 7, como no WREC */
+       add.l   %d2,%d1
+       PWRITE %d1
+        subq.l  #1,%d7
+        lsl.l   #8,%d7                   /* campo nx = (nt-1) << 8 */
+        move.l  %d3,%d1
+        or.l    %d7,%d1
+        PWRITE %d1
+        addq.b  #1,%d4
+        lsr.l   #8,%d7                   /* volta para nt-1 */
+        addq.l  #1,%d7
+        lsl.l   #4,%d7                   /* px cobertos = nt * 16 */
+        sub.l   %d7,%d5
+        add.l   %d7,%d0
+        bra.s   .v46_h_lp
+.v46_h_rabo:
+        tst.l   %d5
+        beq.s   .v46_h_fim               /* fechou exato: nao ha sobra */
+        cmpa.l  GH_V38_LIM,%a1
+        bcc.s   .v46_h_fim
+       move.l  %d6,%d1                  /* obj_x = R + 64 - 15 */
+       addi.l  #64-15,%d1
+       swap    %d1
+       ori.l   #0xe0000000,%d1
+        add.l   %d2,%d1
+        PWRITE %d1
+        PWRITE %d3               /* nx = ny = 0: um azulejo so */
+        addq.b  #1,%d4
+.v46_h_fim:
+        rts
+
+.v46_vline:
+/* Entrada: %d0 = x, %d2 = y corrente, %d6 = B (tela), %a4 = attr.  O azulejo
+   pinta a COLUNA 0 nas 16 linhas -> obj_y = y + 16, e nada passa de B: o
+   ultimo e alinhado embaixo (obj_y = B + 1) e a sobra vaza para cima. */
+        andi.l  #0xffff,%d0
+        andi.l  #0xffff,%d2
+        andi.l  #0xffff,%d6
+       move.l  %d6,%d5
+       sub.l   %d2,%d5
+       blt     .v46_v_fim               /* idem: B acima de y, nada a desenhar */
+       addq.l  #1,%d5                   /* h = B - y + 1 */
+        addi.l  #64,%d0
+        ori.l   #V45_YEXT,%d2
+       move.l  #(V45_VCOL << 16),%d3
+       move.l  %a4,%d7                  /* idem: OR nao aceita %aN direto */
+       or.l    %d7,%d3                  /* long1 sem o campo ny */
+.v46_v_lp:
+        cmpi.l  #16,%d5
+        bcs.s   .v46_v_rabo
+        move.l  %d5,%d7
+        lsr.l   #4,%d7                   /* nt */
+        cmpi.l  #V45_VCOLN,%d7
+        bcs.s   .v46_v_go
+        moveq   #V45_VCOLN,%d7           /* teto da cadeia stride-16: 6 */
+.v46_v_go:
+        cmpa.l  GH_V38_LIM,%a1
+        bcc.s   .v46_v_fim
+       move.l  %d0,%d1
+       swap    %d1
+       ori.l   #0xe0000000,%d1
+       add.l   %d2,%d1
+       addi.l  #16,%d1                  /* obj_y = y + 16 */
+        PWRITE %d1
+       subq.l  #1,%d7
+       lsl.l   #8,%d7                   /* campo ny = (nt-1) << 12, em dois passos */
+       lsl.l   #4,%d7
+       move.l  %d3,%d1
+       or.l    %d7,%d1
+       PWRITE %d1
+       addq.b  #1,%d4
+       lsr.l   #8,%d7
+       lsr.l   #4,%d7
+       addq.l  #1,%d7
+       lsl.l   #4,%d7
+        sub.l   %d7,%d5
+        add.l   %d7,%d2
+        bra.s   .v46_v_lp
+.v46_v_rabo:
+        tst.l   %d5
+        beq.s   .v46_v_fim
+        cmpa.l  GH_V38_LIM,%a1
+        bcc.s   .v46_v_fim
+       move.l  %d0,%d1
+       swap    %d1
+       ori.l   #0xe0000000,%d1
+       add.l   %d6,%d1
+       addq.l  #1,%d1                   /* obj_y = B + 1 */
+        ori.l   #V45_YEXT,%d1
+        PWRITE %d1
+        PWRITE %d3
+        addq.b  #1,%d4
+.v46_v_fim:
+        rts
+
+
+        .if     GH_V86_OK
+/* =====================================================================
+   V86 - CAMINHO RAPIDO DAS CAIXAS (cache de pose por lutador).
+
+   Contrato de registrador (linha 536 deste arquivo): %a1 = cursor do pool,
+   %d4 = contador de registros e %a3 = passada estao VIVOS o quadro inteiro;
+   %a6 = bloco do lutador e %a2 = bloco de cache sao recarregados por .v86_um
+   antes de cada chamada.  As rotinas abaixo so usam %d0..%d3/%d5/%d6 e
+   %a0/%a4/%a5, que estao livres FORA do laco de desenho, e nunca tocam em
+   %a1/%d4/%a3/%a6/%a2 a nao ser onde esta dito.  .v46_hline/.v46_vline usam
+   %d6/%d7 como scratch: por isso o cache roda antes/depois delas, nunca
+   dentro.
+   ===================================================================== */
+
+        .align  2
+.v86_um:
+/* Um lutador: tenta o cache; se falhar refaz as cinco passadas e grava.
+   Entrada: %a1 = cursor do pool, %a2 = bloco de cache, %a6 = bloco do lutador.
+   Saida: %a1/%d4 avancados dos tracos deste lutador nos DOIS caminhos. */
+        jsr     .v86_try
+        tst.l   %d0
+        bne.w   .v86_um_fim
+        move.l  #0x7fff8000,GH_V86_BB        /* minL=+inf, maxR=-inf             */
+        move.l  #0x7fff8000,GH_V86_BB+4      /* minT=+inf, maxB=-inf             */
+        move.b  #1,GH_V86_BB+GH_V86_ACT      /* liga o coletor de bbox           */
+        move.l  %a2,GH_V86_CURBLK            /* .v86_store precisa da base        */
+        lea     GH_V86_HDR(%a2),%a2          /* %a2 = cursor do espelho (PWRITE)  */
+        movea.l #0,%a3                       /* passada corrente                 */
+.v86_um_p:
+        jsr     .v37_lutador                 /* usa %a6 e %a3, avanca %a1 e %d4   */
+        move.l  %a3,%d0
+        addq.l  #1,%d0
+        movea.l %d0,%a3
+        cmpi.l  #5,%d0
+        bcs.w   .v86_um_p
+        clr.b   GH_V86_BB+GH_V86_ACT         /* desliga o coletor                */
+        jmp     .v86_store
+.v86_um_fim:
+        rts
+
+        .align  2
+.v86_try:
+/* Devolve %d0 != 0 se os registros do quadro anterior foram copiados para a
+   fila (chave identica e translacao legitima); %d0 = 0 se tem de refazer.
+   Nao mexe em %a1 quando devolve zero. */
+        moveq   #0,%d0
+        move.w  GH_V86_FLAG(%a2),%d1         /* assinatura do bloco (0xA5xx)      */
+        andi.w  #0xff00,%d1
+        cmpi.w  #0xa500,%d1
+        bne.w   .v86_t_no                    /* nunca gravado / invalido          */
+        .if     GH_V88_DIAG & 2
+/* V88 - ablacao 2: pula .v86_key e os sete cmp.l, assume acerto com delta zero
+   (desenha os registros gravados na posicao de quando foram gravados). */
+        moveq   #0,%d6
+        bra.w   .v86_t_vivo
+        .endif
+        .if     GH_V88_KEY
+/* V88 - chave crua v2: devolve %d0=1 com %d6 = delta empacotado ja pronto para a
+   copia (e a trava da amarela ja descontada).  Nao existe laco de comparacao,
+   nao existe espelho no KBUF e nao existe leitura de ROM no caminho rapido. */
+        jsr     .v88_ck
+        tst.l   %d0
+        beq.w   .v86_t_miss
+        bra.w   .v86_t_vivo
+        .else
+        jsr     .v86_key                     /* monta KBUF (posx, base_y, K0..K6) */
+        movea.l #GH_V86_KBUF+8,%a5
+        lea     GH_V86_KEY(%a2),%a4
+        moveq   #6,%d5
+.v86_t_k:
+        move.l  (%a4)+,%d1
+        cmp.l   (%a5)+,%d1
+        bne.w   .v86_t_miss
+        dbra    %d5,.v86_t_k
+        .endif
+        .if     GH_V88_DIAG & 32
+/* V88 - ablacao 32: chave feita; pula a conta do delta e as quatro confericoes
+   de bbox (copia na posicao gravada).  Isola o custo da VALIDACAO do
+   translade, que e o que sobra depois da chave. */
+        moveq   #0,%d6
+        bra.w   .v86_t_vivo
+        .endif
+        .if     GH_V88_KEY == 0
+/* Chave igual: o que muda e a posicao.  dx/dy assinados; o delta empacotado
+   (dx<<16)|(dy&0xFFFF) e exato porque obj_y mora no word de baixo e nunca
+   transborda, entao o carry jamais contamina o x. */
+        move.l  GH_V86_KBUF,%d2              /* posx de tela agora                */
+        move.l  GH_V86_KBUF+4,%d3            /* base_y agora                      */
+        sub.l   GH_V86_X0(%a2),%d2           /* dx                                */
+        sub.l   GH_V86_Y0(%a2),%d3           /* dy                                */
+        move.l  %d2,%d1
+        or.l    %d3,%d1
+        bne.w   .v86_t_move
+        moveq   #0,%d6                       /* mesma posicao: copia pura, sem clamp
+                                                nenhum a conferir -- mesma entrada,
+                                                mesma saida                       */
+        bra.w   .v86_t_vivo
+.v86_t_move:
+        tst.b   GH_V86_FLAG+1(%a2)           /* byte baixo: 0 = pode deslocar     */
+        bne.w   .v86_t_miss                  /* gravado com clamp: so posicao idem*/
+        move.w  GH_V86_BBOX+0(%a2),%d1       /* minL + dx >= 0                     */
+        ext.l   %d1
+        add.l   %d2,%d1
+        bmi.w   .v86_t_miss
+        move.w  GH_V86_BBOX+2(%a2),%d1       /* maxR + dx <= 383                   */
+        ext.l   %d1
+        add.l   %d2,%d1
+        cmpi.l  #383,%d1
+        bgt.w   .v86_t_miss
+        move.w  GH_V86_BBOX+4(%a2),%d1       /* minT + dy >= 0                     */
+        ext.l   %d1
+        add.l   %d3,%d1
+        bmi.w   .v86_t_miss
+        move.w  GH_V86_BBOX+6(%a2),%d1       /* maxB + dy <= 223                   */
+        ext.l   %d1
+        add.l   %d3,%d1
+        cmpi.l  #223,%d1
+        bgt.w   .v86_t_miss
+        move.l  %d2,%d6                      /* dx: 16 voltas para o word de cima  */
+        lsl.l   #8,%d6
+        lsl.l   #8,%d6
+        and.l   #0x0000ffff,%d3
+        or.l    %d3,%d6
+        .endif
+.v86_t_vivo:
+        .if     GH_V88_KEY == 0
+        .if     GH_V88_DIAG & 4
+/* V88 - ablacao 4: so o `add.l` do delta sai (copia pura na posicao gravada). */
+        moveq   #0,%d6
+        .endif
+/* Caixa amarela presa por trava: o caminho cheio descontaria GH_V38_YTMR a
+   cada quadro em que o campo do jogo esta zerado.  Pulando o calculo tambem
+   temos de descontar, senao a amarela ficava eterna (a fila e reemitida, mas
+   o timer e estado).  Campo vivo = o proprio jogo recarrega a trava, entao
+   aqui nao se faz nada. */
+        move.l  GH_V86_KBUF+16,%d1           /* K2 = campo 0x64 (hval,vval)         */
+        or.l    GH_V86_KBUF+20,%d1           /* K3 = campo 0x68 (hrad,vrad)         */
+        bne.w   .v86_t_tick0
+        move.l  GH_V86_KBUF+28,%d1           /* K5: bit 16 = amarela desenhada      */
+        and.l   #0x00ff0000,%d1
+        beq.w   .v86_t_tick0
+        move.l  %a6,%d1
+        sub.l   #GH_V37_PL1,%d1              /* LICAO 68000: shift imediato 1..8    */
+        lsr.l   #8,%d1
+        lsr.l   #2,%d1                       /* 0x400 -> 1                          */
+        lsl.l   #4,%d1                       /* recorde de 16 bytes                 */
+        movea.l #GH_V38_YSAV,%a0
+        adda.l  %d1,%a0
+        subq.b  #1,GH_V38_YTMR(%a0)
+        .endif
+.v86_t_tick0:
+        moveq   #0,%d5
+        move.w  GH_V86_CNT(%a2),%d5          /* n registros gravados                */
+        move.l  %d5,%d3
+        tst.l   %d6
+        bne.w   .v86_t_stat1
+        addq.l  #1,GH_V86_STAT+0
+        bra.w   .v86_t_stat2
+.v86_t_stat1:
+        addq.l  #1,GH_V86_STAT+4
+.v86_t_stat2:
+        lea     GH_V86_HDR(%a2),%a0          /* primeiros 8 bytes do HDR = registros*/
+        tst.l   %d5
+        beq.w   .v86_t_done
+        subq.l  #1,%d5
+.v86_t_cp:
+        .if     GH_V88_DIAG & 1
+        adda.l  #8,%a0                      /* V88 - ablacao 1: roda o laco sem */
+        adda.l  #8,%a1                      /* escrever nada: o pool fica com os */
+        dbra    %d5,.v86_t_cp                /* registros do quadro anterior.     */
+        .else
+        move.l  (%a0)+,%d1                   /* long de coordenada                  */
+        add.l   %d6,%d1                    /* translada (dx<<16 | dy)              */
+        move.l  %d1,(%a1)+
+        move.l  (%a0)+,(%a1)+                /* long code/attr: nao muda nunca       */
+        dbra    %d5,.v86_t_cp
+        .endif
+        add.w   %d3,%d4                      /* contador de registros do quadro      */
+.v86_t_done:
+        moveq   #1,%d0
+        rts
+.v86_t_miss:
+        addq.l  #1,GH_V86_STAT+8
+        moveq   #0,%d0
+.v86_t_no:
+        rts
+
+        .align  2
+        .if     GH_V88_KEY
+.v88_ck:
+/* =====================================================================
+   V88 - CHAVE CRUA v2 (GH_V88_KEY=1): PONTEIRO PRIMEIRO.
+
+   Atribuicao medida nesta sessao (docs/V88_CAIXAS_ZERO.md, sondas
+   GH_V88_DIAG 1/2/4/8/16/32/56 e orcamento calibrado com GH_V88_SPIN): com o
+   cache da V86 ligado o +1 que sobra na fase 0100 esta na CONSTRUCAO DA CHAVE,
+   e dentro dela pesam tres coisas -- a leitura do frame de animacao em ROM, os
+   quatro bytes porteiros e a conta+conferencia do translado.  Cada uma sozinha
+   nao compra nada; as tres juntas compram (DIAG=56 -> 41).  Esta chave ataca as
+   tres:
+
+     1. PONTEIRO ANTES DOS IDS.  O frame de animacao mora em ROM e ROM nao muda
+        nunca: se o ponteiro 0x1a do lutador e o mesmo do quadro gravado, os ids
+        sao iguais por construcao e NENHUMA leitura de ROM acontece.  Quando o
+        ponteiro mudou, leem-se os dois longs do frame (8..B e C..F); se os ids
+        casarem, o ponteiro novo e adotado no bloco e o proximo quadro cai no
+        caminho rapido.  Mantem a taxa de acerto da chave-ponteiro da V86c sem
+        pagar ROM em ~3/4 dos quadros.
+     2. CAMPO POR CAMPO, 1 BYTE ONDE BASTA 1 BYTE, com saida antecipada: nada de
+        empacotar com `lsl.l #8` e nada de espelho de nove longs no KBUF.
+     3. TRANSLADO EM DUAS CONTAS.  No lugar de quatro conferencias assinadas de
+        borda, o assar guarda dxlo/spanx/dylo/spany e o quadro quente faz
+        `sub.l` + `cmp.l` + `bhi` por eixo: delta negativo vira gigante sem
+        sinal e cai fora junto.
+     4. A TRAVA DA AMARELA DESCONTA AQUI, UMA VEZ.  A V86 recalculava o endereco
+        da trava duas vezes por quadro; aqui o endereco vem pronto no bloco
+        (GH_V86_YPTR) e so e tocado quando a amarela do bloco esta viva e o
+        campo do jogo morreu.
+
+   Devolve %d0=1 com %d6 = (dx<<16 | dy) pronto para a copia, ou %d0=0 (quem
+   conta o miss e o rotulo .v86_t_miss de .v86_try, como na V86).  Scratch:
+   %d0..%d3, %d5, %d6, %a0, %a4, %a5.  Nao toca %a1, %a3, %d4 nem %a2.
+   ===================================================================== */
+        move.w  0x0006(%a6),%d2
+        sub.w   GH_V37_ESQ,%d2
+        ext.l   %d2
+        sub.l   GH_V86_X0(%a2),%d2           /* dx agora                           */
+        move.w  0x000a(%a6),%d3
+        neg.w   %d3
+        addi.w  #239,%d3
+        add.w   GH_V37_TOP,%d3
+        ext.l   %d3
+        sub.l   GH_V86_Y0(%a2),%d3           /* dy agora                           */
+        move.l  0x001a(%a6),%d1
+        cmp.l   GH_V86_KEY+16(%a2),%d1
+        beq.s   .v88_ck_ram                  /* mesmo frame de ROM: ids iguais     */
+        .if     GH_V88_DIAG & 8
+        bra.w   .v88_ck_no
+        .endif
+        move.l  %d1,%d5
+        sub.l   #0x00100000,%d5
+        cmp.l   #0x00300000,%d5
+        bcc.w   .v88_ck_no                   /* pose fora da ROM: refaz sempre     */
+        movea.l %d1,%a4
+        move.l  8(%a4),%d5
+        cmp.l   GH_V86_KEY+20(%a2),%d5
+        bne.w   .v88_ck_no
+        move.l  0x000c(%a4),%d5
+        cmp.l   GH_V86_KEY+24(%a2),%d5
+        bne.w   .v88_ck_no
+        move.l  %d1,GH_V86_KEY+16(%a2)       /* adota o ponteiro novo              */
+.v88_ck_ram:
+        move.l  0x0034(%a6),%d1
+        cmp.l   GH_V86_KEY+0(%a2),%d1
+        bne.w   .v88_ck_no
+        move.l  0x0064(%a6),%d1
+        cmp.l   GH_V86_KEY+4(%a2),%d1
+        bne.w   .v88_ck_no
+        move.l  0x0068(%a6),%d5
+        cmp.l   GH_V86_KEY+8(%a2),%d5
+        bne.w   .v88_ck_no
+        or.l    %d5,%d1                      /* %d1 vivo => campo do agarrao vivo  */
+        move.l  0x006c(%a6),%d6
+        cmp.l   GH_V86_KEY+12(%a2),%d6
+        bne.w   .v88_ck_no
+        move.b  0x0003(%a6),%d6
+        cmp.b   GH_V86_KEY+28(%a2),%d6
+        bne.w   .v88_ck_no
+        move.b  0x0012(%a6),%d6
+        cmp.b   GH_V86_KEY+29(%a2),%d6
+        bne.w   .v88_ck_no
+        .if     GH_V88_DIAG & 16
+/* V88 - ablacao 16: pula os quatro bytes porteiros. */
+        bra.w   .v88_ck_port
+        .endif
+        move.b  0x0143(%a6),%d6
+        cmp.b   GH_V86_KEY+30(%a2),%d6
+        bne.w   .v88_ck_no
+        move.b  0x0181(%a6),%d6
+        cmp.b   GH_V86_KEY+31(%a2),%d6
+        bne.w   .v88_ck_no
+        move.b  0x01a1(%a6),%d6
+        cmp.b   GH_V86_KEY+32(%a2),%d6
+        bne.w   .v88_ck_no
+        move.b  0x01bf(%a6),%d6
+        cmp.b   GH_V86_KEY+33(%a2),%d6
+        bne.w   .v88_ck_no
+.v88_ck_port:
+/* amarela viva (0/1): mesma regra da V86 -- campo vivo OU trava viva. */
+        moveq   #1,%d5
+        tst.l   %d1
+        bne.s   .v88_ck_ams
+        movea.l GH_V86_YPTR(%a2),%a0
+        tst.b   GH_V38_YTMR(%a0)
+        bne.s   .v88_ck_ams
+        moveq   #0,%d5
+.v88_ck_ams:
+        cmp.b   GH_V86_KEY+34(%a2),%d5
+        bne.w   .v88_ck_no
+/* translado em duas contas sem sinal */
+        move.l  %d2,%d5
+        or.l    %d3,%d5
+        beq.w   .v88_ck_igual
+        tst.b   GH_V86_FLAG+1(%a2)           /* gravado com clamp: so posicao idem */
+        bne.w   .v88_ck_no
+        move.l  %d2,%d5
+        sub.l   GH_V86_RNG+0(%a2),%d5
+        cmp.l   GH_V86_RNG+4(%a2),%d5
+        bhi.w   .v88_ck_no
+        move.l  %d3,%d5
+        sub.l   GH_V86_RNG+8(%a2),%d5
+        cmp.l   GH_V86_RNG+12(%a2),%d5
+        bhi.w   .v88_ck_no
+        move.l  %d2,%d6
+        lsl.l   #8,%d6
+        lsl.l   #8,%d6                       /* LICAO 68000: shift imediato 1..8   */
+        and.l   #0x0000ffff,%d3
+        or.l    %d3,%d6
+        bra.s   .v88_ck_tick
+.v88_ck_igual:
+        moveq   #0,%d6
+.v88_ck_tick:
+/* Se o bloco gravou a amarela e o campo do jogo morreu, o caminho cheio teria
+   descontado a trava neste quadro.  Descontar aqui, uma vez so, para a amarela
+   nao virar eterna no cache. */
+        tst.l   %d1
+        bne.s   .v88_ck_fim
+        tst.b   GH_V86_KEY+34(%a2)
+        beq.s   .v88_ck_fim
+        movea.l GH_V86_YPTR(%a2),%a0
+        subq.b  #1,GH_V38_YTMR(%a0)
+.v88_ck_fim:
+        moveq   #1,%d0
+        rts
+.v88_ck_no:
+        moveq   #0,%d0
+        rts
+
+        .align  2
+.v88_fill:
+/* V88 - assa a chave crua no bloco no caminho cheio (~0,7% dos quadros).  %a2 =
+   base do bloco; %d5 (nrec) e %a1/%a3 NAO sao tocados.  %a6 e recarregado a
+   partir de GH_V86_CURBLK porque .v37_lutador nao promete preserva-lo.  Pose
+   fora da ROM grava 0xFFFFFFFF no ponteiro: nenhum frame de dentro da ROM vale
+   isso, entao o bloco nunca casa (a V86 forçava o mesmo pelo teste de faixa). */
+        move.l  GH_V86_CURBLK,%d0
+        cmpi.l  #GH_V86_RAM,%d0
+        bne.s   .v88_f_p2
+        movea.l #GH_V37_PL1,%a6
+        move.l  #GH_V38_YSAV,GH_V86_YPTR(%a2)
+        bra.s   .v88_f_lut
+.v88_f_p2:
+        movea.l #GH_V37_PL2,%a6
+        move.l  #GH_V38_YSAV+16,GH_V86_YPTR(%a2)
+.v88_f_lut:
+        move.w  0x0006(%a6),%d0
+        sub.w   GH_V37_ESQ,%d0
+        ext.l   %d0
+        move.l  %d0,GH_V86_X0(%a2)
+        move.w  0x000a(%a6),%d0
+        neg.w   %d0
+        addi.w  #239,%d0
+        add.w   GH_V37_TOP,%d0
+        ext.l   %d0
+        move.l  %d0,GH_V86_Y0(%a2)
+        move.l  0x0034(%a6),GH_V86_KEY+0(%a2)
+        move.l  0x0064(%a6),%d0
+        move.l  %d0,GH_V86_KEY+4(%a2)
+        move.l  0x0068(%a6),%d1
+        move.l  %d1,GH_V86_KEY+8(%a2)
+        move.l  0x006c(%a6),GH_V86_KEY+12(%a2)
+        move.b  0x0003(%a6),GH_V86_KEY+28(%a2)
+        move.b  0x0012(%a6),GH_V86_KEY+29(%a2)
+        move.b  0x0143(%a6),GH_V86_KEY+30(%a2)
+        move.b  0x0181(%a6),GH_V86_KEY+31(%a2)
+        move.b  0x01a1(%a6),GH_V86_KEY+32(%a2)
+        move.b  0x01bf(%a6),GH_V86_KEY+33(%a2)
+        move.l  0x001a(%a6),%d2
+        move.l  %d2,GH_V86_KEY+16(%a2)
+        movea.l %d2,%a4
+        sub.l   #0x00100000,%a4
+        cmp.l   #0x00300000,%a4
+        bcs.s   .v88_f_anim
+        move.l  #0xffffffff,GH_V86_KEY+16(%a2)
+        bra.s   .v88_f_am
+.v88_f_anim:
+        move.l  8(%a4),GH_V86_KEY+20(%a2)
+        move.l  0x000c(%a4),GH_V86_KEY+24(%a2)
+.v88_f_am:
+        move.l  GH_V86_KEY+4(%a2),%d0
+        or.l    GH_V86_KEY+8(%a2),%d0
+        bne.s   .v88_f_am1
+        movea.l GH_V86_YPTR(%a2),%a5
+        tst.b   GH_V38_YTMR(%a5)
+        beq.s   .v88_f_am0
+.v88_f_am1:
+        move.b  #1,GH_V86_KEY+34(%a2)
+        bra.s   .v88_f_rng
+.v88_f_am0:
+        clr.b   GH_V86_KEY+34(%a2)
+.v88_f_rng:
+/* dxlo = -minL e spanx = 383 - (maxR - minL); dylo = -minT e
+   spany = 223 - (maxB - minT).  Boxe encostado na borda foi rejeitado la em
+   .v37_rect, entao os dois spans sao >= 0 quando a assinatura diz "pode
+   deslocar"; se algum for negativo, nenhuma delta passa e o bloco refaz. */
+        move.w  GH_V86_BB+0,%d0
+        ext.l   %d0
+        move.l  %d0,%d1
+        neg.l   %d1
+        move.l  %d1,GH_V86_RNG+0(%a2)
+        move.w  GH_V86_BB+2,%d1
+        ext.l   %d1
+        sub.l   %d1,%d0
+        addi.l  #383,%d0
+        move.l  %d0,GH_V86_RNG+4(%a2)
+        move.w  GH_V86_BB+4,%d0
+        ext.l   %d0
+        move.l  %d0,%d1
+        neg.l   %d1
+        move.l  %d1,GH_V86_RNG+8(%a2)
+        move.w  GH_V86_BB+6,%d1
+        ext.l   %d1
+        sub.l   %d1,%d0
+        addi.l  #223,%d0
+        move.l  %d0,GH_V86_RNG+12(%a2)
+        rts
+        .endif
+
+        .align  2
+        .if     GH_V88_KEY == 0
+.v86_key:
+/* Monta GH_V86_KBUF (9 longs): posx de tela, base_y e a chave K0..K6.  So le
+   %a6, GH_V37_ESQ/TOP e a trava da amarela.  Scratch: %d0..%d2 e %a0.  A
+   formula de posicao e IDENTICA a de .v37_lutador (linhas 786..793), senao o
+   deslocamento sai errado. */
+        move.w  0x0006(%a6),%d0
+        sub.w   GH_V37_ESQ,%d0
+        ext.l   %d0
+        move.l  %d0,GH_V86_KBUF+0
+        move.w  0x000a(%a6),%d0
+        neg.w   %d0
+        addi.w  #239,%d0
+        add.w   GH_V37_TOP,%d0
+        ext.l   %d0
+        move.l  %d0,GH_V86_KBUF+4
+        move.l  0x001a(%a6),%a5              /* roteiro do frame de animacao      */
+        move.l  0x0034(%a6),GH_V86_KBUF+12   /* K1 tabelas de caixa do personagem  */
+        moveq   #0,%d7                       /* 0 = pose utilizavel, 1 = fora      */
+        move.l  %a5,%d1
+        sub.l   #0x00100000,%d1
+        cmp.l   #0x00300000,%d1
+        bcc.w   .v86_k_ruim                  /* anim fora da ROM: .v37_lutador sai */
+        move.l  GH_V86_KBUF+12,%d1
+        sub.l   #0x00100000,%d1
+        cmp.l   #0x00300000,%d1
+        bcc.w   .v86_k_ruim                  /* hbox fora da ROM: idem             */
+/* V86c - K0 sao os CINCO bytes do frame de animacao que .v37_lutador consulta
+   (tabela GH_V37_TBL: vulneros em +8/+9/+A, golpe em +0C, empurrao em +0D, e o
+   agarravel e gateado por +8/+9/+A), nao o ponteiro do frame.  Duas frames de
+   animacao diferentes com os mesmos ids dao as MESMAS caixas, entao o cache
+   passa a valer entre frames de animacao: a chave muda quando a GEOMETRIA pode
+   mudar, nao quando o roteiro avanca.  Empurrao (+0D) vai nos bits 24..31 de
+   K5.  ~100 ciclos de leitura contra ~2000 de recomeco. */
+        move.b  8(%a5),%d0
+        move.b  9(%a5),%d1
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        move.b  0x0a(%a5),%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        move.b  0x0c(%a5),%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        bra.w   .v86_k_k0
+.v86_k_ruim:
+        moveq   #1,%d7                       /* marca K5 com amarela=0xFF adiante   */
+.v86_k_k0:
+        move.l  %d0,GH_V86_KBUF+8            /* K0 ids do frame de animacao        */
+        move.l  0x0064(%a6),GH_V86_KBUF+16   /* K2 hval/vval (alcance do agarrao)   */
+        move.l  0x0068(%a6),GH_V86_KBUF+20   /* K3 hrad/vrad (alcance do agarrao)   */
+        move.l  0x006c(%a6),GH_V86_KBUF+24   /* K4 hrad/vrad do agarravel           */
+        moveq   #0,%d0
+        move.b  0x0003(%a6),%d0              /* modo do personagem                  */
+        moveq   #0,%d1
+        move.b  0x0012(%a6),%d1              /* flip_x                              */
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        move.l  GH_V86_KBUF+16,%d1
+        or.l    GH_V86_KBUF+20,%d1
+        bne.w   .v86_k_am1                   /* campo vivo: amarela desenhada       */
+        move.l  %a6,%d2
+        sub.l   #GH_V37_PL1,%d2
+        lsr.l   #8,%d2
+        lsr.l   #2,%d2
+        lsl.l   #4,%d2
+        movea.l #GH_V38_YSAV,%a0
+        adda.l  %d2,%a0
+        tst.b   GH_V38_YTMR(%a0)
+        beq.w   .v86_k_am0
+.v86_k_am1:
+        moveq   #1,%d2
+        bra.w   .v86_k_ams
+.v86_k_am0:
+        moveq   #0,%d2
+.v86_k_ams:
+        lsl.l   #8,%d2
+        lsl.l   #8,%d2
+        or.l    %d2,%d0
+        tst.l   %d7
+        bne.w   .v86_k_ruimk                  /* pose fora: nao derefere, marca K5   */
+        move.b  0x000d(%a5),%d1              /* id do empurrao                      */
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        bra.w   .v86_k_k5
+.v86_k_ruimk:
+        ori.l   #0x00ff0000,%d0              /* amarela=0xFF: chave que NUNCA casa
+                                                com bloco gravado (so vale 0 ou 1)
+                                                => pose fora da ROM refaz sempre  */
+.v86_k_k5:
+        move.l  %d0,GH_V86_KBUF+28           /* K5 modo|flip<<8|amarela<<16|emp<<24 */
+        moveq   #0,%d0
+        move.b  0x0143(%a6),%d0
+        moveq   #0,%d1
+        move.b  0x0181(%a6),%d1              /* no ar: muda o slot de cor           */
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        moveq   #0,%d1
+        move.b  0x01a1(%a6),%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        moveq   #0,%d1
+        move.b  0x01bf(%a6),%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        lsl.l   #8,%d1
+        or.l    %d1,%d0
+        move.l  %d0,GH_V86_KBUF+32           /* K6 porteiros do agarravel           */
+        rts
+        .endif
+
+        .align  2
+.v86_store:
+/* O caminho cheio acabou de desenhar e os registros JA estao no bloco, porque
+   PWRITE espelha cada long em (%a2)+.  Aqui so fecha a contabilidade: nrec,
+   chave, posicao, bbox e assinatura.  %a2 chegou como cursor do espelho. */
+        move.l  GH_V86_CURBLK,%a4            /* base do bloco deste lutador       */
+        move.l  %a2,%d5
+        sub.l   %a4,%d5
+        sub.l   #GH_V86_HDR,%d5
+        lsr.l   #3,%d5                       /* = registros espelhados            */
+        movea.l %a4,%a2                      /* devolve %a2 = base do bloco       */
+        cmpi.l  #GH_V86_NREC,%d5
+        bls.w   .v86_st_go
+        addq.l  #1,GH_V86_STAT+16            /* estourou a capacidade do bloco    */
+.v86_st_off:
+        clr.w   GH_V86_FLAG(%a2)             /* assinatura zero => "refazer"      */
+        rts
+.v86_st_go:
+        tst.l   %d5
+        beq.w   .v86_st_off                  /* nada desenhado: nada a guardar    */
+        move.w  %d5,GH_V86_CNT(%a2)
+        cmpi.l  #64,%d5
+        bls.w   .v86_st_n0
+        addq.l  #1,GH_V86_STAT+12            /* streams acima de 64 registros     */
+.v86_st_n0:
+        .if     GH_V88_KEY
+/* V88 - com a chave crua nao existe espelho de nove longs: a chave vai direto
+   do lutador para o bloco.  %d5 (nrec) e %a1/%a3 nao sao tocados. */
+        bsr.w   .v88_fill
+        .else
+        jsr     .v86_key                     /* monta KBUF com o estado de agora  */
+        moveq   #8,%d6                       /* 9 longs: posx, base_y, K0..K6     */
+        movea.l #GH_V86_KBUF,%a4
+        lea     GH_V86_X0(%a2),%a5
+.v86_st_key:
+        move.l  (%a4)+,(%a5)+
+        dbra    %d6,.v86_st_key
+        .endif
+        .if     GH_V88_KEY == 0
+        move.l  GH_V86_BB+0,GH_V86_BBOX+0(%a2)
+        move.l  GH_V86_BB+4,GH_V86_BBOX+4(%a2)
+        .endif
+/* Direito de deslocar = nenhum retangulo encostou na borda (o bbox entrega:
+   L<0 vira minL<0, R>383 vira maxR>383, T<0 vira minT<0, B>223 vira maxB>223,
+   e toda rejeicao arrasta um destes porque L<=R e T<=B) E o guarda atomica de
+   .v37_rect nao cortou retangulo nenhum (C2 == C3). */
+        move.w  GH_V86_BB+0,%d1
+        ext.l   %d1
+        bmi.w   .v86_st_nosh
+        move.w  GH_V86_BB+2,%d1
+        ext.l   %d1
+        cmpi.l  #383,%d1
+        bgt.w   .v86_st_nosh
+        move.w  GH_V86_BB+4,%d1
+        ext.l   %d1
+        bmi.w   .v86_st_nosh
+        move.w  GH_V86_BB+6,%d1
+        ext.l   %d1
+        cmpi.l  #223,%d1
+        bgt.w   .v86_st_nosh
+        move.b  GH_V38_C2,%d1
+        cmp.b   GH_V38_C3,%d1
+        bne.w   .v86_st_nosh
+        move.w  #0xa500,GH_V86_FLAG(%a2)      /* vale deslocar tambem              */
+        bra.w   .v86_st_fim
+.v86_st_nosh:
+        move.w  #0xa501,GH_V86_FLAG(%a2)      /* so vale com posicao identica      */
+.v86_st_fim:
+        addq.l  #1,GH_V86_STAT+20            /* stores concluidos                 */
+        rts
+        .endif
+
+/* ---------------------------------------------------------------------------
+ * V50 - ABLACAO DE CUSTO DO HUD (sonda reversal_impl/mame_v50_abl.lua).
+ *
+ * A V49 provou que o painel NAO pode ser pulado: a fila de objetos he montada do
+ * zero pelo jogo a cada quadro, entao o que nao he escrito naquela tela nao existe
+ * (medida em reversal_impl/qa/v37/f49b.log: o bloco do painel so aparece vivo no
+ * banco B nos quadros em que o guarda deixa desenhar -- tick=0 -- e volta a zero
+ * nos 63 quadros seguintes; o flick probe marcou exatamente esses dois quadros de
+ * existencia por ciclo de 64 como "piscando").  Sobra fazer a EMISSAO custar menos.
+ * Para saber onde ele esta, estes seis despachantes leem uma maquina de 6 bits em
+ * GH_V50_ABL e mandam pular um pedaco do corpo por vez:
+ *
+ *   bit0 training_prepare_font_v7   (bitmap de paleta nativa da fonte)
+ *   bit1 gh_v28_painel              (grade/fundo do painel)
+ *   bit2 fast_decimal_state_v7      (os 6 numeros das cargas)
+ *   bit3 gh_v21_bars_v21            (as duas barras de stun)
+ *   bit4 gh_v37_boxes_v37           (as caixas)
+ *   bit5 gh_v18_banner_v18          (GRAVANDO/TOCANDO)
+ *
+ * O catalog (PATCH 50, knob GH_V50_ABLK=1) troca cada chamada do corpo pelo seu
+ * despachante.  Todas as chamadas viram `jsr ...:l` (6 bytes), que he o mesmo
+ * tamanho de `bsr.w ...`, entao nenhum endereco se desloca -- e o assert de hooks
+ * fixos da ROM3 he quem confere isso na cara do build.
+ * ------------------------------------------------------------------------- */
+        .equ    GH_V50_ABL,     0x00ff7a20
+        .equ    GH_V50_ABL2,    0x00ff7a24
+        .equ    GH_V57_TICK,    0x00ff7a25  /* janela 0xFF7A20..3F, livre por sonda */
+
+gh_v50_d_font:
+        btst.b  #0,GH_V50_ABL
+        bne.s   .v50_rt_font
+        jsr     training_prepare_font_v7:l
+.v50_rt_font:
+        rts
+
+gh_v50_d_pain:
+        btst.b  #1,GH_V50_ABL
+        bne.s   .v50_rt_pain
+        jsr     gh_v28_painel:l
+.v50_rt_pain:
+        rts
+
+gh_v50_d_num:
+        btst.b  #2,GH_V50_ABL
+        bne.s   .v50_rt_num
+        jsr     fast_decimal_state_v7:l
+.v50_rt_num:
+        rts
+
+gh_v50_d_bars:
+        btst.b  #3,GH_V50_ABL
+        bne.s   .v50_rt_bars
+        jsr     gh_v21_bars_v21:l
+.v50_rt_bars:
+        rts
+
+gh_v50_d_box:
+        btst.b  #4,GH_V50_ABL
+        bne.s   .v50_rt_box
+        jsr     gh_v37_boxes_v37:l
+.v50_rt_box:
+        rts
+
+gh_v50_d_bann:
+        btst.b  #5,GH_V50_ABL
+        bne.s   .v50_rt_bann
+        jsr     gh_v18_banner_v18:l
+.v50_rt_bann:
+        rts
+
+/* V54b - bit6: CACHE DA FONTE.  A ablacao pura do bit0 (nunca preparar a
+ * fonte) quebra a medicao (MED=-1: sem os glifos o caminho do HUD sai com
+ * %a1 invalido), entao aqui o corpo NAO e pulado -- ele passa a rodar uma vez
+ * a cada 64 quadros.  training_prepare_font_v7 monta em RAM o bitmap de
+ * paleta da fonte nativa; essa RAM nao e tocada pelo jogo (o jogo limpa so a
+ * fila de objetos), entao o resultado pode ser reaproveitado.  Se o custo do
+ * HUD estiver na preparacao da fonte, o MED da fase 1000 cai de 44 para ~41.
+ * Nenhum registrador e tocado (btst/cmpi/addq/move.b em endereco absoluto),
+ * entao o dispatcher continua transparente para quem chama. */
+        .equ    GH_V50_FCACHE,  0x00ff7a22
+
+gh_v50_d_fontc:
+        btst.b  #0,GH_V50_ABL
+        bne.s   .v50_rt_fontc
+        btst.b  #6,GH_V50_ABL
+        beq.s   .v50_fontc_now
+        cmpi.b  #64,GH_V50_FCACHE
+        bcc.s   .v50_fontc_now
+        addq.b  #1,GH_V50_FCACHE
+        rts
+.v50_fontc_now:
+        move.b  #0,GH_V50_FCACHE
+        jsr     training_prepare_font_v7:l
+.v50_rt_fontc:
+        rts
+
+/* ---------------------------------------------------------------------------
+ * V56 - despachante do CORPO INTEIRO (bit7).  Chamado no lugar de
+ * training_prepare_font_v7, que e a primeira instrugao util de
+ * draw_boxer_hud_fast_v7: se o bit7 estiver ligado, devolve sem fazer nada e o
+ * chamador cai no rts?  Nao -- por isso este bloco salta para gh_v56_body_out,
+ * que e um rts puro: ao ser alcancado pelo bsr.w do chamador, ele descarta todo
+ * o resto do corpo (fonte, underlay, etiquetas, numeros, barras, caixas,
+ * banner) e devolve direto para quem chamou o HUD.  Assim a pergunta "os 3
+ * quadros do HUD estao dentro do corpo?" passa a ter uma resposta em um so
+ * encaixe, sem deslocar nenhum endereco do payload.
+ * ------------------------------------------------------------------------- */
+gh_v56_entry:
+        btst.b  #7,GH_V50_ABL
+        bne.w   gh_v56_body_out
+        btst.b  #0,GH_V50_ABL
+        bne.w   gh_v56_ret_ok   /* V62: .w porque o apendice cresce para baixo */
+        btst.b  #0,GH_V50_ABL2            /*V59: cache da fonte por tick*/
+        beq.s   gh_v59_font_now
+        cmpi.b  #4,GH_V57_TICK
+        bcs.s   gh_v59_font_cached
+gh_v59_font_now:
+        clr.b   GH_V57_TICK
+        jsr     training_prepare_font_v7:l
+        rts
+gh_v59_font_cached:
+        addq.b  #1,GH_V57_TICK
+        tst.b   MENU_OPEN
+        bne.w   gh_v59_font_now
+        moveq   #0,%d0
+        move.b  0x00ff8030,%d0
+        lsl.l   #8,%d0
+        andi.l  #0x0003ffff,%d0
+        ori.l   #0x00900000,%d0
+        cmp.l   FONT_PAL_BASE,%d0
+        bne.w   gh_v59_font_now
+        move.l  FONT_NATIVE_MASK,%d7      /*   refaz a mascara sem varrer*/
+        tst.b   FONT_GREEN_ACTIVE
+        beq.s   gh_v59_fw
+        moveq   #0,%d0
+        move.b  FONT_GREEN_SLOT,%d0
+        bset    %d0,%d7
+gh_v59_fw:
+        tst.b   FONT_WHITE_ACTIVE
+        beq.s   gh_v59_ret
+        moveq   #0,%d0
+        move.b  FONT_WHITE_SLOT,%d0
+        bset    %d0,%d7
+gh_v59_ret:
+        rts
+gh_v56_ret_ok:
+        rts
+gh_v56_body_out:
+        addq.l  #4,%sp
+        rts
+/* V58 - cauda: bit5 ja e o banner; a cauda fica sempre ligada aqui, porque a
+ * ablacao dela (bit6 antigo) nao mudou MED (43 = 43).
+ */
+/* V62 - instrumento de amplificado de custo.
+ *
+ * A ablasao de 1 componente por vez morreu na resolucao do oraculo: o mesmo
+ * chip e deterministico (41/44/46/53 reproduzidos 3x), mas chips DIFERENTES
+ * divergem +/-1 quadro so de layout.  Componente de <1 quadro nao aparece.
+ *
+ * A saida e amplificar: chamar a mesma rotina N vezes por quadro e medir a
+ * INCLINACAO, nao o degrau.  Como o encaixe fica todo no apendice (depois do
+ * codigo base e depois do apendice V11), o payload nao se desloca, o hook segue
+ * em 0x382794 e o ROM3 segue CBD630E9.  Unico cuidado: o apendice cresce, entao
+ * saltos curtos internos (bne.s/beq.s) podem estourar os 127 bytes -- ver
+ * gh_v56_ret_ok acima, que virou .w.
+ *
+ * Resultado da 1a amplificacao (chip 5C691A13, training_prepare_font_v7 x16 por
+ * quadro): 00=41, 10=44, 01=46 -- IGUAL ao controle (22A1D459: 41/44/46).
+ * Ou seja: a preparacao de fonte NAO e o gargalo. 16 chamadas a mais por quadro
+ * custam menos de meio quadro. As rotinas de cache da fonte (PATCH 55, V59) e a
+ * propria ablasao do bit0 estavam olhando para o lugar errado, e o "sem ganho"
+ * delas fazia sentido: nao havia ganho possivel, porque nao havia custo.
+ */
+gh_v62_amp_note:
+        rts
+gh_v56_tail:
+        jmp     clear_overlay_tail
+       rts
+
+/* ===========================================================================
+ * V65 - A VARREDURA E O PAYLOAD.
+ *
+ * clear_overlay_tail (linha 194 do corpo mestre) faz:
+ *      .tail_loop: cmpa.l #OBJ_END,%a1 / bcc / clr.l (%a1) / clr.l 4(%a1)
+ *                  movea.l %a1,%a3 / adda.l #0x8000,%a3 / clr.l (%a3) /
+ *                  clr.l 4(%a3) / adda.l #8,%a1 / bra.s
+ * Sao 11 instrucoes por registro, ~90 ciclos, e OBJ_END - cursor = 81
+ * registros.  Uma chamada = ~7.300 ciclos.  Ela e chamada pelo corpo do HUD,
+ * pelo banner ocioso (.gh_bn_off) e pelo caminho das caixas -- 2 a 3 vezes por
+ * quadro = 15.000 a 22.000 ciclos.  Um quadro de 60 Hz no CPS-2 e ~200.000
+ * ciclos de 68000; o jogo ja gasta quase todo esse orcamento, entao 7% de
+ * sobra estoura o quadro e a animacao de 41 quadros passa a levar 44.
+ *
+ * Isso e a UNICA coisa que fecha o mapa de ablacao:
+ *   - desligar qualquer DESENHO nao muda o tamanho da varredura (ela varre um
+ *     range FIXO ate OBJ_END), entao underlay 0, etiquetas 0, painel 0,
+ *     numeros 0, fonte 0 (provado por amplificado x16);
+ *   - desligar o CORPO devolve 41 exato, porque o corpo e quem chama.
+ *
+ * gh_v65_amp : prova por inclinacao. Chama a varredura 4 vezes, repondo %a1 a
+ *              cada volta (sem isso a 2a chamada seria de graca: o laco anda
+ *              %a1 ate OBJ_END).  Se a varredura e o gargalo, o custo cresce
+ *              com o numero de chamadas.
+ * gh_v65_win : conserto. Varre no maximo GH_V65_JAN registros a partir do
+ *              cursor, em vez de varrer ate o teto.  O que fica acima da janela
+ *              e dominio de outros donos (banner e caixas varrem os seus proprios
+ *              blocos), entao a invariante de "nada sobra na fila" continua
+ *              valida para o que o corpo escreve.
+ * ------------------------------------------------------------------------- */
+        .equ    GH_V65_JAN,     40      /* janela da varredura do corpo, em registros */
+gh_v65_amp:
+        move.l  %a1,-(%sp)
+        bsr.w   clear_overlay_tail
+        move.l  (%sp),%a1
+        bsr.w   clear_overlay_tail
+        move.l  (%sp),%a1
+        bsr.w   clear_overlay_tail
+        move.l  (%sp),%a1
+        addq.l  #4,%sp
+        jmp     clear_overlay_tail
+gh_v65_win:
+        movea.l %a1,%a0
+        adda.l  #(GH_V65_JAN*8),%a0
+        cmpa.l  #OBJ_END,%a0
+        bcs.s   gh_v65_win_go
+        movea.l #OBJ_END,%a0
+gh_v65_win_go:
+        cmpa.l  %a0,%a1
+        bcc.s   gh_v65_win_done
+        clr.l   (%a1)
+        clr.l   4(%a1)
+        movea.l %a1,%a3
+        adda.l  #0x8000,%a3
+        clr.l   (%a3)
+        clr.l   4(%a3)
+        adda.l  #8,%a1
+        bra.s   gh_v65_win_go
+gh_v65_win_done:
+        rts
+
+/* ---------------------------------------------------------------------------
+ * PATCH 51 (V51): MARCADOR DE FIM DE FILA  (tools/v51_mark.inc)
+ *
+ * Lido no fonte do MAME (cps2.cpp, find_last_sprite): o desenho comeca em
+ * m_cps2_last_sprite_offset e desce ate 0, e esse offset he a posicao do
+ * PRIMEIRO registro com y >= 0x8000 OU colour >= 0xff00.  Sem marcador, o
+ * emulador varre e desenha as 1024 linhas inteiras do pool.
+ *
+ * Medido nesta sessao (sonda MARK em reversal_impl/mame_v48_engine4.lua;
+ * tabela em reversal_impl/V51_NOTAS_SC2.md): mk = -1 em TODAS as fases;
+ * hi = 620 sem nada, 653 com HUD, 879 com caixas.  Prova da tese: o marcador
+ * FIXO da primeira versao (654 com HUD ligado) ja cortou o quadro duplo de 55
+ * para 53 -- 180 registros a menos na varredura valem 2 quadros.  O custo he o
+ * COMPRIMENTO DA VARREDURA, nao o numero de registros que escrevemos.
+ *
+ * Como funciona: gh_v51_banner_v51 toma o lugar de gh_v18_banner_v18 no FIM da
+ * cadeia de desenho (fonte -> painel -> numeros -> barras -> caixas -> cauda
+ * V49 -> clear_overlay_tail -> banner).  Caminhamos a fila DE CIMA PARA BAIXO
+ * ate o primeiro registro vivo e gravamos o marcador 8 registros acima dele.
+ * Nada existe acima do marcador, entao NENHUM sprite -- nosso ou do jogo -- e
+ * escondido: vale para luta, menu, intro, KO e super freeze sem guardado por
+ * maquina de rastro.  (A primeira tentativa, guardada por GH_V49_TAILPC != 0,
+ * nao gravava nada com HUD desligado e a fase 01 subiu de 45 para 46.)
+ *
+ * Banco da varredura: B (0x708000..0x709FFF).  0x700000..0x701FFF he
+ * ESCRITA-ONLY no MAME -- leitura devolve zero --, entao uma varredura pelo
+ * banco A nunca achava registro vivo e nunca gravava marcador (mk = -1 em
+ * todas as fases, MED 41/45/46/53).  O banco B he o que o latch copia
+ * (cps2_objbase lido = 0x7080) e, portanto, o que he desenhado; o banco A e
+ * escrito de quebra, pelo espelho em -0x8000.
+ *
+ * Dois cuidados:
+ *  1) o NOSSO marcador do quadro anterior he tratado como VAZIO na varredura;
+ *     senao ele acha a si mesmo e sobe um degrau por quadro ate o teto.  Quando
+ *     o marcador muda de lugar, o registro velho he limpo (y e colour) nos dois
+ *     bancos para nao deixar rastro vivo acima do novo.
+ *  2) a varredura comeca 32 registros ACIMA do marcador anterior (para pegar
+ *     crescimento subito do jogo) e roda no maximo 64 passos; a primeira vez
+ *     (sem marcador gravado) varre o pool inteiro com contador de 32 bits --
+ *     sao ~20 mil ciclos UMA vez, nada comparado aos 10 mil por quadro que a
+ *     V36 media na limpa-sobra.  Se nada for achado, nada e marcado.
+ *
+ * Enderecamento: 68000 puro -- cmpi nao aceita registrador de endereco e o
+ * deslocamento e de 16 bits com sinal (0x8002(%a0) so a partir do 68020), por
+ * isso o outro banco e alcancado com suba.l #0x8000 (imediato de 32 bits).
+ * Switch de fuga GH_V51_MKB (!=0 desliga) para A/B em tempo real pela sonda.
+ * ------------------------------------------------------------------------- */
+/* Onde moram as variaveis.  Cuidado medido: 0xFF7A00..0xFF7A1F NAO he livre --
+ * e o estado do sled da V49 (GH_V40_SIGB: assinatura em 0..f, tick em 10,
+ * cursor em 14), e por isso a leitura de GH_V51_MKA devolvia 0x701900 (valor
+ * do sled), a varredura caia no banco A (escrita-only, tudo zero) e o marcador
+ * nunca era gravado.  Os buracos aqui sao a janela da ablacao (0xFF7A20..3F,
+ * livre por sonda): 0x20 he a maquina de bits da V50 e nao mexemos nela. */
+        .equ    GH_V51_MKB,     0x00ff7a34  /* !=0 desliga o marcador          */
+        .equ    GH_V51_MKA,     0x00ff7a38  /* long: endereco do marcador (B)  */
+        .equ    GH_V51_TETO,    0x00709ff8  /* ultimo registro do banco B      */
+        .equ    GH_V51_LIM,     0x00709f80  /* teto para pousar o marcador     */
+        .equ    GH_V51_PISO,    0x00708000  /* abaixo disso nao he fila        */
+        .equ    GH_V51_D0,      0x00ff7a24  /* long: entradas do involucro     */
+        .equ    GH_V51_D1,      0x00ff7a28  /* long: onde a varredura comecou  */
+        .equ    GH_V51_D2,      0x00ff7a2c  /* long: registro vivo encontrado  */
+        .equ    GH_V51_D3,      0x00ff7a30  /* long: marcador gravado (0=nada) */
+
+gh_v51_banner_v51:
+        jsr     gh_v18_banner_v18:l
+        movem.l %d0-%d3/%a0-%a2,-(%sp)
+        addq.l  #1,GH_V51_D0                  /* V51DBG: involucro executado    */
+        tst.b   GH_V51_MKB
+        bne.w   .v51_mk_fim
+        moveq   #0,%d0                    /* comparador de registro vazio      */
+        move.l  GH_V51_MKA,%d3            /* marcador do quadro anterior       */
+        beq.w   .v51_mk_cold
+        cmpi.l  #0x00708000,%d3             /* rastro fora do banco B: descarta  */
+        bcs.w   .v51_mk_cold
+        cmpi.l  #GH_V51_TETO,%d3
+        bls.w   .v51_mk_quente2
+.v51_mk_quente2:
+        move.l  %d3,%d1
+        addi.l  #256,%d1                  /* comeca 32 registros acima dele    */
+        cmpi.l  #GH_V51_TETO,%d1
+        bls.w   .v51_mk_quente
+        move.l  #GH_V51_TETO,%d1
+.v51_mk_quente:
+        move.l  #64,%d2                   /* janela quente: 64 passos          */
+        bra.w   .v51_mk_ini
+.v51_mk_cold:
+        move.l  #GH_V51_TETO,%d1          /* primeira vez: pool inteiro       */
+        move.l  #1024,%d2
+
+.v51_mk_ini:
+        move.l  %d1,GH_V51_D1                 /* V51DBG: inicio da varredura    */
+        movea.l %d1,%a2
+.v51_mk_lp:
+        cmpa.l  %d3,%a2                   /* he o marcador velho? trata vazio */
+        beq.w   .v51_mk_down
+        cmp.l   (%a2),%d0                 /* x e code                         */
+        bne.w   .v51_mk_achou
+        cmp.l   4(%a2),%d0                /* y e colour                       */
+        bne.w   .v51_mk_achou
+.v51_mk_down:
+        suba.l  #8,%a2
+        subq.l  #1,%d2
+        bne.w   .v51_mk_lp
+        bra.w   .v51_mk_fim               /* nada vivo: nao marca nada        */
+
+.v51_mk_achou:
+        move.l  %a2,GH_V51_D2                 /* V51DBG: achou registro vivo    */
+        move.l  %a2,%d1
+        addi.l  #64,%d1                   /* 8 registros de folga acima       */
+        cmpi.l  #GH_V51_LIM,%d1
+        bls.w   .v51_mk_pousa
+        move.l  #GH_V51_LIM,%d1           /* nao cabe a folga: encosta no teto */
+.v51_mk_pousa:
+        cmpi.l  #GH_V51_PISO,%d1
+        bcs.w   .v51_mk_fim               /* absurdo: nada a fazer            */
+        movea.l %d1,%a0
+        cmpa.l  %d3,%a0                   /* mesmo lugar: nao ha o que limpar  */
+        beq.w   .v51_mk_escreve
+        tst.l   %d3                       /* nunca marcou: nao ha o que limpar */
+        beq.w   .v51_mk_escreve
+        movea.l %d3,%a1
+        clr.l   2(%a1)                    /* y e colour do marcador velho (B) */
+        suba.l  #0x8000,%a1
+        clr.l   2(%a1)                    /* idem banco A                     */
+.v51_mk_escreve:
+/* V51b: o oraculo he o MED, nao a Lua.  A sonda le m_objram[bank^1] pela
+ * janela 0x708000 e o jogo escreve a fila pela MESMA janela -- mas o latch da
+ * VBLANK copia cps2_objbase(), que pode ser o outro array.  A variante abaixo
+ * grava o marcador SO pela janela 0x700000 (cps2_objram_w<0>, m_objram[bank^0],
+ * escrita-only: nem a Lua nem o payload conseguem ler de volta).  Se o MED
+ * cair, era esse o array desenhado. */
+        move.l  %a0,%d1
+        suba.l  #0x8000,%a0
+        move.w  #0x8000,2(%a0)            /* marcador pela janela 0x700000     */
+        move.l  %d1,GH_V51_MKA
+        move.l  %d1,GH_V51_D3                 /* V51DBG: marcador gravado       */
+.v51_mk_fim:
+        movem.l (%sp)+,%d0-%d3/%a0-%a2
+        rts
+
+/* -------------------------------------------------------------------------
+ * PATCH 52 -- LIGAR A CAMADA 16x16 (SC2) DE DENTRO DO PAYLOAD.
+ *
+ * Por que o spike da Lua nao acendeu nada (V51_NOTAS_SC2.md, secao 5):
+ * no MAME 0.264 o set ssf2xjr1d nao tem entrada na cps1_config_table, cai no
+ * default {"cps2", CPS_B_21_DEF} e as mascaras de camada sao
+ *     layer_enable_mask = {0x02, 0x04, 0x08, 0x30, 0x30}
+ * ou seja, para m_bg_tilemap[1] (16x16) desenhar precisa
+ *     (layercontrol & 0x04)  &&  (videocontrol & 4)
+ * (cps1_v.cpp:2359).  Os dois registradores ficam em CPS-A: 0x804166 he o
+ * layer control e 0x804122 he o video control.  O jogo regrava esses valores
+ * dentro do proprio quadro, entao escrever neles do hook frame_done da Lua
+ * nao vale nada -- o render ja aconteceu e o jogo poe o valor dele de volta
+ * antes do proximo render.  Aqui e diferente: este codigo roda no ponto da
+ * cadeia de desenho que a V49/V51 ja usam (depois do video init do jogo e
+ * antes da VBLANK), entao a nossa escrita he a ultima e he a que o MAME ve.
+ *
+ * Leitura do config (cps1_v.cpp, master e 0.264 conferidos):
+ *   cps1_base:  base = reg * 256 alinhado em m_scroll_size (0x4000)
+ *               SC1 = reg 0x9000 -> CPU 0x900000
+ *               SC2 = reg 0x9040 -> CPU 0x904000   (16x16, 64x64 celulas)
+ *               SC3 = reg 0x9080 -> CPU 0x908000   (32x32, 64x64 celulas)
+ *   get_tile1_info:  code = palavra & 0x3fff -> gfxrom_bank_mapper(SCROLL2)
+ *                    paleta = (attr & 0x1f) + 0x40  (linhas 64..95 = so SC2)
+ *                    flip   = (attr & 0x60) >> 5
+ *                    grupo  = (attr & 0x180) >> 7   (prioridade por grupo)
+ *   mapper_cps2_table: scroll1|2|3 aceitam code 0x00000..0x1ffff (phys
+ *                    0x20000..0x3ffff); fora disso tileinfo cai em
+ *                    m_empty_tile -> invisivel.  Sprites sao lineares.
+ *   tilemap1_scan:  idx = (row & 0x0f) + ((col & 0x3f) << 4) + ((row & 0x30) << 6)
+ *   cps1_gfxram_w:  so suja a camada se (off>>7)&0x3c0 == (reg & 0x3c0);
+ *                    para SC2: 0x9040 & 0x3c0 = 0x040 e a pagina de 0x904000
+ *                    he exatamente 0x040 -> escrita do CPU suja o tilemap.
+ *   A camada 16x16 he desenhada ATRAS dos objetos (grupos 0/1 atras, 2/3 na
+ *   frente, dependendo do registrador de prioridade 0x400004), entao o painel
+ *   pintado aqui nao cobre os lutadores: ele vira fundo do stage.
+ *
+ * Custo medido em ciclo: 4 leituras + 4 escritas de palavra = ~40 ciclos de
+ * 68000 por quadro, i.e. 1/50 de um sprite registro.  NAO escreve tilemap
+ * nenhum aqui -- a pintada he feita uma vez so (pela Lua no teste, pelo
+ * payload na versao final) e provadamente permanece (sonda persist: VIVO por
+ * 4+ quadros, o jogo nao toca em 0x904000 porque a camada esta desligada).
+ *
+ * Knob: GH_V52_SC2=1 no ambiente do builder liga; 0 (padrao) nao insere nada.
+ * ------------------------------------------------------------------------- */
+        .equ    GH_V52_LAYERCTL, 0x00804166  /* CPS-A layer control  */
+        .equ    GH_V52_VIDCTL,   0x00804122  /* CPS-A video control  */
+        .text
+        .even
+/* Involucro: mesma posição do jsr original do banner, então nenhuma outra
+ * etiqueta se desloca; no fim caímos no banner verdadeiro com jmp (sem jsr
+ * extra, sem movem, sem pilha). */
+gh_v52_banner_v52:
+        move.w  GH_V52_LAYERCTL.l,%d0         /* CPS-A layer control                   */
+        ori.w   #0x0004,%d0         /* bit 2 = mascara SC2 em CPS_B_21_DEF   */
+        move.w  %d0,GH_V52_LAYERCTL.l
+        move.w  GH_V52_VIDCTL.l,%d0         /* CPS-A video control                   */
+        ori.w   #0x0004,%d0         /* BIT(videocontrol,2) habilita tilemap1 */
+        move.w  %d0,GH_V52_VIDCTL.l
+        jmp     gh_v18_banner_v18:l
+
+/* -------------------------------------------------------------------------
+ * PATCH 53 (V53b) -- o payload faz a parte que so ele faz: registradores
+ * CPS-A.  A camada 16x16 ja esta provadamente viva: com chip_v52 (LC|=4,
+ * VC|=4) a Lua pintou o mosaico em 0x904000 e a arte apareceu na tela
+ * (/tmp/v53c_mos.png e /tmp/v53e_mos2.png, duas corridas).  O que faltava era
+ * POSICAO: program:write_u16 em 0x804110/0x804112 (SCROLL2 X/Y) e em
+ * 0x804122/0x80410a NAO passa pelo handler do MAME -- leitura devolve 0 --
+ * entao a janela da camada era o scroll do proprio jogo e nenhuma sonda de
+ * celulas isoladas aparecia (v53d/v53g/v53i/v53j = tela limpa; so o mosaico
+ * de 4096 celulas acertava a janela).
+ *
+ * Aqui, rodando em 68000 no mesmo ponto da cadeia de desenho que a V49 usa
+ * (depois do video init do jogo, antes da VBLANK), as escritas sao verdadeiras:
+ *   LC(0x804166) |= 0x0004, VC(0x804122) |= 0x0004  -> habilita m_bg_tilemap[1]
+ *   SCROLL2 X(0x804110) = 0, Y(0x804112) = 0        -> janela em (0,0)
+ * Custo: 3 leituras + 5 escritas de palavra (~50 ciclos/quadro), nada de
+ * tilemap; a pintura das celulas fica com quem pode escrever gfxram (Lua no
+ * teste, payload na versao final) e a paleta (linhas 64..95) tambem.
+ *
+ * Knob: GH_V53_SC2=1.  Exclusivo com PATCH 51 e PATCH 52 (mesmo jsr).
+ * ------------------------------------------------------------------------- */
+        .equ    GH_V53_LAYERCTL, 0x00804166
+        .equ    GH_V53_VIDCTL,   0x00804122
+        .equ    GH_V53_SC2X,     0x00804110
+        .equ    GH_V53_SC2Y,     0x00804112
+        .text
+        .even
+/* Involucro do banner: cai no banner verdadeiro com jmp (sem jsr extra). */
+gh_v53_banner_v53:
+        move.l  %d0,%sp@-              /* o banner verdadeiro pode depender de d0 */
+        move.w  GH_V53_LAYERCTL.l,%d0
+        ori.w   #0x0004,%d0         /* mascara SC2 em CPS_B_21_DEF           */
+        move.w  %d0,GH_V53_LAYERCTL.l
+        move.w  GH_V53_VIDCTL.l,%d0
+        ori.w   #0x0004,%d0         /* BIT(videocontrol,2) habilita tilemap1  */
+        move.w  %d0,GH_V53_VIDCTL.l
+        moveq   #0,%d0
+        move.w  %d0,GH_V53_SC2X.l
+        move.w  %d0,GH_V53_SC2Y.l
+        move.l  %sp@+,%d0
+        jmp     gh_v18_banner_v18:l
+
+/* ==========================================================================
+ * V85 - O HUD DO BOXER EXISTE POR COPIA (docs/V85_HUD_ZERO.md)
+ *
+ * Pedido do usuario: o HUD tem que continuar na tela todo quadro (reemissao,
+ * sem flicker) mas custando ZERO.  A ablacao da V55 ja tinha fechado a conta:
+ * os +3 quadros do HUD sao a SOMA dos corpos (painel, underlay, etiquetas,
+ * seis numeros em decimal, duas barras, banner) e dos blocos `.rept` inline,
+ * e a conclusao de projeto era "trocar o calculo por copia".  Este modulo e
+ * essa troca.
+ *
+ * O que muda: dentro de draw_boxer_hud_fast_v7, no lugar de montar os
+ * registros a cada quadro (mulu/divu do decimal, rampa de cor, nx/ny por
+ * azulejo, WREC2 com swap), o HUD passa a ter um BLOCO DE REGISTROS PRONTOS
+ * em RAM.  Todo quadro:
+ *   1. compara uma assinatura das FONTES (6 cargas, medidor, janela, indice
+ *      do limite, estado global, linha viva da fonte, cursor do jogo) com a
+ *      sombra em GH_V85_SNAP -- cinco comparacoes, ordem de 60 ciclos;
+ *   2. se mudou, chama gh_v85_build, que refaz o bloco inteiro (esse pode
+ *      ser caro: roda quando o valor na tela muda, nao todo quadro);
+ *   3. COPIA o bloco para a fila dos dois bancos com `movem.l` -- sem mulu,
+ *      sem divu, sem varredura de estado, sem lookup por pixel.
+ * Nada e pulado: a fila e montada do zero pelo jogo todo quadro, entao o que
+ * nao for escrito naquela tela nao existe (premissa 4 do projeto).  A economia
+ * vem de emitir por COPIA, nao de emitir menos vezes.
+ *
+ * Formato do registro (8 bytes, como em WREC2/emit_char):
+ *   long0 = ((x | 0xE000) << 16) | y      long1 = (code << 16) | attr
+ *
+ * JANELA DE RAM (0xFF7B00..0xFF7BFF + 0xFF7D14/0xFF7D18).  Censo: nenhum
+ * .inc do payload referencia 0xFF7B00..0xFF7BFF (as referencias na vizinhanca
+ * sao GH_V40_SIGB 0xFF7A00..0xFF7A1F, knobs 0xFF7A20..0xFF7A3F,
+ * REV2_* 0xFF7AC0..0xFF7ACF e 0xFF7AF0..0xFF7AFD, GH_V40_SHA
+ * 0xFF7C00..0xFF7CFF, GH_V40_SLOT 0xFF7D00, GH_V40_CNT 0xFF7D08,
+ * GH_V83_NOWRITE 0xFF7D10, pilha privada 0xFF7D80..0xFF7EF0);  a sonda
+ * reversal_impl/mame_v49_ram.lua ja tinha medido 0xFF7B00, 0xFF7B40, 0xFF7B80
+ * e 0xFF7BC0 como LIVRES em 870 quadros de luta com HUD+HITBOX, e a sonda
+ * tools/v85_ramprobe.lua refez a medicao na janela inteira (ver o log
+ * reversal_impl/qa/v85/ram.log).  Layout:
+ *   0xFF7B00..0xFF7BBF  GH_V85_IMG   24 registros de 8 B = 192 B (o bloco)
+ *   0xFF7BC0..0xFF7BD3  GH_V85_SNAP  5 longs: 4 de assinatura + cursor
+ *   0xFF7BD8            GH_V85_PGST  byte: GH_STATE do quadro anterior
+ *   0xFF7BDC            GH_V85_TIC   word: reforcador periodico
+ *   0xFF7BE0..0xFF7BFF  reserva
+ *   0xFF7D14/18/1C      contadores de reconstruca (diagnostico, ver doc)
+ *   0xFF7D20            GH_V85_HI    long: fim do HUD na fila (diagnostico)
+ *
+ * Layout do bloco (24 registros, ordem identica a do caminho atual para a
+ * prioridade de desenho nao mudar):
+ *   0..11  os seis numeros de carga (2 slots por campo; sobra zerada)
+ *   12..15 as duas barras de stun (2 slots por barra: cadeia + rabo impar)
+ *   16..22 a terceira linha: medidor (2) + "/" (1) + limite (2) + janela (2)
+ *   23     sobra zerada
+ * Ficam FORA do bloco, copiados direto da ROM todo quadro, porque sao dados
+ * puros: painel (6) + underlay (10) em gh_v85_pain85, as 6 etiquetas da tabela
+ * fast_hud_labels_v7 (o unico byte variavel e a linha da fonte, o mesmo `or.w`
+ * do caminho atual) e a divisoria (1 registro constante, por ultimo, como na
+ * V33 -- o registro mais novo da lista e desenhado por cima).
+ *
+ * Registradores: gh_v85_hud85 e gh_v85_build abrem com `movem.l` e fecham com
+ * `movem.l`, entao NENHUM registrador vivo do chamador e reutilizado (a regra
+ * do projeto, paga na V46 quando .v46_hline/.v46_vline usaram %d6/%d7 como
+ * arranho).  %a1 e a unica excecao, e de proposito: ele e o cursor da fila e
+ * sai avancado de 46 registros (16+6+24+1... ver a conta no final), igual ao
+ * caminho atual -- a diferença e que os 12 registros a mais sao zeros
+ * (transparentes, como os que clear_overlay_tail ja escreve).
+ * ========================================================================*/
+
+/* GH_V85_IMG=0: este arquivo inteiro sai do assembly, entao o chip volta a
+ * ser byte a byte o da entrega (CRC D5AF5DF5).  */
+        .if GH_V85_IMG
+
+/* --- janela de RAM ------------------------------------------------------- */
+        .equ    GH_V85_IMG,     0x00ff7b00  /* 24 registros de 8 B */
+        .equ    GH_V85_SNAP,    0x00ff7bc0  /* 5 longs + cursor = 24 B */
+        .equ    GH_V85_PGST,    0x00ff7bd8  /* byte: GH_STATE do quadro anterior */
+        .equ    GH_V85_TIC,     0x00ff7bdc  /* word: reforcador */
+        .equ    GH_V85_BFULL,   0x00ff7d14  /* long: reconstruces completas */
+        .equ    GH_V85_BNUM,    0x00ff7d18  /* long: secao dos numeros */
+        .equ    GH_V85_BTST,    0x00ff7d1c  /* long: secao barras+texto */
+        .equ    GH_V85_HI,      0x00ff7d20  /* long: fim do HUD na fila */
+        .equ    GH_V85_GST,     0x00ff3002  /* byte: estado do ghost */
+
+/* --- dados puros: painel (6) + underlay (10) ---------------------------- *
+ * Mesmas expressoes do corpo de gh_v28_painel (GH_V47_BAKED=1) e da tabela
+ * fast_hud_underlay_v7, entao os 16 registros saem byte a byte iguais.      */
+.macro  UD85 i
+        dc.l    (((0xE000 + 0x0058 + \i*0x20) << 16) + 0x0038)
+        dc.l    0xf2701109
+.endm
+        .align  2
+gh_v85_pain85:
+        dc.l    (((0xE000 + V47_PX0) << 16) + V47_PY)
+        dc.l    ((((V45_B0_CODE + 1) & 0xffff) << 16) + ((V47_P1W - 1) << 8) + V45_PEN)
+        dc.l    (((0xE000 + V47_PX1) << 16) + V47_PY)
+        dc.l    (((V45_B1_CODE & 0xffff) << 16) + ((V47_P2W - 1) << 8) + V45_PEN)
+        dc.l    (((0xE000 + V47_PX2) << 16) + 0x0058)
+        dc.l    0xf2700109
+        dc.l    (((0xE000 + V47_PX2 + 0x20) << 16) + 0x0058)
+        dc.l    0xf2700109
+        dc.l    (((0xE000 + V47_PX2 + 0x40) << 16) + 0x0058)
+        dc.l    0xf2700109
+        dc.l    0xe1980038
+        dc.l    0xf2701109
+        UD85    0
+        UD85    1
+        UD85    2
+        UD85    3
+        UD85    4
+        UD85    5
+        UD85    6
+        UD85    7
+        UD85    8
+        UD85    9
+
+/* --- um registro no bloco ------------------------------------------------ *
+ * PUT85  : glifo da fonte (digitos e "/"): code ganha 0x8000 e o attr e a
+ *          linha viva em %a6.  Entrada: %d3 = x, %d1 = y, %d2 = glifo.
+ *          Avanca %d3 em 8 (como emit_char) e %a0 em 8.
+ * PUT85X : registro arbitrario (barras e divisoria).  Entrada: %d3 = x,
+ *          %d1 = y, %d4 = code, %d5 = attr.  Nao avanca %d3.
+ * %d0 e o arranho dos dois (o mesmo papel de %d3 em WREC2).               */
+.macro  PUT85
+        move.l  %d3,%d0
+        swap    %d0
+        ori.l   #0xe0000000,%d0
+        move.w  %d1,%d0
+        move.l  %d0,(%a0)+
+        ori.w   #0x8000,%d2
+        move.l  %d2,%d0
+        swap    %d0
+        move.w  %a6,%d0
+        move.l  %d0,(%a0)+
+        addq.w  #8,%d3
+.endm
+.macro  PUT85X
+        move.l  %d3,%d0
+        swap    %d0
+        ori.l   #0xe0000000,%d0
+        move.w  %d1,%d0
+        move.l  %d0,(%a0)+
+        move.l  %d4,%d0
+        swap    %d0
+        move.w  %d5,%d0
+        move.l  %d0,(%a0)+
+.endm
+.macro  ZAP85
+        clr.l   (%a0)+
+        clr.l   (%a0)+
+.endm
+
+/* --- construtor do bloco ------------------------------------------------- *
+ * Entrada: %a2 = base do ator boxer (0xFF8400/0xFF8800), %a4 = linha viva da
+ * fonte (movea.w FONT_DRAW_WORD).  Saida: GH_V85_IMG refeita.  Nao toca a fila
+ * de objetos.  Tres entradas publicas:
+ *   gh_v85_build  refaz tudo (primeira tela, mudança de fonte ou de cursor)
+ *   gh_v85_bnum   refaz so os 12 slots dos numeros de carga  (slots 0..11)
+ *   gh_v85_btst   refaz so barras + terceira linha           (slots 12..23)
+ * A separacao importa: na luta o medidor e a janela de stun mudam TODO quadro
+ * (a janela perde 1 por quadro), mas as seis cargas mudam pouco.  Refazer o
+ * bloco inteiro a cada quadro devolvia quase todo o ganho da copia; refazer só
+ * a secao que mexeu deixa a aritmetica fora do caminho quente.
+ * Registradores: %a0 cursor do bloco, %a5 base do ator, %a6 linha da fonte,
+ * %d7 limite do dizzy; o resto e arranho.  Cada entrada abre com movem.l e
+ * fecha com movem.l, entao nenhum registrador vivo do chamador e reutilizado
+ * (regra da V46).                                             */
+.macro  SAVE85
+        movem.l %d0-%d7/%a0-%a6,-(%sp)
+        movea.l %a2,%a5                 /* base do ator boxer */
+        movea.w FONT_DRAW_WORD,%a6      /* a mesma linha que o corpo usa */
+.endm
+.macro  REST85
+        movem.l (%sp)+,%d0-%d7/%a0-%a6
+        rts
+.endm
+        .align  2
+gh_v85_build:
+        SAVE85
+        bsr.w   .gh_v85_bnum
+        bsr.w   .gh_v85_btst
+        addq.l  #1,GH_V85_BFULL
+        REST85
+        .align  2
+gh_v85_bnum:
+        SAVE85
+        bsr.w   .gh_v85_bnum
+        addq.l  #1,GH_V85_BNUM
+        REST85
+        .align  2
+gh_v85_btst:
+        SAVE85
+        bsr.w   .gh_v85_btst
+        addq.l  #1,GH_V85_BTST
+        REST85
+
+/* os doze slots dos seis numeros de carga */
+.gh_v85_bnum:
+        lea     GH_V85_IMG,%a0
+        moveq   #0,%d4
+        move.b  0x00ce(%a5),%d4
+        move.l  #0x00be,%d3
+        move.w  #0x0040,%d1
+        jsr     .gh_v85_dec
+        moveq   #0,%d4
+        move.b  0x00d6(%a5),%d4
+        move.l  #0x00be,%d3
+        move.w  #0x004c,%d1
+        jsr     .gh_v85_dec
+        moveq   #0,%d4
+        move.b  0x010e(%a5),%d4
+        move.l  #0x00be,%d3
+        move.w  #0x0058,%d1
+        jsr     .gh_v85_dec
+        moveq   #0,%d4
+        move.b  0x012b(%a5),%d4
+        move.l  #0x0124,%d3
+        move.w  #0x0040,%d1
+        jsr     .gh_v85_dec
+        moveq   #0,%d4
+        move.b  0x0124(%a5),%d4
+        move.l  #0x0124,%d3
+        move.w  #0x004c,%d1
+        jsr     .gh_v85_dec
+        moveq   #0,%d4
+        move.b  0x0122(%a5),%d4
+        move.l  #0x0124,%d3
+        move.w  #0x0058,%d1
+        jsr     .gh_v85_dec
+        rts
+
+/* os doze slots seguintes: 4 de barra + 7 de texto + 1 sobra */
+.gh_v85_btst:
+        lea     GH_V85_IMG+96,%a0        /* slot 12 */
+        move.l  %a0,%a3                  /* os quatro slots de barra, zerados */
+        clr.l   (%a3)+
+        clr.l   (%a3)+
+        clr.l   (%a3)+
+        clr.l   (%a3)+
+        clr.l   (%a3)+
+        clr.l   (%a3)+
+        clr.l   (%a3)+
+        clr.l   (%a3)+
+        /* limite do dizzy: leitura identica a .gh_v21_limit */
+        moveq   #0,%d7
+        move.b  V21_P2_STEP,%d7
+        andi.w  #0x001e,%d7
+        movea.l #V21_LIMITAB,%a1
+        move.w  (%a1,%d7.w),%d7
+        tst.w   %d7
+        bne.w   .gh_v85_lim
+        moveq   #34,%d7
+.gh_v85_lim:
+        /* as duas barras so existem com o estado global 0x000a (V21) */
+        cmpi.w  #0x000a,0x00ff8008
+        bne.w   .gh_v85_txt
+        moveq   #0,%d4
+        move.b  GH20_P2M,%d4
+        move.l  %d7,%d5
+        move.l  #V21_X,%d3
+        move.w  #V21_Y_M,%d1
+        jsr     .gh_v85_barw
+        moveq   #0,%d4
+        move.b  GH20_P2L,%d4
+        move.l  #V21_POOL_FULL,%d5
+        move.l  #V21_X,%d3
+        move.w  #V21_Y_L,%d1
+        jsr     .gh_v85_barw
+        /* terceira linha: "medidor/limite" e, a direita, a janela */
+.gh_v85_txt:
+        moveq   #0,%d4
+        move.b  GH20_P2M,%d4
+        move.l  #V21_TXT_M,%d3
+        move.w  #V21_Y_T,%d1
+        jsr     .gh_v85_fmt
+        moveq   #0x2f,%d2
+        PUT85
+        move.l  %d7,%d4
+        jsr     .gh_v85_fmt
+        moveq   #0,%d4
+        move.b  GH20_P2L,%d4
+        cmpi.w  #99,%d4
+        bcs.w   .gh_v85_win
+        moveq   #99,%d4
+.gh_v85_win:
+        move.l  #V21_TXT_WIN,%d3
+        move.w  #V21_Y_T,%d1
+        jsr     .gh_v85_fmt
+        ZAP85                            /* ultimo slot do bloco */
+        rts
+
+/* Um numero de carga em dois slots (fast_decimal_state_v7 +
+ * draw_decimal_state_v5): <10 = 1 glifo, 10..99 = dezenas+unidades,
+ * >=100 = dois "-".  O slot que sobra e zerado, o que e transparente. */
+.gh_v85_dec:
+        cmpi.w  #10,%d4
+        bcs.w   .gh_v85_d1
+        cmpi.w  #100,%d4
+        bcc.w   .gh_v85_dinv
+        move.l  %d4,%d6
+        divu.w  #10,%d6
+        move.w  %d6,%d2
+        swap    %d6
+        move.l  %d6,-(%sp)
+        PUT85                           /* dezenas */
+        move.l  (%sp)+,%d6
+        move.w  %d6,%d2
+        PUT85                           /* unidades */
+        rts
+.gh_v85_dinv:
+        moveq   #45,%d2
+        PUT85
+        moveq   #45,%d2
+        PUT85
+        rts
+.gh_v85_d1:
+        move.w  %d4,%d2
+        PUT85
+        ZAP85
+        rts
+
+/* O numero da terceira linha (.gh_v21_num), sem o teto de 100: e assim que o
+ * medidor aparece hoje.  Dois slots por chamada. */
+.gh_v85_fmt:
+        cmpi.w  #10,%d4
+        bcs.w   .gh_v85_f1
+        move.l  %d4,%d6
+        divu.w  #10,%d6
+        move.w  %d6,%d2
+        swap    %d6
+        move.l  %d6,-(%sp)
+        PUT85
+        move.l  (%sp)+,%d6
+        move.w  %d6,%d2
+        PUT85
+        rts
+.gh_v85_f1:
+        move.w  %d4,%d2
+        PUT85
+        ZAP85
+        rts
+
+/* Uma barra de stun em dois slots, com a matemática e a tabela de .gh_v47_bar:
+ * k = valor*12/limite (presa em 12), balde = valor*6/limite (presa em 5),
+ * pares = k/2 azulejos de duas bolinhas viram UM registro (nx = pares-1) e,
+ * se k for impar, mais um registro com a bolinha da metade esquerda. */
+.gh_v85_barw:
+        move.l  %d4,%d0
+        mulu.w  #V21_SEG,%d0
+        divu.w  %d5,%d0
+        move.w  %d0,%d6
+        cmpi.w  #V21_SEG,%d6
+        bcs.w   .gh_v85_kk
+        moveq   #V21_SEG,%d6
+.gh_v85_kk:
+        move.l  %d4,%d2
+        mulu.w  #V30_RAMPC,%d2
+        divu.w  %d5,%d2
+        move.w  %d2,%d0
+        cmpi.w  #V30_RAMPC-1,%d0
+        bcs.w   .gh_v85_bb
+        moveq   #V30_RAMPC-1,%d0
+.gh_v85_bb:
+        clr.l   (%a0)
+        clr.l   4(%a0)
+        clr.l   8(%a0)
+        clr.l   12(%a0)
+        tst.w   %d6
+        beq.w   .gh_v85_bw_ret
+        ori.w   #V45_YEXT,%d1
+        move.l  %d0,%d2
+        add.l   %d0,%d2
+        add.l   %d0,%d2
+        add.l   %d2,%d2                 /* balde*6 = stride da GH_V47_TAB */
+        lea     GH_V47_TAB,%a1
+        adda.l  %d2,%a1
+        move.l  %d3,%a2
+        addq.l  #4,%a2                  /* x da trilha = V21_X + 4 */
+        move.w  %d6,%d2
+        lsr.w   #1,%d2                  /* pares */
+        beq.w   .gh_v85_bw_tail
+        move.l  %d2,%d0
+        subq.l  #1,%d0
+        lsl.l   #8,%d0                  /* nx = pares-1 */
+        move.w  2(%a1),%d5
+        andi.l  #0xff,%d5
+        or.l    %d0,%d5                 /* attr = nx<<8 | linha */
+        move.w  (%a1),%d4               /* codigo da cadeia de pares */
+        move.l  %a2,%d3
+        PUT85X
+        move.l  %d2,%d0
+        lsl.l   #4,%d0                  /* pares*16 */
+        add.l   %d0,%a2
+.gh_v85_bw_tail:
+        btst    #0,%d6
+        beq.w   .gh_v85_bw_ret
+        move.w  2(%a1),%d5
+        andi.l  #0xff,%d5               /* attr = linha (nx=0) */
+        move.w  4(%a1),%d4              /* azulejo do rabo impar */
+        move.l  %a2,%d3
+        PUT85X
+.gh_v85_bw_ret:
+        adda.l  #16,%a0
+        rts
+
+/* --- o caminho de todo quadro -------------------------------------------- *
+ * Entrada: %a1 = cursor da fila (sempre OBJ_FIRST, posto por
+ * training_prepare_font_fast_v7), %a2 = base do ator, %a4 = linha da fonte.
+ * Saida: %a1 avancado dos 46 registros do HUD (16 de dados puros + 6
+ * etiquetas + 24 do bloco).  Zero multiplicacao, zero divisao, zero varredura. */
+        .align  2
+gh_v85_hud85:
+        movem.l %d0-%d7/%a0/%a2-%a6,-(%sp)
+        /* 1) assinatura das FONTES, em cinco longs + cursor.  Nada aqui varre
+         *    estado nem refaz conta: seis leituras e cinco comparacoes. */
+        moveq   #0,%d0                  /* quatro cargas: CE D6 10E 12B */
+        move.b  0x00ce(%a2),%d0
+        lsl.l   #8,%d0
+        move.b  0x00d6(%a2),%d0
+        lsl.l   #8,%d0
+        move.b  0x010e(%a2),%d0
+        lsl.l   #8,%d0
+        move.b  0x012b(%a2),%d0
+        moveq   #0,%d1                  /* as duas cargas restantes: 124 122 */
+        move.b  0x0124(%a2),%d1
+        lsl.l   #8,%d1
+        move.b  0x0122(%a2),%d1
+        move.l  %a4,%d2                 /* linha viva da fonte */
+        move.w  GH20_P2M,%d3            /* word = medidor<<8 | janela */
+        lsl.l   #8,%d3
+        lsl.l   #8,%d3                  /* 68000: deslocamento maximo de 8 */
+        move.b  V21_P2_STEP,%d3         /* indice que escolhe o limite */
+        moveq   #0,%d5
+        move.w  0x00ff8008,%d5          /* estado global: gate das barras */
+        cmp.l   GH_V85_SNAP,%d0
+        bne.w   .gh_v85_num
+        cmp.l   GH_V85_SNAP+4,%d1
+        bne.w   .gh_v85_num
+        cmp.l   GH_V85_SNAP+8,%d2
+        bne.w   .gh_v85_all             /* a linha entra no attr de tudo */
+        cmp.l   GH_V85_SNAP+12,%d3
+        bne.w   .gh_v85_bar
+        cmp.l   GH_V85_SNAP+16,%d5
+        bne.w   .gh_v85_bar
+        cmpa.l  GH_V85_SNAP+20,%a1      /* cursor do jogo no mesmo lugar? */
+        bne.w   .gh_v85_all
+        tst.w   GH_V85_TIC              /* reforcador: refaz tudo a cada 256 */
+        beq.w   .gh_v85_all
+        bra.w   .gh_v85_copy
+.gh_v85_num:
+        bsr.w   .gh_v85_stash
+        jsr     gh_v85_bnum             /* so as cargas mexeram */
+        bra.w   .gh_v85_copy
+.gh_v85_bar:
+        bsr.w   .gh_v85_stash
+        jsr     gh_v85_btst             /* so stun/limite mexeram */
+        bra.w   .gh_v85_copy
+.gh_v85_all:
+        bsr.w   .gh_v85_stash
+        jsr     gh_v85_build
+        move.w  #255,GH_V85_TIC
+        bra.w   .gh_v85_copy
+.gh_v85_stash:
+        move.l  %d0,GH_V85_SNAP
+        move.l  %d1,GH_V85_SNAP+4
+        move.l  %d2,GH_V85_SNAP+8
+        move.l  %d3,GH_V85_SNAP+12
+        move.l  %d5,GH_V85_SNAP+16
+        move.l  %a1,GH_V85_SNAP+20
+        rts
+.gh_v85_copy:
+        subq.w  #1,GH_V85_TIC
+        /* 2) painel + underlay: 128 B de dados puros, 4 movem de 8 registros */
+        lea     gh_v85_pain85,%a0
+        movea.l %a1,%a3
+        adda.l  #0x8000,%a3
+        movem.l (%a0)+,%d0-%d7
+        movem.l %d0-%d7,(%a1)
+        movem.l %d0-%d7,(%a3)
+        adda.l  #32,%a1
+        adda.l  #32,%a3
+        movem.l (%a0)+,%d0-%d7
+        movem.l %d0-%d7,(%a1)
+        movem.l %d0-%d7,(%a3)
+        adda.l  #32,%a1
+        adda.l  #32,%a3
+        movem.l (%a0)+,%d0-%d7
+        movem.l %d0-%d7,(%a1)
+        movem.l %d0-%d7,(%a3)
+        adda.l  #32,%a1
+        adda.l  #32,%a3
+        movem.l (%a0)+,%d0-%d7
+        movem.l %d0-%d7,(%a1)
+        movem.l %d0-%d7,(%a3)
+        adda.l  #32,%a1
+        adda.l  #32,%a3
+        /* 3) etiquetas: 6 registros da tabela, so a LINHA muda */
+        move.l  %a4,%d3
+        lea     fast_hud_labels_v7,%a0
+        moveq   #5,%d7
+.gh_v85_lab:
+        move.l  (%a0)+,%d0
+        move.l  (%a0)+,%d1
+        or.w    %d3,%d1
+        move.l  %d0,(%a1)+
+        move.l  %d1,(%a1)+
+        move.l  %d0,(%a3)+
+        move.l  %d1,(%a3)+
+        dbra    %d7,.gh_v85_lab
+        /* 4) o bloco: 24 registros = 6 grupos; %d6 e o contador, por isso o
+         *    movem usa %d0-%d5/%a2/%a4 (nada vivo: tudo salvo no topo). */
+        lea     GH_V85_IMG,%a0
+        moveq   #5,%d6
+.gh_v85_blk:
+        movem.l (%a0)+,%d0-%d5/%a2/%a4
+        movem.l %d0-%d5/%a2/%a4,(%a1)
+        movem.l %d0-%d5/%a2/%a4,(%a3)
+        adda.l  #32,%a1
+        adda.l  #32,%a3
+        dbra    %d6,.gh_v85_blk
+        /* 5) a divisoria, por ultimo (registro mais novo = desenhado por cima) */
+        move.l  #(((0xE000 + V33_DIV_X) << 16) + (V33_DIV_Y + V45_YEXT)),%d0
+        move.l  #((V45_VCOL << 16) + (0x2000 + V33_DIV_ATTR)),%d1
+        move.l  %d0,(%a1)+
+        move.l  %d1,(%a1)+
+        move.l  %d0,(%a3)+
+        move.l  %d1,(%a3)+
+        move.l  %a1,GH_V85_HI           /* diagnostico: fim do HUD na fila */
+        movem.l (%sp)+,%d0-%d7/%a0/%a2-%a6
+        rts
+        .endif  /* GH_V85_IMG */
+
+/* ==========================================================================
+ * V87 - O HUD DO MODO TREINO POR COPIA, PARA QUALQUER PERSONAGEM
+ *       (docs/V87_HUD_ZERO.md; molde = cache por pose das caixas, V86)
+ *
+ * Por que isto existe.  No chip V86 o HUD custa 3 quadros na fase 1000
+ * (41 -> 44) e 3 na 1100 (42 -> 45).  Escrever registro na fila he GRACIS
+ * (sonda GH_V83_PROBE: 80 registros a menos nao mexem no MED); o que custa
+ * he a ARITMETICA antes da escrita.  A tentativa V85 copiava um bloco
+ * resolvido mas manteve de pe o trabalho fixo fora do corpo do painel -- a
+ * cauda `gh_v49_tail_v49` andando por cima de PREV=34 registros e a
+ * varredura de estado dos seis decimais (`fast_decimal_state_v7` chamada
+ * seis vezes) -- e por isso devolveu so um quadro (44 -> 43).
+ *
+ * Aqui o trabalho por quadro he:
+ *   1. ler do ator/estado OITO valores (id do personagem, linha viva da
+ *      fonte, cursor do jogo, seis fontes numericas, medidor|janela, limite
+ *      RESOLVIDO, estado global) -- leitura direta, sem varredura;
+ *   2. comparar com a sombra em GH_V87_SNAP (oito cmp.l);
+ *   3. COPIAR os 92 registros do bloco para os dois bancos com `movem.l`.
+ * Zero mulu, zero divu, zero varredura de tabela, zero clamp por azulejo,
+ * zero cauda.  Reconstruir bloco so quando a chave mudou; uma reconstrucao
+ * extra quando muda o PERSONAGEM (uma vez por luta).
+ *
+ * Como a cauda deixa de existir: o bloco tem TAMANHO FIXO (92 registros) e
+ * comeca sempre em OBJ_FIRST, entao o intervalo [fim do painel, fim do
+ * quadro anterior] e sempre o mesmo e ja esta coberto pelo proprio bloco.
+ * A unica varredura de limpeza que sobra roda UMA vez quando a estrutura
+ * mudou (personagem, linha da fonte, cursor) -- GH_V87_DIRTY -- e mais nada.
+ *
+ * Meta B (todos os personagens): `gh_v87_off` traz, por id de lutador, os
+ * seis campos do ator que alimentam os seis numeros, e `gh_v87_lut` traz os
+ * rotulos daqueles campos.  Boxer (id 10, flag 2 na linha de offsets) mantem
+ * exatamente os azulejos digrafos assados da grafica, entao o painel dele nao
+ * muda um pixel.  Os outros lutadores usam seis campos GENERICOS do ator,
+ * verificados no projeto (id de especial armado, forca, flag do canal, super
+ * meter, flag de dizzy, medidor de stun), com rotulos que dizem isso -- o
+ * painel aparece inteiro, com valores certos daquele lutador, e nao quebra
+ * quando o personagem muda (a chave inclui o id).
+ *
+ * JANELA DE RAM (censo V87, docs/V87_HUD_ZERO.md secao 3):
+ *   0xFF7000..0xFF707F  GH_V87_LAB0  16 registros (rotulos 0 e 1)
+ *                       -- o censo do V86 (reversal_impl/probe/ramscan_v86/
+ *                          scan.csv, luta inteira com HUD+HITBOX) nao viu UMA
+ *                          alteracao em 0xFF7000..0xFF77FF; o cache do V86
+ *                          comeca em 0xFF7100, entao moramos abaixo dele.
+ *   0xFF7800..0xFF78DF  GH_V87_R3    28 registros (numeros, barras, texto,
+ *                       divisa, folga) -- 0xFF7800..0xFF7926 era declarado
+ *                       limpo pelo censo do V85/V86 (rev engine comeca em
+ *                       0xFF7927) e aqui usamos so ate 0xFF78DF.
+ *   0xFF78E0..0xFF78FF  GH_V87_SNAP  oito longs da sombra
+ *   0xFF7900..0xFF791F  GH_V87_DIAG  contadores de diagnostico
+ *   0xFF7B00..0xFF7BFF  GH_V87_R2    32 registros (rotulos 2..5) -- limpo no
+ *                       censo do V85 (mame_v49_ram.lua + tools/v85 mediram
+ *                       0xFF7B00/40/80/C0 livres em 870 quadros de luta com
+ *                       HUD+HITBOX); o dono historico, GH_V85_IMG, esta
+ *                       desligado (knob default 0).
+ * Nao encosta em: pilha privada 0xFF7D80..0xFF7EF0, knobs 0xFF7A20..0xFF7A3F,
+ * GH_V40_SHA 0xFF7C00..0xFF7CFF, GH_V40_SLOT 0xFF7D00, GH_V40_CNT 0xFF7D08,
+ * GH_V83_NOWRITE 0xFF7D10, flags 0xFF7F06/F37/F3C/F3D/F3E, GH_STATE
+ * 0xFF8008, GH_V57_TICK 0xFF7A25, GH_V37_PREV 0xFF7F19.
+ *
+ * Registradores: todo ponto de entrada abre com `movem.l %d0-%d7/%a0-%a6` e
+ * fecha com o mesmo `movem.l` (regra da V46 -- no caminho de desenho nunca se
+ * reutiliza registrador vivo do chamador; os linhas .v46_hline/.v46_vline usam
+ * %d6/%d7 como arranho).  A unica saida intencional he %a1, o cursor da fila,
+ * que sai avancado dos 92 registros do painel -- exatamente o contrato do
+ * caminho que substitimos (o chamador usa %a1 depois para as caixas/cauda).
+ * ========================================================================*/
+
+        .if GH_V87_HUD
+
+/* --- janela de RAM e chaves ---------------------------------------------- */
+        .equ    GH_V87_R3,      0x00ff7800  /* 28 registros = 224 B          */
+        .equ    GH_V87_SNAP,    0x00ff78e0  /* 8 longs                        */
+        .equ    GH_V87_DIAG,    0x00ff7900  /* contadores                     */
+        .equ    GH_V87_R2,      0x00ff7b00  /* 32 registros = 256 B          */
+        .equ    GH_V87_LAB0,    0x00ff7000  /* V89/V90: 16 registros = 128 B.
+                                               V91: 30 registros (0xFF7000..
+                                               0xFF70DF, dentro da janela
+                                               censada limpa 0xFF7000..0xFF70FF;
+                                               0xFF7100 ja e o cache das
+                                               caixas, nao encostamos).        */
+/* V91: a celula de rotulo de 10 glifos vale no caminho por personagem
+ * (GH_V90_CHAR=1).  Com GH_V90_CHAR=0 tudo abaixo congela a V89, que o build
+ * default tem de reproduzir byte a byte (CRC 04208527).                         */
+        .equ    GH_V87_PGST,    0x00ff7908  /* byte: GH_STATE do quadro atras */
+        .equ    GH_V87_DIRTY,   0x00ff7909  /* byte: varrer o rastro uma vez  */
+        .equ    GH_V87_TIC,     0x00ff790a  /* word: reforcador periodico     */
+        .equ    GH_V87_HALF,    0x00ff790d  /* byte: contador do throttle     */
+        .equ    GH_V87_DIV,     2           /* rebuild das secoes rapidas a
+                                               cada DIV quadros (2, 4 ou 8).
+                                               Compilacao, como GH_V86_CACHE
+                                               e GH_V49_PG: o default do
+                                               fonte he 2 e a bancada mede os
+                                               chips fixos.                    */
+        .equ    GH_V87_BFULL,   0x00ff7910  /* long: reconstrucoes completas  */
+        .equ    GH_V87_BNUM,    0x00ff7914  /* long: secao dos numeros        */
+        .equ    GH_V87_BTST,    0x00ff7918  /* long: secao barras+texto       */
+        .equ    GH_V87_BLAB,    0x00ff791c  /* long: secao de rotulos         */
+        .equ    GH_V87_GST,     0x00ff3002  /* byte: estado do ghost (banner) */
+        .if     GH_V90_CHAR
+        .equ    GH_V87_NREC,    104         /* 16 + 30 + 30 + 28 (V91)       */
+        .else
+        .equ    GH_V87_NREC,    92          /* 16 + 16 + 32 + 28 (V90)       */
+        .endif
+
+        .equ    GH_V87_KCHAR,   0           /* sombra: id do personagem      */
+        .equ    GH_V87_KLINE,   4           /* sombra: linha viva da fonte   */
+        .equ    GH_V87_KCUR,    8           /* sombra: cursor do jogo        */
+        .equ    GH_V87_KSA,     12          /* sombra: fontes 0..2           */
+        .equ    GH_V87_KSB,     16          /* sombra: fontes 3..5           */
+        .equ    GH_V87_KSTUN,   20          /* sombra: medidor<<8 | janela   */
+        .equ    GH_V87_KLIM,    24          /* sombra: limite RESOLVIDO      */
+        .equ    GH_V87_KGLOB,   28          /* sombra: estado global         */
+
+/* --- posicoes (x dos numeros = 0xbe / 0x124; rotulos = 0x66 / 0xce) ------- */
+        .equ    GH_V87_LXA,     0x0066
+        .equ    GH_V87_LXB,     0x00ce
+        .equ    GH_V87_NXA,     0x00be
+        .equ    GH_V87_NXB,     0x0124
+        .if     GH_V90_CHAR
+        .equ    GH_V87_LN,      10          /* V91: TATSUMAKI/SONIC BOOM cabem */
+        .else
+        .equ    GH_V87_LN,      8           /* V90: oito glifos (congelado)    */
+        .endif
+
+/* --- dados puros: painel (6) + underlay (10) ------------------------------ *
+ * Mesmas expressoes de gh_v28_painel (GH_V47_BAKED=1) e da tabela
+ * fast_hud_underlay_v7, entao os 16 registros saem byte a byte os de hoje. */
+.macro  UD87 i
+        dc.l    (((0xE000 + 0x0058 + \i*0x20) << 16) + 0x0038)
+        dc.l    0xf2701109
+.endm
+        .align  2
+gh_v87_stat:
+        dc.l    (((0xE000 + V47_PX0) << 16) + V47_PY)
+        dc.l    ((((V45_B0_CODE + 1) & 0xffff) << 16) + ((V47_P1W - 1) << 8) + V45_PEN)
+        dc.l    (((0xE000 + V47_PX1) << 16) + V47_PY)
+        dc.l    (((V45_B1_CODE & 0xffff) << 16) + ((V47_P2W - 1) << 8) + V45_PEN)
+        dc.l    (((0xE000 + V47_PX2) << 16) + 0x0058)
+        dc.l    0xf2700109
+        dc.l    (((0xE000 + V47_PX2 + 0x20) << 16) + 0x0058)
+        dc.l    0xf2700109
+        dc.l    (((0xE000 + V47_PX2 + 0x40) << 16) + 0x0058)
+        dc.l    0xf2700109
+        dc.l    0xe1980038
+        dc.l    0xf2701109
+        UD87    0
+        UD87    1
+        UD87    2
+        UD87    3
+        UD87    4
+        UD87    5
+        UD87    6
+        UD87    7
+        UD87    8
+        UD87    9
+
+/* --- tabela dos seis numeros em dois glifos, sem divu -------------------- *
+ * 0..9 -> "<branco><digito>", 10..99 -> "<dezena><unidade>",
+ * 100..255 -> "- -" (mesmo contrato de fast_decimal_state_v7). */
+        .align  2
+gh_v87_dec:
+        .set    gv87v, 0
+        .rept   256
+        .if     gv87v < 10
+        .byte   0xff, gv87v
+        .elseif gv87v < 100
+        .byte   gv87v / 10, gv87v % 10
+        .else
+        .byte   45, 45
+        .endif
+        .set    gv87v, gv87v + 1
+        .endr
+
+/* --- seis campos do ator por personagem (passo 8) ------------------------ *
+ * word 6 (bytes 12 e 13 da linha): bit 1 = usa os azulejos digrafos de
+ * rotulo ja assados (Boxer).  V89: `dc.w 2` poe o bit 1 no BYTE 13
+ * (big-endian; o byte 12 e o alto, sempre 0), por isso o teste le o 13. */
+/* V90: com GH_V90_CHAR=1 as tres tabelas vm de tools/v90_hud_chars.inc
+ * (gerado por tools/v90_hud_chars.py), com um rotulo de especial real por
+ * personagem.  O bloco abaixo he o que a V89 entregou: com o knob desligado
+ * ele continua montando o chip 04208527 byte a byte. */
+        .if GH_V90_CHAR == 0
+        .align  2
+gh_v87_off:
+        .rept   10                          /* ids 0..9: ryu..sagat        */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x5f, 0, 0
+        .endr
+        dc.w    0x0ce, 0x0d6, 0x10e, 0x12b, 0x124, 0x122, 2, 0  /* 10 boxer */
+        .rept   6                           /* ids 11..16                  */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x5f, 0, 0
+        .endr
+
+/* --- rotulos por personagem (passo 64: 6 x 8 caracteres + folga) --------- */
+        .align  2
+gh_v87_lut:
+        .rept   10
+        .ascii  "GOLPE   FORCA   FLAG    SUPER   DIZZY   STUN    "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+        .endr
+        .ascii  "G.STRAIG G.UPPER HEADBUTTSTRAIGHTUPPER D SUPER   "   /* boxer */
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+        .rept   6
+        .ascii  "GOLPE   FORCA   FLAG    SUPER   DIZZY   STUN    "
+        .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+        .endr
+        .endif  /* GH_V90_CHAR == 0 */
+
+/* destinos dos seis rotulos: dois no bloco de baixo, quatro no de cima */
+        .align  2
+gh_v87_ldst:
+        .if     GH_V90_CHAR
+/* V91: celula de 10 registros (80 B).  Rotulos 0,1,2 no bloco de baixo
+ * (0xFF7000..0xFF70DF, dentro da janela censada limpa) e 3,4,5 no de cima
+ * (0xFF7B00..0xFF7B8F).  30 + 30 = 60 registros de rotulo, sem folga: cada
+ * registro vira um glifo, entao 10 glifos pagam 10 registros.               */
+        dc.l    GH_V87_LAB0
+        dc.l    GH_V87_LAB0 + 10 * 8
+        dc.l    GH_V87_LAB0 + 20 * 8
+        dc.l    GH_V87_R2
+        dc.l    GH_V87_R2 + 10 * 8
+        dc.l    GH_V87_R2 + 20 * 8
+        .else
+        dc.l    GH_V87_LAB0
+        dc.l    GH_V87_LAB0 + 8 * 8
+        dc.l    GH_V87_R2
+        dc.l    GH_V87_R2 + 8 * 8
+        dc.l    GH_V87_R2 + 16 * 8
+        dc.l    GH_V87_R2 + 24 * 8
+        .endif
+
+/* x,y dos seis rotulos e dos seis numeros */
+        .align  2
+gh_v87_lxy:
+        dc.w    0x0066, 0x0040
+        dc.w    0x0066, 0x004c
+        dc.w    0x0066, 0x0058
+        dc.w    0x00ce, 0x0040
+        dc.w    0x00ce, 0x004c
+        dc.w    0x00ce, 0x0058
+        .align  2
+gh_v87_nxy:
+        dc.w    0x00be, 0x0040
+        dc.w    0x00be, 0x004c
+        dc.w    0x00be, 0x0058
+        dc.w    0x0124, 0x0040
+        dc.w    0x0124, 0x004c
+        dc.w    0x0124, 0x0058
+
+/* ==========================================================================
+ * MICRO-EMISSORES: escrevem no BLOCO (%a0), nunca na fila.
+ *   PUT87  um glifo da fonte.  Entrada %d3 = x, %d1 = y, %d2 = glifo,
+ *          %a6 = linha da fonte.  Avanca %d3 em 8 (pitch) e %a0 em 8.
+ *   PUT87X um registro arbitrario (%d4 = code, %d5 = attr).  Nao avanca %d3.
+ *   ZAP87  registro zerado (transparente).
+ * %d0 he o arranho dos tres (mesmo papel de %d3 em WREC2).
+ * ========================================================================*/
+.macro  PUT87
+        move.l  %d3,%d0
+        swap    %d0
+        ori.l   #0xe0000000,%d0
+        move.w  %d1,%d0
+        move.l  %d0,(%a0)+
+        ori.w   #0x8000,%d2
+        move.l  %d2,%d0
+        swap    %d0
+        move.w  %a6,%d0
+        move.l  %d0,(%a0)+
+        addq.w  #8,%d3
+.endm
+.macro  PUT87X
+        move.l  %d3,%d0
+        swap    %d0
+        ori.l   #0xe0000000,%d0
+        move.w  %d1,%d0
+        move.l  %d0,(%a0)+
+        move.l  %d4,%d0
+        swap    %d0
+        move.w  %d5,%d0
+        move.l  %d0,(%a0)+
+.endm
+.macro  ZAP87
+        clr.l   (%a0)+
+        clr.l   (%a0)+
+.endm
+
+/* ==========================================================================
+ * gh_v87_blab - refaz os 48 registros de rotulo (16 em LAB0, 32 em R2).
+ * Roda na primeira tela, quando muda a linha da fonte e quando muda o
+ * PERSONAGEM.  Le o id em 0x3df(%a2), que he o mesmo deslocamento para P1
+ * (0xFF8400+0x3DF = 0xFF87DF) e para P2 (0xFF8800+0x3DF = 0xFF8BDF).
+ * ========================================================================*/
+        .align  2
+gh_v87_blab:
+        movem.l %d0-%d7/%a0-%a6,-(%sp)   /* %a1 = cursor do chamador: VIVIO  */
+        movea.w FONT_DRAW_WORD,%a6        /* linha viva, como no corpo atual */
+        moveq   #0,%d7
+        move.b  0x03df(%a2),%d7
+        cmpi.w  #17,%d7                   /* id fora da tabela: linha 0      */
+        bcs.s   .gh_v87_bid
+        moveq   #0,%d7
+.gh_v87_bid:
+        lea     gh_v87_off,%a5
+        move.l  %d7,%d0
+        lsl.l   #4,%d0                    /* passo 16 (8 words)               */
+        adda.l  %d0,%a5
+        move.l  %d7,%d0
+        lsl.l   #6,%d0                    /* passo 64                        */
+        lea     gh_v87_lut,%a1
+        adda.l  %d0,%a1
+        btst    #1,13(%a5)                /* Boxer: digrafos assados. V89: a
+                                             flag e a WORD 6 (`dc.w 2`), entao
+                                             o bit esta no BYTE 13.  Com 12 o
+                                             Boxer caia no caminho generico de
+                                             um glifo por caractere e o painel
+                                             saia entrelacado/truncado
+                                             (docs/V89_HUD_REGRESSAO.md).    */
+        bne.w   .gh_v87_baked
+        lea     gh_v87_ldst,%a4
+        lea     gh_v87_lxy,%a3
+        moveq   #5,%d6                    /* seis rotulos                    */
+.gh_v87_bl:
+        move.l  (%a4)+,%a0                /* destino: 8 registros            */
+        move.w  (%a3)+,%d3                /* x                               */
+        move.w  (%a3)+,%d1                /* y                               */
+        moveq   #GH_V87_LN-1,%d5          /* oito caracteres                 */
+.gh_v87_bc:
+        move.b  (%a1),%d2
+        beq.s   .gh_v87_bs
+        addq.l  #1,%a1
+        cmpi.b  #32,%d2
+        beq.s   .gh_v87_bs
+        cmpi.b  #48,%d2
+        blo.s   .gh_v87_bg
+        cmpi.b  #57,%d2
+        bhi.s   .gh_v87_bg
+        subi.b  #48,%d2                   /* digito = azulejo 0..9           */
+        bra.s   .gh_v87_bg
+.gh_v87_bs:
+        addq.w  #8,%d3                    /* espaco/fim: avanca sem emitir   */
+        ZAP87
+        .if GH_V90_CHAR
+        dbra    %d5,.gh_v87_bc            /* V90: oito voltas exatas.  A V89
+                                             tinha `subq.w #1,%d5 / bne.s`
+                                             com %d5 = GH_V87_LN-1 = 7, ou
+                                             seja SETE voltas: o oitavo
+                                             caractere do rotulo nunca era
+                                             lido, %a1 (cursor do texto) e
+                                             %a0 (slot do bloco) atrasavam um
+                                             por rotulo e o x, que so he
+                                             recarregado no comeco da linha,
+                                             saia escalonada (+8 px por
+                                             rotulo).  E a causa real do
+                                             "SUPE / R / DIZ / ZY" dos ids
+                                             nao-Boxer (docs/V89_HUD_REGRESSAO
+                                             .md secao 6.4 dizia que era
+                                             caminho nativo residual: nao era,
+                                             eram estes registros na fila, com
+                                             attr = linha da fonte 0x001a/
+                                             0x001b, que o filtro de caneta do
+                                             gate da V89 nao deixava ver).    */
+        .else
+        subq.w  #1,%d5
+        bne.s   .gh_v87_bc                /* V89: sete voltas (comportamento
+                                             congelado para o knob desligado)  */
+        .endif
+        bra.s   .gh_v87_bnext
+.gh_v87_bg:
+        andi.w  #0x00ff,%d2
+        PUT87
+        .if GH_V90_CHAR
+        dbra    %d5,.gh_v87_bc            /* V90: idem                        */
+        .else
+        subq.w  #1,%d5
+        bne.s   .gh_v87_bc
+        .endif
+.gh_v87_bnext:
+        dbra    %d6,.gh_v87_bl
+        addq.l  #1,GH_V87_BLAB
+        movem.l (%sp)+,%d0-%d7/%a0-%a6
+        rts
+.gh_v87_baked:
+        /* os seis registros de sempre (oumm = linha da fonte) e o resto
+         * da area de rotulo zerado. */
+        move.l  %a6,%d3
+        lea     fast_hud_labels_v7,%a1
+        lea     GH_V87_LAB0,%a0
+        moveq   #5,%d6
+.gh_v87_bk:
+        move.l  (%a1)+,%d0
+        move.l  (%a1)+,%d1
+        or.w    %d3,%d1
+        move.l  %d0,(%a0)+
+        move.l  %d1,(%a0)+
+        dbra    %d6,.gh_v87_bk
+        moveq   #0,%d0
+        .if     GH_V90_CHAR
+        moveq   #23,%d6                   /* V91: faltam 24 dos 30 de LAB0     */
+        .else
+        moveq   #9,%d6                    /* faltam 10 registros em LAB0       */
+        .endif
+.gh_v87_bzk:
+        move.l  %d0,(%a0)+
+        move.l  %d0,(%a0)+
+        dbra    %d6,.gh_v87_bzk
+        lea     GH_V87_R2,%a0             /* e os de R2                        */
+        .if     GH_V90_CHAR
+        moveq   #14,%d6                   /* V91: 30 registros = 15 voltas     */
+        .else
+        moveq   #15,%d6                   /* V90: 32 registros = 16 voltas     */
+        .endif
+.gh_v87_bz:
+        move.l  %d0,(%a0)+
+        move.l  %d0,(%a0)+
+        move.l  %d0,(%a0)+
+        move.l  %d0,(%a0)+
+        dbra    %d6,.gh_v87_bz
+        addq.l  #1,GH_V87_BLAB
+        movem.l (%sp)+,%d0-%d7/%a0-%a6
+        rts
+
+/* ==========================================================================
+ * gh_v87_bnum - os 12 registros dos seis numeros.  Quatro leituras de byte
+ * por campo no maximo (offset da tabela + byte do ator) e a tabela
+ * gh_v87_dec no lugar do divu de fast_decimal_state_v7.
+ * ========================================================================*/
+        .align  2
+gh_v87_bnum:
+        movem.l %d0-%d7/%a0-%a6,-(%sp)   /* idem: %a1 he o cursor da fila    */
+        movea.w FONT_DRAW_WORD,%a6
+        moveq   #0,%d7
+        move.b  0x03df(%a2),%d7
+        cmpi.w  #17,%d7
+        bcs.s   .gh_v87_nbid
+        moveq   #0,%d7
+.gh_v87_nbid:
+        .if GH_V90_CHAR
+/* --------------------------------------------------------------------------
+ * V90b - painel por PERSONAGEM, so para os ids SEM digrafo assado.
+ *
+ * POR QUE O BOXER SAI DAQUI.  A etapa 1 (chip 6B4B4C0B) tinha um ramo
+ * proprio para o Boxer (.gh_v90_nk) que era "igual" ao corpo da V89 mas nao
+ * era: faltava o `moveq #0,%d0` que a V89 faz antes de `move.w (%a5)+,%d0`.
+ * PUT87 devolve %d0 = 0xe0XX_YYYY (o registro de posicao) e o `move.w`
+ * preserva a palavra alta; o `andi.w #0xff` limpa SO os bits 8-15.  O
+ * indice entregue a .gh_v90_n2 chegava a ~2^24, o `lsl #1` dobrava o lixo
+ * e o par de bytes era lido FORA da tabela gh_v87_dec (512 B).  Medido na
+ * bancada com o proprio 6B4B4C0B, Boxer id 10, P1, chave gravada em
+ * GH_V87_SNAP = 00020200/00020202 (as seis cargas lidas certas, 2/2/0/2/2/2):
+ * os pares sairam (ff,ff) no campo 2, (57,51)="WQ" no 3, (00,00)="00" no 4
+ * e (ff,ff) no 6 -- nenhum desses pares existe na tabela.  Campos 1 e 5
+ * escaparam porque %d0 ainda estava limpo pelo `lsl.l #3` do prefixo.  Da
+ * o "1 no lugar de 2", o "00" e o lixo colado em SUPER que a foto mostra.
+ * Aqui o Boxer nao tem ramo: ele salta para .gh_v87_nstart, o corpo da V89
+ * congelado, instrucao por instrucao -- que e a garantia do golden.
+ *
+ * OS OUTROS IDS usam a tabela gerada (tools/v90_hud_chars.py):
+ *   gh_v87_off[id]  as seis fontes da CHAVE; word 6 bit 1 = digrafos assados
+ *   gh_v90_fam[id]  0x00..0x7f = familia do especial daquele slot
+ *                   0xfe = numero direto (medidor de super, +0x20A)
+ *                   0xff = slot vazio (dois registros zerados)
+ * Regra do numero, sem digito solto: todo campo emite DOIS registros, como
+ * no corpo V89.  Familia armada no canal -> forca (+0x16B); canal desligado
+ * ou familia diferente -> traco '-'; slot vazio -> nada.  Roda so na
+ * RECONSTRUCAO da chave, nunca no caminho de todo quadro.
+ * ------------------------------------------------------------------------*/
+        move.l  %d7,%d0
+        lsl.l   #4,%d0
+        lea     gh_v87_off,%a5
+        adda.l  %d0,%a5
+        btst    #1,13(%a5)                /* word 6 no BYTE 13 (big-endian): */
+        bne.w   .gh_v87_nstart            /* digrafos assados = Boxer = V89   */
+        move.l  %d7,%d0
+        lsl.l   #3,%d0
+        lea     gh_v90_fam,%a1
+        adda.l  %d0,%a1
+        lea     GH_V87_R3,%a0             /* registros 0..11 do bloco         */
+        lea     gh_v87_nxy,%a3            /* x,y dos seis campos              */
+        moveq   #0,%d6
+        move.b  0x0169(%a2),%d6           /* flag do canal de reversao        */
+        beq.s   .gh_v90_noarm
+        moveq   #0,%d6
+        move.b  0x016a(%a2),%d6           /* familia armada no canal          */
+        bra.s   .gh_v90_arm
+.gh_v90_noarm:
+        moveq   #-1,%d6                   /* 0x..ff: nenhuma familia 00..7f */
+.gh_v90_arm:
+        moveq   #0,%d7                    /* V90b: move.b nao limpa a palavra */
+        move.b  0x016b(%a2),%d7           /* forca armada (0/2/4)             */
+        moveq   #5,%d4
+.gh_v90_gn:
+        move.b  (%a1)+,%d5                /* quem rege este slot              */
+        move.w  (%a3)+,%d3
+        move.w  (%a3)+,%d1
+        cmpi.b  #0xff,%d5
+        beq.s   .gh_v90_vazio
+        cmpi.b  #0xfe,%d5
+        beq.s   .gh_v90_super
+        cmp.b   %d6,%d5
+        bne.s   .gh_v90_traco
+        move.l  %d7,%d0                   /* forca do especial armado         */
+        bsr.w   .gh_v90_n2
+        bra.s   .gh_v90_next
+.gh_v90_super:
+        moveq   #0,%d0                    /* V90b: long limpo antes do byte    */
+        move.b  0x020a(%a2),%d0           /* medidor de super do ator          */
+        bsr.w   .gh_v90_n2
+        bra.s   .gh_v90_next
+.gh_v90_traco:
+        moveq   #0x2d,%d2                 /* '-': especial nao armado         */
+        PUT87
+        ZAP87                             /* V90b: DOIS registros por campo.   */
+        bra.s   .gh_v90_next              /* A etapa 1 emitia um, e do traco   */
+                                          /* pra frente o bloco inteiro        */
+                                          /* deslocava um slot (x=0xc6/0x12c). */
+.gh_v90_vazio:
+        ZAP87
+        ZAP87
+.gh_v90_next:
+        dbra    %d4,.gh_v90_gn
+.gh_v90_fim:
+        addq.l  #1,GH_V87_BNUM
+        movem.l (%sp)+,%d0-%d7/%a0-%a6
+        rts
+/* um numero em dois glifos pela tabela gh_v87_dec (sem divu, digito unico na
+ * coluna da dezena -- mesma regra do nativo, causa 3 da V89) */
+.gh_v90_n2:
+        lsl.l   #1,%d0
+        lea     gh_v87_dec,%a4
+        adda.l  %d0,%a4
+        moveq   #0,%d2
+        move.b  (%a4),%d2
+        cmpi.w  #0xff,%d2
+        beq.s   .gh_v90_n2b
+        andi.w  #0x00ff,%d2
+        PUT87                             /* dezena                            */
+        moveq   #0,%d2
+        move.b  1(%a4),%d2
+        PUT87                             /* unidade                           */
+        rts
+.gh_v90_n2b:
+        moveq   #0,%d2
+        move.b  1(%a4),%d2
+        PUT87
+        ZAP87
+        rts
+        .endif  /* GH_V90_CHAR */
+/* ==========================================================================
+ * .gh_v87_nstart - o corpo da V89, CONGELADO.  Com GH_V90_CHAR=0 ele he o
+ * unico caminho (chip 04208527, byte a byte); com GH_V90_CHAR=1 he o caminho
+ * de quem tem digrafos assados (Boxer, id 10), alcancado pelo ramo acima.
+ * ========================================================================*/
+.gh_v87_nstart:
+        lea     gh_v87_off,%a5            /* V89: seis campos diretos por    */
+        move.l  %d7,%d0                   /* personagem, sem regra de familia */
+        lsl.l   #4,%d0
+        adda.l  %d0,%a5
+        lea     GH_V87_R3,%a0             /* registros 0..11                 */
+        lea     gh_v87_nxy,%a3
+        moveq   #5,%d6                    /* seis campos                     */
+.gh_v87_nl:
+        moveq   #0,%d4
+        move.w  (%a5)+,%d4                /* offset do campo deste personagem*/
+        move.b  (%a2,%d4.w),%d4           /* valor 0..255                    */
+        andi.w  #0x00ff,%d4               /* V89: `move.b` NAO limpa o byte
+                                             alto; sem isto o offset (0x10e,
+                                             0x124, 0x122...) fica como 0x01XX
+                                             e o indice da tabela de digitos
+                                             sai da tabela (glifo 'i'/'j' no
+                                             lugar do numero).               */
+        move.w  (%a3)+,%d3                /* x                               */
+        move.w  (%a3)+,%d1                /* y                               */
+        lsl.l   #1,%d4                    /* x2 na tabela de digitos         */
+        lea     gh_v87_dec,%a1
+        adda.l  %d4,%a1
+        moveq   #0,%d2
+        move.b  (%a1),%d2
+        cmpi.w  #0xff,%d2
+        beq.s   .gh_v87_nblank
+        andi.w  #0x00ff,%d2
+        PUT87                             /* dezena                          */
+        moveq   #0,%d2
+        move.b  1(%a1),%d2
+        PUT87                             /* unidade                         */
+        dbra    %d6,.gh_v87_nl
+        addq.l  #1,GH_V87_BNUM
+        movem.l (%sp)+,%d0-%d7/%a0-%a6
+        rts
+.gh_v87_nblank:
+        moveq   #0,%d2
+        move.b  1(%a1),%d2
+        PUT87                             /* V89: como no nativo, o digito de
+                                             um algarismo he a COLUNA DA
+                                             DEZENA (esquerda); o slot sobra-
+                                             te vira registro zerado.        */
+        ZAP87
+        dbra    %d6,.gh_v87_nl
+        addq.l  #1,GH_V87_BNUM
+        movem.l (%sp)+,%d0-%d7/%a0-%a6
+        rts
+
+/* ==========================================================================
+ * gh_v87_btst - barras de stun do P2 (4 registros), terceira linha (7),
+ * divisa (1) e folga zerada (4): registros 12..27 do bloco.
+ * A matematica he a de .gh_v47_bar / .gh_v21_num, mas so roda quando o
+ * stun, o limite ou o estado global mudam -- nao todo quadro.
+ * ========================================================================*/
+        .align  2
+gh_v87_btst:
+        movem.l %d0-%d7/%a0-%a6,-(%sp)
+        movea.w FONT_DRAW_WORD,%a6
+        move.l  %a1,-(%sp)                /* %a1 vivo: guardado, nao usado   */
+        lea     GH_V87_R3+12*8,%a0        /* registro 12                     */
+        movea.l %a0,%a3
+        moveq   #0,%d0
+        moveq   #15,%d1
+.gh_v87_bz0:
+        move.l  %d0,(%a3)+
+        move.l  %d0,(%a3)+
+        dbra    %d1,.gh_v87_bz0           /* 32 longs = 16 registros         */
+        moveq   #0,%d7
+        move.b  V21_P2_STEP,%d7
+        andi.w  #0x001e,%d7
+        movea.l #V21_LIMITAB,%a1
+        move.w  (%a1,%d7.w),%d7
+        tst.w   %d7
+        bne.s   .gh_v87_lim
+        moveq   #34,%d7
+.gh_v87_lim:
+        cmpi.w  #0x000a,0x00ff8008        /* as barras so existem na luta    */
+        bne.w   .gh_v87_txt
+        moveq   #0,%d4
+        move.b  GH20_P2M,%d4
+        move.l  %d7,%d5
+        move.l  #V21_X,%d3
+        move.w  #V21_Y_M,%d1
+        jsr     .gh_v87_barw
+        moveq   #0,%d4
+        move.b  GH20_P2L,%d4
+        move.l  #V21_POOL_FULL,%d5
+        move.l  #V21_X,%d3
+        move.w  #V21_Y_L,%d1
+        jsr     .gh_v87_barw
+.gh_v87_txt:
+        moveq   #0,%d4
+        move.b  GH20_P2M,%d4
+        move.l  #V21_TXT_M,%d3
+        move.w  #V21_Y_T,%d1
+        jsr     .gh_v87_fmt
+        moveq   #0x2f,%d2                 /* barra "/"                       */
+        PUT87
+        move.l  %d7,%d4
+        jsr     .gh_v87_fmt
+        moveq   #0,%d4
+        move.b  GH20_P2L,%d4
+        cmpi.w  #99,%d4
+        bcs.s   .gh_v87_win
+        moveq   #99,%d4
+.gh_v87_win:
+        move.l  #V21_TXT_WIN,%d3
+        move.w  #V21_Y_T,%d1
+        jsr     .gh_v87_fmt
+        move.l  #(((0xE000 + V33_DIV_X) << 16) + (V33_DIV_Y + V45_YEXT)),%d0
+        move.l  #((V45_VCOL << 16) + (0x2000 + V33_DIV_ATTR)),%d1
+        move.l  %d0,(%a0)+                /* divisa por ultimo               */
+        move.l  %d1,(%a0)+
+        moveq   #0,%d0
+        move.l  %d0,(%a0)+                /* folga zerada (4 registros)      */
+        move.l  %d0,(%a0)+
+        move.l  %d0,(%a0)+
+        move.l  %d0,(%a0)+
+        move.l  %d0,(%a0)+
+        move.l  %d0,(%a0)+
+        move.l  %d0,(%a0)+
+        move.l  %d0,(%a0)+
+        addq.l  #1,GH_V87_BTST
+        move.l  (%sp)+,%a1
+        movem.l (%sp)+,%d0-%d7/%a0-%a6
+        rts
+
+/* um numero em dois glifos, pela tabela gh_v87_dec (sem divu) */
+.gh_v87_fmt:
+        lsl.l   #1,%d4
+        lea     gh_v87_dec,%a1
+        adda.l  %d4,%a1
+        moveq   #0,%d2
+        move.b  (%a1),%d2
+        cmpi.w  #0xff,%d2
+        beq.s   .gh_v87_fblank
+        andi.w  #0x00ff,%d2
+        PUT87
+        moveq   #0,%d2
+        move.b  1(%a1),%d2
+        PUT87
+        rts
+.gh_v87_fblank:
+        moveq   #0,%d2
+        move.b  1(%a1),%d2
+        PUT87                             /* V89: mesma regra da linha acima */
+        ZAP87
+        rts
+
+/* uma barra de stun em dois registros (par + rabo impar), como .gh_v47_bar */
+.gh_v87_barw:
+        move.l  %d4,%d0
+        mulu.w  #V21_SEG,%d0
+        divu.w  %d5,%d0
+        move.w  %d0,%d6
+        cmpi.w  #V21_SEG,%d6
+        bcs.s   .gh_v87_kk
+        moveq   #V21_SEG,%d6
+.gh_v87_kk:
+        move.l  %d4,%d2
+        mulu.w  #V30_RAMPC,%d2
+        divu.w  %d5,%d2
+        move.w  %d2,%d0
+        cmpi.w  #V30_RAMPC-1,%d0
+        bcs.s   .gh_v87_bb
+        moveq   #V30_RAMPC-1,%d0
+.gh_v87_bb:
+        tst.w   %d6
+        beq.w   .gh_v87_bw_ret
+        ori.w   #V45_YEXT,%d1
+        move.l  %d0,%d2
+        add.l   %d0,%d2
+        add.l   %d0,%d2
+        add.l   %d2,%d2                   /* balde*6 = passo da GH_V47_TAB   */
+        lea     GH_V47_TAB,%a1
+        adda.l  %d2,%a1
+        move.l  %d3,%a2
+        addq.l  #4,%a2                    /* x da trilha = V21_X + 4          */
+        move.w  %d6,%d2
+        lsr.w   #1,%d2                    /* pares de azulejos               */
+        beq.s   .gh_v87_bw_tail
+        move.l  %d2,%d0
+        subq.l  #1,%d0
+        lsl.l   #8,%d0                    /* attr: nx = pares-1              */
+        move.w  2(%a1),%d5
+        andi.l  #0xff,%d5
+        or.l    %d0,%d5
+        move.w  (%a1),%d4
+        move.l  %a2,%d3
+        PUT87X
+        move.l  %d2,%d0
+        lsl.l   #4,%d0
+        add.l   %d0,%a2
+.gh_v87_bw_tail:
+        btst    #0,%d6
+        beq.s   .gh_v87_bw_ret
+        move.w  2(%a1),%d5
+        andi.l  #0xff,%d5
+        move.w  4(%a1),%d4
+        move.l  %a2,%d3
+        PUT87X
+.gh_v87_bw_ret:
+        adda.l  #16,%a0
+        rts
+
+/* ==========================================================================
+ * gh_v87_hud - o caminho de todo quadro.
+ * Entrada: %a1 = cursor da fila (OBJ_FIRST), %a2 = base do ator, %a4 = linha
+ * viva da fonte.  Saida: %a1 avancado dos 92 registros.
+ * Custo no estado estacionario: oito leituras + oito comparacoes + 23 grupos
+ * de movem.  Nenhuma multiplicacao, divisao ou varredura.
+ * ========================================================================*/
+        .align  2
+gh_v87_hud:
+        movem.l %d0-%d7/%a0-%a6,-(%sp)
+        moveq   #0,%d0
+        move.b  0x03df(%a2),%d0           /* id do personagem               */
+        move.l  %a4,%d1                   /* linha viva da fonte            */
+        move.l  %a1,%d2                   /* cursor (so copiado adiante)    */
+        moveq   #0,%d2                    /* throttle: %d2 = 0 -> reconstrói  */
+        move.b  GH_V87_HALF,%d2
+        addq.b  #1,%d2
+        cmpi.b  #GH_V87_DIV,%d2
+        bcs.s   .gh_v87_thr
+        moveq   #0,%d2
+.gh_v87_thr:
+        move.b  %d2,GH_V87_HALF
+        movea.l #gh_v87_off,%a5
+        move.l  %d0,%d6
+        lsl.l   #4,%d6                    /* passo 16                         */
+        adda.l  %d6,%a5
+        move.l  %a5,%a4                   /* as seis leituras viram dois longs*/
+        moveq   #0,%d3
+        moveq   #2,%d6
+.gh_v87_k1:
+        moveq   #0,%d5
+        move.w  (%a4)+,%d5                /* offset do campo                   */
+        move.b  (%a2,%d5.w),%d5           /* valor no ator                     */
+        andi.w  #0x00ff,%d5               /* V89: idem move.b (ver .gh_v87_nl) */
+        lsl.l   #8,%d3
+        or.l    %d5,%d3
+        dbra    %d6,.gh_v87_k1
+        moveq   #0,%d4
+        moveq   #2,%d6
+.gh_v87_k2:
+        moveq   #0,%d5
+        move.w  (%a4)+,%d5
+        move.b  (%a2,%d5.w),%d5
+        andi.w  #0x00ff,%d5               /* V89: idem move.b (ver .gh_v87_nl) */
+        lsl.l   #8,%d4
+        or.l    %d5,%d4
+        dbra    %d6,.gh_v87_k2
+        moveq   #0,%d5
+        move.w  GH20_P2M,%d5              /* medidor<<8 | janela            */
+        move.b  V21_P2_STEP,%d6
+        andi.w  #0x001e,%d6
+        movea.l #V21_LIMITAB,%a0
+        move.w  (%a0,%d6.w),%d6           /* limite RESOLVIDO, nao o indice */
+        moveq   #0,%d7
+        move.w  0x00ff8008,%d7            /* estado global                  */
+        cmp.l   GH_V87_SNAP+GH_V87_KCHAR,%d0
+        bne.w   .gh_v87_all
+        cmp.l   GH_V87_SNAP+GH_V87_KLINE,%d1
+        bne.w   .gh_v87_all
+        cmp.l   GH_V87_SNAP+GH_V87_KSA,%d3
+        bne.w   .gh_v87_num
+        cmp.l   GH_V87_SNAP+GH_V87_KSB,%d4
+        bne.w   .gh_v87_num
+        cmp.l   GH_V87_SNAP+GH_V87_KSTUN,%d5
+        bne.w   .gh_v87_bar
+        cmp.l   GH_V87_SNAP+GH_V87_KLIM,%d6
+        bne.w   .gh_v87_bar
+        cmp.l   GH_V87_SNAP+GH_V87_KGLOB,%d7
+        bne.w   .gh_v87_bar
+        tst.w   GH_V87_TIC                /* reforcador: 1 a cada 256        */
+        beq.w   .gh_v87_all
+        bra.w   .gh_v87_copia
+.gh_v87_all:
+        bsr.w   .gh_v87_stash
+        move.b  #1,GH_V87_DIRTY           /* mudou personagem ou linha da
+                                             fonte: varre o rastro uma vez.
+                                             O cursor NAO esta na chave: o
+                                             bloco he sempre copiado onde %a1
+                                             aponta, entao movimento do cursor
+                                             nao pede reconstrucao (a V87c
+                                             mediau 44 na fase 1100 por causa
+                                             disso) */
+        jsr     gh_v87_blab
+        jsr     gh_v87_bnum
+        jsr     gh_v87_btst
+        addq.l  #1,GH_V87_BFULL
+        move.w  #255,GH_V87_TIC
+        bra.w   .gh_v87_copia
+.gh_v87_num:
+        /* Throttle: com o P2 atacando as seis fontes mudam em quase todo
+         * quadro.  Reconstruir a secao a cada DOIS quadros corta o custo da
+         * fase com hitbox sem tirar o painel da tela em quadro nenhum -- o
+         * bloco inteiro continua copiado todo quadro (nada de flicker); so
+         * atrasa um quadro a troca de digito/barra.  A sombra so he gravada
+         * quando reconstruimos de verdade: no quadro pulado a chave continua
+         * diferente e o rebuild acontece no quadro seguinte. */
+        tst.b   %d2
+        bne.s   .gh_v87_copia
+        bsr.w   .gh_v87_stash
+        jsr     gh_v87_bnum
+        move.w  #255,GH_V87_TIC
+        bra.w   .gh_v87_copia
+.gh_v87_bar:
+        tst.b   %d2                       /* mesmo throttle das barras      */
+        bne.s   .gh_v87_copia
+        bsr.w   .gh_v87_stash
+        jsr     gh_v87_btst
+        move.w  #255,GH_V87_TIC
+        bra.w   .gh_v87_copia
+.gh_v87_stash:
+        move.l  %d0,GH_V87_SNAP+GH_V87_KCHAR
+        move.l  %d1,GH_V87_SNAP+GH_V87_KLINE
+        move.l  %d2,GH_V87_SNAP+GH_V87_KCUR
+        move.l  %d3,GH_V87_SNAP+GH_V87_KSA
+        move.l  %d4,GH_V87_SNAP+GH_V87_KSB
+        move.l  %d5,GH_V87_SNAP+GH_V87_KSTUN
+        move.l  %d6,GH_V87_SNAP+GH_V87_KLIM
+        move.l  %d7,GH_V87_SNAP+GH_V87_KGLOB
+        rts
+.gh_v87_copia:
+        subq.w  #1,GH_V87_TIC
+        movea.l %a1,%a3
+        adda.l  #0x8000,%a3               /* espelho no outro banco         */
+        lea     gh_v87_stat,%a0           /* 16 registros: painel+underlay  */
+        moveq   #3,%d7
+.gh_v87_c1:
+        movem.l (%a0)+,%d0-%d5/%a4/%a5
+        movem.l %d0-%d5/%a4/%a5,(%a1)
+        movem.l %d0-%d5/%a4/%a5,(%a3)
+        lea     32(%a1),%a1
+        lea     32(%a3),%a3
+        dbra    %d7,.gh_v87_c1
+        lea     GH_V87_LAB0,%a0           /* 16 (V89) / 30 (V91) registros   */
+        .if     GH_V90_CHAR
+        moveq   #6,%d7                    /* V91: 7 grupos de 4 = 28         */
+        .else
+        moveq   #3,%d7                    /* V89: 4 grupos = 16              */
+        .endif
+.gh_v87_c2:
+        movem.l (%a0)+,%d0-%d5/%a4/%a5
+        movem.l %d0-%d5/%a4/%a5,(%a1)
+        movem.l %d0-%d5/%a4/%a5,(%a3)
+        lea     32(%a1),%a1
+        lea     32(%a3),%a3
+        dbra    %d7,.gh_v87_c2
+        .if     GH_V90_CHAR               /* V91: +2 registros = 30          */
+        movem.l (%a0)+,%d0-%d3
+        movem.l %d0-%d3,(%a1)
+        movem.l %d0-%d3,(%a3)
+        lea     16(%a1),%a1
+        lea     16(%a3),%a3
+        .endif
+        lea     GH_V87_R2,%a0             /* 32 (V89) / 30 (V91) registros   */
+        .if     GH_V90_CHAR
+        moveq   #6,%d7                    /* V91: 7 grupos de 4 = 28         */
+        .else
+        moveq   #7,%d7                    /* V89: 8 grupos = 32              */
+        .endif
+.gh_v87_c3:
+        movem.l (%a0)+,%d0-%d5/%a4/%a5
+        movem.l %d0-%d5/%a4/%a5,(%a1)
+        movem.l %d0-%d5/%a4/%a5,(%a3)
+        lea     32(%a1),%a1
+        lea     32(%a3),%a3
+        dbra    %d7,.gh_v87_c3
+        .if     GH_V90_CHAR               /* V91: +2 registros = 30          */
+        movem.l (%a0)+,%d0-%d3
+        movem.l %d0-%d3,(%a1)
+        movem.l %d0-%d3,(%a3)
+        lea     16(%a1),%a1
+        lea     16(%a3),%a3
+        .endif
+        lea     GH_V87_R3,%a0             /* 28 registros: restos do bloco  */
+        moveq   #6,%d7
+.gh_v87_c4:
+        movem.l (%a0)+,%d0-%d5/%a4/%a5
+        movem.l %d0-%d5/%a4/%a5,(%a1)
+        movem.l %d0-%d5/%a4/%a5,(%a3)
+        lea     32(%a1),%a1
+        lea     32(%a3),%a3
+        dbra    %d7,.gh_v87_c4
+        tst.b   GH_V87_DIRTY
+        beq.s   .gh_v87_fim
+        /* Uma vez por luta (mudou personagem/linha/cursor): zera o rastro
+         * que sobrou entre o fim do bloco e o teto da cauda, nos dois
+         * bancos.  He a unica varredura do caminho, e nao roda em regime. */
+        clr.b   GH_V87_DIRTY
+        moveq   #0,%d0
+        movea.l %a1,%a0
+        movea.l %a0,%a6
+        adda.l  #0x8000,%a6
+.gh_v87_cl:
+        move.l  %d0,(%a0)
+        move.l  %d0,4(%a0)
+        move.l  %d0,(%a6)
+        move.l  %d0,4(%a6)
+        lea     8(%a0),%a0
+        lea     8(%a6),%a6
+        cmpa.l  #GH_V37_LIMIT,%a0         /* teto do painel: pool das caixas
+                                             comeca em 0x701900, intocavel    */
+        bcs.s   .gh_v87_cl
+.gh_v87_fim:
+        move.b  #GH_V87_NREC,GH_V37_PREV   /* contrato do rastro: o trim do
+                                             jogo limpa GH_V37_PREV registros
+                                             quando o painel nao desenha (o
+                                             controle anuncia 34, o bloco de
+                                             agora tem 92) */
+        movem.l (%sp)+,%d0-%d7/%a0-%a6
+        rts
+
+        .endif  /* GH_V87_HUD */
+
+/* ========================================================================
+ * GERADO POR tools/v90_hud_chars.py -- NAO editar a mao.
+ * Painel do HUD por personagem (V90/V91).
+ *   gh_v87_off  17 x 16 B : 6 words = fontes da chave; word6 bit1 =
+ *                          digrafos assados (Boxer); word7 = 0
+ *   gh_v87_lut  17 x 64 B : 6 rotulos de 10 caracteres + 4 B de folga
+ *   gh_v90_fam  17 x  8 B : familia do especial por slot, 0xfe = numero
+ *                          direto no ator, 0xff = slot vazio
+ *   gh_v90_lab  17 x  8 B : 1 = numero he a forca da familia armada
+ * 17a linha = reserva (id fora da tabela cai nela, linha 0 de fato).
+ * ======================================================================*/
+
+        .if GH_V90_CHAR          /* V90: tabelas por personagem           */
+
+        .align  2
+gh_v87_off:
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /*  0 RYU      */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /*  1 EHONDA   */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /*  2 BLANKA   */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /*  3 GUILE    */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /*  4 KEN      */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /*  5 CHUNLI   */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /*  6 ZANGIEF  */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /*  7 DHALSIM  */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /*  8 DICTATOR */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /*  9 SAGAT    */
+        dc.w    0x0ce, 0x0d6, 0x10e, 0x12b, 0x124, 0x122, 2, 0             /* 10 BOXER    */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /* 11 CLAW     */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /* 12 CAMMY    */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /* 13 THAWK    */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /* 14 FEILONG  */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /* 15 DEEJAY   */
+        dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /* 16 RESERVA  */
+
+        .align  2
+gh_v87_lut:
+        .ascii  "HADOKEN   SHORYUKEN TATSUMAKI RED HADOU SHINKU HADSUPER     "
+        .byte   0,0,0,0   /*  0 RYU      */
+        .ascii  "FLY HEADBTBUTT DROP DBL HEADB 100 HANDS OICHO THR SUPER     "
+        .byte   0,0,0,0   /*  1 EHONDA   */
+        .ascii  "ROLLING   VERT ROLL ELECTRIC  RAINBOW   SHAVE ROLLSUPER     "
+        .byte   0,0,0,0   /*  2 BLANKA   */
+        .ascii  "SONIC BOOMFLASH KICKSOMERSAULT                    SUPER     "
+        .byte   0,0,0,0   /*  3 GUILE    */
+        .ascii  "HADOKEN   SHORYUKEN HURRICANE CRAZY KICK          SUPER     "
+        .byte   0,0,0,0   /*  4 KEN      */
+        .ascii  "SPIN BIRD HYAKURETSUKIKOUKEN  UP KICKS  SENRETSU  SUPER     "
+        .byte   0,0,0,0   /*  5 CHUNLI   */
+        .ascii  "SPIN PILE BEAR GRAB LARIAT    FINALATOM BANISH FL SUPER     "
+        .byte   0,0,0,0   /*  6 ZANGIEF  */
+        .ascii  "YOGA FIRE YOGA FLAMEYOGA TELEPYOGA BLAST          SUPER     "
+        .byte   0,0,0,0   /*  7 DHALSIM  */
+        .ascii  "PSYCRUSHERSCISSOR   HEAD STOMPDEVILS REVKNEE PRESSSUPER     "
+        .byte   0,0,0,0   /*  8 DICTATOR */
+        .ascii  "TIGER SHOTTIGERUPPERTIGER LOW TIGER KNEE          SUPER     "
+        .byte   0,0,0,0   /*  9 SAGAT    */
+        .ascii  "G.STRAIG  G.UPPER   HEADBUTT  STRAIGHT  UPPERDAS  SUPER     "
+        .byte   0,0,0,0   /* 10 BOXER    */
+        .ascii  "CRYSTAL   WALLDIVEK BACKFLIP  FLIP KICK IZUNA ROLLSUPER     "
+        .byte   0,0,0,0   /* 11 CLAW     */
+        .ascii  "CANNON SPKSPIRALARW SPIN KNUCKSPIN DRIVEHOOLIGAN  SUPER     "
+        .byte   0,0,0,0   /* 12 CAMMY    */
+        .ascii  "TOMAHAWK  MEXTYPHOONDBLTYPHOON                    SUPER     "
+        .byte   0,0,0,0   /* 13 THAWK    */
+        .ascii  "REKKA     FLAME KICKREKKA SINKCHICK WING          SUPER     "
+        .byte   0,0,0,0   /* 14 FEILONG  */
+        .ascii  "SOBAT KICKMACHINEGUNAIRSLASHERJACK KNIFESOBAT CAR SUPER     "
+        .byte   0,0,0,0   /* 15 DEEJAY   */
+        .ascii  "HADOKEN   SHORYUKEN TATSUMAKI RED HADOU SHINKU HADSUPER     "
+        .byte   0,0,0,0   /* 16 RESERVA  */
+
+        .align  2
+gh_v90_fam:
+        .byte   0x00, 0x04, 0x02, 0x06, 0x08, 0xfe, 0, 0                         /*  0 RYU      */
+        .byte   0x00, 0x04, 0x06, 0x02, 0x08, 0xfe, 0, 0                         /*  1 EHONDA   */
+        .byte   0x00, 0x04, 0x02, 0x06, 0x08, 0xfe, 0, 0                         /*  2 BLANKA   */
+        .byte   0x00, 0x02, 0x04, 0xff, 0xff, 0xfe, 0, 0                         /*  3 GUILE    */
+        .byte   0x00, 0x04, 0x02, 0x08, 0xff, 0xfe, 0, 0                         /*  4 KEN      */
+        .byte   0x00, 0x02, 0x04, 0x06, 0x08, 0xfe, 0, 0                         /*  5 CHUNLI   */
+        .byte   0x02, 0x04, 0x00, 0x08, 0x0a, 0xfe, 0, 0                         /*  6 ZANGIEF  */
+        .byte   0x00, 0x02, 0x04, 0x08, 0xff, 0xfe, 0, 0                         /*  7 DHALSIM  */
+        .byte   0x00, 0x02, 0x04, 0x06, 0x08, 0xfe, 0, 0                         /*  8 DICTATOR */
+        .byte   0x00, 0x02, 0x04, 0x06, 0xff, 0xfe, 0, 0                         /*  9 SAGAT    */
+        .byte   0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0, 0                         /* 10 BOXER    */
+        .byte   0x00, 0x02, 0x04, 0x0c, 0x0a, 0xfe, 0, 0                         /* 11 CLAW     */
+        .byte   0x00, 0x02, 0x04, 0x06, 0x08, 0xfe, 0, 0                         /* 12 CAMMY    */
+        .byte   0x00, 0x04, 0x06, 0xff, 0xff, 0xfe, 0, 0                         /* 13 THAWK    */
+        .byte   0x00, 0x02, 0x04, 0x06, 0xff, 0xfe, 0, 0                         /* 14 FEILONG  */
+        .byte   0x00, 0x02, 0x04, 0x06, 0x08, 0xfe, 0, 0                         /* 15 DEEJAY   */
+        .byte   0x00, 0x04, 0x02, 0x06, 0x08, 0xfe, 0, 0                         /* 16 RESERVA  */
+
+        .align  2
+gh_v90_lab:
+        .byte   1, 1, 1, 1, 1, 0, 0, 0                         /*  0 RYU      */
+        .byte   1, 1, 1, 1, 1, 0, 0, 0                         /*  1 EHONDA   */
+        .byte   1, 1, 1, 1, 1, 0, 0, 0                         /*  2 BLANKA   */
+        .byte   1, 1, 1, 0, 0, 0, 0, 0                         /*  3 GUILE    */
+        .byte   1, 1, 1, 1, 0, 0, 0, 0                         /*  4 KEN      */
+        .byte   1, 1, 1, 1, 1, 0, 0, 0                         /*  5 CHUNLI   */
+        .byte   1, 1, 1, 1, 1, 0, 0, 0                         /*  6 ZANGIEF  */
+        .byte   1, 1, 1, 1, 0, 0, 0, 0                         /*  7 DHALSIM  */
+        .byte   1, 1, 1, 1, 1, 0, 0, 0                         /*  8 DICTATOR */
+        .byte   1, 1, 1, 1, 0, 0, 0, 0                         /*  9 SAGAT    */
+        .byte   0, 0, 0, 0, 0, 0, 0, 0                         /* 10 BOXER    */
+        .byte   1, 1, 1, 1, 1, 0, 0, 0                         /* 11 CLAW     */
+        .byte   1, 1, 1, 1, 1, 0, 0, 0                         /* 12 CAMMY    */
+        .byte   1, 1, 1, 0, 0, 0, 0, 0                         /* 13 THAWK    */
+        .byte   1, 1, 1, 1, 0, 0, 0, 0                         /* 14 FEILONG  */
+        .byte   1, 1, 1, 1, 1, 0, 0, 0                         /* 15 DEEJAY   */
+        .byte   1, 1, 1, 1, 1, 0, 0, 0                         /* 16 RESERVA  */
+
+        .endif  /* GH_V90_CHAR */

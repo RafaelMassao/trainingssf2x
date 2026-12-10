@@ -1,0 +1,19 @@
+rp49b chip /tmp/chip_v49b.bin 524288B
+rp49b inicio
+rp49b LUTA 3457 HUD=1 HIT=1
+rp49b snap A_80 true nil
+rp49b snap A_81 true nil
+rp49b >>> HUD DESLIGADO n=320 (HITBOX continua ligada)
+rp49b snap B_541 true nil
+rp49b snap B_542 true nil
+rp49b snap B_544 true nil
+rp49b snap B_545 true nil
+rp49b snap B_546 true nil
+rp49b snap B_547 true nil
+rp49b >>> HUD RELIGADO n=720
+rp49b snap C_940 true nil
+rp49b snap C_941 true nil
+rp49b snap C_942 true nil
+rp49b snap C_943 true nil
+rp49b FIM tick=3422224416 stuck=0 resets=0 estado=000a PREV=34 PLOW=0 HUD=1 HIT=0
+rp49b >>> VIVO <<<

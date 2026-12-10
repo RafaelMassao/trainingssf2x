@@ -1,0 +1,18 @@
+rec49b chip /tmp/chip_v49b.bin 524288B nf=90
+rec49b inicio
+rec49b>> fase nada
+rec49b LUTA 3521
+rec49b nada    n=91 min=109 med=109 max=109 delta=0
+rec49b>> fase hud
+rec49b hud     n=91 min=109 med=109 max=109 delta=0
+rec49b>> fase hit
+rec49b hit     n=91 min=189 med=189 max=189 delta=80
+rec49b>> fase juntos
+rec49b juntos  n=91 min=189 med=189 max=189 delta=80
+rec49b>> fase menu
+rec49b nada    n=91 min=109 med=109 max=109 delta=0
+rec49b hud     n=91 min=109 med=109 max=109 delta=0
+rec49b hit     n=91 min=189 med=189 max=189 delta=80
+rec49b juntos  n=91 min=189 med=189 max=189 delta=80
+rec49b menu    n=90 min=250 med=250 max=250 delta=141
+rec49b FIM estado=000a

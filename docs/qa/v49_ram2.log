@@ -1,0 +1,12 @@
+ram2 inicio
+ram2 plantado em quadro 4472 (4 janelas)
+ram2  VIOLACAO base=ff7950 off=00 esperado=dead achou=0000 (quadro 4473, 1a vez)
+ram2  VIOLACAO base=ff7fb0 off=08 esperado=1234 achou=0000 (quadro 4473, 1a vez)
+ram2  VIOLACAO base=ff7950 off=00 esperado=dead achou=0000 (quadro 4492, 20a vez)
+ram2  VIOLACAO base=ff7fb0 off=08 esperado=1234 achou=0000 (quadro 4492, 20a vez)
+ram2 resultado (870 quadros conferidos, HUD+HITBOX ligados, lutando):
+ram2  ff7a00  violacoes=0  LIVRE
+ram2  ff7a20  violacoes=0  LIVRE
+ram2  ff7950  violacoes=809  usadas
+ram2  ff7fb0  violacoes=809  usadas
+ram2 FIM

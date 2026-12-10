@@ -1,0 +1,16 @@
+v55_f1 chip /tmp/chip_v65.bin 524288B
+v55_f1 inicio
+v55_f1 LUTA 3457
+v55_f1 FASE 0000(?) HUD=0 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v55_f1 RES 0000 MED=41 DEC=0/600 PREV=0 PLOW=0 AZU rec=153 til=39168
+v55_f1 MARK 0000 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=620 nz=153 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v55_f1 FASE 1000(?) HUD=1 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v55_f1 RES 1000 MED=43 DEC=0/600 PREV=34 PLOW=0 AZU rec=186 til=47616
+v55_f1 MARK 1000 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=653 nz=186 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v55_f1 FASE 0100(?) HUD=0 HIT=1 SKIPPAL=0 SKIPDRAW=0
+v55_f1 RES 0100 MED=47 DEC=0/600 PREV=0 PLOW=136 AZU rec=289 til=73984
+v55_f1 MARK 0100 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=935 nz=289 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v55_f1 FASE 1100(?) HUD=1 HIT=1 SKIPPAL=0 SKIPDRAW=0
+v55_f1 RES 1100 MED=54 DEC=0/600 PREV=34 PLOW=136 AZU rec=322 til=82432
+v55_f1 MARK 1100 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=935 nz=290 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v55_f1 FIM

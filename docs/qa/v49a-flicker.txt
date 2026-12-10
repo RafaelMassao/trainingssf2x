@@ -1,2 +1,0 @@
-fk49a: OK (0 flicker)  ruins=0/140 res=(384, 224) faixa=y66..94 x0..272
-   piores quadros: 98:40px, 118:40px, 119:40px, 0:29px, 1:29px, 2:29px

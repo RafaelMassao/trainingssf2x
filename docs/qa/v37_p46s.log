@@ -1,0 +1,4 @@
+p46s chip /tmp/chip_v46.bin 524288B
+p46s inicio
+p46s LUTA 3521
+p46s FIM shots=45 n=195

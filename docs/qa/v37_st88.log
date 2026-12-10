@@ -1,0 +1,12 @@
+st88 chip /tmp/v88/key1.bin
+st88 inicio
+st88 LUTA 3457
+st88 n=360 tick=3140812836 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=88 fora=0
+st88 n=960 tick=335413284 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st88 n=1560 tick=1807482916 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st88 n=2160 tick=3279618084 estado=000a HUD=1 HIT=0 MENU=1 PREV=53 PLOW=0 fora=0
+st88 n=2760 tick=457441316 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st88 n=3360 tick=1930166308 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st88 n=3960 tick=3419275300 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st88 FIM n=4000 maxstuck=0 fora=0 timeovers=7 tick=4093444132 estado=000a
+st88 >>> VIVO <<<

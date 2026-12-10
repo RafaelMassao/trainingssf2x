@@ -1,0 +1,12 @@
+st87b chip /tmp/chip_v87c.bin
+st87b inicio
+st87b LUTA 3457
+st87b n=360 tick=3139895332 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st87b n=960 tick=333053988 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st87b n=1560 tick=1804599332 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st87b n=2160 tick=3275882532 estado=000a HUD=1 HIT=0 MENU=1 PREV=53 PLOW=0 fora=0
+st87b n=2760 tick=468844580 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st87b n=3360 tick=1939996708 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st87b n=3960 tick=3411542052 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st87b FIM n=4000 maxstuck=0 fora=0 timeovers=7 tick=4085710884 estado=000a
+st87b >>> VIVO <<<

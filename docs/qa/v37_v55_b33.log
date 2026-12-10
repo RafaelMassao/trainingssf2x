@@ -1,0 +1,11 @@
+v55_b33 chip /tmp/chip_v71abl.bin 524288B
+v55_b33 inicio
+v55_b33 LUTA 3457
+v55_b33 FASE 1000(?) HUD=1 HIT=0 SKIPPAL=0 SKIPDRAW=0
+v55_b33 SEM LUTA HA 3000q
+v55_b33 RES 1000 MED=-1 DEC=0/29 PREV=0 PLOW=0 AZU rec=0 til=0
+v55_b33 MARK 1000 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=682 nz=151 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v55_b33 FASE 1100(?) HUD=1 HIT=1 SKIPPAL=0 SKIPDRAW=0
+v55_b33 RES 1100 MED=9 DEC=106/600 PREV=0 PLOW=156 AZU rec=292 til=74752
+v55_b33 MARK 1100 b0 mk=-1 hi=-1 nz=0 | b1 mk=-1 hi=997 nz=365 | DBG ent=0 ini=0 ach=0 mar=0 mka=0 mkb=0
+v55_b33 FIM
