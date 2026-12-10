@@ -1,0 +1,59 @@
+[04:36:21] == gate Boxer (v89_hud_check) ==
+luta ok (ln9)
+foto=/tmp/v89_foto_ln9.png
+dump=/tmp/v89_panel_ln9.txt
+candidato: letrasASCII=0  digrafosAssados=8
+golden   : letrasASCII=0  digrafosAssados=7
+digrafos do candidato: c0b5 c06b c131 c171 c161 c141 c094 c120
+VEREDITO: OK
+[04:37:38] == gate id=0 (v90_hud_check) ==
+numeros no despejo: 0be/40=- 0be/4c=- 0be/58=- 124/40=- 124/4c=- 124/58=- 12c/58=-
+personagem 0 (RYU)
+rotulos esperados: HADOKEN | SHORYUKEN | TATSUMAKI | REDHADOU | SHINKHADO | SUPER
+famlias por slot : 00 04 02 06 08 fe
+celulas de rotulo no despejo: 59 (esperado 47)
+VEREDITO: OK
+[04:38:59] == gate id=3 (v90_hud_check) ==
+FALHA: nao entrou em luta (id3)
+[04:42:05] == gate id=6 (v90_hud_check) ==
+  x0096 y004c: esperado 'A', achado None
+  x009e y0040: esperado 'E', achado None
+  x009e y004c: esperado 'B', achado None
+  x00a6 y0040: esperado 'D', achado None
+  x00ce y0040: esperado 'F', achado None
+VEREDITO: REPROVADO
+[04:43:25] == gate id=12 (v90_hud_check) ==
+  x0096 y004c: esperado 'K', achado None
+  x0096 y0058: esperado 'A', achado None
+  x009e y004c: esperado 'E', achado None
+  x009e y0058: esperado 'K', achado None
+  x00a6 y004c: esperado 'N', achado None
+VEREDITO: REPROVADO
+[04:44:46] == foto id=10 ==
+ linha 1: x066[{c06b}|{c06b}|{c06b}]  x0be[2|2|2]  x0ce[{c171}|{c171}|{c171}]  x124[2|2|2]
+ linha 3: x066[[df08]|[df08]|[df08]]  x0be[2|2|2]  x0ce[{c161}|{c161}|{c161}]  x124[2|2|2]
+ linha 5: x058[{c0b5}|{c0b5}|{c0b5}]  x066[{c131}|{c131}|{c131}]  x0be[0|0|0]  x0ce[{c141}|{c141}|{c141}]  x108[{c094}|{c094}|{c094}]  x124[2|2|2]  x14e[0|0|0]  x156[/|/|/]  x158[[f270]|[f270]|[f270]]  x15e[3|3|3]  x166[0|0|0]  x178[[f270]|[f270]|[f270]]  x17e[0|0|0]  x198[[f270]|[f270]|[f270]]
+SHOT_DONE v91_ln9
+[04:46:40] == foto id=0 ==
+ linha 1: x066[H|H|H]  x06e[A|A|A]  x076[D|D|D]  x07e[O|O|O]  x086[K|K|K]  x08e[E|E|E]  x096[N|N|N]  x0be[-|-|-]  x0ce[R|R|R]  x0d6[E|E|E]  x0de[D|D|D]  x0e6[H|H|H]  x0ee[A|A|A]  x0f6[D|D|D]  x0fe[O|O|O]  x106[U|U|U]  x124[-|-|-]
+ linha 3: x066[S|S|S]  x06e[H|H|H]  x076[O|O|O]  x07e[R|R|R]  x086[Y|Y|Y]  x08e[U|U|U]  x096[K|K|K]  x09e[E|E|E]  x0a6[N|N|N]  x0be[-|-|-]  x0ce[S|S|S]  x0d6[H|H|H]  x0de[I|I|I]  x0e6[N|N|N]  x0ee[K|K|K]  x0f6[H|H|H]  x0fe[A|A|A]  x106[D|D|D]  x10e[O|O|O]  x124[-|-|-]
+ linha 5: x058[{c0b5}|{c0b5}|{c0b5}]  x066[T|T|T]  x06e[A|A|A]  x076[T|T|T]  x07e[S|S|S]  x086[U|U|U]  x08e[M|M|M]  x096[A|A|A]  x09e[K|K|K]  x0a6[I|I|I]  x0be[-|-|-]  x0ce[S|S|S]  x0d6[U|U|U]  x0de[P|P|P]  x0e6[E|E|E]  x0ee[R|R|R]  x108[{c094}|{c094}|{c094}]  x124[-|-|-]  x12c[-|-|-]  x14e[0|0|0]  x156[/|/|/]  x158[[f270]|[f270]|[f270]]  x15e[3|3|3]  x166[0|0|0]  x178[[f270]|[f270]|[f270]]  x17e[0|0|0]  x198[[f270]|[f270]|[f270]]
+SHOT_DONE v91_ln9
+[04:48:35] == foto id=3 ==
+---- painel como sequencia de glifos ----
+ linha 0: x058[[f270]|[f270]]  x078[[f270]|[f270]]  x098[[f270]|[f270]]  x0b8[[f270]|[f270]]  x0d8[[f270]|[f270]]  x0f8[[f270]|[f270]]  x118[[f270]|[f270]]  x138[[f270]|[f270]]  x13e[{c120}|{c120}|{c120}]  x158[[f270]|[f270]]  x178[[f270]|[f270]]  x198[[f270]|[f270]]
+ linha 5: x058[{c0b5}|{c0b5}]  x108[{c094}|{c094}]  x158[[f270]|[f270]]  x178[[f270]|[f270]]  x198[[f270]|[f270]]
+SHOT_DONE v91_ln9
+[04:50:30] == foto id=12 ==
+---- painel como sequencia de glifos ----
+ linha 0: x058[[f270]|[f270]|[f270]]  x078[[f270]|[f270]|[f270]]  x098[[f270]|[f270]|[f270]]  x0b8[[f270]|[f270]|[f270]]  x0d8[[f270]|[f270]|[f270]]  x0f8[[f270]|[f270]|[f270]]  x118[[f270]|[f270]|[f270]]  x138[[f270]|[f270]|[f270]]  x13e[{c120}|{c120}|{c120}]  x158[[f270]|[f270]|[f270]]  x178[[f270]|[f270]|[f270]]  x198[[f270]|[f270]|[f270]]
+ linha 5: x058[{c0b5}|{c0b5}|{c0b5}]  x108[{c094}|{c094}|{c094}]  x158[[f270]|[f270]|[f270]]  x178[[f270]|[f270]|[f270]]  x198[[f270]|[f270]|[f270]]
+SHOT_DONE v91_ln9
+[04:52:25] == foto id=6 ==
+---- painel como sequencia de glifos ----
+ linha 0: x058[[f270]|[f270]]  x078[[f270]|[f270]]  x098[[f270]|[f270]]  x0b8[[f270]|[f270]]  x0d8[[f270]|[f270]]  x0f8[[f270]|[f270]]  x118[[f270]|[f270]]  x138[[f270]|[f270]]  x13e[{c120}|{c120}|{c120}]  x158[[f270]|[f270]]  x178[[f270]|[f270]]  x198[[f270]|[f270]]
+ linha 5: x058[{c0b5}|{c0b5}]  x108[{c094}|{c094}]  x158[[f270]|[f270]]  x178[[f270]|[f270]]  x198[[f270]|[f270]]
+SHOT_DONE v91_ln9
+[04:54:19] == fotos ==
+reversal_impl/qa/v37/jogo/foto_045413.png
+[04:54:19] V91CHECK_FEITO
