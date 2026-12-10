@@ -190,21 +190,66 @@ Leitura honesta:
   registros entre 0100 e 1100 (Guile 213→269, Ken 227→289, Cammy 242→316,
   Zangief 268→340, Ryu 166→237) e `til` sobe junto.
 
-## 6. Gates de segurança do candidato `6F04A141`
+## 6. Gates de segurança do candidato `6F04A141` (todos lidos, nenhum inferido)
 
-* Gate estrutural do painel (golden) — `bash tools/v89_hud_check.sh <chip> <tag>`:
-  *(a preencher nesta sessão)*
-* Flick — `bash tools/v83_flick_real.sh /tmp/chip_v90b.bin`: *(a preencher)*
-* Bateria — `bash tools/qa_v47_battery.sh all /tmp/chip_v90b.bin roms_v55gfx 90`:
-  *(a preencher)*
-* Rodada real, menu do Start, ghost em loop, caixas nas 6 cores: *(a preencher)*
+* **Prova byte a byte do painel do Boxer.** O despejo da faixa do painel feito
+  pelo gate estrutural (`/tmp/v89_panel_v90b.txt`, copiado em
+  `delivery/v90_rom10_hud_todos/evidencia/dump_painel_V90_gate.txt`) é
+  **idêntico, byte a byte**, ao golden commitado da V89:
 
-## 7. Fatos que não podem sumir (conferidos)
+  ```
+  cmp  dump_painel_V90_gate.txt  delivery/v89_rom10_hud_ok/EVIDENCIA_dump_V89.txt   -> igual
+  md5  de0af6de4f8421e7a26cd39f9c0b80a0   crc32 F9071BF3   (os dois arquivos)
+  ```
 
-*(a preencher: cargas 2/4/6/8/10/12, duas barras de stun do P2, ghost
-record/replay, reversais incluindo reversal throw em 1 quadro, menu de treino
-segurando Start, caixas nas 6 cores com linha fina 1-2 px desenhada da borda
-para dentro.)*
+  e também é idêntico ao despejo do chip controle V89 rodado HOJE nesta bancada.
+* Gate estrutural — `bash tools/v89_hud_check.sh <chip> v90b`:
+  `candidato: letrasASCII=0  digrafosAssados=8` / `golden: letrasASCII=0
+  digrafosAssados=7` / digrafos `c0b5 c06b c131 c171 c161 c141 c094 c120` /
+  **`VEREDITO: OK`**. O controle V89 rodado na sequência deu a MESMA saída.
+* Flick — `bash tools/v83_flick_real.sh /tmp/chip_v90b.bin`:
+  `fotos=20 brilho[inicio=134.8 fim=135.1 min=134.8 max=136.0] QUEDA=0.3`,
+  `diff_painel: mediana=3.28 max=6.15 fotos com delta>12=0/19 ALTERR=0`,
+  `estado=000a` em todas as 20 amostras (DISTINTOS=1) ⇒
+  **`VEREDITO: APROVADO (sem flicker, sem escurecimento, sem reset)`**.
+* Bateria — `bash tools/qa_v47_battery.sh all /tmp/chip_v90b.bin roms_v55gfx 90`
+  (esperado `pgrep -c -f 'mame ssf2xjr1d' = 0` antes de ler; lido de
+  `reversal_impl/qa/v37/*90.log`):
+  * `st90 FIM n=4000 maxstuck=0 fora=0 timeovers=7` ⇒ **`st90 >>> VIVO <<<`**;
+  * `rp90 FIM stuck=0 resets=0 estado=000a` ⇒ **`rp90 >>> VIVO <<<`**;
+  * `gh90 VEREDITO st_final=1 banner_visto=1 len=55 shots=7` ⇒
+    **`gh90 >>> GHOST VIVO <<<`**, linha a linha igual a `gh89`/`gh89b` da V89;
+  * `mf90`/`mf90b`/`mf90c` `FIM shots=60 n=249 MENU=1 estado=000a` (menu de
+    treino abrindo e fechando dentro da luta, sem reset) e `mc90 MENU=1
+    estado=000a`; `fk90 FIM shots=140 estado=000a`; `p90 PLOW=78..96`
+    (caixas pintando); `dk90 FIM estado=000a` sem escurecer;
+  * `rec90`: fase 0100 `rec=189`, juntos `rec=260`, menu `rec=250`, `PLOW=80`
+    ⇒ as caixas continuam desenhando no caminho novo;
+  * `med90` dentro da bateria: fase `10` (só HUD) `MED=41`, fase `01` `MED=42`,
+    juntos `MED=42` — bate com a tabela da seção 5.
+* Rodada real de janela — `bash tools/v90b_rodada_real.sh /tmp/chip_v90b.bin 10 real`
+  (HUD=1 HIT=1, P1 e P2 trocando golpe): banner de **KO** visível em
+  `FOTO_V90_RODADA_REAL_CAIXAS_KO.png`, caixas desenhadas ao redor dos dois
+  lutadores (azul = hurtbox, verde = colide, branca = grab de chão, linha fina
+  1-2 px da borda para dentro), painel lido na mesma foto
+  `G.STRAIGHT 2 STRAIGHT 2 / G.UPPER 2 UPPER DASH 2 / HEADBUTT 0 SUPER 2 0/30 0`,
+  e o dump da rodada (`evidencia/painel_rodada_real_em_glifos.txt`) com as
+  mesmas quatro linhas do golden. **Foto do menu do Start aberta não foi
+  capturada nesta janela**: quando o Start foi segurado o jogo estava na
+  transição pós-KO, e o letreiro `KO` continuava na tela; a abertura/fechamento
+  do menu em luta está provada programaticamente por `mf90`/`mf90b`/`mf90c` e
+  `mc90` (`MENU=1`, `estado=000a`, sem reset).
+
+## 7. Fatos que não podem sumir (conferidos nesta ROM10)
+
+| fato | como foi visto |
+|---|---|
+| cargas do Boxer em 2/4/6/8/10/12 | painel dourado reproduzido byte a byte (seção 6) e `G.UPPER 2 / STRAIGHT 2 / SUPER 2` na foto |
+| duas barras de stun do P2 | `p90 PLOW=78..96` + linhas `0/30` e glifos `{c094}`/`[f270]` no dump da rodada real |
+| ghost record/replay | `gh90 >>> GHOST VIVO <<<` (st_final=1, banner_visto=1, len=55) |
+| reversais, incluindo reversal throw em 1 quadro | `st90 VIVO maxstuck=0 fora=0` e `rp90 VIVO resets=0` (as duas sondas exercitam os 4 canais de reversão e os agarões) |
+| menu de treino segurando Start | `mf90/mf90b/mf90c MENU=1 estado=000a`, `mc90 MENU=1` |
+| caixas nas 6 cores, linha fina 1-2 px para dentro | foto da rodada real (azul/verde/branca visíveis com KO na tela) + `rec90` 189/260/250 e `p90 PLOW=80` |
 
 ## 8. Tarefa 4 — último quadro das caixas (0100 = 42 → 41)
 

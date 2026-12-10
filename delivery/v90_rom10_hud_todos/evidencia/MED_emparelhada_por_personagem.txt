@@ -1,0 +1,40 @@
+personagem         chip                0000    1000    0100    1100
+BOXER rodada1      V90b 6F04A141         41      41      42      43  | caixas: PLOW=80/80 rec=233/267 til=59648/68352
+                   V89 04208527          41      41      42      43  | caixas: PLOW=80/80 rec=233/267 til=59648/68352
+                                    candidato == controle: SIM
+BOXER rodada2      V90b 6F04A141         41      41      42      43  | caixas: PLOW=80/80 rec=233/267 til=59648/68352
+                   V89 04208527          41      41      42      43  | caixas: PLOW=80/80 rec=233/267 til=59648/68352
+                                    candidato == controle: SIM
+RYU rodada1        V90b 6F04A141         40      40      41      41  | caixas: PLOW=80/80 rec=166/237 til=42496/60672
+                   V89 04208527          40      39      40      40  | caixas: PLOW=80/80 rec=166/166 til=42496/42496
+                                    candidato == controle: NAO
+RYU rodada2        V90b 6F04A141         40      40      41      41  | caixas: PLOW=80/80 rec=166/237 til=42496/60672
+                   V89 04208527          40      39      40      40  | caixas: PLOW=80/80 rec=166/166 til=42496/42496
+                                    candidato == controle: NAO
+GUILE rodada1      V90b 6F04A141         42      43      42      43  | caixas: PLOW=80/80 rec=213/269 til=54528/68864
+                   V89 04208527          42      42      43      43  | caixas: PLOW=80/80 rec=213/213 til=54528/54528
+                                    candidato == controle: NAO
+GUILE rodada2      V90b 6F04A141         42      43      42      43  | caixas: PLOW=80/80 rec=213/269 til=54528/68864
+                   V89 04208527          42      42      43      43  | caixas: PLOW=80/80 rec=213/213 til=54528/54528
+                                    candidato == controle: NAO
+KEN rodada1        V90b 6F04A141         42      42      44      44  | caixas: PLOW=80/80 rec=227/289 til=58112/73984
+                   V89 04208527          42      42      43      43  | caixas: PLOW=80/80 rec=227/227 til=58112/58112
+                                    candidato == controle: NAO
+KEN rodada2        V90b 6F04A141         42      42      44      44  | caixas: PLOW=80/80 rec=227/289 til=58112/73984
+                   V89 04208527          42      42      43      43  | caixas: PLOW=80/80 rec=227/227 til=58112/58112
+                                    candidato == controle: NAO
+ZANGIEF rodada1    V90b 6F04A141         41      41      43      42  | caixas: PLOW=80/80 rec=268/340 til=68608/87040
+                   V89 04208527          41      40      42      42  | caixas: PLOW=80/80 rec=269/268 til=68864/68608
+                                    candidato == controle: NAO
+ZANGIEF rodada2    V90b 6F04A141         41      41      43      42  | caixas: PLOW=80/80 rec=268/340 til=68608/87040
+                   V89 04208527          41      40      42      42  | caixas: PLOW=80/80 rec=269/268 til=68864/68608
+                                    candidato == controle: NAO
+CAMMY rodada1      V90b 6F04A141         43      42      43      44  | caixas: PLOW=80/80 rec=242/316 til=61952/80896
+                   V89 04208527          43      42      43      43  | caixas: PLOW=80/80 rec=242/242 til=61952/61952
+                                    candidato == controle: NAO
+CAMMY rodada2      V90b 6F04A141         43      42      43      44  | caixas: PLOW=80/80 rec=242/316 til=61952/80896
+                   V89 04208527          43      42      43      43  | caixas: PLOW=80/80 rec=242/242 til=61952/61952
+                                    candidato == controle: NAO
+
+Exigencia: fase 0000 = 41 e fase 1000 = 41 em TODOS os personagens.
+RESULTADO: FALHA RYU rodada1 0000=40; RYU rodada1 1000=40; RYU rodada2 0000=40; RYU rodada2 1000=40; GUILE rodada1 0000=42; GUILE rodada1 1000=43; GUILE rodada2 0000=42; GUILE rodada2 1000=43; KEN rodada1 0000=42; KEN rodada1 1000=42; KEN rodada2 0000=42; KEN rodada2 1000=42; CAMMY rodada1 0000=43; CAMMY rodada1 1000=42; CAMMY rodada2 0000=43; CAMMY rodada2 1000=42

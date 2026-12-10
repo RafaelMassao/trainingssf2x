@@ -1,0 +1,13 @@
+LANCADO fk90 (mame_v40_flick.lua, 200 s)
+LANCADO p90 (mame_v46_prec.lua, 220 s)
+LANCADO mf90 (mame_v44_mflick.lua, 220 s)
+LANCADO mf90b (mame_v44_mflick.lua, 220 s)
+LANCADO mf90c (mame_v44_mflick.lua, 220 s)
+LANCADO mc90 (mame_v44_mcombat.lua, 260 s)
+LANCADO med90 (mame_v40_engine3.lua, 260 s)
+LANCADO dk90 (mame_v40_dark.lua, 240 s)
+LANCADO st90 (mame_v40_stress.lua, 400 s)
+LANCADO rp90 (mame_v40_repro.lua, 240 s)
+LANCADO gh90 (mame_v47_ghost.lua, 300 s)
+LANCADO rec90 (mame_v45_mrec.lua, 200 s)
+FIM-BATERIA-all
