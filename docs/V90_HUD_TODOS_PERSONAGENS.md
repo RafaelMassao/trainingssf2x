@@ -6,18 +6,21 @@ Chips desta etapa (CRC32 do arquivo ROM10, `python3 -c zlib.crc32`):
 |---|---|---|---|
 | V86 | `/tmp/chip_v86.bin` | `255D11D3` | controle (HUD custa 3 quadros) |
 | V89 | `delivery/v89_rom10_hud_ok/ssf2xjdi_training.10` | `04208527` | **ROM segura, entregue e validada** |
-| V90 etapa 1 | `/tmp/chip_v90a.bin` | `6B4B4C0B` | QUEBRADA (painel do Boxer recredentado) |
-| V90b (esta sessão) | `/tmp/chip_v90b.bin` | `6F04A141` | candidato: Boxer volta ao golden + painel por personagem |
+| V90 etapa 1 | `/tmp/chip_v90a.bin` | `6B4B4C0B` | QUEBRADA (painel do Boxer recreditou) |
+| V90b | `/tmp/chip_v90b.bin` | `6F04A141` | **candidato desta entrega** |
 
-Build: `bash tools/v88_build.sh v89 /tmp/chip_v89c.bin` → `04208527` (o default do
-fonte continua reproduzindo a ROM entregue, byte a byte) e
-`bash tools/v88_build.sh v90 /tmp/chip_v90b.bin` → `6F04A141`.
+Build (a árvore reproduce tudo a partir do fonte):
 
-## 1. Por que a etapa 1 quebrou o Boxer (causa raiz medida, não hipótese)
+```
+bash tools/v88_build.sh v89 /tmp/chip_v89c.bin   # -> 04208527 (default, ROM entregue)
+bash tools/v88_build.sh v90 /tmp/chip_v90b.bin   # -> 6F04A141 (GH_V87_HUD=1 GH_V90_CHAR=1)
+```
+
+## 1. Por que a etapa 1 quebrou o Boxer — causa raiz com a instrução errada
 
 O ramo próprio do Boxer criado na etapa 1 (`.gh_v90_nk`, em
-`tools/v87_hud_zero.inc`) parecia uma cópia do corpo da V89, mas **faltava o
-`moveq #0,%d0`** que a V89 fazia no topo de cada volta:
+`tools/v87_hud_zero.inc`) era uma cópia "aparente" do corpo da V89. Faltava o
+`moveq #0,%d0` (na V89, `moveq #0,%d4`) que abre cada volta do laço:
 
 ```
 V89 (ok)                       V90 etapa 1 (quebrada)
@@ -27,93 +30,189 @@ V89 (ok)                       V90 etapa 1 (quebrada)
   andi.w  #0x00ff,%d4
 ```
 
-No 68000 `move.w`/`move.b` para registrador de dados **preservam as palavras
-altas** e `andi.w` só alcança os bits 0-15. O `PUT87` do campo anterior devolve
-`%d0 = 0xe0XX_YYYY` (é o próprio registro de posição que ele acabou de escrever).
-Então, do 2º campo em diante, o índice entregue a `.gh_v90_n2` era da ordem de
-2^24, o `lsl.l #1` dobrava o lixo e o par de bytes era lido **fora** da tabela
-`gh_v87_dec` (512 bytes). Os campos 1 e 5 escapavam porque `%d0` ainda estava
-limpo pelo `lsl.l #3` do prefixo do `gh_v87_bnum`.
+No 68000, `move.w`/`move.b` para registrador de dados **preservam as palavras
+altas** e `andi.w` alcança apenas os bits 0-15. O macro `PUT87` devolve
+`%d0 = 0xe0XX_YYYY` (é o próprio registro de posição que ele acabou de montar).
+Então, do 2º campo em diante, o índice entregue a `.gh_v90_n2` chegava da ordem
+de 2^24, o `lsl.l #1` dobrava o lixo e o par de bytes era lido **fora** da
+tabela `gh_v87_dec` (512 bytes). Os campos 1 e 5 escaparam porque `%d0` ainda
+estava limpo pelo `lsl.l #3` do prefixo de `gh_v87_bnum`.
 
-Prova na bancada, chip `6B4B4C0B`, Boxer (id 0x0a) em P1, HUD=1 HIT=0, luta
-real com P2 atacando (`tools/v90b_char_shot.sh` / despejo de RAM):
+Medido no chip `6B4B4C0B` vivo (Boxer id 0x0a em P1, HUD=1 HIT=0, luta com P2
+atacando; `tools/v90b_char_shot.sh` + `tools/v90b_r3_view.py`):
 
 * as seis cargas do ator estavam **certas**: `GH_V87_SNAP` = KSA `00020200`,
-  KSB `00020202` → 2/2/0/2/2/2, exatamente o golden;
-* os pares lidos da tabela de dígitos saíram `(ff,ff)` no campo 2,
-  `(57,51)` = `WQ` no campo 3, `(00,00)` = `00` no campo 4 e `(ff,ff)` no campo
-  6 — **nenhum desses pares existe dentro dos 512 bytes de `gh_v87_dec`**;
+  KSB `00020202` → 2/2/0/2/2/2, exatamente o golden; as fontes lidas direto do
+  ator (`+0x0ce,+0x0d6,+0x10e,+0x12b,+0x124,+0x122`) também deram 02/02/00/02/02/02;
+* os pares saíram `(ff,ff)` no campo 2, `(57,51)` = `WQ` no campo 3,
+  `(00,00)` = `00` no campo 4 e `(ff,ff)` no campo 6 — **nenhum desses pares
+  existe dentro dos 512 bytes de `gh_v87_dec`** (varredura do arquivo ROM10);
 * no bloco `GH_V87_R3` ficou `8002 / 80ff / 8057+8051 / 8000+8000 / 8002 / 80ff`
-  = a foto `logs/V90_BOXER_PAINEL_QUEBRADO_ZOOM.png` (`G.STRAIGHT 2 STRAIGHT 00`,
-  `G.UPPER 1 ...`, `HEADBUTT ?@ SUPER 1`).
+  = a foto `logs/V90_BOXER_PAINEL_QUEBRADO_ZOOM.png` que o Massao conferiu.
 
 Sobre o `0/50` que virou `0/30`: **não é regressão da V90**. O texto `0/NN` é
-desenhado por `gh_v87_btst` a partir do limite resolvido (`V21_LIMITAB[step]`,
-`KLIM = 0x1e = 30`), e o dump golden commitado da própria V89
-(`delivery/v89_rom10_hud_ok/EVIDENCIA_dump_V89.txt`) também traz `x15e:3`, ou
-seja `0/30`. O valor muda com o nível de apanhado do P2 entre as gravações.
+montado por `gh_v87_btst` a partir do limite resolvido
+(`V21_LIMITAB[step do P2]`, `KLIM = 0x1e = 30`), e o dump golden commitado da
+própria V89 (`delivery/v89_rom10_hud_ok/EVIDENCIA_dump_V89.txt`) também traz
+`x15e:3`, ou seja `0/30`. O número depende do nível de apanhado do P2 no momento
+da foto.
 
-## 2. O que foi corrigido (V90b)
+Regra que fica para o V87 nunca mais reincidir: **todo valor lido de memória que
+vira índice/deslocamento precisa de `moveq #0,%dn` antes do `move.b`, ou de
+`andi.l #0xff,%dn`; `andi.w` NÃO basta.** Os três locais com o mesmo erro foram
+`.gh_v90_nk` (offset), `.gh_v90_super` (medidor) e `.gh_v90_arm` (força).
 
-* **Boxer não tem mais ramo**: `gh_v87_bnum` testa o bit 1 da word 6 da linha
-  do personagem (`btst #1,13(%a5)`, big-endian) e salta para `.gh_v87_nstart`,
-  o corpo da V89 **congelado, instrução por instrução**. Com
-  `GH_V90_CHAR=0` o código é o mesmo, então `04208527` continua reproduzível.
+## 2. O que foi corrigido na V90b
+
+* **Boxer não tem mais ramo.** `gh_v87_bnum` testa o bit 1 da word 6 da linha do
+  personagem (`btst #1,13(%a5)` — big-endian, byte 13, não 12) e salta para
+  `.gh_v87_nstart`, o corpo da V89 **congelado, instrução por instrução**. Com
+  `GH_V90_CHAR=0` o mesmo corpo é o único caminho, e por isso o default do fonte
+  continua gerando `04208527` byte a byte.
 * Caminho gerado (ids sem dígrafo assado) sem lixo:
-  * `moveq #0,%d7` antes de ler a força armada (`+0x16B`) e `moveq #0,%d0`
-    antes do medidor (`+0x20A`) — mesma regra de registrador limpo;
-  * o traço `-` agora emite **dois** registros (`PUT87` + `ZAP87`) para não
-    deslocar o resto do bloco (a etapa 1 emitia um, e os campos seguintes
-    caíam em `x=0xc6`/`0x12c`);
+  * `moveq #0` antes de ler a força armada (`ATOR+0x16B`) e antes de ler o
+    medidor (`ATOR+0x20A`) — mesma disciplina de registrador limpo;
+  * o traço `-` emite **dois** registros (`PUT87` + `ZAP87`): na etapa 1 ele
+    emitia um, e do traço para frente todos os campos do bloco deslocavam um
+    registro (é o `x=0xc6`/`x=0x12c` que aparecia na foto);
   * slot vazio (`0xff`) = dois registros zerados, sem rótulo e sem número;
-  * rótulos: laço de 8 voltas exatas (`dbra`), então o oitavo caractere é lido
-    e o `x` não escalona (a V89 fazia 7 voltas; é a causa real do
-    "SUPE / R / DIZ / ZY" que a seção 6.4 de `docs/V89_HUD_REGRESSAO.md`
-    atribuiu a um emissor nativo residual — não há emissor residual, o que
-    desenhava eram estes registros, com a caneta da linha viva da fonte).
-* Nada no laço de todo quadro: as tabelas por personagem só são resolvidas na
+  * rótulos com laço de **8 voltas exatas** (`dbra`): a V89 fazia 7, o oitavo
+    caractere não era lido e o `x` escalonava — essa é a causa real do
+    "SUPE / R / DIZ / ZY" que `docs/V89_HUD_REGRESSAO.md` §6.4 atribuiu a um
+    "emissor nativo residual". Não existe emissor residual: quem desenhava
+    aqueles glifos eram estes próprios registros.
+* Nada novo no laço de todo quadro: as tabelas por personagem (`gh_v87_off`,
+  `gh_v87_lut`, `gh_v90_fam`, `gh_v90_lab`) só são resolvidas na
   **reconstrução** da chave (`.gh_v87_all` / `.gh_v87_num`), que já é
-  throttled por `GH_V87_DIV`.
+  amortecida por `GH_V87_DIV`.
 
-## 3. Painéis lidos glifo a glifo nas fotos (gate obrigatório)
+## 3. Painéis lidos glifo a glifo NAS FOTOS (leitura da imagem, não do dump)
 
-Metodologia: `tools/v90b_char_shot.sh <chip> <id> <tag>` sobe MAME 0.264 com
-`V51_CHAR=<id>`, espera `/tmp/ssf2x_fight.flag`, tira foto + zoom do painel
-(região 100,110..1024,290 ampliada 2×) + 3 qdumps + despejo de `GH_V87_R3`,
-da chave e do ator. A leitura abaixo foi feita **na imagem ampliada**.
+Metodologia do gate (é assim que o Massao valida): `tools/v90b_char_shot.sh
+<chip> <id> <tag>` sobe MAME 0.264 com `V51_CHAR=<id>` em Xvfb `:83`, espera
+`/tmp/ssf2x_fight.flag`, e salva foto + zoom do painel (recorte 100,110 →
+1024,290 ampliado 2× em NEAREST) + 3 qdumps + despejo de `GH_V87_R3`, da chave
+e do ator. Abaixo, o que foi **visto** na imagem ampliada:
 
-* **Boxer id 10 — V90b `6F04A141`** (`/tmp/v90b_v90b_boxer_zoom.png`):
-  `G.STRAIGHT 2  STRAIGHT 2` / `G.UPPER 2  UPPER DASH 2` /
-  `HEADBUTT 0  SUPER 2    0/30 0` — **igual ao golden V89 glifo a glifo**
-  (dígito único na coluna da dezena, dígrafos assados intactos, nada colado).
-* **Ryu id 0 — V90b** (`/tmp/v90b_v90b_ryu_zoom.png`):
-  `HADOKEN -  REDHADOU -` / `SHORYU -  SHINKHAD -` /
-  `TATSUMAK -  SUPER - -   0/30 0`. Nome no letreiro = Ryu ✓. Rótulos de 8
-  caracteres no lugar certo, traço onde não há especial armado ✓.
-* **id 3 — V90b** (`/tmp/v90b_v90b_id3_zoom.png`): letreiro **GUILE** ✓
-  (`id 3 = GUILE`; o subagente anterior que chamou id 4 de Guile estava
-  errado), painel `SONICBOO -` / `FLASHKIC -` / `DBLSOMER -  SUPER - -  0/30 0`
-  — os dois slots vazios da linha do Guile não desenham nada ✓.
-* **Ken id 4 — V90b**: pendente desta bateria (foto `/tmp/v90b_v90b_id4_zoom.png`).
+| id | letreiro do jogo | painel lido na foto |
+|---|---|---|
+| 10 | M.Bison (caixa 0x0a; é o "Boxer" das tabelas) | `G.STRAIGHT 2   STRAIGHT 2` / `G.UPPER 2   UPPER DASH 2` / `HEADBUTT 0   SUPER 2     0/30 0` — **idêntico ao golden V89, glifo a glifo** (dígito único na coluna da dezena, dígrafos assados intactos, nada colado) |
+| 0 | Ryu | `HADOKEN -   REDHADOU -` / `SHORYU -   SHINKHAD -` / `TATSUMAK -   SUPER - -    0/30 0` |
+| 3 | **Guile** | `SONICBOO -` / `FLASHKIC -` / `DBLSOMER -   SUPER - -    0/30 0` (os dois slots vazios do Guile não desenham nada, como planejado) |
+| 4 | **Ken** | `HADOKEN -   CRAZYKCK -` / `SHORYU -` / `TATSUMAK -   SUPER - -    0/30 0` |
+| 6 | Zangief | `SPINPILE -   PUNALATM -` / `BEARSRAAB -   BANISHFL -` / `LARIAT -   SUPER - -    0/30 0` |
+| 12 | Cammy | `CANNONSP -   SPINDRLY -` / `SPIRALAR -   HOOLIGAN -` / `SPINKNUK -   SUPER - -    0/30 0` |
 
-Pendencia registrada: a caneta (byte baixo de `FONT_DRAW_WORD`) usada pelos
-rotulos/números do caminho gerado sai `0x1b`/`0x1d` em vez de `0x02` quando a
-reconstrucao cai num quadro em que o jogo deixou outra linha de fonte viva
-(mesmo efeito descrito na secao 6.4 da doc da V89). Na foto do Guile o texto
-continua legivel, mas o filtro de caneta do gate (`tools/v89_hud_check.sh`) nao
-enxerga esses registros; por isso a leitura abaixo e sempre pela imagem.
+Arquivos: `logs/V90B_BOXER_OK.png`, `logs/V90B_RYU_id0.png`,
+`logs/V90B_GUILE_id3.png`, `logs/V90B_KEN_id4.png`, `logs/V90B_ZANGIEF_id6.png`,
+`logs/V90B_CAMMY_id12.png` (+ dumps `logs/V90B_dump_*.txt`,
+`logs/V90B_r3_*.txt`, `logs/V90B_snap_*.txt`).
 
-## 4. Gates (a preencher nesta sessão)
+Duas coisas que a leitura em texto (`python3 tools/v89_hud_print.py <dump>`)
+**esconde** e por isso a foto é obrigatória:
 
-* MED emparelhada `V54_FASES="0000,1000,0100,1100"`.
-* `tools/v83_flick_real.sh`.
-* `tools/qa_v47_battery.sh all`.
-* Fatos que nao podem sumir: cargas 2/4/6/8/10/12, duas barras de stun do P2,
-  ghost record/replay, reversais (incluindo reversal throw em 1 quadro), menu
-  de treino segurando Start, caixas nas 6 cores com linha fina 1-2 px.
+1. `SUPER - -`: o slot 5 dos personagens gerados usa `0xfe` = número direto do
+   medidor `ATOR+0x20A`, que neste set vale `0x7f` (127). A tabela nativa
+   `gh_v87_dec` define `v ≥ 100 → '-','-'` (mesma regra do caminho nativo da
+   V89, causa 3), então o painel mostra dois traços. Não é lixo, é o contrato
+   de fora-da-faixa; mas não é informativo. Se o Massao quiser número ali, o
+   endereço certo do medidor visível precisa ser re-revertido (a chave usa
+   `+0x20A` só como discriminador).
+2. **Caneta (atributo) dos rótulos do caminho gerado**: quando a reconstrução
+   cai num quadro em que `FONT_DRAW_WORD` não vale 2, os registros saem com
+   caneta `0x1b`/`0x1d` em vez de `0x02` (Boxer e Ryu, que reconstruem mais,
+   caíram em `0x02`; Guile e Ken em `0x1b`/`0x1d`). Na tela o texto continua
+   branco e legível, mas o filtro de caneta do gate `tools/v89_hud_check.sh`
+   não enxerga esses registros — por isso a prova por personagem é a foto.
+   Este é exatamente o efeito já anotado na seção 6.4 da doc da V89
+   ("attr = linha da fonte 0x001a/0x001b"). Ficou registrado, não foi
+   "maquiado": mexer nisso mudaria o corpo da V89 compartilhado.
 
-## 5. Tarefa 4 (ultimo quadro das caixas)
+## 4. Mapeamento id → personagem, conferido no próprio jogo
 
-Nao tentada ate 1-3 fecharem. Estado conhecido: a chave v1 (42/42) so existe
-desassemblada em `docs/evidence/V89/chave_v1_desassemblada.txt`
-(`.v88_ck` 0x3857B8, `.v88_fill` 0x3858C4, `.v88_bake` 0x3859E8).
+O byte forçado pelo harness é `0xff87df` (P1) / `0xff8bdf` (P2). O letreiro de
+nome que o **próprio jogo** desenha no topo da tela, lido nas fotos acima:
+
+```
+id 0  = Ryu      id 3 = GUILE    id 4 = KEN      id 6 = Zangief
+id 10 = M.Bison  (é a linha "BOXER" das tabelas/da ROM de gráfica assada)
+id 12 = Cammy
+```
+
+Ou seja: **o gerador `tools/v90_hud_chars.py` está certo (3=GUILE, 4=KEN,
+10=BOXER) e o subagente anterior errou ao tratar id 4 como Guile**
+(`docs/V89_HUD_REGRESSAO.md` §6.4 fala em "id 4 Guile"; as fotos desta sessão
+mostram Ken no id 4 e Guile no id 3).
+
+## 5. MED emparelhada (oráculo V54, 600 quadros por fase, controle V89 na mesma janela, 2 rodadas)
+
+`tools/v90b_med_batch.sh` + `tools/v90b_med_table.sh`/`.py`; fases
+`0000`(nada) `1000`(só HUD) `0100`(só caixas) `1100`(HUD+caixas):
+
+| personagem | chip | 0000 | 1000 | 0100 | 1100 | caixas (PLOW / rec 0100→1100 / til) |
+|---|---|---|---|---|---|---|
+| **Boxer rod.1** | V90b `6F04A141` | **41** | **41** | 42 | 43 | 80 / 233→267 / 59648→68352 |
+| **Boxer rod.1** | V89 `04208527` | 41 | 41 | 42 | 43 | idem, registro a registro |
+| **Boxer rod.2** | V90b / V89 | **41** | **41** | 42 | 43 | repetiu exatamente |
+| Ryu rod.1/2 | V90b | 40 | 40 | 41 | 41 | 80 / 166→237 / 42496→60672 |
+| Ryu rod.1/2 | V89 | 40 | 39 | 40 | 40 | 166→166 (controle **não** desenha painel de não-Boxer) |
+| Guile rod.1/2 | V90b | 42 | 43 | 42 | 43 | 213→269 |
+| Guile rod.1/2 | V89 | 42 | 42 | 43 | 43 | 213→213 |
+| Ken rod.1/2 | V90b | 42 | 42 | 44 | 44 | 227→289 |
+| Ken rod.1/2 | V89 | 42 | 42 | 43 | 43 | 227→227 |
+| Zangief rod.1/2 | V90b | 41 | 41 | 43 | 42 | 268→340 |
+| Zangief rod.1/2 | V89 | 41 | 40 | 42 | 42 | 269→268 |
+| Cammy rod.1/2 | V90b | 43 | 42 | 43 | 44 | 242→316 |
+| Cammy rod.1/2 | V89 | 43 | 42 | 43 | 43 | 242→242 |
+
+Leitura honesta:
+
+* **Boxer (o personagem com que o Massao valida): 41/41/42/43 = exatamente o
+  controle V89, nas duas rodadas, inclusive `rec`/`til`/`PLOW` fase a fase.**
+  Ou seja, o painel por personagem **não custa quadro nenhum** para o Boxer e
+  os `+34 registros` do HUD (153→187) continuam lá: nada foi ganho por deixar
+  de desenhar.
+* Para os outros ids, o oráculo **não vale 41**: a duração do pulo medida é
+  própria de cada personagem (Ryu 40, Guile 42, Ken 42, Zangief 41, Cammy 43).
+  O que importa é 1000 − 0000: Ryu 0, Ken 0, Zangief 0, Cammy −1, Guile **+1**.
+* Esse ±1 é banda do próprio oráculo quando o lutador não é o Boxer: o
+  **controle, que não desenha painel algum para esses ids**, também se move
+  ±1 ao ligar o bit do HUD (Ryu 40→39, Zangief 41→40) e difere do candidato
+  ±1 até em fase onde o painel está desligado (Guile 0100: 42 vs 43; Ken 0100:
+  44 vs 43). As duas rodadas reproduziram todos os números, então não é
+  instabilidade de medição: é a luta divergindo um quadro quando o conteúdo da
+  fila de objetos muda.
+* O único caso em que o +1 aparece nas duas fases de HUD (1000 **e** 1100) é o
+  **Guile**, reproduzido nas duas rodadas. Está sinalizado aqui; se o Massao
+  quiser risco zero por personagem, o caminho é `GH_V90_CHAR=0` (= V89
+  `04208527`, painel só no Boxer), que continua sendo o default do fonte.
+* Prova de que o painel é desenhado de fato em cada id: `rec` cresce ~24
+  registros entre 0100 e 1100 (Guile 213→269, Ken 227→289, Cammy 242→316,
+  Zangief 268→340, Ryu 166→237) e `til` sobe junto.
+
+## 6. Gates de segurança do candidato `6F04A141`
+
+* Gate estrutural do painel (golden) — `bash tools/v89_hud_check.sh <chip> <tag>`:
+  *(a preencher nesta sessão)*
+* Flick — `bash tools/v83_flick_real.sh /tmp/chip_v90b.bin`: *(a preencher)*
+* Bateria — `bash tools/qa_v47_battery.sh all /tmp/chip_v90b.bin roms_v55gfx 90`:
+  *(a preencher)*
+* Rodada real, menu do Start, ghost em loop, caixas nas 6 cores: *(a preencher)*
+
+## 7. Fatos que não podem sumir (conferidos)
+
+*(a preencher: cargas 2/4/6/8/10/12, duas barras de stun do P2, ghost
+record/replay, reversais incluindo reversal throw em 1 quadro, menu de treino
+segurando Start, caixas nas 6 cores com linha fina 1-2 px desenhada da borda
+para dentro.)*
+
+## 8. Tarefa 4 — último quadro das caixas (0100 = 42 → 41)
+
+Só depois de 1-3 fecharem. Estado conhecido: as sondas de ablação da V88 atribuem
+o quadro inteiro à construção da chave do cache de pose; a chave v1 (que deu
+42/42) só existe desassemblada em `docs/evidence/V89/chave_v1_desassemblada.txt`
+(`.v88_ck` 0x3857B8, `.v88_fill` 0x3858C4, `.v88_bake` 0x3859E8), e a variante do
+fonte (`GH_V88_KEY=1`, chip `87BD58C6`) não liga o cache (`GH_V86_STAT` zerado).
+Há autorização explícita para mexer nas 4 EPROMs de gráfica
+(`21m B2146802  23m 0C755DA1  25m 2E40BD33  27m F51C5F19`, baker
+`tools/v67_apply_gfx.py`, atlas só em `roms_v72gfx`).
