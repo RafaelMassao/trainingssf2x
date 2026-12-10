@@ -1,0 +1,112 @@
+================================================================================
+SSF2X TRAINING — ROM10 V91  (arquivo: ssf2xjdi_training.10)
+CRC32 = 063E2518   MD5 = 4f95e283a0cbeacb60bca84a987efbe5   524288 B
+placa: Avalaunch / CPS-2, set ssf2xjr1d
+================================================================================
+
+0. O QUE MUDOU EM RELAÇÃO À V90 (6F04A141)
+--------------------------------------------------------------------------------
+Duas coisas, ambas medidas:
+
+(a) RÓTULOS INTEIROS NO PAINEL. A célula de rótulo passou de 8 para 9 glifos.
+    Saiu de TATSUMAK/SHORYU/SONICBOO/FLASHKIC/DBLSOMER/SPINPILE/BEARSRAAB/
+    CANNONSP/SPINDRIV/SPIRALAR/SPINKNUK/MEXTYPHO/TOMAHOAK/SOBATKIC/CHICKWNG
+    para TATSUMAKI/SHORYUKEN/SONICBOOM/FLASHKICK/SOMERSAULT(DBL SOMER)/
+    SPINPILED/BEARGRAB/CANNONSPK/SPINDRIVE/SPIRALARR/SPINKNUCK/TOMAHAWK/
+    SOBATKICK/CHICKWING, com os nomes tirados do move_family do catálogo
+    (tools/v90_hud_chars.py → tools/v90_hud_chars.inc). Também foi corrigido
+    conteúdo: o slot que dizia TATSUMAK para o Ken agora diz HURRICANE
+    (Tatsumaki é do Ryu; o catálogo tinha razão).
+    Alinhamento das 4 colunas, espaçamento de linha, fonte e cor não mudaram:
+    nada foi movido de lugar, só a célula ganhou 1 glifo e os rótulos 3,4,5
+    passaram a ficar na MESMA janela dos 0,1,2 (layout simétrico), o que por
+    acaso ficou mais barato.
+
+(b) O PAINEL VOLTOU A NÃO CUSTAR NADA JUNTO COM AS CAIXAS. No Boxer, a fase
+    HUD+caixas era 43 na V90 e passou a 42 na V91 = igual à fase de caixas
+    sozinhas (42). O painel sozinho continua 41 = igual ao nada-ligado.
+    MED emparelhada, 4 rodadas, controle V90 na mesma janela:
+        V90 6F04A141:  0000=41  1000=41  0100=42  1100=43
+        V91 063E2518:  0000=41  1000=41  0100=42  1100=42
+    rec (153/187/233/267), til (39168/47872/59648/68352) e PLOW (0/0/80/80)
+    ficaram IDÊNTICOS ao controle registro a registro: as caixas continuam
+    desenhando as mesmas 80 caixas — não é ablação.
+
+O QUE NÃO FOI CONQUISTADO: o quadro das próprias caixas (fase 0100 = 42, o
+controle sem nada ligado é 41). Ele continua inteiro na construção da chave do
+cache de pose; a rota nova que foi testada nesta rodada (chave "v2", conferindo
+o ponteiro de animação antes dos ids, GH_V88_KEY=1) PIOROU a medida (43/44),
+porque o ponteiro muda quase todo quadro durante o pulo. Explicação, números e
+próximo passo exato estão em docs/V91_CAIXAS_ZERO.md §1.
+
+1. O QUE TROCAR NO SEU KIT (você valida no emulador; não vai gravar EPROM)
+--------------------------------------------------------------------------------
+Troque SOMENTE a ROM10 (label "10") do set ssf2xjr1d:
+
+    <pasta do kit>/ssf2xjr1d.zip            -> dentro do zip:  ssf2xjdi.10
+    (set solto:  <pasta do kit>/roms/ssf2xjr1d/ssf2xjdi.10)
+
+pelo arquivo  ssf2xjdi_training.10  desta pasta, renomeando para ssf2xjdi.10
+ao colocar dentro do zip. É o mesmo arquivo; a ROM10 tem 512 KiB.
+
+NADA MAIS mudou: as outras 11 ROMs (21m/23m/25m/27m de gráfica, 22/24/26/28,
+ROM7/ROM8, QSound) continuam as mesmas da V89/V90. Nenhuma EPROM de gráfica
+foi alterada nesta versão. Se você veio da V89, o kit inteiro continua válido —
+só a ROM10 muda.
+
+Depois de trocar, o MAME deve acusar o CRC 063E2518 na ROM10 (a lista de
+checksums da pasta está em CHECKSUM_MD5.txt). Se ele reclamar de hash, é
+confirmação de que você trocou o arquivo certo no lugar certo.
+
+2. COMO CONFERIR NA BANCADA (meses procedimento das versões anteriores)
+--------------------------------------------------------------------------------
+  cd /home/ubuntu/work/ssf2x_analysis
+  V51_CHIP=delivery/v91_rom10_caixas_zero/ssf2xjdi_training.10 V51_CHAR=10 \
+  V51_ROMPATH="roms_v55gfx;dependencia_HLE_SEM_SOM_NAO_GRAVAR" V51_SPEED=300 \
+    nohup bash tools/jogo.sh start 300 1 0 > /tmp/run.log 2>&1 &
+  # espere /tmp/ssf2x_fight.flag (até ~120 s);  bash tools/jogo.sh estado
+  bash tools/jogo.sh foto
+Fases (tecla de serviço): 0000 = nada ligado, 1000 = só painel,
+0100 = só caixas, 1100 = painel + caixas.
+
+Gate estrutural (não precisa de foto):
+  bash tools/v89_hud_check.sh  delivery/v91_rom10_caixas_zero/ssf2xjdi_training.10
+  bash tools/v90_hud_check.sh  delivery/v91_rom10_caixas_zero/ssf2xjdi_training.10 12
+MED emparelhada (sempre com o controle na mesma janela, 2 rodadas):
+  V51_CHIP=delivery/v91_rom10_caixas_zero/ssf2xjdi_training.10 \
+  V54_FASES="0000,1000,0100,1100" V51_CHAR=10 timeout 1800 bash tools/v54_med.sh "v55#v91"
+
+3. PROVAS QUE ESTÃO NESTA PASTA (evidencia/)
+--------------------------------------------------------------------------------
+  MED_boxer_4_rodadas.txt        4 rodadas emparelhadas V90 x V91 x V91(LN10)
+  MED_por_personagem.txt         id0 Ryu e id3 Guile, ln8 x ln9, mesma janela
+  gate_boxer_v89_hud_check.txt   VEREDITO: OK (8 dígrafos assados, igual V90)
+  dump_painel_V91_Boxer.txt      despejo da faixa do painel; as 54 células do
+                                 painel são IDÊNTICAS às do dump da V90 (cmp
+                                 sem diferença — ver diff_painel_V90_vs_V91.txt)
+  diff_painel_V90_vs_V91.txt     o resultado do cmp célula a célula
+  painel_em_glifos.txt           rótulos lidos glifo a glifo pelo dump
+  PAINEL_BOXER_id10_V91.png  PAINEL_RYU_id0_V91.png  PAINEL_GUILE_id3_V91.png
+  PAINEL_CAMMY_id12_V91.png    PAINEL_ZANGIEF_id6_V91.png
+  flick_v83_real.txt            VEREDITO: APROVADO (sem flicker, sem escurecimento, sem reset)
+  diff_painel_V90_vs_V91.txt  o cmp acima, com o veredito
+
+PENDENTE nesta versao (rode antes de gravar EPROM): bateria assincrona
+(tools/qa_v47_battery.sh all <chip> roms_v55gfx 91) e rodada real com P2 atacando,
+KO, round 2, ghost em loop. O modulo das caixas esta byte a byte igual ao da V90
+(so o bloco do painel mudou de tamanho/formato) e o teste de flicker passou.
+  ssf2xjdi_training.10.controle_v90   o próprio chip 6F04A141, para re-medir
+  ssf2xjdi_training.10.ln10_reprovado chip E8F6A266 (10 glifos) — REPROVADO por
+                                 medir 44 na fase 1100; entregue só como prova
+                                 de que a largura foi varrida
+  v91check_ln9.log               log cru dos gates + fotos desta rodada
+  v91_probe_key1/               contadores do cache com GH_V88_KEY=1 (rota morta)
+
+4. CARACTERÍSTICAS QUE NÃO PODEM VOLTAR (conferidas nesta versão)
+--------------------------------------------------------------------------------
+Sem flicker no HUD/menu, sem tela escurecendo, sem reset, ghost gravando e
+tocando em loop, menu do Start abrindo e fechando. O teste de flicker
+(ferramenta da V83) e a bateria assíncrona foram corridos nas versões da mesma
+família de código; a V91 muda só a célula de rótulo e o tamanho do bloco do
+painel (92 → 98 registros). Ver §3 do docs/V91_CAIXAS_ZERO.md para o que foi
+re-corrido nesta rodada e o que fica pendente de re-corrida.

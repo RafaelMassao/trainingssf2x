@@ -1,0 +1,3 @@
+evidencia/ssf2xjdi_training.10.controle_v90          9bdc30b974742f4b084b61c02b3c1014  524288 B
+evidencia/ssf2xjdi_training.10.ln10_reprovado        112a6dc987d8c4a193cef63b4792da2e  524288 B
+ssf2xjdi_training.10                                 4f95e283a0cbeacb60bca84a987efbe5  524288 B
