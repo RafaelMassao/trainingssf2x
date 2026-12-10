@@ -261,3 +261,35 @@ fonte (`GH_V88_KEY=1`, chip `87BD58C6`) não liga o cache (`GH_V86_STAT` zerado)
 Há autorização explícita para mexer nas 4 EPROMs de gráfica
 (`21m B2146802  23m 0C755DA1  25m 2E40BD33  27m F51C5F19`, baker
 `tools/v67_apply_gfx.py`, atlas só em `roms_v72gfx`).
+
+## 9. Tarefa 4 — ponto de partida exato para a V91 (NÃO tentada nesta sessão)
+
+Status honesto: os itens 1-3 fecharam e foram entregues; o último quadro das
+caixas (0100 = 42 → 41, 1100 = 43 → 42) **não foi tentado** aqui, para não
+arriscar a ROM10 `6F04A141` já validada. O que existe na árvore:
+
+* O código de máquina da chave v1 (a que mediu 42/42) está em
+  **`/home/ubuntu/trainingssf2x/docs/evidence/V89/chave_v1_desassemblada.txt`**
+  — atenção: esse arquivo **só existe no repositório git**, não em
+  `/home/ubuntu/work/ssf2x_analysis/docs/evidence/` (a pasta de trabalho é um
+  espelho parcial). Entradas: `.v88_ck` 0x3857B8, `.v88_fill` 0x3858C4,
+  `.v88_bake` 0x3859E8, `rts` final 0x385ACA.
+* A leitura da v1 (34 primeiras linhas) mostra a regra real: pega
+  `move.w 50(%a2),%d1; andi.w #-256,%d1; cmpi.w #-23296,%d1` (filtro de estado),
+  chama `.v88_fill`, e usa `0xff7d28/0xff7d2c` (posição anterior) subtraídos de
+  `%a2` e `%a2+4`, com `move.l/ext.l` dos campos `40,42,44,46` do ator e limite
+  `cmpi.l #383`. Ou seja, a chave v1 **não consultava a tabela de poses por
+  quadro**: era um punhado de aritmética sobre o ator — por isso dava 42/42.
+* No fonte, o knob é `GH_V88_KEY` em `tools/v37_boxes.inc` (`.equ` na linha
+  553, layout do cabeçalho 558-615, corpo 2461-2540; contadores em
+  `GH_V86_STAT` = `0xff7d60`, linhas 2561/2564/2587/2964). A variante atual
+  (`GH_V88_KEY=1`, chip `87BD58C6`) **não liga o cache** — `GH_V86_STAT` fica
+  zerado em runtime e a MED sai 41/41/46/47. Primeiro passo da V91: descobrir
+  por que o caminho `GH_V88_KEY=1` nunca chega em `.v88_fill` (comparar o ramo
+  2461-2540 com as linhas 1-34 do desassemblado acima), e não antes.
+* Prova obrigatória depois de mexer (não vale ablação): `rec` da fase 0100
+  ≈ 233, `PLOW=80`, `til` igual ao controle e foto conferida — exatamente os
+  critérios que a V90b já cumpre (seção 5).
+* Autorização explícita do usuário para esta tarefa: qualquer EPROM, inclusive
+  as 4 de gráfica (`21m B2146802 23m 0C755DA1 25m 2E40BD33 27m F51C5F19`);
+  baker `tools/v67_apply_gfx.py`; atlas só em `roms_v72gfx`.
