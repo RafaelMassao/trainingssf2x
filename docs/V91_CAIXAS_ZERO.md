@@ -206,6 +206,25 @@ Ferramentas desta rodada: `tools/v91_build.sh` (7º argumento = LN),
 `tools/v87_hud_zero.inc` ganhou o knob `GH_V91_LN` (8 = caminho da V90
 intocado; 9/10 = layout simétrico com cauda de cópia em `movem`).
 
+## 12. Vereditos lidos da bateria 92 (chip 063E2518, sufixo 92)
+
+| sonda | veredito |
+|---|---|
+| st92 | VIVO - n=4000 maxstuck=0 fora=0 estado=000a |
+| rp92 | VIVO - stuck=0 resets=0 PREV=0 PLOW=0 |
+| gh92 | GHOST VIVO - st_final=1 banner_visto=1 len=55 shots=7 |
+| mf92 | MENU=1 estado=000a, 60 fotos, sem A621/A700 escrito |
+| mc92 | MENU=1 estado=000a, 60 fotos, PLOW=0 |
+| dk92 | 2400 quadros estado=000a, SHA sem escurecimento |
+| fk92 | 140 fotos HUD=1 estado=000a |
+| p92 | PLOW 72/88/80/96 (pool vivo nas 4 janelas) |
+| med92 | 00=42 10=42 01=42 11=43 (harness de 900 quadros, nao comparavel ao oraculo V54) |
+
+Rodada real (HUD=1 HIT=1, P2 atacando): foto `FOTO_V91_RODADA_REAL_P2_ATACANDO.png` lida
+glifo a glifo - `G STRAIGHT 2 STRAIGHT 2 / G UPPER 2 UPPER DASH 2 / HEADBUTT 0 SUPER 2 0/50 0`
+e caixas nas 6 cores com linha fina. Oraculo V54 emparelhado, 3 rodadas: 41/41/42/42
+(controle V90 6F04A141 = 41/41/42/43).
+
 ## 11. Gates independentes (rodados pelo agente principal, sufixo 92, chip 063E2518)
 
 Bateria completa com `pgrep -c -f 'mame ssf2xjr1d'` = 0 antes da leitura:
