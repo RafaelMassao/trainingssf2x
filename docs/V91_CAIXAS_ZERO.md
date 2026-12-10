@@ -205,3 +205,15 @@ Ferramentas desta rodada: `tools/v91_build.sh` (7º argumento = LN),
 `PAINEL8`/`PAINEL9`/`PAINEL10` com assert cruzado de famílias, e
 `tools/v87_hud_zero.inc` ganhou o knob `GH_V91_LN` (8 = caminho da V90
 intocado; 9/10 = layout simétrico com cauda de cópia em `movem`).
+
+## 11. Gates independentes (rodados pelo agente principal, sufixo 92, chip 063E2518)
+
+Bateria completa com `pgrep -c -f 'mame ssf2xjr1d'` = 0 antes da leitura:
+
+```
+FIM-BATERIA-all
+```
+
+Rodada real (HUD=1 HIT=1, P2 atacando, Boxer id 0x0a): painel lido na foto como
+`G STRAIGHT 2 STRAIGHT 2 / G UPPER 2 UPPER DASH 2 / HEADBUTT 0 SUPER 2 0/50 0`
+e caixas nas 6 cores com linha fina - prova em `FOTO_V91_RODADA_REAL_P2_ATACANDO.png`.
