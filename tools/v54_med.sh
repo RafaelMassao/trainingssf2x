@@ -23,7 +23,7 @@ NF="${V51_NF:-600}"
 med(){ local tag=$1 romp=$2
   mkdir -p "$Q/cfg$tag" "$Q/nvram$tag"
   ( cd "$Q" && env V37_CHIP="$CHIP" V38_TAG="$tag" V38_FASES="${V54_FASES:-00,10,01,11}" \
-    V38_NF="$NF" V38_CHAR=10 \
+    V38_NF="$NF" V38_CHAR="${V51_CHAR:-10}" \
     timeout 1500 /usr/games/mame ssf2xjr1d -rompath "$romp;$DEP" \
     -cfg_directory "cfg$tag" -nvram_directory "nvram$tag" \
     -autoboot_script "$A/reversal_impl/mame_v48_engine4.lua" -autoboot_delay 0 \

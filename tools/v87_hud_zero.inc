@@ -400,57 +400,57 @@ gh_v87_bnum:
 .gh_v87_nbid:
         .if GH_V90_CHAR
 /* --------------------------------------------------------------------------
- * V90 - os seis numeros por PERSONAGEM, com a tabela gerada.
- *   gh_v87_off[id]  : seis bytes do ator que alimentam a CHAVE (ja lidos em
- *                     .gh_v87_k1/.gh_v87_k2); word 6 bit 1 = digrafos assados.
- *   gh_v90_fam[id]  : por slot, 0x00..0x7f = familia do especial daquele
- *                     personagem, 0xfe = medidor de super (+0x20A),
- *                     0xff = slot sem uso.
- * Regra do numero (nada de digito solto):
- *   slot de familia -> mostra a FORCA armada (+0x16B) se +0x16A casa com a
- *   familia do slot E o canal esta ligado (+0x169 <> 0); senao traco '-'.
- *   slot 0xfe       -> numero direto do medidor de super do ator.
- *   slot 0xff       -> dois registros zerados (sem especial naquele slot).
- * Boxer (flag 2) mantem os seis campos de carga de sempre, byte a byte o
- * golden da V89.  Tudo aqui so roda na RECONSTRUCAO (chave mudou), nunca no
- * caminho de todo quadro.
+ * V90b - painel por PERSONAGEM, so para os ids SEM digrafo assado.
+ *
+ * POR QUE O BOXER SAI DAQUI.  A etapa 1 (chip 6B4B4C0B) tinha um ramo
+ * proprio para o Boxer (.gh_v90_nk) que era "igual" ao corpo da V89 mas nao
+ * era: faltava o `moveq #0,%d0` que a V89 faz antes de `move.w (%a5)+,%d0`.
+ * PUT87 devolve %d0 = 0xe0XX_YYYY (o registro de posicao) e o `move.w`
+ * preserva a palavra alta; o `andi.w #0xff` limpa SO os bits 8-15.  O
+ * indice entregue a .gh_v90_n2 chegava a ~2^24, o `lsl #1` dobrava o lixo
+ * e o par de bytes era lido FORA da tabela gh_v87_dec (512 B).  Medido na
+ * bancada com o proprio 6B4B4C0B, Boxer id 10, P1, chave gravada em
+ * GH_V87_SNAP = 00020200/00020202 (as seis cargas lidas certas, 2/2/0/2/2/2):
+ * os pares sairam (ff,ff) no campo 2, (57,51)="WQ" no 3, (00,00)="00" no 4
+ * e (ff,ff) no 6 -- nenhum desses pares existe na tabela.  Campos 1 e 5
+ * escaparam porque %d0 ainda estava limpo pelo `lsl.l #3` do prefixo.  Da
+ * o "1 no lugar de 2", o "00" e o lixo colado em SUPER que a foto mostra.
+ * Aqui o Boxer nao tem ramo: ele salta para .gh_v87_nstart, o corpo da V89
+ * congelado, instrucao por instrucao -- que e a garantia do golden.
+ *
+ * OS OUTROS IDS usam a tabela gerada (tools/v90_hud_chars.py):
+ *   gh_v87_off[id]  as seis fontes da CHAVE; word 6 bit 1 = digrafos assados
+ *   gh_v90_fam[id]  0x00..0x7f = familia do especial daquele slot
+ *                   0xfe = numero direto (medidor de super, +0x20A)
+ *                   0xff = slot vazio (dois registros zerados)
+ * Regra do numero, sem digito solto: todo campo emite DOIS registros, como
+ * no corpo V89.  Familia armada no canal -> forca (+0x16B); canal desligado
+ * ou familia diferente -> traco '-'; slot vazio -> nada.  Roda so na
+ * RECONSTRUCAO da chave, nunca no caminho de todo quadro.
  * ------------------------------------------------------------------------*/
         move.l  %d7,%d0
         lsl.l   #4,%d0
         lea     gh_v87_off,%a5
         adda.l  %d0,%a5
-        move.b  13(%a5),%d6               /* flags da linha (bit 1 = assado)  */
+        btst    #1,13(%a5)                /* word 6 no BYTE 13 (big-endian): */
+        bne.w   .gh_v87_nstart            /* digrafos assados = Boxer = V89   */
         move.l  %d7,%d0
         lsl.l   #3,%d0
         lea     gh_v90_fam,%a1
         adda.l  %d0,%a1
         lea     GH_V87_R3,%a0             /* registros 0..11 do bloco         */
         lea     gh_v87_nxy,%a3            /* x,y dos seis campos              */
-        btst    #1,%d6
-        beq.s   .gh_v90_gen
-        moveq   #5,%d4                    /* BOXER: seis campos diretos       */
-.gh_v90_nk:
-        move.w  (%a5)+,%d0
-        move.b  (%a2,%d0.w),%d0
-        andi.w  #0x00ff,%d0               /* V89: move.b nao limpa o alto     */
-        move.w  (%a3)+,%d3
-        move.w  (%a3)+,%d1
-        bsr.w   .gh_v90_n2
-        dbra    %d4,.gh_v90_nk
-        bra.w   .gh_v90_fim
-.gh_v90_gen:
+        moveq   #0,%d6
         move.b  0x0169(%a2),%d6           /* flag do canal de reversao        */
-        andi.w  #0x00ff,%d6
         beq.s   .gh_v90_noarm
+        moveq   #0,%d6
         move.b  0x016a(%a2),%d6           /* familia armada no canal          */
-        andi.w  #0x00ff,%d6
         bra.s   .gh_v90_arm
 .gh_v90_noarm:
-        moveq   #-1,%d6                   /* 0xffffffff: byte baixo ff, e
-                                             nenhuma familia 0x00..0x7f casa   */
+        moveq   #-1,%d6                   /* 0x..ff: nenhuma familia 00..7f */
 .gh_v90_arm:
+        moveq   #0,%d7                    /* V90b: move.b nao limpa a palavra */
         move.b  0x016b(%a2),%d7           /* forca armada (0/2/4)             */
-        andi.w  #0x00ff,%d7
         moveq   #5,%d4
 .gh_v90_gn:
         move.b  (%a1)+,%d5                /* quem rege este slot              */
@@ -466,14 +466,17 @@ gh_v87_bnum:
         bsr.w   .gh_v90_n2
         bra.s   .gh_v90_next
 .gh_v90_super:
-        move.b  0x020a(%a2),%d0           /* medidor de super do ator         */
-        andi.w  #0x00ff,%d0
+        moveq   #0,%d0                    /* V90b: long limpo antes do byte    */
+        move.b  0x020a(%a2),%d0           /* medidor de super do ator          */
         bsr.w   .gh_v90_n2
         bra.s   .gh_v90_next
 .gh_v90_traco:
-        moveq   #0x2d,%d2                 /* '-': disponibilidade desconhecida */
+        moveq   #0x2d,%d2                 /* '-': especial nao armado         */
         PUT87
-        bra.s   .gh_v90_next
+        ZAP87                             /* V90b: DOIS registros por campo.   */
+        bra.s   .gh_v90_next              /* A etapa 1 emitia um, e do traco   */
+                                          /* pra frente o bloco inteiro        */
+                                          /* deslocava um slot (x=0xc6/0x12c). */
 .gh_v90_vazio:
         ZAP87
         ZAP87
@@ -494,10 +497,10 @@ gh_v87_bnum:
         cmpi.w  #0xff,%d2
         beq.s   .gh_v90_n2b
         andi.w  #0x00ff,%d2
-        PUT87                             /* dezena                           */
+        PUT87                             /* dezena                            */
         moveq   #0,%d2
         move.b  1(%a4),%d2
-        PUT87                             /* unidade                          */
+        PUT87                             /* unidade                           */
         rts
 .gh_v90_n2b:
         moveq   #0,%d2
@@ -505,7 +508,13 @@ gh_v87_bnum:
         PUT87
         ZAP87
         rts
-        .else
+        .endif  /* GH_V90_CHAR */
+/* ==========================================================================
+ * .gh_v87_nstart - o corpo da V89, CONGELADO.  Com GH_V90_CHAR=0 ele he o
+ * unico caminho (chip 04208527, byte a byte); com GH_V90_CHAR=1 he o caminho
+ * de quem tem digrafos assados (Boxer, id 10), alcancado pelo ramo acima.
+ * ========================================================================*/
+.gh_v87_nstart:
         lea     gh_v87_off,%a5            /* V89: seis campos diretos por    */
         move.l  %d7,%d0                   /* personagem, sem regra de familia */
         lsl.l   #4,%d0
@@ -553,7 +562,6 @@ gh_v87_bnum:
         addq.l  #1,GH_V87_BNUM
         movem.l (%sp)+,%d0-%d7/%a0-%a6
         rts
-        .endif  /* GH_V90_CHAR (corpo antigo de gh_v87_bnum) */
 
 /* ==========================================================================
  * gh_v87_btst - barras de stun do P2 (4 registros), terceira linha (7),
