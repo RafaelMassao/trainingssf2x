@@ -29,12 +29,12 @@ DIGITOS = set(range(0x30, 0x3a)) | {0x2d}   # '0'..'9' e '-'
 
 
 def labels(cid):
-    """as 6 strings de 8 caracteres do personagem (como no .inc gerado)."""
+    """as 6 strings de G.LN caracteres do personagem (como no .inc)."""
     out = ''
     for rot, fam in G.PAINEL.get(cid, G.PAINEL[0]):
         s = rot if fam is not None else ''
         out += (s + ' ' * G.LN)[:G.LN]
-    out += 'SUPER   '
+    out += 'SUPER' + ' ' * max(0, G.LN - 5)   # V91: celula de G.LN
     return [out[i * G.LN:(i + 1) * G.LN] for i in range(6)]
 
 
@@ -88,6 +88,12 @@ def expected_nums(cid):
     return out
 
 
+PENS = (0x02, 0x09, 0x1b, 0x1d)   # V91: fora do Boxer os rotulos saem com a
+                                   # caneta da familia (0x1b/0x1d); eram invisiveis
+                                   # ao filtro antigo (so 0x02/0x09) -> gate
+                                   # reprovava paineIS que estao corretos
+
+
 def observed(recs):
     """{(x,y): 'A'} de glifos ASCII nas linhas do painel e {(x,y): code} dos
     demais (azulejos digrafos assados, que o painel nativo usa para o chao e
@@ -98,7 +104,7 @@ def observed(recs):
         Y = int(y, 16) & 0xfff
         C = int(c, 16)
         A = int(col, 16) & 0xff
-        if Y not in Laby or A not in (0x02, 0x09):
+        if Y not in Laby or A not in PENS:
             continue
         if 0x8020 <= C <= 0x807e:
             asc.setdefault((X, Y), chr(C & 0xff))
@@ -112,7 +118,7 @@ def observed(recs):
 
 
 def main():
-    cid = int(sys.argv[1], 16) if len(sys.argv) > 1 else 0
+    cid = int(sys.argv[1]) if len(sys.argv) > 1 else 0   # V91: decimal (12 era 0x12=18)
     if len(sys.argv) > 3 and sys.argv[2] == '--dump':
         asc, outros = observed(parse(sys.argv[3]))
         exp = expected(cid)
