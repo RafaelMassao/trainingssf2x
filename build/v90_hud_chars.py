@@ -40,7 +40,8 @@ OUT = ROOT / 'tools/v90_hud_chars.inc'
 
 ROW = 64         # passo da linha de rotulos (lsl.l #6 em gh_v87_blab)
 LN8 = 8          # celula da V90 entregue (6F04A141)
-LN9 = 10         # celula da V91 (teto geometrico: 10 glifos de 8 px)
+LN9 = 9          # celula larga economica (+6 registros no bloco)
+LN10 = 10        # celula larga cheia (teto geometrico: 10 glifos de 8 px)
 NFAM = 0xfe      # numero direto no ator
 NVAZIO = 0xff    # slot sem uso
 
@@ -123,6 +124,44 @@ PAINEL10 = {
      ('JACK KNIFE', 0x06), ('SOBAT CAR', 0x08)],
 }
 
+# V91 (LN=9): mesmo conteudo da tabela de 10, sem espaco -- o espaco gastaria
+# um glifo inteiro.  SOMERSAULT/SHOREOKEN... cabem; o que nao cabe e abreviado
+# em limite de silaba (SPINPILED, SPIRALARR, TIGERLOWK, DEVILREVS).
+PAINEL9 = {
+ 0: [('HADOKEN', 0x00), ('SHORYUKEN', 0x04), ('TATSUMAKI', 0x02),
+     ('REDHADOU', 0x06), ('SHINKHADO', 0x08)],
+ 1: [('FLYHEADBT', 0x00), ('BUTTDROP', 0x04), ('DBLHEADBT', 0x06),
+     ('100HANDS', 0x02), ('OICHTHROW', 0x08)],
+ 2: [('ROLLING', 0x00), ('VERTROLL', 0x04), ('ELECTRIC', 0x02),
+     ('RAINBOW', 0x06), ('SHAVEALL', 0x08)],
+ 3: [('SONICBOOM', 0x00), ('FLASHKICK', 0x02), ('DBL SOMER', 0x04),
+     ('', None), ('', None)],
+ 4: [('HADOKEN', 0x00), ('SHORYUKEN', 0x04), ('HURRICANE', 0x02),
+     ('CRAZYKICK', 0x08), ('', None)],
+ 5: [('BIRDKICK', 0x00), ('HYAKURETS', 0x02), ('KIKOUKEN', 0x04),
+     ('UPKICKS', 0x06), ('SENRETSU', 0x08)],
+ 6: [('SPINPILED', 0x02), ('BEARGRAB', 0x04), ('LARIAT', 0x00),
+     ('FINALATOM', 0x08), ('BANISHFL', 0x0a)],
+ 7: [('YOGAFIRE', 0x00), ('YOGAFLAME', 0x02), ('YOGATELEP', 0x04),
+     ('YOGABLAST', 0x08), ('', None)],
+ 8: [('PSYCRUSH', 0x00), ('SCISSOR', 0x02), ('HEADSTOMP', 0x04),
+     ('DEVILREVS', 0x06), ('KNEEPRESS', 0x08)],
+ 9: [('TIGERSHOT', 0x00), ('TIGERUPP', 0x02), ('TIGERLOWK', 0x04),
+     ('TIGERKNEE', 0x06), ('', None)],
+10: [('G.STRAIG', 0x00), ('G.UPPER', 0x02), ('HEADBUTT', 0x06),
+     ('STRAIGHT', 0x00), ('UPPERDAS', 0x02)],
+11: [('CRYSTAL', 0x00), ('WALLDIVE', 0x02), ('BACKFLIP', 0x04),
+     ('FLIPKICK', 0x0c), ('IZUNAROLL', 0x0a)],
+12: [('CANNONSPK', 0x00), ('SPIRALARR', 0x02), ('SPINKNUCK', 0x04),
+     ('SPINDRIVE', 0x06), ('HOOLIGAN', 0x08)],
+13: [('TOMAHAWK', 0x00), ('TYPHOON', 0x04), ('DBLTYPHO', 0x06),
+     ('', None), ('', None)],
+14: [('REKKA', 0x00), ('FLAMEKICK', 0x02), ('REKKASINK', 0x04),
+     ('CHICKWING', 0x06), ('', None)],
+15: [('SOBATKICK', 0x00), ('MACHGUN', 0x02), ('AIRSLASH', 0x04),
+     ('JACKKNIFE', 0x06), ('SOBATCAR', 0x08)],
+}
+
 # A ordem das seis fontes so importa para a chave (o empacotamento em dois
 # longs); ela vai parada em GH_V87_SNAP e o slot 5 do painel nao-Boxer he
 # SUPER, que le a SEXTA fonte -- por isso 0x20a fecha a lista.
@@ -139,13 +178,13 @@ def linha_txt(cid, ln, tab):
 
 def labels(cid, ln=LN9, tab=None):
     """as 6 strings de `ln` caracteres da linha `cid`."""
-    tab = tab or (PAINEL8 if ln == 8 else PAINEL10)
+    tab = tab or {8: PAINEL8, 9: PAINEL9, 10: PAINEL10}[ln]
     txt = linha_txt(cid, ln, tab)
     return [txt[i * ln:(i + 1) * ln] for i in range(6)]
 
 
 def fams(cid, tab=None):
-    tab = tab or PAINEL10
+    tab = tab or PAINEL9
     out = []
     for _, fam in tab.get(cid, tab[0]):
         if cid == 10:
@@ -172,7 +211,7 @@ for key, v in chars.items():
                 continue
             d[nid] = a.get('move_family') or a['name']
     cat[cid] = d
-for tab, ln in ((PAINEL8, LN8), (PAINEL10, LN9)):
+for tab, ln in ((PAINEL8, LN8), (PAINEL9, LN9), (PAINEL10, LN10)):
     for cid in range(16):
         for rot, fam in tab[cid]:
             if fam is None:
@@ -182,6 +221,7 @@ for tab, ln in ((PAINEL8, LN8), (PAINEL10, LN9)):
             assert rot.replace('.', '').replace(' ', '').isalnum(), (cid, rot)
 # as familias das duas tabelas tem de ser as mesmas (so o nome muda)
 for cid in range(16):
+    assert [f for _, f in PAINEL8[cid]] == [f for _, f in PAINEL9[cid]], cid
     assert [f for _, f in PAINEL8[cid]] == [f for _, f in PAINEL10[cid]], cid
 
 # ------------------------------------------------------------------- gera .inc
@@ -193,8 +233,7 @@ A(' * Painel do HUD por personagem (V90/V91).')
 A(' *   gh_v87_off  17 x 16 B : 6 words = fontes da chave; word6 bit1 =')
 A(' *                          digrafos assados (Boxer); word7 = 0')
 A(' *   gh_v87_lut  17 x 64 B : 6 rotulos; a variante segue GH_V91_LN')
-A(' *                          (8 = V90 entregue, %d = nomes inteiros da V91)'
-  % LN9)
+A(' *                          (8 = V90 entregue, 9/10 = nomes inteiros V91)')
 A(' *   gh_v90_fam  17 x  8 B : familia do especial por slot, 0xfe = numero')
 A(' *                          direto no ator, 0xff = slot vazio')
 A(' *   gh_v90_lab  17 x  8 B : 1 = numero he a forca da familia armada')
@@ -212,9 +251,13 @@ for cid in range(17):
       ', %d, 0             /* %2d %-8s */' % (flag, cid, NOME.get(cid, 'RESERVA')))
 
 A('')
-for ln, tab in ((LN8, PAINEL8), (LN9, PAINEL10)):
-    A('        .if     GH_V91_LN %s 8        /* %s: celula de %d glifos      */'
-      % ('==' if ln == LN8 else '!=', 'V90' if ln == LN8 else 'V91', ln))
+for n, (ln, tab, guard) in enumerate((
+        (LN8, PAINEL8, '.if     GH_V91_LN == 8'),
+        (LN9, PAINEL9, '.elseif GH_V91_LN == 9'),
+        (LN10, PAINEL10, '.else            '))):
+    A('        %-25s/* %d glifos por rotulo%s */'
+      % (guard, ln, ' (V90 entregue)' if n == 0 else
+         ' (V91 economica)' if n == 1 else ' (V91 cheia, teto geometrico)'))
     A('        .align  2')
     A('gh_v87_lut:')
     for cid in range(17):
@@ -223,7 +266,7 @@ for ln, tab in ((LN8, PAINEL8), (LN9, PAINEL10)):
         A('        .ascii  "%s"' % txt)
         A('        .byte   ' + ','.join('0' for _ in range(ROW - ln * 6)) +
           '   /* %2d %-8s */' % (cid, NOME.get(cid, 'RESERVA')))
-    A('        .endif')
+    A('        .endif' if ln == LN10 else '')
     A('')
 A('        .align  2')
 A('gh_v90_fam:')
@@ -258,8 +301,10 @@ if __name__ == '__main__':
     OUT.write_text('\n'.join(L) + '\n')
     # ------------------------------------------------------------------ relatorio
     print('gerado %s (%d B)' % (OUT, OUT.stat().st_size))
-    for cid in range(16):
-        t8 = ' | '.join(x.strip() or '--' for x in labels(cid, LN8, PAINEL8))
-        t9 = ' | '.join(x.strip() or '--' for x in labels(cid, LN9, PAINEL10))
-        print('  id %2d %-8s\n     V90: %s\n     V91: %s' % (cid, NOME[cid], t8, t9))
+for cid in range(16):
+    t8 = ' | '.join(x.strip() or '--' for x in labels(cid, LN8, PAINEL8))
+    t9 = ' | '.join(x.strip() or '--' for x in labels(cid, LN9, PAINEL9))
+    t10 = ' | '.join(x.strip() or '--' for x in labels(cid, LN10, PAINEL10))
+    print('  id %2d %-8s\n     L8 : %s\n     L9 : %s\n     L10: %s'
+          % (cid, NOME[cid], t8, t9, t10))
     print('V90_HUD_CHARS OK')

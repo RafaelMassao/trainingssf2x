@@ -24,3 +24,4 @@ dl-1425.bin WRONG CHECKSUMS:
     EXPECTED: CRC(d6cf5ef5) SHA1(555f50fe5cdf127619da7d854c03f4a244a0c501)
        FOUND: CRC(6ebed2ee) SHA1(ebdd38b69cd5b9f2d00d273c981e16960fbbb4f7)
 WARNING: the machine might not run correctly.
+Average speed: 662.58% (97 seconds)

@@ -100,7 +100,7 @@
         .equ    GH_V87_TAIL,      0
         .endif
         .ifndef GH_V90_CHAR
-        .equ    GH_V90_CHAR,      1
+        .equ    GH_V90_CHAR,      0
         .endif
 
         .globl  training_wrapper
@@ -10033,7 +10033,7 @@ gh_v85_hud85:
  * larga com os nomes inteiros e layout simetrico (0,1,2 no LAB0 e 3,4,5 no
  * R2).  O teto geometrico he 10: rotulo A em 0x66 + 10*8 = 0xB6 contra numero
  * A em 0xBE, e rotulo B em 0xCE + 80 = 0x11E contra numero B em 0x124.        */
-        .equ    GH_V91_LN,      10
+        .equ    GH_V91_LN,      8
         .equ    GH_V87_PGST,    0x00ff7908  /* byte: GH_STATE do quadro atras */
         .equ    GH_V87_DIRTY,   0x00ff7909  /* byte: varrer o rastro uma vez  */
         .equ    GH_V87_TIC,     0x00ff790a  /* word: reforcador periodico     */
@@ -10959,7 +10959,7 @@ gh_v87_hud:
  *   gh_v87_off  17 x 16 B : 6 words = fontes da chave; word6 bit1 =
  *                          digrafos assados (Boxer); word7 = 0
  *   gh_v87_lut  17 x 64 B : 6 rotulos; a variante segue GH_V91_LN
- *                          (8 = V90 entregue, 10 = nomes inteiros da V91)
+ *                          (8 = V90 entregue, 9/10 = nomes inteiros V91)
  *   gh_v90_fam  17 x  8 B : familia do especial por slot, 0xfe = numero
  *                          direto no ator, 0xff = slot vazio
  *   gh_v90_lab  17 x  8 B : 1 = numero he a forca da familia armada
@@ -10988,7 +10988,7 @@ gh_v87_off:
         dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /* 15 DEEJAY   */
         dc.w    0x16a, 0x16b, 0x169, 0x20a, 0x123, 0x05f, 0, 0             /* 16 RESERVA  */
 
-        .if     GH_V91_LN == 8        /* V90: celula de 8 glifos      */
+        .if     GH_V91_LN == 8   /* 8 glifos por rotulo (V90 entregue) */
         .align  2
 gh_v87_lut:
         .ascii  "HADOKEN SHORYU  TATSUMAKREDHADOUSHINKHADSUPER   "
@@ -11025,9 +11025,48 @@ gh_v87_lut:
         .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /* 15 DEEJAY   */
         .ascii  "HADOKEN SHORYU  TATSUMAKREDHADOUSHINKHADSUPER   "
         .byte   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0   /* 16 RESERVA  */
-        .endif
 
-        .if     GH_V91_LN != 8        /* V91: celula de 10 glifos      */
+
+        .elseif GH_V91_LN == 9   /* 9 glifos por rotulo (V91 economica) */
+        .align  2
+gh_v87_lut:
+        .ascii  "HADOKEN  SHORYUKENTATSUMAKIREDHADOU SHINKHADOSUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /*  0 RYU      */
+        .ascii  "FLYHEADBTBUTTDROP DBLHEADBT100HANDS OICHTHROWSUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /*  1 EHONDA   */
+        .ascii  "ROLLING  VERTROLL ELECTRIC RAINBOW  SHAVEALL SUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /*  2 BLANKA   */
+        .ascii  "SONICBOOMFLASHKICKDBL SOMER                  SUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /*  3 GUILE    */
+        .ascii  "HADOKEN  SHORYUKENHURRICANECRAZYKICK         SUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /*  4 KEN      */
+        .ascii  "BIRDKICK HYAKURETSKIKOUKEN UPKICKS  SENRETSU SUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /*  5 CHUNLI   */
+        .ascii  "SPINPILEDBEARGRAB LARIAT   FINALATOMBANISHFL SUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /*  6 ZANGIEF  */
+        .ascii  "YOGAFIRE YOGAFLAMEYOGATELEPYOGABLAST         SUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /*  7 DHALSIM  */
+        .ascii  "PSYCRUSH SCISSOR  HEADSTOMPDEVILREVSKNEEPRESSSUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /*  8 DICTATOR */
+        .ascii  "TIGERSHOTTIGERUPP TIGERLOWKTIGERKNEE         SUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /*  9 SAGAT    */
+        .ascii  "G.STRAIG G.UPPER  HEADBUTT STRAIGHT UPPERDAS SUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /* 10 BOXER    */
+        .ascii  "CRYSTAL  WALLDIVE BACKFLIP FLIPKICK IZUNAROLLSUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /* 11 CLAW     */
+        .ascii  "CANNONSPKSPIRALARRSPINKNUCKSPINDRIVEHOOLIGAN SUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /* 12 CAMMY    */
+        .ascii  "TOMAHAWK TYPHOON  DBLTYPHO                   SUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /* 13 THAWK    */
+        .ascii  "REKKA    FLAMEKICKREKKASINKCHICKWING         SUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /* 14 FEILONG  */
+        .ascii  "SOBATKICKMACHGUN  AIRSLASH JACKKNIFESOBATCAR SUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /* 15 DEEJAY   */
+        .ascii  "HADOKEN  SHORYUKENTATSUMAKIREDHADOU SHINKHADOSUPER    "
+        .byte   0,0,0,0,0,0,0,0,0,0   /* 16 RESERVA  */
+
+
+        .else                    /* 10 glifos por rotulo (V91 cheia, teto geometrico) */
         .align  2
 gh_v87_lut:
         .ascii  "HADOKEN   SHORYUKEN TATSUMAKI RED HADOU SHINKU HADSUPER     "
