@@ -1,0 +1,152 @@
+# V91 — o último quadro das caixas (piso provado) e os rótulos inteiros no painel
+
+Chip desta entrega: **ROM10 CRC `063E2518`** (`delivery/v91_rom10_caixas_zero/`).
+Controles usados na mesma janela: V90 `6F04A141` (entregue), V89 `04208527`,
+V86 `255D11D3`. Gate estrutural `D5AF5DF5` intacto; build default `04208527`
+reproduzido; modo `v90` reproduz `6F04A141` byte a byte.
+
+## 1. MISSÃO 1 — o quadro das caixas: o que foi medido e por que ele não caiu
+
+Estado medido hoje, Boxer (id 10), pulo neutrality, MED = quadros até o primeiro
+frame em que `0xFF87C9` volta a ser par:
+
+| chip | 0000 nada | 1000 só HUD | 0100 só caixas | 1100 HUD+caixas |
+|---|---|---|---|---|
+| V86 `255D11D3` (controle) | 41 | 41 | 41 | 41 |
+| V90 `6F04A141` (entregue) | 41 | 41 | 42 | 43 |
+| **V91 `063E2518` (esta)** | 41 | 41 | 42 | **42** |
+
+Ou seja: o HUD passou a custo zero **também junto com as caixas** (§3), e sobrou
+exatamente **um quadro**, que é o das próprias caixas (fase `0100` = 42 em todos
+os chips com o cache ligado). Esse quadro não caiu nesta sessão; abaixo o que foi
+provado sobre ele, para a próxima iteração não redescobrir o mesmo.
+
+### 1.1 A chave v2 (`GH_V88_KEY=1`, "ponteiro de animação antes dos ids") LIGA, mas é PIOR
+
+A nota da sessão anterior (`docs/V90_HUD_TODOS_PERSONAGENS.md` §9) dizia que a
+variante v2 nunca entrava em `.v88_fill` — `GH_V86_STAT` lido todo zero, MED
+`41/41/46/47`. **Isso era artefato do cinto de medição, não do fonte.**
+`tools/v88_diag.sh` sobe o runner com `jogo.sh start 300 1 0`, isto é, **HITBOX
+desligada**: sem hitbox o módulo `.v86_um` nunca é chamado, então nenhum
+contador do cache se move e a MED sai igual à do cache desligado. Refeito com
+`tools/v91_build.sh` + `tools/v91_probe.sh` (mesmo caminho da entrega,
+`GH_V90_CHAR=1`, **com HIT=1** e os dois lutadores mexendo antes da leitura):
+
+| chip | exato | desloca | miss | >64 | overflow | stores |
+|---|---|---|---|---|---|---|
+| `9A618905` (KEY=1, rótulos 8) | 4331 | 4011 | 80 | 0 | 0 | 82 |
+| `6F04A141` (V90, KEY=0) | 2256 → 4404 | 1681 → 3829 | 57 | 0 | 0 | 59 |
+
+A chave v2 acerta, desloca e grava. Só que a MED piorou:
+
+| chip | 0000 | 1000 | 0100 | 1100 |
+|---|---|---|---|---|
+| `9A618905` KEY=1, rótulos 8 | 41 | 41 | **43** | 44 |
+| `6D45B803` KEY=1 + rótulos 10 | 41 | 41 | **44** | 44 |
+| `6F04A141` controle | 41 | 41 | 42 | 43 |
+
+Motivo: **o ponteiro do frame de animação muda quase todo quadro durante o
+pulo.** Comparar o ponteiro primeiro (`move.l 0x1a(%a6)` contra o valor salvo)
+quase nunca acerta; cada quadro cai no ramo lento, que lê os dois longwords da
+ROM (`8(%a3)`/`c(%a3)`), compara os ids e ainda escreve o ponteiro novo no
+cabeçalho do bloco. É mais trabalho por quadro do que o `jsr .v86_key` + sete
+`cmp.l` da chave atual. **A rota (a) do briefing ("ponteiro primeiro") está
+morta por medida.**
+
+### 1.2 O que o quadro custa, então
+
+As ablações da V88 (`docs/V88_CAIXAS_ZERO.md` §3, chip `505B413A`) já tinham
+mostrado: pular a chave inteira dá 41; tirar **uma** peça (escrita do cache,
+`add.l` da cópia, leitura da ROM, leitura dos quatro porteiros, conferência do
+translado) dá 42 em cada; tirar **as três juntas** (`GH_V88_DIAG=56` = não lê
+ROM, não lê porteiros, não confere translado) dá **41** mantendo a cópia
+`move.l/add.l/move.l` e as 80 caixas desenhadas. O spin calibrado (+1800 ciclos
+= nada, +5400 ciclos = +1 MED) fixa o valor de um quadro em ~5,4 mil ciclos: o
+caminho quente da chave está ~meio quadro acima do limiar e cada uma das três
+peças vale ~1,5–2 mil ciclos por quadro.
+
+Conclusão para a próxima sessão — o único caminho que sobra é **tirar as três
+leituras do caminho quente sem quebrar a semântica**, não reordená-las:
+
+1. **ROM**: os ids da pose precisam chegar em RAM já combinados (rota b/c). No
+   rebuild (`.v86_store`/`.v88_fill`) assar, além dos registros, os dois longs
+   `code`+`nx/ny` prontos por caixa em uma tabela do bloco; o caminho quente
+   passaria a comparar dois longwords da RAM do ator (`0x1a`, `0x34`) contra o
+   salvo e **não tocar a EPROM de programa**.
+2. **Porteiros (`0x143`, `0x181`, `0x1a1`, `0x1bf`)**: eles só mandam em dois
+   registros (grab chão / grab ar). Ler os quatro uma vez por rebuild, guardar o
+   resultado num long do cabeçalho e conferir esse long por quadro.
+3. **Translado**: as quatro conferências assinadas do bbox viram uma margem
+   assinada calculada no assar (`mín(x)-ESQ`, `máx(x)-ESQ`, `mín(y)`, `máx(y)`)
+   e dois `cmp.w` por quadro; dx/dy já vêm do delta cru
+   (`posx_now - posx_salvo`, `base_y_salvo - base_y_now`), sem `sub.w ESQ`,
+   `addi.w #239` e `add.w TOP`.
+
+Com isso o quente seria: ler 4 longs do ator (ponteiro, `0x34`, `0x64`, `0x68`),
+2 `cmp.l` de ids assados, 2 `cmp.w` de margem e a cópia. Estimativa: ~700
+ciclos/lutador/quadro contra os ~2 400 de hoje — folga suficiente para os
+1 400 ciclos que faltam. Enquanto isso não for medido, **o piso provado das
+caixas continua 42** e a ROM recomendada para quem só quer 41/41/41/41 é a V86.
+
+## 2. MISSÃO 2 — rótulos inteiros: célula de 9 glifos, nomes do catálogo
+
+`tools/v87_hud_zero.inc` ganhou o knob de montagem `GH_V91_LN` (8 = V90 entregue,
+9 e 10 = célula larga). Com 9 ou 10 o layout fica simétrico: rótulos 0,1,2 em
+`GH_V87_LAB0` e 3,4,5 em `GH_V87_R2`, cada rótulo com `GH_V91_LN` registros de
+8 B. Teto geométrico = 10 glifos: `0x66 + 10*8 = 0xB6` contra o número em
+`0xBE`, e `0xCE + 80 = 0x11E` contra o número em `0x124` — com 11 colaria no
+número. Nada foi movido: alinhamento das quatro colunas, passo de linha
+(0x0c) e cor/fonte do menu de treino ficaram como foram aprovados.
+
+Custo medido (Boxer, duas rodadas por chip, controle na mesma janela):
+
+| célula | registros do bloco | 1000−0000 | 0100 | 1100 |
+|---|---|---|---|---|
+| 8 glifos (V90) | 92 | 0 | 42 | 43 |
+| **9 glifos (V91)** | **98** | **0** | **42** | **42** |
+| 10 glifos | 104 | 0 | 42 | **44** |
+
+- **9 glifos é o layout que fica em custo zero**: `1000 = 41` (painel sozinho não
+  custa nada) e, o que a V90 não conseguia, `1100 = 42 = 0100` — o painel junto
+  com as caixas voltou a não acrescentar nada. Medido duas vezes (`c9r3`,
+  `c9r4`) contra o controle dando 43 duas vezes (`c0r3`, `c0r4`) na mesma janela.
+  `rec` 153/187/233/267, `til` 39168/47872/59648/68352 e `PLOW` 0/0/80/80 ficaram
+  **idênticos ao controle registro a registro**, então o ganho não veio de
+  desenhar menos: as caixas continuam sendo as mesmas 80 caixas.
+- 10 glifos (nomes com espaço: `SONIC BOOM`, `FLASH KICK`, `KNEE PRESS`)
+  **custa um quadro** na fase combinada (44, reproduziu em três rodadas) — ficou
+  de fora da entrega por isso. A tabela continua gerada (`PAINEL10`) e montar o
+  chip é `LN=10 bash tools/v91_build.sh <saida> 0 0 0 104 1 10` (CRC `E8F6A266`).
+
+Os nomes vêm do `move_family` de `reversal_base/CATALOGO_REVERSAL.json` — o
+mesmo catálogo que gera `tools/rev_catalog_v11.inc`; `tools/v90_hud_chars.py`
+monta as três tabelas (`PAINEL8`/`PAINEL9`/`PAINEL10`) com assert cruzado de que
+as **famílias não mudaram** entre as larguras, então trocar a largura não troca
+o que o número mostra. O que não coube em 9 é abreviado em limite de sílaba.
+
+| id | lutador | rótulos de 8 (V90) | rótulos de 9 (V91) |
+|---|---|---|---|
+| 0 | Ryu | HADOKEN SHORYU TATSUMAK REDHADOU SHINKHAD | HADOKEN SHORYUKEN TATSUMAKI REDHADOU SHINKHADO |
+| 1 | E.Honda | FLYHEADB BUTTDROP DBLHEADB HANDS OICHTHRO | FLYHEADBT BUTTDROP DBLHEADBT 100HANDS OICHTHROW |
+| 2 | Blanka | ROLLING VERTROLL ELECTRIC RAINBOWR SHAVEROL | ROLLING VERTROLL ELECTRIC RAINBOW SHAVEALL |
+| 3 | Guile | SONICBOO FLASHKIC DBLSOMER | SONICBOOM FLASHKICK DBL SOMER |
+| 4 | Ken | HADOKEN SHORYU TATSUMAK CRAZYKCK | HADOKEN SHORYUKEN HURRICANE CRAZYKICK |
+| 5 | Chun-Li | SPINNING HYAKURET KIKOUKEN UPKICKS SENRETSU | BIRDKICK HYAKURETS KIKOUKEN UPKICKS SENRETSU |
+| 6 | Zangief | SPINPILE BEARGRAB LARIAT FINALATM BANISHFL | SPINPILED BEARGRAB LARIAT FINALATOM BANISHFL |
+| 7 | Dhalsim | YOGAFIRE YOGAFLAM YGATELEP YOGABLST | YOGAFIRE YOGAFLAME YOGATELEP YOGABLAST |
+| 8 | Balrog | PSYCHOCR SCISSORK HEADSTMP DEVILREV KNEEPRES | PSYCRUSH SCISSOR HEADSTOMP DEVILREVS KNEEPRESS |
+| 9 | Sagat | TIGERSHT TIGERUPP TIGERLOW TIGERKNE | TIGERSHOT TIGERUPP TIGERLOWK TIGERKNEE |
+| 10 | Boxer | (digrafos assados, inalterados) | G.STRAIG G.UPPER HEADBUTT STRAIGHT UPPERDAS |
+| 11 | Vega | CRYSTFLS WALLDIVK BACKFLIP FLIPKICK IZUNAROL | CRYSTAL WALLDIVE BACKFLIP FLIPKICK IZUNAROLL |
+| 12 | Cammy | CANNONSP SPIRALAR SPINKNUK SPINDRIV HOOLIGAN | CANNONSPK SPIRALARR SPINKNUCK SPINDRIVE HOOLIGAN |
+| 13 | T.Hawk | TOMAHOAK MEXTYPHO DBLTYPHO | TOMAHAWK TYPHOON DBLTYPHO |
+| 14 | Fei Long | REKKA FLAMEKIC REKKASIN CHICKWNG | REKKA FLAMEKICK REKKASINK CHICKWING |
+| 15 | Dee Jay | SOBATKIC MACHGUNN AIRSLASH JACKKNIF SOBATCAR | SOBATKICK MACHGUN AIRSLASH JACKKNIFE SOBATCAR |
+
+Correção de conteúdo aproveitada: na V90 o slot 2 do Ken dizia `TATSUMAK` para a
+família `0x02`, que no catálogo do Ken é **Hurricane Kick** — passou a
+`HURRICANE`. (Tatsumaki é do Ryu; o catálogo tem razão.)
+
+## 3. Gates e provas
+
+Ver `delivery/v91_rom10_caixas_zero/evidencia/`. (preenchido abaixo)

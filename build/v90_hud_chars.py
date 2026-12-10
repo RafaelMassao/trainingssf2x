@@ -162,6 +162,11 @@ PAINEL9 = {
      ('JACKKNIFE', 0x06), ('SOBATCAR', 0x08)],
 }
 
+# AlCUNS/`tools/v90_hud_expect.py` usam LN/PAINEL como a variante do chip
+# entregue na V91: celula de 9 glifos.
+LN = LN9
+PAINEL = PAINEL9
+
 # A ordem das seis fontes so importa para a chave (o empacotamento em dois
 # longs); ela vai parada em GH_V87_SNAP e o slot 5 do painel nao-Boxer he
 # SUPER, que le a SEXTA fonte -- por isso 0x20a fecha a lista.
@@ -301,10 +306,10 @@ if __name__ == '__main__':
     OUT.write_text('\n'.join(L) + '\n')
     # ------------------------------------------------------------------ relatorio
     print('gerado %s (%d B)' % (OUT, OUT.stat().st_size))
-for cid in range(16):
-    t8 = ' | '.join(x.strip() or '--' for x in labels(cid, LN8, PAINEL8))
-    t9 = ' | '.join(x.strip() or '--' for x in labels(cid, LN9, PAINEL9))
-    t10 = ' | '.join(x.strip() or '--' for x in labels(cid, LN10, PAINEL10))
-    print('  id %2d %-8s\n     L8 : %s\n     L9 : %s\n     L10: %s'
-          % (cid, NOME[cid], t8, t9, t10))
+    for cid in range(16):
+        t8 = ' | '.join(x.strip() or '--' for x in labels(cid, LN8, PAINEL8))
+        t9 = ' | '.join(x.strip() or '--' for x in labels(cid, LN9, PAINEL9))
+        t10 = ' | '.join(x.strip() or '--' for x in labels(cid, LN10, PAINEL10))
+        print('  id %2d %-8s\n     L8 : %s\n     L9 : %s\n     L10: %s'
+              % (cid, NOME[cid], t8, t9, t10))
     print('V90_HUD_CHARS OK')
