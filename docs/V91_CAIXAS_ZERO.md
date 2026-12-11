@@ -11,11 +11,14 @@ reproduzido; modo `v90` reproduz `6F04A141` byte a byte.
 > reaproveitava `cfg$tag`/`nvram$tag` de execuções anteriores, e isso desloca a
 > fase `0000` em 1 MED e o `rec` em +8.  A linha da V86 abaixo **estava errada**
 > (o real é 41/44/42/45) e as atribuições de §1.1/§1.2 à chave de pose **não se
-> sustentam**: com o harness limpo, `DIAG=2` (`B9658F65`) e `DIAG=56` (`21DAE5FE`)
-> dão 42 nas duas rodadas, e a sonda que impede o rebuild (`GH_V93_FORCE`,
-> `75922F16`) também dá 42.  O piso provado continua 42, mas a causa é a
-> **quantidade de registros emitidos** — medido: 20 registros = 41 (grátis), 40 e
-> 80 registros = 42 — não a chave.
+> sustentam**: com o harness limpo, `DIAG=2` (`B9658F65`) e `DIAG=56` (`21DAE5FE`) dão 42,
+> e a sonda que impede o rebuild (`GH_V93_FORCE`, `75922F16`) também dá 42.  A
+> substituta ("o quadro é a contagem de registros: ~20 = grátis") **caiu no dia
+> seguinte**, quando se descobriu que a tag precisava ser isolada por FASE e não só
+> por execução (`tools/v93_med.sh` reescrito): com 3 rodadas, 10/20/40/80 registros
+> dão todos 42.  O piso 42 permanece e o único corte que funcionou até aqui foi
+> `GH_V94_ZD` (não reescrever o que não se moveu): 0100 = 41 em 3/3 rodadas.  Ver
+> `docs/V93_FILA_E_CURVA.md` §1-§4.
 
 Estado medido hoje, Boxer (id 10), pulo neutrality, MED = quadros até o primeiro
 frame em que `0xFF87C9` volta a ser par:

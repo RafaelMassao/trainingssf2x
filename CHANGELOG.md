@@ -293,3 +293,21 @@ coexistem nesse momento — comportamento idêntico ao da V42, deixado como est�
 - Teoria do comprimento da varredura da fila REFUTADA: `tools/v93_base.sh` descola o
   pool para o registro 640 (hi medido cai de 879 para 719, nz 233 -> 170) e a fase 0100
   continua 42 nas duas rodadas.  Base 736 (CD7F30E1) = 42.  Nao e o indice, e a contagem.
+
+
+## 2026-12-11 (V94) - segundo defeito do cinto e o primeiro ganho real (ZD)
+- `tools/v93_med.sh` reescrito: **uma tag por (chip, rodada, fase)**.  Com o defeito A
+  consertado ainda sobrava contaminação entre fases da mesma tag: a variante de 10
+  registros deu 41 numa ordem de fases e 42 noutra.  Cai a "curva com joelho em ~10
+  registros" e, com ela, a rota do sprite blocado (que já estava morta por espaço:
+  249 células livres em 131072, nenhum grupo de 16 alinhado).
+- Sondas novas: `GH_V94_SLIM` (copia so o long de coordenada, 58 -> ~34 ciclos) e
+  `GH_V94_ZD` (translado zero => nenhuma escrita; o pool baixo nao e varrido por
+  quadro, a V40 limpa so a sobra).  Gate: os dois em 0 montam 063E2518.
+- Medido 3 rodadas, fases isoladas, controle na mesma janela:
+  `ctrl 0100 = 42/42/42`, `SLIM 42/42/42`, **`ZD 41/41/41`**, `SLIM+ZD 42/42/42`.
+  As caixas ficam de custo zero SOZINHAS.  No caso combinado nada mudou para o ZD
+  (`1100 = 43`) e o SLIM baixou para 42 sem explicacao ainda - nao-aditividade
+  (41 HUD + 41 caixas = 43 juntos) e o proximo objeto de medida.
+- Ferramentas: `tools/v94_build.sh`, `tools/v94_diag.sh` (reabre as ablacoes da
+  chave no cinto correto), `tools/v93_base.sh`.  Doc: `docs/V93_FILA_E_CURVA.md`.

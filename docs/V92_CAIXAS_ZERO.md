@@ -179,8 +179,14 @@ tag isolada):
   existiam;
 * `GH_V93_FORCE` (`75922F16`) = 42, `GH_V93_OFF` (`4B78AC75`, registros fora da
   tela) = 42;
-* régua de contagem: **10 registros = 41**, 20 = 42, 40 = 42, 80 = 42.
+* régua de contagem: 10/20/40/80 registros dão todos **42** quando a tag é
+  isolada por fase (`tools/v93_med.sh` reescrito). A "curva com joelho em ~10
+  registros" foi a última medição herdada a cair - ver `docs/V93_FILA_E_CURVA.md`
+  §2. Não existe orçamento de contagem, e a rota do sprite blocado morre junto:
+  as EPROMs gráficas não têm espaço (varrido 2026-12-11: das 131072 células do
+  espaço endereçado pelo `code`, 130823 estão usadas, as 249 livres não formam
+  NENHUM grupo de 16 alinhado, e o bloco CPS-2 consome grupo por linha).
 
-Conclusão substituta: **o quadro é a contagem de registros**, ~10 por lutador é o
-orçamento de custo zero; a rota viável é o sprite blocado (`GH_V40_BLK`, nx/ny no
-atributo) com os azulejos vizinhos tornados cópias idênticas na EPROM de gráficos.
+Conclusão substituta: o quadro vem do **trabalho por quadro** do caminho quente,
+e o primeiro corte que funcionou foi não refazer trabalho redundante - ver a
+sonda `GH_V94_ZD` (translado zero => nenhuma escrita), 0100 = 41 em 3/3 rodadas.
