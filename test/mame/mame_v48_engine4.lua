@@ -182,7 +182,9 @@ local function fecha()
         local y = prog:read_u16(base + i * 8 + 2)
         local c = prog:read_u16(base + i * 8 + 4)
         local a = prog:read_u16(base + i * 8 + 6)
-        k = (k + (x ~= 0 or y ~= 0 or c ~= 0 or a ~= 0) and 1 or 0) % 1000000007
+        -- V94: `+` amarra antes de `and`, entao a expressao antiga somava um
+        -- booleano (erro lua na linha, sonda muda).  Parenteses no termo.
+        k = (k + ((x ~= 0 or y ~= 0 or c ~= 0 or a ~= 0) and 1 or 0)) % 1000000007
         h = (h * 31 + x) % 4294967296
         h = (h * 31 + y) % 4294967296
         h = (h * 31 + c) % 4294967296
@@ -202,6 +204,18 @@ local function fecha()
         prog:read_u16(0x701900 + 320 + i * 8 + 6))
     end
     say(string.format('%s V86ACC %s pool_acumulado=%08x\n', TAG, s.c, (V86H or {})[s.c] or 0))
+    local zn = (V86NZ or {})[s.c] or { n = 0, min = 0, sum = 0, cheios = 0, suma = 0 }
+    say(string.format('%s V86NZ %s amostras=%d nzB_min=%d nzB_soma=%d cheios=%d nzA_soma=%d\n',
+        TAG, s.c, zn.n, zn.min, zn.sum, zn.cheios, zn.suma))
+    -- V96: o que o salto provado gravou como "destino do ultimo write" dos dois
+    -- blocos, quantos blocos ele pulou e se o jogo encostou no pool.  A palavra em
+    -- +4/+5 vem (n,valido) porque a maquina e big-endian.
+    if tonumber(os.getenv('V96_STATS') or '0') ~= 0 then
+      say(string.format('%s V96ST %s st1=%06x/%04x st2=%06x/%04x skips=%d coll=%d/%d\n',
+          TAG, s.c, prog:read_u32(0x00ff77f0), prog:read_u16(0x00ff77f4),
+          prog:read_u32(0x00ff77f8), prog:read_u16(0x00ff77fc),
+          prog:read_u16(0x00ff77f6), prog:read_u16(0x00ff77fe), prog:read_u16(0x00ff7fe0)))
+    end
     say(string.format('%s V86DUMP %s pool_naozero=%d PLOW=%d PBEG=%06x SUSE=%d ass=%04x/%04x nrec=%d/%d kbuf=%08x,%08x | %s\n',
         TAG, s.c, n, w(0x00ff7fb8), prog:read_u32(0x00ff7d78), prog:read_u32(0x00ff7d80),
         prog:read_u16(0x00ff7100 + 46), prog:read_u16(0x00ff7470 + 46),
@@ -259,17 +273,41 @@ emu.register_frame_done(function()
   -- que e onde eles aparecem no fim do quadro) a cada 5 quadros.  Dois chips com
   -- acumulador igual desenharam o MESTRA stream de registros no MESMO quadro,
   -- com a mesma cor e o mesmo pixel -- prova muito mais forte que rec/til.
+  -- V94: dois bugs consertados aqui.  (a) `s` nao existe dentro de
+  -- register_frame_done -- o estado e `st` -- entao com V86_DUMP=1 a sonda
+  -- morria em "attempt to index a nil value (global 's')" e o RES nunca era
+  -- impresso (a execucao virava um loop de erro, 68 mil linhas de log).
+  -- (b) o hash varria SO o banco B (0x709900), que neste build (GH_V40_MIR=0)
+  -- nunca e escrito: varre os DOIS, porque as caixas moram no A (0x701900).
   if tonumber(os.getenv('V86_DUMP') or '0') ~= 0 and st.n % 5 == 0 then
     V86H = V86H or {}
+    V86NZ = V86NZ or {}
     local hb = 0
-    for i = 0, 223 do
-      local b0 = 0x709900 + i * 8
-      hb = (hb * 31 + prog:read_u16(b0)) % 4294967296
-      hb = (hb * 31 + prog:read_u16(b0 + 2)) % 4294967296
-      hb = (hb * 31 + prog:read_u16(b0 + 4)) % 4294967296
-      hb = (hb * 31 + prog:read_u16(b0 + 6)) % 4294967296
+    local nz = { 0, 0 }
+    for _, base in ipairs({ 0x701900, 0x709900 }) do
+      local j = (base == 0x701900) and 1 or 2
+      for i = 0, 223 do
+        local b0 = base + i * 8
+        local x = prog:read_u16(b0)
+        local y = prog:read_u16(b0 + 2)
+        local c = prog:read_u16(b0 + 4)
+        local a = prog:read_u16(b0 + 6)
+        if x ~= 0 or y ~= 0 or c ~= 0 or a ~= 0 then nz[j] = nz[j] + 1 end
+        hb = (hb * 31 + prog:read_u16(b0)) % 4294967296
+        hb = (hb * 31 + prog:read_u16(b0 + 2)) % 4294967296
+        hb = (hb * 31 + prog:read_u16(b0 + 4)) % 4294967296
+        hb = (hb * 31 + prog:read_u16(b0 + 6)) % 4294967296
+      end
     end
-    V86H[s.c] = ((V86H[s.c] or 0) * 31 + hb) % 4294967296
+    V86H[st.c] = ((V86H[st.c] or 0) * 31 + hb) % 4294967296
+    -- V96: nao basta o hash do ultimo quadro.  "Minimo de registros nao-zero por
+    -- quadro amostrado" e a prova de que NENHUM traco sumiu em nenhum instante;
+    -- `cheios` conta os quadros com os 80 registros inteiros.
+    local z = V86NZ[st.c] or { n = 0, min = 1e9, sum = 0, cheios = 0, suma = 0 }
+    z.n = z.n + 1; z.sum = z.sum + nz[2]; z.suma = z.suma + nz[1]
+    if nz[2] < z.min then z.min = nz[2] end
+    if nz[2] == 80 then z.cheios = z.cheios + 1 end
+    V86NZ[st.c] = z
   end
   if st.n % 15 == 0 then
     prog:write_u8(HUD_ON, st.h); prog:write_u8(HIT_ON, st.t)

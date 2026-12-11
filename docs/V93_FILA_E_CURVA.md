@@ -45,6 +45,31 @@ porteiros, 32 = pula conta do delta e as 4 conferências de bbox, 63 = tudo fora
 
     (preencher após a régua: FDFFC0D7 d1 | B9658F65 d2 | 21DAE5FE d32 | 64AE02B4 d63)
 
+Régua feita (`V93_RODADAS=3 V93_FASES="0100,1100"`, 3/3 rodadas idênticas):
+
+| chip | CRC32 | 0100 | 1100 |
+|---|---|---|---|
+| controle `063E2518` | `063E2518` | 42 | 43 |
+| d1 (laço roda, não escreve) | `FDFFC0D7` | 42 | 43 |
+| **d2 (pula `.v86_key`+7 `cmp.l`)** | `B9658F65` | **41** | 43 |
+| d32 (pula conta do delta + 4 bbox) | `21DAE5FE` | 42 | 43 |
+| **d63 (módulo todo fora)** | `64AE02B4` | **41** | **42** |
+
+Leitura:
+
+- Em `0100` o quadro que falta está **dentro da chave**: tirar `.v86_key` + os 7
+  `cmp.l` (d2) baixa para 41, exatamente como o `GH_V94_ZD` baixa. d1 (só as
+  escritas fora) **não** baixa ⇒ o laço de cópia em si não é o gargalo ali, o
+  caminho inteiro do acerto é.
+- Em `1100` **nenhuma** ablação parcial mexe: 43 com d1, d2 e d32; só d63 (tudo
+  fora) baja para 42. E 42 ainda é **pior que os 41 do `1000`** com o mesmo
+  `1100`... ou seja, com o painel ligado existe um quadro que não está nem na
+  chave nem no laço de cópia — está no caminho que d63 não cobre: as 5 passadas
+  `.v37_lutador` + `.v86_store` do **rebuild** (miss).
+
+Isso inverte a prioridade: em `1100` o inimigo é o rebuild, não a chave. E o ZD
+por definição só serve onde o rebuild **não** acontece.
+
 ## 4. O GANHO: `GH_V94_ZD` — não reescrever o que não se moveu
 
 A chave do cache devolve `%d6 = (dx<<16)|dy`, o translado acumulado desde o último
@@ -73,6 +98,64 @@ Medição (3 rodadas, fases isoladas, controle na mesma janela):
 
 **As caixas passaram a custo zero sozinhas** (`0100 = 41 = 0000`), reproduzido três
 vezes. Falta o caso combinado, que é o uso real (§5).
+
+### RETRATAÇÃO — o ZD é TRAPAÇA, as caixas não ficaram zero
+
+A frase acima durou uma hora. `tools/v94_dump.sh` mede o CONTEÚDO do pool no
+instante em que a máquina já varreu o quadro (`register_frame_done`) e devolve
+`V86HASH B=<hash>/<registros não-zero>`. Os números, 100% reproduzíveis:
+
+| chip | `0100` B | `1100` B | MED `0100` |
+|---|---|---|---|
+| `063E2518` (entrega) | `141d1768/**80**` | `141d1768/**80**` | 42 |
+| `DBCFF43F` (ZD) | `3c291d34/**40**` | `3c291d34/**40**` | **41** |
+| `B213C510` (SLIM) | `c7bedaba/78` | `c92d0931/79` | 42 |
+
+Com o ZD **metade dos registros desaparece da fila no quadro desenhado**: o
+`MED=41` não é "caixa de graça", é **caixa ausente** — o bloco de um lutador
+deixa de ser escrito nos 93% de quadros em que o translado é zero, e o pool não
+segura o valor do quadro anterior como o §4 afirmava. A premissa da V40 — "o
+conteúdo de 0x701900 em diante continua valendo porque o jogo não limpa aquela
+região" — **não vale para a região que o overlay usa**: o que a V40 enxerga é a
+sobra do cursor, não a persistência dos nossos registros. Logo:
+
+- **ZD está morto.** Não existe ganho por "não escrever": o que não é escrito não
+  aparece na tela. Isso enterra a família inteira de ideias de "cache persistente
+  do pool" (RAW, FORCE, OFF, ZD) — todas as que mediram 41 mediram porque
+  **deixaram de desenhar**, não porque economizaram.
+- O que sobra como ganho honesto é **escrever menos por registro** (SLIM,
+  78/80 registros preservados, `1100` = 42 em 3 rodadas) e **fazer menos
+  trabalho por quadro fora da escrita** (§5.1).
+
+A sonda de dump estava quebrada desde que foi escrita, e foi isso que deixou a
+família ZD viver tanto: `poolhash` fazia `(k + booleano)` (o `+` amarra antes do
+`and` no Lua) e o acumulador por quadro indexava `s`, que não existe dentro de
+`register_frame_done` (o nome é `st`). Com `V86_DUMP=1` a sonda entrava em loop
+de erro — 68 321 linhas de `V86` repetidas, nenhum `RES`, 7,8 MB de log, 1500 s
+de mame queimados. Os dois bugs foram consertados em
+`reversal_impl/mame_v48_engine4.lua`, e o acumulador agora varre os DOIS pools
+(o banco B, onde os registros realmente moram neste build, e o A).
+
+### 5.1 Onde está o quadro do caso combinado (medido, não teorizado)
+
+Com os knobs de atribuição que já existem no módulo, 2 rodadas idênticas:
+
+| fase | o que pula | `063E2518` | SLIM |
+|---|---|---|---|
+| `1100` | nada | 43 | **42** |
+| `1101` | `SKIP_DRAW` (geometria + escrita das caixas) | **41** | **41** |
+| `1110` | `SKIP_PAL` (a chamada de `.v38_pal`) | **42** | 43 |
+
+Caem duas conclusões: (a) cortando o desenho o MED volta exatamente ao piso de
+41 ⇒ não sobra custo de hook, de gate nem de fila nativa — o quadro inteiro está
+em "geometria + escrita"; (b) a rotina de paleta, que desde a V38.1 não varre
+mais nada (seis canetas fixas, escritas idempotentes), ainda custa **um quadro
+inteiro** no caso combinado. Isso é trabalho repetido por quadro e é o alvo da
+V95: chamar `.v38_pal` uma vez a cada N quadros, mas só quando HITBOX ligado,
+menu fechado, luta em andamento e paleta já pintada (`GH_V38_EST=1`) — em
+transição um dos gates cai e a chamada acontece no mesmo quadro, então o jogo
+nunca fica com as canetas presas na gente. Sondas montadas: `60E718ED` (N=4),
+`268936EA` (N=2), `EC3B44E3` (N=8), `BF4B937D` (SLIM+N=4).
 
 Prova visual ainda pendente de registro nesta sessão: rodada real do `sz`
 (`/tmp/rodada_sz.png`, `/tmp/rodada_sz_zoom.png`) mostrou painel legível

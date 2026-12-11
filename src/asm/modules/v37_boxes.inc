@@ -288,6 +288,15 @@
         .equ    GH_V38_LINES,   0x00ff7f84  /* 6 bytes: linha de cada slot      */
         .equ    GH_V38_BANK,    0x00ff7f8a  /* byte: banco varrido no quadro    */
         .equ    GH_V38_EST,     0x00ff7f8b  /* byte: HITBOX estava ligado?      */
+        .equ    GH_V95_PALCNT,  0x00ff7a3c  /* V95: conta quadros entre repintas */
+        .equ    GH_V96_ST1,     0x00ff77f0  /* V96: long destino do ultimo write P1   */
+        .equ    GH_V96_ST1N,    0x00ff77f4  /*      n daquele write                   */
+        .equ    GH_V96_ST1V,    0x00ff77f5  /*      0xA5 = o destino ainda vale       */
+        .equ    GH_V96_SKIPS,   0x00ff77f6  /*      word: blocos pulados na fase      */
+        .equ    GH_V96_ST2,     0x00ff77f8  /*      idem, bloco do P2                 */
+        .equ    GH_V96_ST2N,    0x00ff77fc
+        .equ    GH_V96_ST2V,    0x00ff77fd
+        .equ    GH_V96_COLL,    0x00ff77fe  /*      word: espelho de GH_V40_COLL      */
 /* "esta linha e nossa" mora em UM BYTE POR SLOT, nao em bit de RAM: no 68000 a
    numeracao de bit de um operando de MEMORIA comeca no bit mais significativo e
    a de um registrador de dados comeca no menos significativo, entao BSET/BCLR
@@ -555,6 +564,12 @@
         .ifndef GH_V93_OFF
         .equ    GH_V93_OFF,     0           /* V93: registros fora da tela       */
         .endif
+        .ifndef GH_V96_ZD2
+        .equ    GH_V96_ZD2,     0           /* V96: pula a copia com prova        */
+        .endif
+        .ifndef GH_V95_PALDIV
+        .equ    GH_V95_PALDIV,  0           /* V95: repinta a paleta 1 em N      */
+        .endif
         .ifndef GH_V94_SLIM
         .equ    GH_V94_SLIM,    0           /* V94: copia so da coordenada       */
         .endif
@@ -739,8 +754,12 @@ gh_v37_boxes_v37:
         move.l  #GH_V40_SSTK,%sp
         .endif
         move.b  #1,GH_V40_BREAD             /* entramos na cauda da fila         */
-        cmpi.b  #0xa5,GH_V37_SENT
+        cmpi.b  #0xa5,GH_V37_SENT           /* GH_V96_ZD2_SENT: seed mais longo   */
+        .if     GH_V96_ZD2
+        beq.w   .v37_vivo
+        .else
         beq.s   .v37_vivo
+        .endif
         move.b  #0xa5,GH_V37_SENT           /* 1a passada desde o reset       */
         clr.b   GH_V37_HIT_ON               /* a RAM sobe 0xFF: comeca OFF     */
         .if GH_V40_PSTK
@@ -752,6 +771,19 @@ gh_v37_boxes_v37:
         clr.b   GH_V83_NOWRITE              /* V83: a RAM sobe 0xFF: tem de zerar */
         .endif
         clr.w   GH_V38_PLOW                 /* idem: sem rastro no pool baixo   */
+        .if     GH_V96_ZD2
+        clr.l   GH_V96_ST1                  /* V96: nenhum destino vale ainda      */
+        clr.l   GH_V96_ST2
+        move.b  #0,GH_V96_ST1V
+        move.b  #0,GH_V96_ST2V
+        clr.w   GH_V96_SKIPS
+        move.w  GH_V40_COLL,GH_V96_COLL
+        .endif
+
+        .if     GH_V95_PALDIV
+        move.b  #1,GH_V95_PALCNT            /* V95: 1o quadro chama na hora     */
+        .endif
+
         move.b  #1,GH_V40_NOST            /* V40f: carimbo DESLIGADO: nunca   */
                                            /* acerta com o dummy animado e so    */
                                            /* gasta testes; knob liga p/ medir   */
@@ -782,7 +814,29 @@ gh_v37_boxes_v37:
         bra.w   .v40_pal_off
 .v40_pal_on:
         move.b  #2,GH_V40_BREAD             /* indo para a rotina de paleta      */
+        .if     GH_V95_PALDIV
+/* V95 - paleta periodica.  Os tres gates abaixo sao os MESMOS testados logo
+   abaixo (.v40_pal_off): se qualquer um deles cair, a rotina precisa rodar
+   AGORA porque e ela que devolve as canetas ao jogo.  Com os tres ligados e a
+   paleta ja pintada (EST=1), o que .v38_pal faz e repintar o mesmo valor --
+   entao podemos esperar N quadros sem mudar um pixel da tela. */
+        tst.b   GH_V37_HIT_ON
+        beq.s   .v95_palvai
+        tst.b   MENU_OPEN
+        bne.s   .v95_palvai
+        cmpi.w  #0x000a,0x00ff8008
+        bne.s   .v95_palvai
+        tst.b   GH_V38_EST
+        beq.s   .v95_palvai
+        subq.b  #1,GH_V95_PALCNT
+        bne.s   .v95_palomit
+        move.b  #GH_V95_PALDIV,GH_V95_PALCNT
+.v95_palvai:
         jsr     .v38_pal
+.v95_palomit:
+        .else
+        jsr     .v38_pal
+        .endif
         move.b  #3,GH_V40_BREAD             /* paleta devolveu OK                */
 .v40_pal_off:
         tst.b   GH_V37_HIT_ON
@@ -838,6 +892,19 @@ gh_v37_boxes_v37:
         movea.l #GH_V38_LOW,%a1
         movea.l #GH_V38_LOWB,%a2
         move.l  #GH_V38_LOWM,GH_V38_LIM
+        .if     GH_V96_ZD2
+/* V96 - se o cursor do jogo entrou no nosso pool em algum quadro desde o ultimo
+   teste, o conteudo de la nao e mais nosso: os dois blocos perdem a validade e
+   o proximo quadro escreve tudo de novo.  `GH_V40_COLL` so cresce, entao basta
+   comparar a palavra de baixo com o espelho. */
+        move.w  GH_V40_COLL,%d0
+        cmp.w   GH_V96_COLL,%d0
+        beq.s   .v96_col_ok
+        move.w  %d0,GH_V96_COLL
+        move.b  #0,GH_V96_ST1V
+        move.b  #0,GH_V96_ST2V
+.v96_col_ok:
+        .endif
         moveq   #0,%d4                      /* contador de registros           */
         clr.b   GH_V38_C1
         clr.b   GH_V38_C2
@@ -932,6 +999,10 @@ gh_v37_boxes_v37:
    bloco custa duas instrucoes.  Com MIR=0 existe um banco so, nao ha espelho. */
 .v37_saida_off:
         move.b  #5,GH_V40_BREAD             /* quadro sem desenho (off/menu/fora)*/
+        .if     GH_V96_ZD2
+        move.b  #0,GH_V96_ST1V              /* V96: o rastro foi apagado: os     */
+        move.b  #0,GH_V96_ST2V              /*      destinos gravados nao valem  */
+        .endif
         move.w  GH_V38_PLOW,%d1
         beq.s   .v37_saida
         clr.w   GH_V38_PLOW
@@ -2632,6 +2703,49 @@ gh_v37_menotail_v37:
         adda.l  %d2,%a1
         bra.w   .v94_zfim
 .v94_zsegue:
+        .endif
+        .if     GH_V96_ZD2
+/* V96 - SALTO PROVO.  %d3 = n, %a1 = destino deste bloco, %a2 = base do bloco
+   (P1 = GH_V86_RAM).  Os tres requisitos do salto:
+     delta zero, mesmo destino do ultimo write, mesmo n do ultimo write, valido.
+   Nao tocar em %d0 (cursor no fim), %d1 (scratch do laco), %d3, %d4 (azulejos),
+   %d5 (=n-1 depois), %d6 (delta), %a0 (fonte), %a2 (base), %a6 (lutador). */
+        tst.l   %d6
+        bne.w   .v96_escreve
+        cmpa.l  #GH_V86_RAM,%a2
+        bne.w   .v96_p2
+        cmp.l   GH_V96_ST1,%a1
+        bne.w   .v96_escreve
+        cmp.b   GH_V96_ST1N,%d3
+        bne.w   .v96_escreve
+        cmpi.b  #0xa5,GH_V96_ST1V
+        bne.w   .v96_escreve
+        bra.s   .v96_pula
+.v96_p2:
+        cmp.l   GH_V96_ST2,%a1
+        bne.w   .v96_escreve
+        cmp.b   GH_V96_ST2N,%d3
+        bne.w   .v96_escreve
+        cmpi.b  #0xa5,GH_V96_ST2V
+        bne.w   .v96_escreve
+.v96_pula:
+        addq.w  #1,GH_V96_SKIPS
+        move.l  %d3,%d2                     /* n*8: %a1 precisa avancar igual ao   */
+        lsl.l   #3,%d2                      /* laco, senao o cursor devolvido ao   */
+        adda.l  %d2,%a1                     /* jogo sai curto e a fila pisa o pool */
+        bra.w   .v94_zfim
+.v96_escreve:
+        cmpa.l  #GH_V86_RAM,%a2
+        bne.s   .v96_w2
+        move.l  %a1,GH_V96_ST1
+        move.b  %d3,GH_V96_ST1N
+        move.b  #0xa5,GH_V96_ST1V
+        bra.s   .v96_laco
+.v96_w2:
+        move.l  %a1,GH_V96_ST2
+        move.b  %d3,GH_V96_ST2N
+        move.b  #0xa5,GH_V96_ST2V
+.v96_laco:
         .endif
         subq.l  #1,%d5
 .v86_t_cp:
