@@ -300,6 +300,13 @@ emu.register_frame_done(function()
       end
     end
     V86H[st.c] = ((V86H[st.c] or 0) * 31 + hb) % 4294967296
+    -- V96: diff quadro a quadro entre chips.  Com V86_SEQ=1 a sonda escreve o
+    -- hash de CADA quadro amostrado; comparar def x candidato quadro a quadro
+    -- diz SE a diferenca do acumulado e "caixa sumiu" (nz menor) ou apenas
+    -- "pose adiantada/atrasada" (nz igual, traco deslocado junto).
+    if tonumber(os.getenv('V86_SEQ') or '0') ~= 0 then
+      say(string.format('%s V86S %s f=%d h=%08x nzB=%d\n', TAG, st.c, st.n, hb, nz[2]))
+    end
     -- V96: nao basta o hash do ultimo quadro.  "Minimo de registros nao-zero por
     -- quadro amostrado" e a prova de que NENHUM traco sumiu em nenhum instante;
     -- `cheios` conta os quadros com os 80 registros inteiros.

@@ -112,3 +112,121 @@ cp /home/ubuntu/trainingssf2x/src/asm/modules/v37_boxes.inc tools/v37_boxes.inc
 Chips em `/tmp`: `chk_def.bin` `063E2518`, `chip_v94_slim.bin` `B213C510`,
 `chip_v94_zd.bin` `DBCFF43F` (morto), `chip_v94_sz.bin` `D5B4595D`,
 `chip_v93_h10.bin` `2F57D1B1`, `chip_v93_h10.bin` e os 8 chips V95 da secao 6.
+
+---
+
+# RETORNO DA SESSÃO (mesmo dia, depois do resumo) — V96 e a chave
+
+## Sonda de conteúdo validada e ampliada
+
+* **Determinismo provado**: duas rodadas do MESMO chip (`063E2518`) na fase 0100
+  dão `V86HASH B=141d1768/80` e `V86ACC pool_acumulado=d4e56530` idênticos.
+  A sonda é oracle de conteúdo, não ruído. (Arquivo: `tools/v94_dump.sh`.)
+* Novas linhas na sonda (`reversal_impl/mame_v48_engine4.lua`): `V86NZ`
+  (amostras, `nzB_min`, `nzB_soma`, `cheios` = quadros com os 80 registros),
+  `V96ST` (destino/validade/saltos do ZD2) e `V86S` (hash POR QUADRO, env
+  `V86_SEQ=1`, para diff quadro a quadro entre chips).
+* Consertado digitação que eu mesmo introduzi no hash (`429494967296`), que teria
+  quebrado a comparação com as assinaturas antigas.
+
+## Tabela de conteúdo (fase 0100, 120 amostras)
+
+| chip | CRC32 | B final | nzB_soma | cheios | ACC |
+|---|---|---|---|---|---|
+| def (entrega) | `063E2518` | `141d1768/80` | 9360 | 117 | `d4e56530` |
+| zd (morto) | `DBCFF43F` | `3c291d34/40` | 6440 | 58 | `bb3f1e34` |
+| slim | `B213C510` | `c7bedaba/78` | 9242 | 54 | `52114588` |
+| **zd2 (V96)** | **`10F29E7E`** | **`141d1768/80`** | **9360** | **117** | `b3c4cdc8` |
+
+⇒ **ZD2 é completo em todo quadro amostrado** (mesma soma e mesmos 117 quadros
+cheios do controle, mesmo hash final). O `ACC` diferente é diferença posicional
+transitória, não caixa ausente; o diff quadro a quadro (`V86S`) está marcado
+para confirmar.
+
+**VEREDITO DO DIFF POR QUADRO (mesma sessão, `tools/v96_seq.sh`)** — a frase
+acima está superada. Quadro a quadro, o zd2 **alterna** `141d1768` (igual ao
+controle) com `208c1e78` (conteúdo velho) do quadro ~40 até o fim, MESMO EM PÉ,
+com `nzB=80` nos dois tipos de quadro. Pular a escrita corrompe um dos bancos a
+cada dois quadros: a premissa "os registros do quadro anterior ainda valem no
+destino de agora" é falsa no banco em exibição. **ZD2 vai para a prateleira
+junto com o ZD.** Isso fecha a pergunta "por que pular escrita não comprou
+quadro": a escrita não é o gargalo **e** não pode ser pulada — tem de acontecer
+todo quadro.
+
+## ZD2 (V96): honesto, e NÃO compra quadro
+
+3 rodadas, fases isoladas: `0000` 41, `1000` 41, `0100` **42**, `1100` **43** —
+idêntico ao controle em MED, rec e til. `skips=1088` de 1200 blocos-quadro (91%),
+`st1=701900/40/0xa5`, `st2=701a40/40/0xa5`, `coll=0`.
+
+⇒ **A escrita dos registros não é o gargalo.** O que valia quadro na ablação d2
+era a CHAVE (`.v86_key` + 7 `cmp.l`), e d2 é desonesto por construção: o próprio
+fonte diz "assume acerto com delta zero (desenha os registros gravados na posição
+de quando foram gravados)" ⇒ caixa congelada, não caixa certa.
+
+## Por que o ZD perdia 40 registros e o ZD2 não
+
+O destino do bloco 2 é `base + n1*8`. O ZD pulava a escrita sempre que delta=0,
+inclusive quando a base/contagem tinha se movido — nessas quadros o destino novo
+nunca foi escrito ⇒ zeros ⇒ 40 registros. O ZD2 compara destino e contagem antes
+de pular ⇒ nunca escreve em buraco. Ou seja: **a guarda de destino é o que separa
+"não escrever" de "apagar caixa"**.
+
+## Calibragem de orçamento (em andamento)
+
+Chips `GH_V88_SPIN` queimam ciclos no caminho do desenho para descobrir quantos
+ciclos valem um quadro. Medido (2 rodadas idênticas, fases 0100/1100,
+`job_sBE2s9os`):
+
+| chip | CRC32 | 0100 | 1100 |
+|---|---|---|---|
+| ctrl | `063E2518` | 42 | 43 |
+| sp350 | `898376C2` | 42 | 44 |
+| sp1000 | `65F52847` | 43 | 43 |
+| sp2500 | `F0C01410` | 44 | 46 |
+
+⇒ na fase 0100, **350 ciclos não compram nada e 1000 compram um quadro**: a
+folga do quadro 0100 é menor que ~900 ciclos. Em 1100 o sinal é sujo (sp1000
+repete o ctrl), porque lá o estouro já veio de outro lugar (paleta/menu).
+
+## V97 — bypass HONESTO do cache (a sonda que decide)
+
+Escrita é obrigatória e não custa; a chave custa (d2=41 pula chave+`cmp.l` e
+ganha o quadro). Então o experimento decisivo é **pular a chave sem trapacear**:
+`GH_V97_FMISS` (`tools/v97_patch.py`, `tools/v97_build.sh <saida> [FMISS]
+[PALDIV] [KEY] [SPIN]`, gate `063E2518` ✓):
+
+* `fM1` `6A1AD73D` — `.v86_try` cai sempre em `.v86_t_miss` **sem montar KBUF e
+  sem os 7 `cmp.l`**: rebuild todo quadro (caixa sempre fresca = honesto);
+  espelho `.v86_store` continua rodando.
+* `fM2` `51DEA78C` — fM1 **sem espelho**: caminho original puro
+  (`.v37_lutador`×5), zero cache, zero escrita de cabeçalho.
+* `ck` `684DBEC6` — `GH_V88_KEY=1`: chave crua `.v88_ck` (sem KBUF, sem laço de
+  comparação, sem leitura de ROM no caminho rápido), NREC=100 porque o cabeçalho
+  de 68 B empurraria o bloco P2 para cima de `GH_V87_R3`.
+
+Leitura esperada: se `fM1`/`fM2` = 41 em 0100 ⇒ o cache inteiro (chave+cmp+
+espelho) É o quadro perdido e a V97 final é "nunca usar cache" (mais simples e
+mais honesto que qualquer otimização da chave). Se os dois = 42 ⇒ o rebuild
+também pesa e o alvo passa a ser a emissão `.v46_*` e os `movem` da entrada.
+Medindo em `job_vrVe0vJK` (3 rodadas × 0100/1100, ctrl incluso).
+
+## Custo real conhecido da chave
+
+`.v86_key` tem ~110 instruções no caminho vivo (as correntes de shift de K0 e K6,
+o gate da amarela com endereço calculado, dois ranges de ROM, o `move.b` do
+empurrão). Desperdício identificado: `GH_V86_KBUF+32..+35` é escrito byte a byte
+e logo sobrescrito pelo `move.l %d0,GH_V86_KBUF+32` de K6 — 4 writes inúteis por
+quadro. Próximas sondas honestas: comparar os campos CRUS contra o bloco com
+saída antecipada (sem montar KBUF), e encolher os `movem` de entrada/`.v38_pal`.
+
+## Chips V96 prontos
+
+| knob | CRC32 | arquivo |
+|---|---|---|
+| ZD2 | `10F29E7E` | `/tmp/chip_v96_zd2b.bin` |
+| ZD2+PALDIV4 | `183692AD` | `/tmp/chip_v96_zp4.bin` |
+| ZD2+PALDIV8 | `D9EB8B4B` | `/tmp/chip_v96_zp8.bin` |
+| ZD2+PALDIV16 | `8120BEC6` | `/tmp/chip_v96_zp16.bin` |
+
+Git: `3144c92` pushado (probe nova, V95/V96, docs). Entrega segue **`063E2518`**.

@@ -579,6 +579,9 @@
         .ifndef GH_V93_HALFSH
         .equ    GH_V93_HALFSH,  0           /* V93: 0=tudo 1=metade 6=zero       */
         .endif
+        .ifndef GH_V97_FMISS
+        .equ    GH_V97_FMISS,   0
+        .endif
         .ifndef GH_V88_KEY
         .equ    GH_V88_KEY,     0
         .endif
@@ -2535,7 +2538,11 @@ gh_v37_menotail_v37:
         cmpi.l  #5,%d0
         bcs.w   .v86_um_p
         clr.b   GH_V86_BB+GH_V86_ACT         /* desliga o coletor                */
+        .if     GH_V97_FMISS == 2
+        jmp     .v86_um_fim
+        .else
         jmp     .v86_store
+        .endif
 .v86_um_fim:
         rts
 
@@ -2544,6 +2551,11 @@ gh_v37_menotail_v37:
 /* Devolve %d0 != 0 se os registros do quadro anterior foram copiados para a
    fila (chave identica e translacao legitima); %d0 = 0 se tem de refazer.
    Nao mexe em %a1 quando devolve zero. */
+        .if     GH_V97_FMISS
+/* V97 - SONDA: nunca tenta o cache.  Reconstruir todo quadro e o caminho
+   ORIGINAL (caixa sempre fresca); o que sai daqui e a chave e os cmp.l. */
+        bra.w   .v86_t_miss
+        .endif
         moveq   #0,%d0
         move.w  GH_V86_FLAG(%a2),%d1         /* assinatura do bloco (0xA5xx)      */
         andi.w  #0xff00,%d1
