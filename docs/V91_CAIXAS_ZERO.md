@@ -7,12 +7,22 @@ reproduzido; modo `v90` reproduz `6F04A141` byte a byte.
 
 ## 1. MISSÃO 1 — o quadro das caixas: o que foi medido e por que ele não caiu
 
+> **RETRATAÇÃO (2026-12-11, `docs/V93_FILA_E_CURVA.md`).** O cinto de medição
+> reaproveitava `cfg$tag`/`nvram$tag` de execuções anteriores, e isso desloca a
+> fase `0000` em 1 MED e o `rec` em +8.  A linha da V86 abaixo **estava errada**
+> (o real é 41/44/42/45) e as atribuições de §1.1/§1.2 à chave de pose **não se
+> sustentam**: com o harness limpo, `DIAG=2` (`B9658F65`) e `DIAG=56` (`21DAE5FE`)
+> dão 42 nas duas rodadas, e a sonda que impede o rebuild (`GH_V93_FORCE`,
+> `75922F16`) também dá 42.  O piso provado continua 42, mas a causa é a
+> **quantidade de registros emitidos** — medido: 20 registros = 41 (grátis), 40 e
+> 80 registros = 42 — não a chave.
+
 Estado medido hoje, Boxer (id 10), pulo neutrality, MED = quadros até o primeiro
 frame em que `0xFF87C9` volta a ser par:
 
 | chip | 0000 nada | 1000 só HUD | 0100 só caixas | 1100 HUD+caixas |
 |---|---|---|---|---|
-| V86 `255D11D3` (controle) | 41 | 41 | 41 | 41 |
+| V86 `255D11D3` (linha corrigida em 2026-12-11) | 41 | 44 | 42 | 45 |
 | V90 `6F04A141` (entregue) | 41 | 41 | 42 | 43 |
 | **V91 `063E2518` (esta)** | 41 | 41 | 42 | **42** |
 
@@ -236,3 +246,27 @@ FIM-BATERIA-all
 Rodada real (HUD=1 HIT=1, P2 atacando, Boxer id 0x0a): painel lido na foto como
 `G STRAIGHT 2 STRAIGHT 2 / G UPPER 2 UPPER DASH 2 / HEADBUTT 0 SUPER 2 0/50 0`
 e caixas nas 6 cores com linha fina - prova em `FOTO_V91_RODADA_REAL_P2_ATACANDO.png`.
+
+## 13. Reprodução: qual comando gera 063E2518 (correção de 2026-12-10)
+
+A nota de "build reproduzível" desta entrega estava desalinhada do script. A grade
+completa rodadas hoje (KEY=0 DIAG=0 SPIN=0 CACHE=1, sempre por
+`bash tools/v91_build.sh <saida> 0 0 0 <NREC> 1 <LN>`):
+
+| NREC | LN=8 | LN=9 | LN=10 |
+|---|---|---|---|
+| 96 | 97083A91 | FE32BEC8 | 10FA39B6 |
+| 100 | AAAEA508 | C3942151 | 2D5CA62F |
+| 104 | 6F04A141 (V90) | **063E2518 (V91)** | E8F6A266 |
+
+O chip entregue é portanto **NREC=104 com célula de rótulo de 9 glifos** — não o
+default antigo do script (100/8, que dá `AAAEA508`). Os defaults de
+`tools/v91_build.sh` foram corrigidos para 104/9: agora `bash
+tools/v91_build.sh <saida>` reproduce `063E2518` byte a byte. Isso não é preciosismo
+— todo candidato tem de passar pelo gate *"knob novo em 0 ⇒ 063E2518"* antes de
+qualquer medição, e com o default errado o gate reprova chips inocentes (foi o que
+quase matou a V92).
+
+Confirmação de RAM com NREC=104 (que o memo da V92 usa): `BLK = 48 + 104*8 = 880 =
+0x370`, bloco P1 em `0xFF7100..0xFF746F`, bloco P2 em `0xFF7470..0xFF77DF`, `GH_V87_R3`
+em `0xFF7800..0xFF78DF` ✓, memo `0xFF7B00..0xFF7BFF` ✓, `GH_V86_KBUF` em `0xFF7D28` ✓.

@@ -549,9 +549,29 @@
 /* Layout do cabecalho.  Com GH_V88_KEY=0 e o da V86 (28 B de chave), que
    reproduz o chip entregue; com 1 e o da chave crua (32 B de chave, campos de
    1 byte, saida antecipada) -- docs/V88_CAIXAS_ZERO.md. */
+        .ifndef GH_V93_FORCE
+        .equ    GH_V93_FORCE,   0           /* V93: conferencia nunca refaz     */
+        .endif
+        .ifndef GH_V93_OFF
+        .equ    GH_V93_OFF,     0           /* V93: registros fora da tela       */
+        .endif
+        .ifndef GH_V93_HALFSH
+        .equ    GH_V93_HALFSH,  0           /* V93: 0=tudo 1=metade 6=zero       */
+        .endif
         .ifndef GH_V88_KEY
         .equ    GH_V88_KEY,     0
         .endif
+        .ifndef GH_V92_MEMO
+        .equ    GH_V92_MEMO,    0           /* V92: memo {ptr -> ids} na chave     */
+        .endif
+        .ifndef GH_V92_HIT
+        .equ    GH_V92_HIT,     0           /* V92: sonda, faz a chave e NAO refaz */
+        .endif
+        .ifndef GH_V92_RAW
+        .equ    GH_V92_RAW,     0           /* V92: chave sem correntes de shift   */
+        .endif
+        .equ    GH_V92_MEMO_BASE, 0x00ff7960  /* 8 entradas x 16 B (vao livre)     */
+        .equ    GH_V92_MARK,  0x0000A923    /* sentinela de entrada valida        */
         .equ    GH_V86_X0,      0           /* long: posx de tela gravado          */
         .equ    GH_V86_Y0,      4           /* long: base_y gravado                */
         .equ    GH_V86_KEY,     8           /* a chave comeca no mesmo lugar        */
@@ -2474,8 +2494,29 @@ gh_v37_menotail_v37:
 .v86_t_k:
         move.l  (%a4)+,%d1
         cmp.l   (%a5)+,%d1
+        .if     GH_V93_FORCE
+        bne.w   .v93_for
+        .else
         bne.w   .v86_t_miss
+        .endif
         dbra    %d5,.v86_t_k
+        .if     GH_V93_FORCE
+/* V93 - SONDA: nunca refaz pelo caminho da conferencia.  Reusa o bloco gravado
+   deslocado pela diferenca de posicao, exatamente como o acerto com delta faz,
+   e sai por .v86_t_vivo.  Um .v86_k_ruim (pose fora da faixa) continua caindo no
+   rebuild de verdade, entao KBUF sempre esta inteiro quando .v93_for roda. */
+.v93_for:
+        move.l  GH_V86_KBUF,%d2              /* posx de tela agora                */
+        sub.l   GH_V86_X0(%a2),%d2           /* dx                                */
+        move.l  GH_V86_KBUF+4,%d3            /* base_y agora                      */
+        sub.l   GH_V86_Y0(%a2),%d3           /* dy                                */
+        move.l  %d2,%d6                      /* dx: 16 voltas para o word de cima  */
+        lsl.l   #8,%d6
+        lsl.l   #8,%d6
+        and.l   #0x0000ffff,%d3
+        or.l    %d3,%d6
+        bra.w   .v86_t_vivo
+        .endif
         .endif
         .if     GH_V88_DIAG & 32
 /* V88 - ablacao 32: chave feita; pula a conta do delta e as quatro confericoes
@@ -2555,6 +2596,14 @@ gh_v37_menotail_v37:
 .v86_t_tick0:
         moveq   #0,%d5
         move.w  GH_V86_CNT(%a2),%d5          /* n registros gravados                */
+        .if     GH_V93_HALFSH
+/* V93 - SONDA DE INCLINACAO: emite apenas 2^-GH_V93_HALFSH dos registros do
+   bloco (com 6, zero).  Menos traco na tela, mesmo caminho de copia: %d3 e %d5
+   vao juntos, entao o contador do quadro e o cursor fecham certos.  Com o
+   harness corrigido (cfg/nvram zerados) DIAG=2, DIAG=56, GH_V92_HIT, RAW e
+   HALFSH=1/2 deram todos 42 => o quadro nao esta na chave nem no rebuild. */
+        lsr.l   #GH_V93_HALFSH,%d5
+        .endif
         move.l  %d5,%d3
         tst.l   %d6
         bne.w   .v86_t_stat1
@@ -2575,7 +2624,16 @@ gh_v37_menotail_v37:
         .else
         move.l  (%a0)+,%d1                   /* long de coordenada                  */
         add.l   %d6,%d1                    /* translada (dx<<16 | dy)              */
+        .if     GH_V93_OFF
+/* V93 - SONDA DA LISTA: o registro entra no pool com o mesmo codigo e o mesmo
+   atributo, mas empurrado para fora da area visivel (x=384, y=224).  Se a fase
+   0100 voltar a 41, o quadro e o que o JOGO faz com os objetos; se continuar
+   42, o preco esta no nosso caminho quente.  Medido: OFF=1 -> 42, entao nao sao
+   os pixels, e a emissao em si. */
+        move.l  #0x00e00180,(%a1)+
+        .else
         move.l  %d1,(%a1)+
+        .endif
         move.l  (%a0)+,(%a1)+                /* long code/attr: nao muda nunca       */
         dbra    %d5,.v86_t_cp
         .endif
@@ -2585,6 +2643,13 @@ gh_v37_menotail_v37:
         rts
 .v86_t_miss:
         addq.l  #1,GH_V86_STAT+8
+        .if     GH_V92_HIT
+/* V92 - sonda: a chave foi montada e comparada de verdade (o contador de miss
+   acima tambem), mas em vez de refazer as cinco passadas nos vamos pelo caminho
+   do acerto com delta zero.  Isola o preco dos REBUILDS do preco da CHAVE. */
+        moveq   #0,%d6
+        bra.w   .v86_t_vivo
+        .endif
         moveq   #0,%d0
 .v86_t_no:
         rts
@@ -2865,6 +2930,36 @@ gh_v37_menotail_v37:
    passa a valer entre frames de animacao: a chave muda quando a GEOMETRIA pode
    mudar, nao quando o roteiro avanca.  Empurrao (+0D) vai nos bits 24..31 de
    K5.  ~100 ciclos de leitura contra ~2000 de recomeco. */
+        .if     GH_V92_MEMO
+/* V92 - a ROM e so um espelho do ponteiro do frame: ponteiro igual => ids
+   iguais.  Acerto do memo custa 2 cmp.l e devolve K0 e o empurrao prontos.
+   MORTO POR MEDIDA (docs/V92_CAIXAS_ZERO.md 5.2): o ponteiro muda todo quadro
+   durante o pulo, entao o memo erra e nao sobra nada. */
+        move.l  %a5,%d1
+        lsr.l   #1,%d1
+        andi.l  #0x00000007,%d1
+        lsl.l   #4,%d1
+        lea     GH_V92_MEMO_BASE,%a4
+        adda.l  %d1,%a4
+        cmp.l   (%a4),%a5
+        bne.s   .v92_m_miss
+        cmp.l   #GH_V92_MARK,12(%a4)
+        bne.s   .v92_m_miss
+        move.l  4(%a4),%d0
+        move.l  8(%a4),%d3                /* empurrao ja nos bits 24..31   */
+        moveq   #1,%d6                    /* acerto: nao ler o 0x0D        */
+        bra.w   .v86_k_k0
+.v92_m_miss:
+        moveq   #0,%d6
+        moveq   #0,%d3
+        .endif
+        .if     GH_V92_RAW
+/* V92 - K0 = 8,9,A,C SEM correntes de shift.  `move.b` em registrador de dados
+   escreve so o byte baixo, entao dois acessos dao exatamente o valor que a V86
+   montava com cinco leituras, sete shifts e tres ors. */
+        move.l  8(%a5),%d0
+        move.b  0x0c(%a5),%d0
+        .else
         move.b  8(%a5),%d0
         move.b  9(%a5),%d1
         lsl.l   #8,%d1
@@ -2878,6 +2973,12 @@ gh_v37_menotail_v37:
         lsl.l   #8,%d1
         lsl.l   #8,%d1
         or.l    %d1,%d0
+        .endif
+        .if     GH_V92_MEMO
+        move.l  %a5,(%a4)
+        move.l  %d0,4(%a4)
+        move.l  #GH_V92_MARK,12(%a4)
+        .endif
         bra.w   .v86_k_k0
 .v86_k_ruim:
         moveq   #1,%d7                       /* marca K5 com amarela=0xFF adiante   */
@@ -2915,12 +3016,32 @@ gh_v37_menotail_v37:
         or.l    %d2,%d0
         tst.l   %d7
         bne.w   .v86_k_ruimk                  /* pose fora: nao derefere, marca K5   */
+        .if     GH_V92_MEMO
+        tst.l   %d6
+        bne.s   .v92_p_hit                    /* V92: empurrao ja memoizado          */
+        .endif
+        .if     GH_V92_RAW
+/* V92 - long em 0x0A (alinhado): 0A 0B 0C 0D.  ror.l #8 poe 0D nos bits 24..31
+   e a mascara limpa o resto.  Mesmo valor de `move.b 0x0d` + tres `lsl.l #8`. */
+        move.l  0x000a(%a5),%d1
+        ror.l   #8,%d1
+        andi.l  #0xff000000,%d1
+        .else
         move.b  0x000d(%a5),%d1              /* id do empurrao                      */
         lsl.l   #8,%d1
         lsl.l   #8,%d1
         lsl.l   #8,%d1
+        .endif
         or.l    %d1,%d0
+        .if     GH_V92_MEMO
+        move.l  %d1,8(%a4)
+        .endif
         bra.w   .v86_k_k5
+        .if     GH_V92_MEMO
+.v92_p_hit:
+        or.l    %d3,%d0
+        bra.w   .v86_k_k5
+        .endif
 .v86_k_ruimk:
         ori.l   #0x00ff0000,%d0              /* amarela=0xFF: chave que NUNCA casa
                                                 com bloco gravado (so vale 0 ou 1)
@@ -2928,6 +3049,16 @@ gh_v37_menotail_v37:
 .v86_k_k5:
         move.l  %d0,GH_V86_KBUF+28           /* K5 modo|flip<<8|amarela<<16|emp<<24 */
         moveq   #0,%d0
+        .if     GH_V92_RAW
+/* V92 - os quatro porteiros vao direto para os quatro bytes do long +32: mesma
+   informacao, mesma consistencia bloco/KBUF, nenhuma corrente de shift.  A
+   ordem dos bytes dentro do long inverte (o 0x143 vira o byte mais alto), o
+   que nao importa: a chave so precisa bater com ela mesma. */
+        move.b  0x0143(%a6),GH_V86_KBUF+32
+        move.b  0x0181(%a6),GH_V86_KBUF+33
+        move.b  0x01a1(%a6),GH_V86_KBUF+34
+        move.b  0x01bf(%a6),GH_V86_KBUF+35
+        .else
         move.b  0x0143(%a6),%d0
         moveq   #0,%d1
         move.b  0x0181(%a6),%d1              /* no ar: muda o slot de cor           */
@@ -2945,6 +3076,7 @@ gh_v37_menotail_v37:
         lsl.l   #8,%d1
         or.l    %d1,%d0
         move.l  %d0,GH_V86_KBUF+32           /* K6 porteiros do agarravel           */
+        .endif
         rts
         .endif
 

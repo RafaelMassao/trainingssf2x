@@ -1,5 +1,0 @@
-# cmp do despejo da faixa do painel: V91 063E2518 x V90 6F04A141 (Boxer id10)
-# linhas: (x, y, code, attr) ordenadas; celulas contadas = 54 em cada
-V91 celulas: 54  V90 celulas: 54
-comuns: 54  so V91: 0  so V90: 0
-VEREDITO: SEM DIFERENCA (painel do Boxer identico)

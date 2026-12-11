@@ -15,6 +15,15 @@
 #   BLK = 68 + 104*8 = 900 => o bloco do P2 terminaria em 0xFF7808, ONDE MORA
 #   GH_V87_R3 (0xFF7800..0xFF78DF), a janela dos numeros do painel.  Com 100 o
 #   bloco do P2 fecha em 0xFF77C8.  Documentado em docs/V91_CAIXAS_ZERO.md.
+#
+#   QUAL COMBINACAO E A ENTREGA (grade medida em 2026-12-10, KEY=0 DIAG=0 SPIN=0
+#   CACHE=1 sempre):
+#     nrec=104 ln=8  -> 6F04A141  (V90)
+#     nrec=104 ln=9  -> 063E2518  (V91, a ROM recomendada)
+#     nrec=104 ln=10 -> E8F6A266
+#     nrec=100 ln=8  -> AAAEA508   (o default antigo: NAO era a entrega)
+#   Os defaults abaixo foram entao corrigidos para 104/9: `bash
+#   tools/v91_build.sh <saida>` reproduce 063E2518 byte a byte.
 set -u
 A=/home/ubuntu/work/ssf2x_analysis
 BK=$A/tools/v37_boxes.inc
@@ -23,9 +32,9 @@ OUT=${1:-/tmp/chip_v91.bin}
 KEY=${2:-0}
 DIAG=${3:-0}
 SPIN=${4:-0}
-NREC=${5:-100}
+NREC=${5:-104}
 CACHE=${6:-1}
-LN=${7:-${LN:-8}}
+LN=${7:-${LN:-9}}
 cd "$A" || exit 2
 cp "$BK" /tmp/v91_pristine.inc
 cp "$HK" /tmp/v91_pristine_hud.inc

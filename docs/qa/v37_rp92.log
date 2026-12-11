@@ -1,0 +1,19 @@
+rp92 chip /home/ubuntu/work/ssf2x_analysis/delivery/v91_rom10_caixas_zero/ssf2xjdi_training.10 524288B
+rp92 inicio
+rp92 LUTA 3457 HUD=1 HIT=1
+rp92 snap A_80 true nil
+rp92 snap A_81 true nil
+rp92 >>> HUD DESLIGADO n=320 (HITBOX continua ligada)
+rp92 snap B_541 true nil
+rp92 snap B_542 true nil
+rp92 snap B_544 true nil
+rp92 snap B_545 true nil
+rp92 snap B_546 true nil
+rp92 snap B_547 true nil
+rp92 >>> HUD RELIGADO n=720
+rp92 snap C_940 true nil
+rp92 snap C_941 true nil
+rp92 snap C_942 true nil
+rp92 snap C_943 true nil
+rp92 FIM tick=3409838112 stuck=0 resets=0 estado=000a PREV=0 PLOW=0 HUD=1 HIT=0
+rp92 >>> VIVO <<<

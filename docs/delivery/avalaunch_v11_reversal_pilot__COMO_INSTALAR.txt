@@ -1,0 +1,38 @@
+SSF2X (CPS-2, set ssf2xjr1d / Avalaunch) - EPROM 10 da versao V39
+==================================================================
+
+ARQUIVO NESTE ZIP
+  ssf2xjdi_training.10   524.288 bytes   CRC32 A3D0B23B   (a EPROM 10)
+
+NAO GRAVE OUTRA EPROM.  A ROM3 (sfxjd.03c) e a ROM4 (sfxjd.04a) deste kit
+estao inalteradas desde a versao anterior: CRC32 CBD630E9 e F7CD4133.
+Se a sua placa ja roda a versao anterior (menu do START, HUD, stun, ghost,
+reversao), basta trocar a 10.
+
+NA PLACA (EPROM)
+  1. Grave ssf2xjdi_training.10 numa EPROM de 512 KB (27C400 / 27C4100),
+     byte-order normal do seu gravador (o arquivo ja esta no formato do slot).
+  2. Coloque no SLOT 10 da placa base (revisao 93646B-6) - e o mesmo lugar da
+     versao anterior.  Soquetes/trilhas ja existiam; nao precisa de jumper novo.
+  3. Confira o CRC da EPROM gravada, se o gravador mostrar: A3D0B23B.
+
+NO KIT DO WINDOWS (MAME) - se preferir testar antes de gravar
+  Pasta do seu kit, arquivos soltos (mesmo esquema das versoes anteriores):
+    roms\ssf2xjr1d\ssf2xjdi_training.10   <- SUBSTITUA este pelo do zip
+    roms\ssf2xjr1d\sfxjd.03c              <- nao mexer (CBD630E9)
+    roms\ssf2xjr1d\sfxjd.04a              <- nao mexer (F7CD4133)
+  Opcional, romset fechado: romset\ssf2xjr1d.zip ja vem regenerado com a
+  EPROM 10 nova (CRC32 do zip 7BFEEDB8); se voce roda pelo .bat apontando para
+  a pasta de arquivos soltos, use os arquivos soltos acima.
+  Depois de substituir, apague o cache do MAME se ele reclamar de CRC
+  (suporte\mame\csrc ou rode com -rompath normal).
+
+COMO USAR A NOVA OPCAO (V38/V39)
+  Segure START ~2 s  -> menu do treino
+  Botao 3 (chute forte) muda de aba -> va ate MISC
+    HUD          LIGADO/DESLIGADO  (painel de carga do Boxer + barras de stun)
+    HITBOX       LIGADO/DESLIGADO  (as seis caixas)
+  Direita/esquerda alternam a opcao; Botao 2 fecha.
+  Cores: vermelha = hitbox (golpe), azul = hurtbox (apanha), verde = empurrao,
+  branca = agarravel no chao, quase-preta = agarravel no ar,
+  amarela = alcance do SEU agarrão (so aparece enquanto o agarrão esta ativo).

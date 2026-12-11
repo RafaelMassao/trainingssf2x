@@ -1,0 +1,23 @@
+P109 v34 chip /tmp/rom10_v34_boa.bin
+P109 inicio
+P109 LUTA 3457 modo=2
+P109 R1-neutro inicio period=45 poke0e=0 p2atk=0 st=0 met=0 win=0
+CH t=60   R1-neutro    st=0   f123=0 win=0   met=0   diz=0 hp2=32767
+CH t=64   R1-neutro    st=0   f123=0 win=0   met=0   diz=0 hp2=32763
+CH t=65   R1-neutro    st=14  f123=1 win=0   met=0   diz=1 hp2=32763
+CH t=143  R1-neutro    st=14  f123=0 win=0   met=0   diz=1 hp2=32763
+P109 R2-reak inicio period=14 poke0e=1 p2atk=0 st=14 met=0 win=0
+CH t=210  R2-reak      st=14  f123=0 win=0   met=0   diz=1 hp2=32759
+CH t=228  R2-reak      st=14  f123=0 win=0   met=0   diz=1 hp2=32755
+CH t=229  R2-reak      st=14  f123=1 win=0   met=0   diz=2 hp2=32755
+CH t=306  R2-reak      st=14  f123=0 win=0   met=0   diz=2 hp2=32755
+CH t=355  R2-reak      st=14  f123=0 win=0   met=0   diz=2 hp2=32751
+P109 R3-atacando inicio period=14 poke0e=0 p2atk=1 st=14 met=0 win=0
+CH t=390  R3-atacando  st=14  f123=1 win=0   met=0   diz=3 hp2=32747
+CH t=460  R3-atacando  st=14  f123=0 win=0   met=0   diz=3 hp2=32747
+CH t=506  R3-atacando  st=14  f123=0 win=0   met=0   diz=3 hp2=32744
+CH t=530  R3-atacando  st=0   f123=0 win=0   met=0   diz=3 hp2=32744
+CH t=531  R3-atacando  st=0   f123=0 win=0   met=0   diz=3 hp2=32767
+CH t=534  R3-atacando  st=0   f123=0 win=0   met=0   diz=3 hp2=32763
+CH t=535  R3-atacando  st=14  f123=1 win=0   met=0   diz=4 hp2=32763
+P109 FIM

@@ -1,0 +1,18 @@
+rec92 chip /home/ubuntu/work/ssf2x_analysis/delivery/v91_rom10_caixas_zero/ssf2xjdi_training.10 524288B nf=90
+rec92 inicio
+rec92>> fase nada
+rec92 LUTA 3521
+rec92 nada    n=91 min=109 med=109 max=109 delta=0
+rec92>> fase hud
+rec92 hud     n=91 min=185 med=185 max=185 delta=76
+rec92>> fase hit
+rec92 hit     n=91 min=189 med=189 max=189 delta=80
+rec92>> fase juntos
+rec92 juntos  n=91 min=265 med=265 max=265 delta=156
+rec92>> fase menu
+rec92 nada    n=91 min=109 med=109 max=109 delta=0
+rec92 hud     n=91 min=185 med=185 max=185 delta=76
+rec92 hit     n=91 min=189 med=189 max=189 delta=80
+rec92 juntos  n=91 min=265 med=265 max=265 delta=156
+rec92 menu    n=90 min=250 med=250 max=250 delta=141
+rec92 FIM estado=000a

@@ -276,3 +276,20 @@ coexistem nesse momento — comportamento idêntico ao da V42, deixado como est�
   gate de estado ou disponibilidade do P2.
 - Gravação de EPROM em chip diferente do testado e leitura do menu na placa com HITBOX +
   HUD simultâneos (feedback de bancada pendente).
+
+## 2026-12-10/11 (V93) - correcao do oraculo e morte das teorias de fila
+- `tools/v54_med.sh` agora apaga `cfg<tag>`/`nvram<tag>` antes de cada execucao: dois
+  chips byte-identicos (063E2518) davam 40/41/42/42 com tag herdada e 41/41/42/42 com
+  tag nova.  O estado da placa desloca a fase 0000 em 1 MED e o rec em +8.  Consequencia
+  direta: o "DIAG=2 = 41" e o "DIAG=56 = 41" da sessao anterior ERAM ARTEFATOS - com o
+  harness limpo os chips B9658F65 e 21DAE5FE dao 42 nas duas rodadas.  A chave do quadro
+  NAO e o quadro.
+- Sondas novas: `GH_V92_RAW` (13A1933C) = 41/41/42/42 sem ganho; `GH_V93_FORCE`
+  (75922F16, refazer nunca) = 42; `GH_V93_OFF` (4B78AC75, registros fora da tela) = 42;
+  `GH_V93_HALFSH` (regua de contagem).  `tools/v93_med.sh` mede N chips com tag isolada.
+- Curva de custo real (2 rodadas, fases 0000/0100/1100, pool em registro 800):
+  80 registros -> 42 | 40 registros -> 42 | 20 registros -> 41.  ORCAMENTO: ~10
+  registros por lutador por quadro e de custo zero.
+- Teoria do comprimento da varredura da fila REFUTADA: `tools/v93_base.sh` descola o
+  pool para o registro 640 (hi medido cai de 879 para 719, nz 233 -> 170) e a fase 0100
+  continua 42 nas duas rodadas.  Base 736 (CD7F30E1) = 42.  Nao e o indice, e a contagem.

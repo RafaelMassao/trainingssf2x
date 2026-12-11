@@ -1,0 +1,49 @@
+{
+  "version": "V9S_SHADOW_UNTESTED",
+  "emulator_tests_run": false,
+  "physical_board_tests_run": false,
+  "user_requested_no_tests": true,
+  "payload_bytes": 10088,
+  "rom10_bytes": 524288,
+  "rom10_sha256": "2f3e2599a61e745564d597a29376165ea77e9dbe2e832ef8d8135ad4142b1338",
+  "rom10_crc32": "BB8AEA9E",
+  "menu_checker": {
+    "tile": "F270",
+    "attributes": "1109",
+    "palette": 9,
+    "block_size": [
+      32,
+      32
+    ],
+    "records": 27,
+    "rectangle_pixels": [
+      48,
+      48,
+      288,
+      96
+    ]
+  },
+  "menu_record_budget": {
+    "treino": 79,
+    "dummy": 81,
+    "capture": 76
+  },
+  "menu_labels": [
+    "VIDA1",
+    "SUP1",
+    "VIDA2",
+    "SUP2",
+    "STUN",
+    "POS",
+    "HUD",
+    "DIR"
+  ],
+  "life_and_super_value_labels": [
+    "NAO",
+    "SIM"
+  ],
+  "hud_controls_options_gameplay_unchanged": true,
+  "rom3_rom4_unchanged": true,
+  "native_layers_disabled": false,
+  "native_objects_erased": false
+}

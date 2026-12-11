@@ -1,0 +1,64 @@
+V88 - HUD + CAIXAS COM CUSTO ZERO NA FASE 11 (so ROM10)
+
+ARQUIVO PARA GRAVAR
+  ssf2xjdi_training.10   512 KB   CRC32 505B413A   MD5 c1b9ff1629493c03b09755936bd0b061
+  Onde: soquete 10 da placa Avalaunch/Phoenix (arquivo ssf2xjdi_training.10 na
+  pasta ssf2xjr1d, no MAME).
+
+NAO MUDAM (deixar os que ja estao gravados)
+  ROM3 sfxjd.03c  CRC32 CBD630E9   (hook em 0x782A0 -> jmp 0x382794)
+  ROM4           CRC32 F7CD4133
+  Os 4 EPROMs de graficos: NAO foram tocadas. O kit de grafica continua o do
+  V83/V86/V87 (roms_v55gfx / bolsao assado 0x1C0xx da V45/V46).
+
+O QUE MUDOU EM RELACAO AO V87 (8F66E5ED)
+  O modulo das caixas recebeu o cache de pose da V86 (mais uma variante de
+  chave mais barata, GH_V88_KEY=1), entao o quadro do modo de treino deixa de
+  recalcular a geometria quando o lutador esta no mesmo frame de animacao.
+  Nada foi cortado: as seis caixas continuam sendo reemitidas todo quadro
+  (hitbox vermelha, hurtbox azul, colide verde, agarrno chao branca, agarr
+  no ar preta, alcance do agarrao amarela so com o agarrao ativo), com linha
+  fina de 1-2 px desenhada da borda real para dentro.
+
+O QUE MEDE NO ORACULO (fases 0000 / 1000 / 0100 / 1100, Boxer, 2 rodadas
+emparelhadas com o controle na mesma janela)
+  controle V86 255D11D3 ....  41 / 44 / 42 / 46   (rec 153/186/233/266)
+  V87-HUD 8F66E5ED .........  41 / 41 / 46 / 47   (caixas sem cache)
+  ESTE CHIP 505B413A .......  41 / 41 / 42 / 42   (rec 153/223/233/303)
+  Meta da missao era 0100 = 41. O piso medido e 42 e a prova de onde esta o
+  resto esta em docs/V88_CAIXAS_ZERO.md: as sondas GH_V88_DIAG mostram que o
+  ultimo quadro de custo mora na construcao da chave (leituras do frame de
+  animacao em ROM + os quatro bytes porteiros + a conferencia do translado),
+  cada uma sozinha nao compra nada e as tres juntas compram (DIAG=56 -> 41).
+  A variante "ponteiro primeiro" que ataca as tres (GH_V88_KEY=1 no fonte de
+  hoje, CRC 87BD58C6) builda mas nao liga o cache em runtime e ficou para
+  depurar; este chip e a versao da chave crua que funcionou.
+
+VALIDACAO (vereditos lidos, nao inferidos)
+  tools/v83_flick_real.sh 505B413A
+    VEREDITO: APROVADO (sem flicker, sem escurecimento, sem reset)
+    20 fotos, brilho inicio=134.0 fim=135.6 min=134.0 max=135.9 QUEDA=1.6,
+    fotos com delta>12 = 0/19, estado=000a nas 20 amostras.
+  tools/qa_v47_battery.sh all 505B413A roms_v55gfx 88   (pgrep mame = 0)
+    st88 VIVO   maxstuck=0 fora=0 timeovers=7 estado=000a
+    rp88 VIVO   resets=0 stuck=0 estado=000a
+    gh88 GHOST VIVO (st_final=1 banner_visto=1)
+    mf88 / mc88 / dk88 / fk88 / rec88: estado=000a (menu abre e fecha, sem
+    escurecimento; mc88 m000/m020/m040 MENU=1 HUD=1)
+  Foto real com P2 atacando (tools/v53_shot.sh, hit=1 hud=1): FOTO_V88.png e
+  FOTO_V88_CAIXAS.png. Conferido nas duas: caixas azuis nos dois lutadores,
+  colide verde, agarrno chao branca, linha de 1-2 px para dentro, nada de
+  faixa preta no painel, painel identico ao da foto aceita do V87.
+
+COMO REPRODUZIR O CHIP A PARTIR DO FONTE
+  Este ROM10 foi montado com a CHAVE CRUA v1 da V88 (GH_V86_CACHE=1 e
+  GH_V88_KEY=1 com cabecalho de 52 bytes), ANTES do patcher
+  `tools/v88_routine.py` trocar aquela rotina pela variante "ponteiro
+  primeiro" (cabecalho de 68 bytes), que hoje builda 87BD58C6 e ainda nao
+  liga o cache em runtime. O binario entregue e o artefato validado; a
+  arvore atual nao regera 505B413A sem reverter o patcher (pendencia em
+  docs/V88_CAIXAS_ZERO.md, secao 6.3/6.4).
+  Gates de integridade do fonte, confirmados nesta sessao:
+    `bash tools/v88_build.sh gate`  = D5AF5DF5 (default, identico a V83)
+    `bash tools/v88_build.sh v86`   = 255D11D3 (identico a V86)
+    `bash tools/v88_build.sh combo` = ED093EC5 (V86+V87 sem a chave crua)

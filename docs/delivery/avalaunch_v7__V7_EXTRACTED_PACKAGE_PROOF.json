@@ -1,0 +1,14 @@
+{
+  "rom10_sha256": "f95d10635b2ab03a23a62b052cee9234ed367e491d3987427025a36a353a1f5d",
+  "archive_sha256": "5ecae365f16842b98ecbe026dfea1fd6b084e9379dfb1af91b114e5331213f62",
+  "zip_crc_pass": true,
+  "extracted_over_existing_windows_package": true,
+  "path_with_spaces": "/tmp/SSF2X v7 validacao Windows com espacos",
+  "existing_config_files_preserved": 3,
+  "bundled_validator_passed": true,
+  "config_fixture_source": "three real cfg/eeprom files from previous MAME QA, not user controller files",
+  "both_physical_bank_monitor_loaded": true,
+  "execution_platform": "Linux ARM64 MAME0.264",
+  "windows_executable_tested": false,
+  "board_tested": false
+}

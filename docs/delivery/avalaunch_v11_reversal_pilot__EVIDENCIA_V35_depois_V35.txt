@@ -1,0 +1,47 @@
+P109 v35 chip /home/ubuntu/work/ssf2x_analysis/delivery/avalaunch_v11_reversal_pilot/ssf2xjdi_training.10
+P109 inicio
+P109 LUTA 3457 modo=2
+P109 R1-neutro inicio period=45 poke0e=0 p2atk=0 st=0 met=0 win=0
+CH t=60   R1-neutro    st=0   f123=0 win=0   met=0   diz=0 hp2=32767
+CH t=64   R1-neutro    st=0   f123=0 win=0   met=0   diz=0 hp2=32763
+CH t=65   R1-neutro    st=14  f123=1 win=0   met=0   diz=1 hp2=32763
+CH t=143  R1-neutro    st=14  f123=0 win=0   met=0   diz=1 hp2=32763
+P109 R2-reak inicio period=14 poke0e=1 p2atk=0 st=14 met=0 win=0
+CH t=210  R2-reak      st=14  f123=0 win=0   met=0   diz=1 hp2=32759
+CH t=228  R2-reak      st=14  f123=0 win=0   met=0   diz=1 hp2=32755
+CH t=257  R2-reak      st=14  f123=0 win=0   met=0   diz=1 hp2=32751
+CH t=258  R2-reak      st=14  f123=0 win=39  met=4   diz=1 hp2=32751
+CH t=259  R2-reak      st=14  f123=0 win=38  met=4   diz=1 hp2=32751
+CH t=260  R2-reak      st=14  f123=0 win=37  met=4   diz=1 hp2=32751
+CH t=261  R2-reak      st=14  f123=0 win=36  met=4   diz=1 hp2=32751
+CH t=262  R2-reak      st=14  f123=0 win=35  met=4   diz=1 hp2=32751
+CH t=263  R2-reak      st=14  f123=0 win=34  met=4   diz=1 hp2=32751
+CH t=264  R2-reak      st=14  f123=0 win=33  met=4   diz=1 hp2=32751
+CH t=265  R2-reak      st=14  f123=0 win=31  met=4   diz=1 hp2=32751
+CH t=266  R2-reak      st=14  f123=0 win=30  met=4   diz=1 hp2=32751
+CH t=267  R2-reak      st=14  f123=0 win=29  met=4   diz=1 hp2=32751
+CH t=268  R2-reak      st=14  f123=0 win=28  met=4   diz=1 hp2=32751
+CH t=269  R2-reak      st=14  f123=0 win=27  met=4   diz=1 hp2=32751
+CH t=270  R2-reak      st=14  f123=0 win=26  met=4   diz=1 hp2=32751
+CH t=271  R2-reak      st=14  f123=0 win=25  met=4   diz=1 hp2=32751
+CH t=272  R2-reak      st=14  f123=0 win=23  met=4   diz=1 hp2=32751
+CH t=273  R2-reak      st=14  f123=0 win=22  met=4   diz=1 hp2=32751
+CH t=274  R2-reak      st=14  f123=0 win=21  met=4   diz=1 hp2=32751
+CH t=275  R2-reak      st=14  f123=0 win=20  met=4   diz=1 hp2=32751
+CH t=276  R2-reak      st=14  f123=0 win=19  met=4   diz=1 hp2=32751
+CH t=277  R2-reak      st=14  f123=0 win=18  met=4   diz=1 hp2=32751
+CH t=278  R2-reak      st=14  f123=0 win=16  met=4   diz=1 hp2=32751
+CH t=279  R2-reak      st=14  f123=0 win=15  met=4   diz=1 hp2=32751
+CH t=280  R2-reak      st=14  f123=0 win=14  met=4   diz=1 hp2=32751
+CH t=281  R2-reak      st=14  f123=0 win=13  met=4   diz=1 hp2=32751
+CH t=282  R2-reak      st=14  f123=0 win=12  met=4   diz=1 hp2=32751
+CH t=283  R2-reak      st=14  f123=0 win=11  met=4   diz=1 hp2=32751
+CH t=284  R2-reak      st=14  f123=0 win=10  met=4   diz=1 hp2=32751
+CH t=285  R2-reak      st=14  f123=1 win=0   met=0   diz=2 hp2=32747
+CH t=362  R2-reak      st=14  f123=0 win=0   met=0   diz=2 hp2=32747
+P109 R3-atacando inicio period=14 poke0e=0 p2atk=1 st=14 met=0 win=0
+CH t=409  R3-atacando  st=14  f123=0 win=0   met=0   diz=2 hp2=32743
+CH t=433  R3-atacando  st=10  f123=0 win=0   met=0   diz=2 hp2=32743
+CH t=437  R3-atacando  st=14  f123=1 win=0   met=0   diz=3 hp2=32739
+CH t=514  R3-atacando  st=14  f123=0 win=0   met=0   diz=3 hp2=32739
+P109 FIM

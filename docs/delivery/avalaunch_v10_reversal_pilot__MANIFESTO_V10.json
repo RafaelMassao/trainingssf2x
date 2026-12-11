@@ -1,0 +1,45 @@
+{
+  "version": "V10_REVERSAL_PILOT",
+  "based_on": "V9S_SHADOW (preservada, byte a byte)",
+  "payload_bytes": 11352,
+  "v9s_payload_bytes": 10088,
+  "v10_append_bytes": 1264,
+  "rev_hook_cpu_address": "0x38275e",
+  "rom3_patch_site": "0x782a0",
+  "rom3_original_bytes": "70001d400169",
+  "rom3_patched_bytes": "4ef90038275e",
+  "rom3_crc32": "A08373A8",
+  "rom3_sha256": "63a318ff67762f82eb534be3a9c6d56ff40a6d05c10cdb388b02e7af0846438e",
+  "rom10_crc32": "6870D535",
+  "rom10_sha256": "1e4b7b3927c130e7424591a30ded56e74761d2e6898b6b241aa9d4bb3caf914e",
+  "rom4_unchanged": true,
+  "rom4_crc32": "F7CD4133",
+  "fixed_entry_points": {
+    "training_wrapper": "0x380000",
+    "training_stun_gate": "0x380bb2",
+    "training_input_gate": "0x380c04",
+    "training_aux_input_gate": "0x380c1e",
+    "training_core_input_gate": "0x380c38",
+    "training_core_aux_input_gate": "0x380c56"
+  },
+  "ram_block": {
+    "base": "0xFF7950",
+    "size": 32,
+    "first_byte_after_v9s": "0xFF7F80 segue do jogo; janelas sem referencia estatica"
+  },
+  "menu": {
+    "aba": "DUMMY",
+    "linhas": 4,
+    "visiveis": 3,
+    "indice_global_rev": 8,
+    "orcamento_objetos": "inalterado: continuam 3 linhas desenhadas"
+  },
+  "pilot": {
+    "personagem": "Ken",
+    "tabela": "9 combinações id 0/2/4 x força 0/2/4",
+    "canal": "0x169 + 0x16A + 0x16B escritos após a limpeza nativa"
+  },
+  "boxer_status": "canal de flag NÃO produz reversal no Boxer (16 ids testados, nenhum disparo); fica para V11 via injeção de input do P2",
+  "emulator_tests_run": false,
+  "physical_board_tests_run": false
+}

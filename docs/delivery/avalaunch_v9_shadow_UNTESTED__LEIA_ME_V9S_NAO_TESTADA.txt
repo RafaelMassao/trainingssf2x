@@ -1,0 +1,15 @@
+V9S — SOMBRA DO HUD NO MENU — NÃO TESTADA
+
+Atualize SOMENTE a ROM10 com ssf2xjdi_training.10. As ROMs3/4 não mudaram.
+512KiB no mesmo formato físico de gravação anterior. CRC32 BB8AEA9E.
+SHA256 2f3e2599a61e745564d597a29376165ea77e9dbe2e832ef8d8135ad4142b1338
+
+Mesma sombra cinza quadriculada do HUD: tilesF270, atributos1109, palette9.
+27blocos pequenos cobrem a região do menu, sem apagar o cenário. Fonte e
+HUD anteriores preservados. Para caber no limite de81sprites, abreviados
+somente rótulos: VIDA1/SUP1/VIDA2/SUP2, STUN/POS/DIR; vida/super SIM/NAO.
+Guias, Start, opções e funções de treino continuam iguais. Rodapé B1 B2.
+
+NÃO foi executado MAME, QA ou teste na placa nesta versão, a seu pedido.
+Somente montagem e verificações estruturais de geração do arquivo.
+A v9 anterior foi preservada. Reversões continuam adiadas.

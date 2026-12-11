@@ -1,0 +1,12 @@
+st92 chip /home/ubuntu/work/ssf2x_analysis/delivery/v91_rom10_caixas_zero/ssf2xjdi_training.10
+st92 inicio
+st92 LUTA 3457
+st92 n=360 tick=3140812836 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st92 n=960 tick=318832676 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st92 n=1560 tick=1807876132 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st92 n=2160 tick=3280076836 estado=000a HUD=1 HIT=0 MENU=1 PREV=53 PLOW=0 fora=0
+st92 n=2760 tick=457768996 estado=000a HUD=1 HIT=0 MENU=1 PREV=56 PLOW=80 fora=0
+st92 n=3360 tick=1930625060 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st92 n=3960 tick=3419602980 estado=000a HUD=1 HIT=0 MENU=0 PREV=0 PLOW=0 fora=0
+st92 FIM n=4000 maxstuck=0 fora=0 timeovers=7 tick=4077125668 estado=000a
+st92 >>> VIVO <<<

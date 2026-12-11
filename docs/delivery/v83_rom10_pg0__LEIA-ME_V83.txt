@@ -1,0 +1,65 @@
+SSF2X modo de treino - V83 (7/dez/2026)
+=========================================
+Mudou SOMENTE a ROM 10. ROM 3, ROM 4 e as quatro EPROMs de graficos continuam as mesmas
+da V49a: nao precisa regravar nada alem da 10.
+
+Arquivo: ssf2xjdi_training.10   (524.288 bytes, CRC32 D5AF5DF5)
+
+Onde instalar
+-------------
+* Placa Avalaunch/Phoenix (rev 93646B-6): EPROM no SOQUETE 10. A ROM3 do soquete 3
+  (sfxjd.03c, CRC CBD630E9) fica como esta - o hook continua em 0x782A0 -> jmp 0x382794.
+* MAME no Windows (o mesmo kit que voce ja tem): solte ssf2xjdi_training.10 dentro da
+  pasta ssf2xjr1d, por cima do arquivo atual, e nao apague as demais. Se o seu kit for
+  o ZIP (ssf2xjr1d.zip), substitua o arquivo de mesmo nome dentro do zip.
+
+O que mudou em relacao a V49a
+-----------------------------
+Unica diferenca: o guarda do painel (GH_V49_PG) foi DESLIGADO. O painel do Boxer volta a
+ser reemitido todo quadro em vez de ficar protegido por assinatura.
+
+Ganho medido no mesmo estagio, mesmo personagem, mediana de 3 pulos, arvore com CRC dos
+EPROMs conferida (kit puro: 21m B2146802 / 23m 0C755DA1 / 25m 2E40BD33 / 27m F51C5F19 /
+zip 645F880B):
+
+  cenario                 V49a (PG=1)   V83 (PG=0)
+  nada ligado                  41          41
+  so HUD                       44          44
+  so caixas                    46          46
+  HUD + caixas                 55          51      <- -4 quadros
+
+Repeti as duas medidas duas vezes cada, com o chip do outro lado, e o numero nao mudou.
+
+Validacao desta entrega
+-----------------------
+* Bateria V47 completa (12 sondas): stress 4000 quadros = VIVO, maxstuck=0, resets=0,
+  ghost record/replay = VIVO, sonda de menu (MENU=1) sem alteracao de estado, 000a o tempo todo.
+* Cenario real com video de verdade (20 fotos, P1 atacando e P2 respondendo com
+  soco/chute): nenhum flicker na faixa do painel (maior diferenca entre fotos 6,6,
+  limiar de flicker 12), sem escurecimento (brilho 135,1 -> 135,6) e sem reset.
+* Foto da luta com HUD+caixas: painel legivel, seis cores de caixa nos dois lutadores.
+
+O que ainda NAO zerou o delay (e onde ele esta, com numero)
+-----------------------------------------------------------
+Restam +3 quadros com o HUD ligado e +7 com as caixas ligadas (com os dois, +10).
+A sonda nova GH_V83 (arquivo tools/v37_boxes.inc, macro PWRITE) deixou provar em que
+ponto exato esta o preco, ablando S6 a escrita dos registros das arestas, sem tocar
+na conta de geometria (o cursor do pool avanca igual, entao o resto do quadro nao muda):
+
+  mesma compilacao, agora p/ agora           00    10    01    11
+  escrevendo os registros (NOWRITE=0)         41    44    46    54   rec 153/186/233/266
+  SEM escrever os registros (NOWRITE=1)       41    44    46    54   rec 153/186/153/186
+
+Os 80 registros das caixas somem da fila (rec 233 -> 153, prova de que a ablacao
+aconteceu) e MED nao se move NENHUM quadro. Tambem ficou provado que:
+* nao e o tamanho da fila nem o conteudo nativo (matar ate 161 dos 297 registros por
+  quadro nao mexeu em nada);
+* nao e a varredura de paleta (SKIP_PAL nao muda nada nesta configuracao);
+* nao e o numero de azulejos por borda (GH_V40_BLK 1/4/8: tres chips diferentes, seis
+  metricas identicas);
+* o "carimbo" (reescrever so a coordenada) e o laco magro (LEAN) nao estao ativos no
+  build de entrega; liberar o carimbo piorou (53 contra 51).
+
+Sobra uma coisa so: o CALCULO que corre antes de escrever (leitura das tabelas de
+caixa dos lutadores, as cinco passadas por lutador, clamp, aritmetica de nx/ny das
+arestas). E ahi que estao os +7, e e para la que o trabalho vai.

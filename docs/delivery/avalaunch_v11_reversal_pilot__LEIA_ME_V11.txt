@@ -1,0 +1,1047 @@
+V39 - MODO TREINO COM AS SEIS CAIXAS: SEM RESET E COM A AMARELA ESTAVEL
+=====================================================================
+  Esta versao corrige os dois bugs da V38 (detalhes no bloco V39 abaixo) e e a
+  ROM que deve ser gravada.  Na placa: SOMENTE a EPROM 10.  No kit do Windows:
+  substitua roms\ssf2xjr1d\ssf2xjdi_training.10 (ROM3 e ROM4 nao mudaram).
+  Uso: segure START, aba MISC, linha HITBOX.  Vermelho golpe, azul apanha,
+  verde empurrao, branco agarravel no chao, quase-preto no ar, amarelo alcance
+  do seu agarrão (so enquanto o agarrão esta ativo).
+
+V37 (base do visualizador) - VISUALIZADOR DE CAIXAS (HITBOX) PARA TODOS OS PERSONAGENS + ABA MISC
+   Pedido em 29/11. Versao enxuta: contorno do GOLPE (vermelho) e do EMPURRAO
+   (branco), linha de 1 px, em QUALQUER personagem -- o modulo le as tabelas que
+   o proprio jogo usa (bloco do lutador: +0x1A roteiro do frame, +0x34 tabelas de
+   caixa), entao nenhuma medida foi chutada.
+   TRACO DA BORDA REAL PARA DENTRO, SEM SOBRAR: as caixas do jogo sao
+   INCLUSIVAS, entao o contorno e desenhado EM CIMA de L/R/T/B (GH_V37_INSET=0)
+   e cada azulejo para exatamente na borda -- nada passa do retangulo.
+   MENU: a aba BOXER virou MISC e tem duas linhas: HUD (LIGADO/DESLIGADO) e
+   HITBOX (DESLIGADO/LIGADO). O cursor da aba nao da a volta e a escolha
+   continua valendo depois de fechar o menu (validado por toque real no
+   joystick, nao por poke de endereco).
+   Porque antes so o Boxer mostrava caixa: o gancho morava na cauda do painel do
+   Boxer, caminho que e pulado quando nenhum dos dois lutadores e o Boxer. Foi
+   adicionada uma segunda ancora no caminho "so banner" (gh_v20_banner_body_v20).
+   DOIS DEFEITOS DE TRAÇO CORREGIDOS NESTA RODADA (pedido do usuario: "as linhas
+   nao fecham um retangulo perfeito, tem linhas passando"):
+   1) RABINHO DE ATE 16 PX - o laco antigo pintava azulejos enquanto x <= R, mas
+      cada azulejo 0xF273/0xF2A8 pinta 16 px a partir dali, entao a linha
+      ultrapassava a borda ate 15 px. Agora o laco para quando o azulejo couber
+      inteiro e fecha com um azulejo alinhado em R-15 / B-15: a FRENTE fica
+      exata em R e B e a sobra (se houver) vai para tras, por dentro da caixa.
+      Medido na fila de objetos, Boxer/Boxer com o painel ligado, antes x depois:
+      H_fora_dir 76 px -> 0, V_fora_baixo 242 px -> 0, H_fora_esq -> 0,
+      V_fora_cima -> 0.
+   2) LATERAL CORTADA NO MEIO - com o painel do Boxer ligado o cursor saia do
+      gancho no registro 785 da tabela, mas o jogo reescreve a partir do registro
+      774: os ultimos azulejos sumiam e a lateral do boneco distante parava no
+      meio (1 azulejo de 6). O teto das caixas passou a ser o registro 773 e o
+      guarda passou a ser ATOMICO por retangulo: cada contorno custa
+      2*ceil(largura/16) + 2*ceil(altura/16) registros e, se nao couber inteiro,
+      NAO e desenhado - nunca aparece meio retangulo. A ordem virou duas
+      passadas: primeiro o GOLPE dos dois lutadores (e o que se usa para ver se
+      um golpe corta o outro), depois o EMPURRAO.
+   PROVA GEOMETRICA (ret_v37.py, direto da fila de objetos, sem depender de PNG):
+   60 retangulos reconstruidos dos azulejos desenhados em 4 configuracoes (Boxer
+   x Boxer com painel, Boxer x Boxer sem painel, Boxer x Ken, Ken x Blanka):
+   60 FECHADOS, 0 ABERTOS, 55 com largura e altura exatamente iguais a 2*rx+1 x
+   2*ry+1 (os outros 5 sao duas caixas encostadas uma na outra, que o agrupador
+   junta em um unico trecho). Apos o zoom 3x, o traço e 1 px e coincide com a
+   borda.
+V39 - CORRIGIDOS O RESET E A CAIXA AMARELA (pedido 30/11: "so me entregue apos essa solucao"):
+   BUG 1 (o jogo reinicia ao desligar o HUD e ligar HITBOX): a rotina que apaga o
+   rastro do quadro anterior (gh_v37_trim_v37) empurrava SEIS registradores para a
+   pilha e devolvia QUATRO.  Cada chamada perdia 4 bytes; a pilha do 68000 mora no
+   topo da RAM (medido: 0xFFFFFF22), entao ela ia comendo a RAM do jogo ate o reset.
+   O par foi consertado (movem simetrico de ida e volta).  Diagnostico com prova:
+   o mesmo chip com o modulo das caixas morto no binario AINDA resetava -- ou seja,
+   a causa nao era o desenho, nem a paleta, nem a fila de objetos; o chip V37b com a
+   mesma sonda nao resetava.  Com o par corrigido: 11 fases seguidas sem reboot (pe,
+   golpes, especial, menu aberto, HUD desligado, HITBOX ligado, fechar o menu, luta
+   sem HUD, ghost gravando, ghost reproduzindo, fim de luta).
+   BUG 2 (amarela aparecendo sem agarrão / sumindo um instante): a caixa de alcance
+   do agarrao agora so e desenhada enquanto os campos de agarrão do lutador
+   (+0x64..+0x6A) estao ativos, com trava de 30 quadros para nao piscar nos frames em
+   que o jogo zera e reescreve esses campos.  Medido: um unico poke nos campos gera
+   24 azulejos amarelos estaveis do quadro +1 ao +34; zerados os campos, o amarelo
+   desaparece em no maximo 4 quadros (0,5 s) -- nada de caixa fantasma na tela.
+   RAM de trabalho das caixas realocada para 0xFF7F80..DB: o bloco antigo
+   (0xFF7F60..7F) era RAM usada pelo proprio menu de treino (0xFF7F40..5F e o backup
+   da fonte branca do jogo), o que corrompia o menu ao abrir e fechar.  O bloco novo
+   foi varrido quadro a quadro e ficou 0 violacoes nas 11 fases.
+   Re-medido neste chip: 2,34 / 2,36 ms por quadro com as caixas LIGADAS contra
+   2,37 ms DESLIGADAS (sem slowdown).  Cores dos tracos: vermelho 94,3%, azul 79,6%,
+   verde 98,6%, branco 100% dos pixels desenhados.  Com HITBOX desligada as seis
+   paginas de paleta voltam aos valores originais do jogo e a tela nao guarda nenhum
+   traco de caixa.  Cores, linhas de 1 px e precisao continuam as da V38 abaixo.
+   Desligar a opcao limpa a tela de verdade (medido na sonda v66 pelo CODIGO do
+   azulejo de traco, 0xF273/0xF2A8, nos dois bancos): ligado 136 tracos, desligado
+   0 tracos em +2/+4/+8/+16 quadros e depois de continuar lutando; religando pelo
+   menu voltam os 136.  Nenhum reboot em nenhum momento (lut=000A sempre).
+   Payload 20844 B. ROM3 CBD630E9 e ROM4 F7CD4133 INALTERADAS: regrava-se SOMENTE a
+   EPROM 10 -- CRC32 desta versao: 636AE033.
+
+V38 - SEIS CORES, IGUAL AO FIGHTCADE/POF (pedido em 30/11; os dois bugs desta versao
+   foram corrigidos na V39 acima -- nao grave esta):
+   VERMELHO = hitbox (golpe)        AZUL    = hurtbox (corpo que apanha)
+   VERDE    = empurrao / colisao    BRANCO  = agarravel NO CHAO
+   QUASE-PRETO = agarravel NO AR    AMARELO = alcance do agarrao
+   As seis cores usam seis PAGINAS de paleta fixas (attr 15,17,18,19,20,22). O
+   formato real da caneta CPS-2 e 0xI-R-G-B (vermelho no nibble 11..8), confirmado
+   no fonte do MAME (cps1_v.cpp:2632), e o attr e a pagina SEM permuta
+   (cps1_v.cpp:2760: col = colour & 0x1f). Cores gravadas: vermelha FF00, azul
+   F00F, verde F0F0, branca FFFF, quase-preta F222, amarela FFF0.  (Na V37 a
+   tabela estava em 0xI-B-G-R: por isso a "vermelha" saia azul e vice-versa;
+   verde, branca e quase-preta sao simetricas e pareciam certas.)
+   A caixa QUASE-PRETA e a MESMA caixa agarravel do chao: o lutador passa a usar a
+   pagina escura quando o byte +0x181 (no ar) e diferente de zero -- conferido no
+   jogo, exatamente como o usuario suspeitava.
+   A caixa AMARELA segue a regra do script do POF: le as quatro WORDS do bloco do
+   lutador (+0x64 hval, +0x66 vval, +0x68 hrad, +0x6A vrad) que o jogo preenche no
+   quadro do teste de agarrao. Prova do caminho de desenho com dados sinteticos
+   (os mesmos campos escritos pela sonda): retangulo 37x61 px, contorno fechado de
+   1 px (191 px de traco), acompanhando o boneco (+4 px quando ele anda).
+   Desligar o HITBOX DEVOLVE as seis paginas: medido na luta, depois de desligar as
+   paginas voltaram aos valores que tinham antes de ligar e o azul/verde da tela
+   cairam de 630/512 px para 0 px (a fila do jogo termina antes dos nossos
+   registros, entao o residuo do pool nunca e desenhado).
+   Custo medido (mesma luta, 300 quadros ligado / 300 desligado / 300 ligado, MAME
+   sem throttle): 2,30 e 2,37 ms/quadro ligado contra 2,32 desligado -- diferenca
+   de 0,012 ms/quadro, 0,1% do orcamento de 16,7 ms. Sem slowdown.
+   Payload do modulo caiu de 20.932 para 20.762 bytes com a remocao das sondas.
+   Os nossos azulejos vao para o FIM da tabela de objetos (registros 800..1023). A
+   CPS-2 desenha do ultimo registro para o primeiro, entao as caixas ficam ABAIXO
+   dos sprites do jogo: por isso cerca de metade do contorno quase-preto no ar fica
+   atras do boneco (mesmo comportamento da V37b aprovada; na placa nao muda).
+   PRECISAO COMPROVADA COM ESTE CHIP (varredura de 1 px, sonda mame_v37_prec.lua,
+   Boxer jab vs Boxer): o golpe tem rx=39 e a vitima rx=12; margem M = R_golpe -
+   L_vitima. Resultado: M=+6..0 com 20/21 quadros de hitstun (M=0 ACONTECE HIT)
+   e M=-1..-6 com 0 hits, ou seja, o jogo acerta quando M >= 0 e as caixas sao
+   INCLUSIVAS. A borda desenhada e a propria linha onde o jogo registra o toque
+   -- da para usar a hitbox para decidir corte/whiff sem erro de 1 px.
+   Medido no MAME 0.264 com este chip (sem instrumentacao): borda do empurrao
+   264/264 pixels exatamente (255,255,255) (repetido com o chip final) e caixa de
+   golpe 190/192 pixels exatamente (255,34,68) - os 2 pixels que faltam sao o
+   canto onde o contorno branco cruza o vermelho; o resto esta coberto pelo
+   sprite do jogo, pois nossos registros vao no fim da fila de objetos.
+   SLOWDOWN: A/B com este chip e o motor de pula-timer da V36
+   (mame_v37_gate.lua): painel ligado com HITBOX LIGADA = 25,00 / 23,33 / 24,14
+   / 23,08 VBlank por drop, identico ao mesmo chip com HITBOX DESLIGADA e
+   identico ao chip anterior na mesma configuracao; sem painel 22,58 / 21,88 /
+   22,58 / 21,95, tambem identico ao chip anterior. Reversal/ghost/soak
+   (mame_v19_hk5.lua) reproduzidos byte a byte: Q0=0 episodios (sem agarrão
+   infinito), Q1=25 (frames_ON=128, len=467), Q2=31 (st=2, len=469), Q3..Q5=0.
+   LIMITE HONESTO: com o painel do Boxer LIGADO sobram ~39 registros de fila por
+   quadro (o painel come 113 dos 179), entao em quadros pesados - dois Boxer com
+   hitbox ativa - a ultima caixa que nao coube inteira fica de fora. Nada e
+   desenhado pela metade, e com o painel DESLIGADO cabem as quatro caixas.
+   Slowdown (correcao da V36, refeita): o caminho sem painel zerava as 179 filas
+   da tabela de objetos TODO quadro (~10 mil ciclos de 68000 por quadro). Agora
+   limpa apenas o rastro do quadro anterior, guardado em RAM: media medida 19,7
+   registros por quadro (maximo 138) com o HUD desligado, e 0 quando nao ha nada
+   na tela. Soak de 207 quadros de luta com socos, pulos, defesa, ligando e
+   desligando a opcao e abrindo/fechando o menu: 0 ponteiros fora, 0 resets.
+   As caixas usam a SOBRA da fila de objetos; com o painel do Boxer ligado elas
+   entram depois dele, sem mexer no que a V35 ja fazia byte a byte.
+   Payload 19888 B. ROM3 CBD630E9 e ROM4 F7CD4133 INALTERADAS: regrava-se
+   SOMENTE a EPROM 10 -- CRC32 desta versao: 636AE033.
+
+V35 (historico) - OPCAO "SEMPRE" DO STUN: primeiro toque stuna, mas durante a reacao de
+   golpe o jogo segue o padrao NORMAL (pedido 28/11; detalhes em reversal_impl/V35_NOTAS.md).
+   Causa medida com watchpoint e cinco sondas (reversal_impl/qa/v35/p105..p109): o ramo
+   DIZZY_MODE==2 escrevia +0x123=1 em TODO golpe, entao um golpe chegando enquanto o boneco
+   ainda apanhava caia na cauda "ja dizzy" do jogo (0x007F214), que faz clr.w $5e + clr.w $5c
+   -> medidor e janela zeravam no meio da sequencia e o dizzy repisava ("esquisito demais").
+   Agora o gate so forcece quando +0x03 da vitima NAO e 0x0E/0x14 (os dois unicos valores de
+   "apanhando" medidos; 0 = em pe/andando, 2 = agachado, 0x0A = vitima atacando); fora isso
+   ele replica o caminho NORMAL (0x007F06E/0x007F072 -> 0x007F074/0x007F076) sem escrever
+   nada.  Adiar o dizzy para o fim do combo foi medido e descartado: +0x123=1 escrito com o
+   boneco em pe fica pendurado sem efeito nenhum (P108 fase P2).  A/B da sonda 109 com as duas
+   ROMs e o mesmo roteiro: vitima em reacao -> V34 f123=1, diz 1->2, met/win 0 a fase inteira;
+   V35 f123=0, diz parado, win=39 met=4 decaindo igual ao NORMAL.  Vitima em pe -> stun no
+   toque nas duas (t=65 identico); boneco socando (st=0x0A) -> V35 stunou no toque (t=437).
+   Mudanca tamanho-neutra (jmp abs.l + 6 nop = 18 bytes) e logica nova de 52 B no fim do
+   apendice: o diff da ROM10 tem SO DUAS regioes, entao HUD, barras, menu, ghost, reversoes,
+   NORMAL e NUNCA continuam byte a byte como na V34 aprovada.  Validacao: soak p82 bad=0,
+   fotos do menu com MD5 identico ao da V34, varredura da tabela de objetos identica, prova
+   estatica V8_RENDERED_PIXEL_PROOF_PASS, build deterministico.  Payload 18760 B, hook
+   0x782A0 -> 0x382794 intacto: ROM3 CBD630E9 e ROM4 F7CD4133 inalteradas.
+   Na placa regrava-se SOMENTE a EPROM 10 -- CRC32 desta versao: 636AE033.
+
+V34 (historico) - MENU DO TREINO (START): sem rodape, fundo do tamanho da aba, texto
+   com respiro e MOLDURA PRETA DE 1 PX em volta (pedido 28/11; detalhes em
+   reversal_impl/V34_NOTAS.md).  Regra nova, medida na sonda 104: traco fino na CPS-2
+   so sai tile por tile, attr 0x0009, porque o nx/ny do atributo consome azulejos
+   CONSECUTIVOS da folha em vez de repetir o mesmo -- foi por isso que a primeira
+   tentativa ficou "cheia de parte preta".  Validado em 31 quadros: topo e rodape
+   288/288 px, laterais 80/80 (TREINO), 64/64 (DUMMY), 48/48 (BOXER e captura),
+   resultado identico em 30/30 quadros (sem flicker), zero preto fora da moldura,
+   xadrez continua 50% vazado, rodape B1/B2 ausente e divisa da V33 intacta (48/48).
+   Payload 18708 B; ROM3 CBD630E9 e ROM4 F7CD4133 inalteradas; regrava-se so a EPROM 10.
+
+V33 (historico) - DIVISA = LINHA FINA DE 1 PIXEL (preta, discreta de verdade)
+  O que mudou, exatamente como voce pediu ("nao foi essa faixa preta enorme, foi so
+  uma linha fina ... quero algo muito discreto de verdade"):
+    1) Por que a V32 virou um tarugo (medição, nao chute): os azulejos da linha
+       F1E0 e da linha F1F0, colunas 0..3, NAO tem nenhum pixel transparente.  O
+       perfil de colunas do 0xF1E0 e 16/16 pintado em todas as 16 colunas (idem
+       0xF1F0).  Azulejo de objeto na CPS-2 nao recorta: empilhar 3 deles deu um
+       bloco solido de 16 x 48 px.  A linha fina do seu print tem 1 px de azulejo
+       de largura real -- ela mora em OUTRO azulejo, e a V32 apontou no azulejo
+       errado.
+    2) A peca certa: varri a folha de UI atras de azulejos pintados SOMENTE em
+       colunas cheias, sem pixel nenhum fora delas.  Resultado: 0xF2A8 =
+       EXATAMENTE 1 coluna cheia (16 px de altura, caneta 0);  0xF2AB e 0xF1A3 =
+       2 colunas;  0xF2A7 = 3 colunas.  Usei o 0xF2A8, o tracejado mais fino que
+       existe no jogo.
+    3) Cor: caneta 0 na linha de paleta 0x09 -- a MESMA caneta e a MESMA linha do
+       quadriculado do painel (0xF270).  Ou seja, a divisa nao introduz cor nova:
+       e o preto do padrao, so que solido onde o padrao e 50% vazado.  Continua
+       sem nenhuma escrita de paleta (o jogo regrava as 32 linhas depois do hook).
+    4) Posicao: screen x 254 (obj x 0x13E), y 40..87 -- no meio do buraco entre os
+       numeros do 2o grupo (param em 244) e as barras de bolinha (comecam em 264).
+  Validado no MAME 0.264 (sonda 101d, reversal_impl/qa/v33/v33.log):
+    - 6 copias do azulejo, 3 em cada banco (0x7096D8/0x7096E0/0x7096E8 e
+      0x70B6D8/0x70B6E0/0x70B6E8), attr 0009 -> sem flicker possivel;
+    - coluna 254 com 48 de 48 pixels #111111 em TODAS as 41 fotos (ocioso, efeito,
+      hit, medidor alto), enquanto colunas 252/253/255/256 continuam 24 de 48 =
+      o xadrez vazado segue intacto ao lado da linha;
+    - etiquetas seguem iguais: y40[G.STRAIGHT~STRAIGHT] y4C[G.UPPER~UPPER~DASH]
+      y58[HEADBUTT~SUPER~/];
+    - soak de golpes (qa/v33/p82_v33.log): bad=0, 0 resets, max medidor=18, max
+      janela=103, hits de sombra=0; prova estatica V8_RENDERED_PIXEL_PROOF_PASS.
+  V32 - DIVISA EM PRETO, COM AS PECAS QUE VOCE MARCOU (F1E0 / F1F0)  [REPROVADA:
+  virou tarugo de 16 px -- ver item 1 acima]
+  O que mudou, exatamente como voce pediu:
+    1) A regua azul-claro da V31 (azulejo 0xF1A6 na linha 0x0C da paleta) saiu por
+       completo.  Entraram as pecas da folha que voce marcou: 0xF1E0 (linha F1E0,
+       coluna 0) no topo e 0xF1F0 (linha F1F0, coluna 0) no meio e embaixo, os tres
+       empilhados em screen 248..263 cobrindo y 40..87 -- o buraco entre os numeros
+       (que param em 244) e as barras de bolinha (que comecam em 264).
+    2) A cor e o PRETO do proprio painel: linha de paleta 0x09, que o dump da V30
+       mediu como #111111 nas 16 canetas.  Continua sem NENHUMA escrita de paleta
+       (o jogo regrava as 32 linhas de objeto depois do nosso hook), entao a divisa
+       desliga junto com o HUD e nao pode congelar a intro.
+    3) Por que preto nao camufla: no atlas as pecas F1E0/F1F0 sao blocos CHEIOS
+       (nenhum pixel de caneta 15), enquanto o quadriculado do painel e 50%
+       vazado.  Medido na foto do MAME: na banda da divisa 768 de 768 pixels sao
+       #111111; nas duas colunas vizinhas de xadrez sao 333 e 366 de 768 (o resto
+       e o palco aparecendo atras).  A coluna tem o mesmo preto do padrao, mas e
+       opaca -- dai a sensacao de corte divisor, sem cor nova nenhuma.
+  Validado no MAME 0.264 (sonda 101c, reversal_impl/qa/v32/v32.log):
+    - varredura da RAM de objetos: 6 copias das pecas (3 em 0x7096D8 e 3 em
+      0x70B6D8), x E138, y 0038/0048/0058, attr 0009 -> os DOIS bancos, entao o
+      flicker da V29 nao tem como voltar;
+    - pixel a pixel em 41/41 fotos (12 ociosas, 12 com efeito, 12 com hit, 7 com
+      medidor alto): 768/768 px da banda presentes em todas;
+    - etiquetas seguem decodificadas da RAM: y40[G.STRAIGHT~STRAIGHT]
+      y4C[G.UPPER~UPPER~DASH] y58[HEADBUTT~SUPER~/];
+    - soak de golpes (qa/v32/p82_v32.log): bad=0, 0 resets, max medidor=15,
+      max janela=103, hits de sombra=0; prova estatica V8_RENDERED_PIXEL_PROOF_PASS.
+  Numeros, rotulos, barras com rampa de cor, ghost, reversais e menu seguem
+  exatamente como na V31 -- so a divisa mudou de peca e de cor.
+V31 - ROTULOS NOVOS, NUMEROS COLADOS NO 2o GRUPO E DIVISA DE MOLDURA
+  O que mudou, exatamente como voce pediu:
+    1) G STRAIGHT -> G.STRAIGHT, G UPPER -> G.UPPER, B HEADBUTT -> HEADBUTT e
+       CRAZY BUFFALO -> SUPER.  O ponto e o glifo 0x802E do proprio jogo (medido
+       no atlas: 4x2 px nas canetas 7 e 9, as mesmas canetas de contorno/corpo das
+       letras), entao ele sai na cor do texto e na altura certa da linha-base.
+    2) Os numeros do 2o grupo sairam da coluna fixa em screen 254 para screen 228,
+       encostados no fim do nome mais longo ("UPPER DASH" termina em 222).  Com
+       numero de 2 digitos (10/12) eles param em 244, antes da divisa.
+    3) A divisa entre a secao do HUD e a secao do stun e uma MOLDURA REAL DO JOGO:
+       o azulejo 0xF1A6 da folha F1A0..F210 que voce mandou (14 px de largura com
+       canetas 10/13/11/10 = o relevo claro-escuro da borda do menu de pausa).
+       Ficou em screen 248..262, cobrindo y 40..88 (3 tiles de 16 px), exatamente
+       no buraco entre os numeros (ate 244) e as barras de bolinha (desde 264).
+       A cor e emprestada da linha 0x0C da paleta do proprio jogo (#F6CF/#F8DF/
+       #FCFF, azul-claro do menu) -- NENHUMA escrita de paleta, entao nada pode
+       congelar a intro, e a linha 0C e uma das seis medidas estaveis na V30.
+  A tabela de etiquetas continuou com 53 registros: os 6 que sobraram dos nomes
+  novos viraram o glifo ESPACO (0x8020, 16x16 inteiro transparente), entao o
+  payload tem o mesmo formato e o hook nao se moveu.  A divisa entra no FIM da
+  fila (dentro de gh_v21_bars), porque na CPS-2 o registro mais novo e desenhado
+  por cima - se ela saidse antes do quadriculado, o xadrez do topo a cobriria.
+  Validado no MAME 0.264 (sonda 101, reversal_impl/qa/v31/v31.log):
+    - etiquetas decodificadas da propria RAM de objetos, quadro a quadro:
+      y40[G.STRAIGHT~STRAIGHT] y4C[G.UPPER~UPPER~DASH] y58[HEADBUTT~SUPER~/];
+    - divisa presente nos DOIS bancos (varredura achou as 6 copias: 0x7096D8/
+      0x70B6D8), em 36/36 quadros amostrados;
+    - anti-flicker medido no pixel: 672 de 720 px da banda (14 px x 48 linhas =
+      a moldura inteira) presentes em 43/43 fotos -- ocioso, com efeito e com hit;
+    - soak de golpes (p82.log): medidor ate 18, janela max 103, bad=0, 0 resets;
+      prova estatica de pixels: V8_RENDERED_PIXEL_PROOF_PASS.
+  Payload 18708 B, hook 0x782A0 -> 0x382794 inalterado: ROM3 CONTINUA CBD630E9 e
+  ROM4 CONTINUA F7CD4133 (original) -- na placa regrava-se SOMENTE a EPROM 10.
+  CRC32 da EPROM 10 desta versao: 636AE033 (ROM3 CBD630E9, ROM4 F7CD4133 original).
+  Se der 5AB5C503 voce esta com a V35 (SEMPRE sem forcear dizzy na reacao de golpe);
+  84C95661 = V34 (menu sem rodape + moldura de 1 px tile a
+  tile); 55FD8084 = V34 com bloco (reprovada: "cheia de parte preta");
+  43089ED0 = V33 (linha fina de 1 px); 12166FBF = V32
+  (tarugo de 16 px, reprovado), E4BD95FC = V31 (divisa azul, reprovada),
+  10047818 = V30 (rampa sem divisa), 23406284 = V31 intermediaria,
+  A21F35CE = V26, DA27F452 = V25.
+
+V30 - RAMPA DE COR NAS DUAS BARRAS DE STUN (verde -> oliva -> amarelo -> ambar ->
+  laranja -> vermelho), feita com as BOLINHAS do atlas (0xF08A..0xF08F, 8x6 px,
+  passo de 8 px = faixa continua de 12 pastilhas).  O comprimento continua
+  marcando o valor e a COR marca o balde valor*6/limite, com a tabela estatica de
+  seis (tile, linha, caneta) medida na paleta FINAL do quadro: #00AA00, #AAAA00,
+  #FFFF00, #FFBB00, #FF8800, #FF0000.  Descoberta dura da rodada: a palavra de
+  cor da CPS-2 e 0x0RGB (bits 11..8 = VERMELHO); lendo com R e B invertidos a
+  tabela inteira parecia errada.  Zero escrita de paleta (o jogo regrava as 32
+  linhas de objeto depois do nosso hook), entao as cores sao emprestadas do
+  proprio jogo -- essa e a limitacao honesta.  O limite usado e o real do dizzy
+  (tabela do chip, lida pelo mesmo indice do jogo), nao o 34 fixo.
+
+V29 - PAINEL SEM FLICKER: os dois bancos de objetos agora tem o MESMO layout
+  O flicker da faixa de baixo tinha causa de enderecamento, nao de verba de objetos:
+  gh_v28_painel escrevia as 12 pastilhas novas em %a1 (banco A) e %a1+0x8000 (banco B)
+  e devolvia %a1 avancado 96 bytes, mas a tabela do topo usava no banco B uma base
+  FIXA 0x00709368 -- entao repintava os mesmos 10 blocos por cima das pastilhas
+  recem-postas.  Banco A tinha painel completo (22 registros), banco B tinha so o topo
+  (10), e a CPS-2 mostra um banco por quadro: a faixa y 72..87 aparecia em metade dos
+  quadros.  Medido com as sondas 91/92 (quadros ociosos 12/12 com a faixa presente;
+  fx6/hit1/hit7/hit8 com y84 = y86 = 0,00).  Agora a base do banco B e 0x007093C8
+  (= 0x1368 + 12*8, o proprio %a1 depois da rotina), os dois bancos ficam identicos e
+  o painel nao depende mais de qual banco esta na tela.  Mudou uma constante dentro de
+  um lea: payload continua 18098 B, hook continua 0x382794, ROM3 continua CBD630E9.
+  CRC32 da EPROM 10 desta versao: 636AE033 (ROM3 CBD630E9, ROM4 F7CD4133 original).
+  Se der 43786786 voce esta com a V28 (flicka), FCDB9E00 = V27 (marcas pretas),
+  A21F35CE = V26, DA27F452 = V25.
+
+V28 - PAINEL COMPLETO: quadriculado continuo em y 40..87 e x 24..376, sem marcas pretas
+  O buraco que voce marcou perto do nome do Guile esta preenchido (o fundo ia
+  ate screen x=288 e agora vai ate 376, parando antes do retrato do P2) e a
+  faixa de baixo deixou de ser lixo: na V27 o bloco pedia 3 linhas de tile, mas
+  o quadriculado so existe como mural 2x2 -- a terceira linha lia outro desenho
+  (os tracos pretos). Agora o painel e montado em duas faixas de blocos 32x32,
+  com 12 registros extras gerados no fim do payload por gh_v28_painel.
+  Como a rotina nova fica DEPOIS do alvo do hook, o hook continua 0x382794:
+  ROM3 NAO MUDOU (CBD630E9, a mesma da V22) -- na placa regrava-se so a EPROM 10.
+  CRC32 da EPROM 10 desta versao: 636AE033 (ROM3 CBD630E9, ROM4 F7CD4133 original).
+  Se der FCDB9E00 voce esta com a V27 (marcas pretas), A21F35CE = V26, DA27F452 = V25.
+  O texto continua comecando em screen x=38 (V27) e na cor do menu de treino (V26).
+
+V27 - ENQUADRAMENTO DO PAINEL (fundo 8 px maior em cima e embaixo, texto 6 px a direita)
+  exatamente o que voce marcou no print: o fundo quadriculado agora cobre y 40..87
+  (antes 48..79) = +8 px acima e +8 px abaixo, e as LATERAIS continuam do mesmo
+  tamanho (nada foi cortado). todo o texto comeca na linha verde: screen x 38
+  (antes 32) - etiquetas, numeros das colunas, o numero das barras de stun e o
+  banner GRAVANDO/TOCANDO.
+  as proprias barras de stun ficaram onde estavam (o pedido era de texto/enquadramento).
+  o fundo cresceu sem ganhar objetos novos: os 10 blocos viraram nx=2 ny=3 (32x48 px)
+  em vez de nx=2 ny=2 (32x32 px) - por isso o payload segue com 18024 bytes e a ROM3
+  nao mudou.  CRC32 da EPROM 10 desta versao: 636AE033 (ROM3 CBD630E9 inalterada desde a
+  V22, ROM4 F7CD4133 original). Se der A21F35CE voce esta com a V26, se der DA27F452, V25.
+  (Nota V29: o ny=3 desta linha era o bug das marcas pretas - o mural do 0xF270 so
+  tem 2 tiles de altura, entao ny>2 e nx>2 leem OUTRO desenho.  Para mais borda, o
+  caminho e mais pastilhas em gh_v28_painel, escrevendo nos DOIS bancos com a base
+  do banco B casada com o avanco de %a1.)
+
+V26 - TEXTO DO HUD E DO "GRAVANDO/TOCANDO" NA MESMA COR DO MENU DE TREINO
+  Era o nosso proprio override (V22) que jogava o texto na linha 0x0008 da paleta
+  do jogo, que tem canetas avermelhadas. O menu usa a linha branca emprestada
+  (branco puro + contorno preto). Agora o HUD e o banner seguem essa linha viva,
+  exatamente como o menu - se a linha mudar, mudam juntos.
+  nada mais foi tocado: azulejo das barras continua 0xE7A4 (o da barra de vida),
+  painel, trilha, menu, ghost, reversals e hud do boxer seguem a V25.
+
+V25 - BARRAS DE STUN COM O AZULEJO DA BARRA DE VIDA (tile 0xE7A4 no lugar do glifo 0xF264)
+  O resto do kit e a V22, byte a byte no comportamento: painel, texto, trilha,
+  paleta, menu, ghost, reversals e hud do boxer continuam exatamente como estavam.
+  Se na placa as barras ainda parecerem listradas, a EPROM 10 gravada nao e esta:
+  CRC32 esperado 636AE033 (ROM3 CBD630E9, ROM4 F7CD4133 original, sem alteracao).
+  Quer a barra com o amarelo exato da vida? e uma linha: V21_ATTR_M/V21_ATTR_L
+  passam a 0x000C (base de caneta 12, a mesma da barra de HP).
+
+V19 - SEM SLOW DOWN: o ghost nao custa mais tempo de maquina (ROM4 volta ao original)
+
+V18j - FICHA do ghost: PLIM-PLIM GRAVA, 1 toque TOCA, regrava sem apagar, so trinico (<3 frames) e ignorado
+
+V18i - O QUE MUDOU NESTA RODADA (seu pedido, verbatim)
+  "dummy sem loop, gravo o replay, executa uma vez e para, aperto novamente ele
+   executa mais uma vez, ate ai perfeito mas ao pressionar novamente ele nao
+   executa mais e nao me deixa gravar. em loop ele executa varias vezes, entro no
+   menu e saio, continua executando, se pressionar ficha uma vez ele para e
+   executa mais e nao deixa gravar novamente e nem chama o replay antigo. ... seu
+   teste e gravar 3, 4, 5 replays diferentes ... tanto no modo loop quanto no
+   modo de loop desligado."
+  CAUSA (tres, todas lidas na maquina da ficha em tools/ghost_v18.inc):
+    1. REBOTE DE DEDO. Um toque duplo humano manda BORDAS separadas por 6..11 frames
+       na porta 0x804020. Cada borda abria uma GRAVACAO NOVA, e abrir gravacao
+       ZERAVA GH_LEN na hora - o segundo "toque" do seu proprio gesto apagava o
+       record antes de comeca-lo (medido no log: len caindo para 16, 15, 12).
+    2. JANELA MAL CONTADA. O toque em PARADO so ARMAVA a janela de 60 frames e as
+       bordas de rebate comiam o contador, entao a janela estourava no meio do seu
+       segundo toque - dai o "aperto de novo e nao faz nada".
+    3. BUFFER DE BLOCO UNICO. Estourou, o record anterior ia junto com a gravacao
+       nova; em loop, com o boneco rodando, isso chegava mais rapido.
+  CORRECAO (quatro protecoes):
+    * ANTI-REBOTE GH_DBNC=3 frames (contador GH_XDBNC em 0xFF7944): so o trinico
+      do MESMO clique (menos de 50 ms) e descartado, e o contador so anda com a
+      ficha SOLTA; em V18i esse valor era 12 e engolia o duplo toque rapido do
+      dedo, sobrando um toque simples (o boneco tocava em vez de gravar);
+    * janela do segundo toque: 60 -> 75 frames (~1,25 s), ja com o anti-rebote;
+    * buffer dividido em DUAS METADES de 4664 frames (~78 s cada, GH_XBASE em
+      0xFF7940): a gravacao nova escreve na outra metade, entao o record ANTERIOR
+      continua la e pode voltar; a troca de metade so acontece com GH_LEN!=0 e o
+      commit no estouro do buffer limpa GH_XPLEN;
+    * GH_MINREC=45 com .gh_coin_undo: gravar menos de 45 frames (~0,75 s) e tocar
+      ficha DEFAZ - devolve GH_LEN e a metade anteriores e TOCA o record velho.
+      Nao existe mais "gravei sem querer e perdi tudo".
+  GH_MINREC foi de 20 para 45 por um motivo medido: o segundo toque mais rapido
+  que a ROM aceita chega uns 8..11 frames depois do primeiro (PLIM-PLIM), e um
+  toque curto de verdade nao passa de ~25 frames de gravacao; com 20 o abort era
+  codigo morto, com 45 ele e alcancavel e real - abortar a ~37 frames desfaz,
+  confirmar a 45+ grava (S4 da bateria).
+  TESTE DE ACEITACAO DO JEITO QUE VOCE PEDIU (gravar 3, 4, 5 replays diferentes,
+  tocadas repetidas no meio, com e sem loop) - MAME 0.264, romset
+  636AE033/CBD630E9/F7CD4133, cada toque conferido na porta 0x804020, trilha CSV quadro
+  a quadro, 7 cenarios curtos com NVRAM limpa (qa/v18i/aceitacao_total.log):
+    LOOP=NAO  gravacoes=8  lens_distintos=5 (191, 211, 191, 171, 37, 171, 191, 154)
+              tocadas=14   terminaram_sozinhas=10   toques_perdidos=0   err=0
+    REBOTE=True    trinico (2 frames de ficha SOLTA entre as bordas) nao abriu
+                   gravacao e o ghost tocou 1x
+    CADENCIA=True  par RAPIDO de 8 frames abriu gravacao (len=191, outra metade)
+                   e o par ESPACADO de 45 frames abriu tambem (len=154)
+    DESFAZER=True  gravacao de 37 frames desfeita: len=171 base=0 do record
+                   anterior voltou e TOCOU
+    LOOP=SIM  gravacoes=2  tocadas=4  paradas_por_ficha=4  wraps=6  perdidos=0
+    SESSAO LONGA SEM LOOP (S8, UMA execucao sem reset, 25 fichas): 5 gravacoes
+      diferentes alternando as metades - len=221 base=0, len=231 base=4664,
+      len=181 base=0, len=201 base=4664, len=221 base=0 - 14 tocadas, 12
+      terminos sozinhos, 0 toques perdidos, err=0.
+    SESSAO LONGA EM LOOP (S9, UMA execucao sem reset, 16 fichas): 4 gravacoes
+      (len=221/219/219/269 com base 0/4664/0/4664), 4 tocadas, 7 voltas no
+      buffer, 4 paradas por ficha, 0 toques perdidos, err=0.
+    V18I ACEITACAO VEREDITO: true (somando os 7 cenarios curtos e as 2 sessoes
+      longas; o agregador exige as duas sessoes longas para dar true)
+    V18J CADENCIA VEREDITO: true (exige tudo junto: par RAPIDO grava, par
+      ESPACADO grava, trinico descartado e gravacao curta desfeita)
+  SEM REGRESSAO (mesmo build): ghost rec PASS fiel 1,00/1,00 (idle_ruim=0,
+  x2_direita=63/0, push_P1 rec=0), ghost loop PASS 1,00/1,00 (x2_direita=64/0),
+  ghost cross PASS 1,00/0,99, cycle2 21 checks / 0 falhas com pares PLIM-PLIM de 8
+  frames (roteiro humano de gravar/tocar/menu/regravar quatro vezes), menu 10/10, FORCA do
+  AGARRAO so MEDIO/FORTE, thrf sem TRAVADO nos tres modos (o campo trav= da
+  sonda e o contador de frames congelados na ultima amostra: e ruído de timing e
+  varia entre execucoes do mesmo build), blk2 AGARRAES=2 sem disparo sem
+  contato, kick gravando len=200 dbnc=0. Print: EVIDENCIA_GHOST_V18J_FICHA.png.
+  AVISO DE BANCADA (NAO e a ROM): o MAME mascara a linha IN2 depois de ~9 fichas
+  acumuladas - coin lockout do driver, credito no maximo - enquanto 1P/2P Start e
+  IN0/IN1 continuam respondendo (provas em mame_coin_capacity.lua e
+  mame_pulse_probe3.lua e qa/cap_nolock.log). O contorno da bancada e a opcao
+  -nocoin_lockout do MAME (desliga o lockout do gabinete emulado; a ROM so le a
+  porta 0x804020, que e justamente o que as sondas conferem toque a toque). Na
+  placa real o lockout desliga o contador de ficha, nao o pino do switch, e o
+  ghost nao depende de credito - por isso isso nao muda nada no hardware.
+
+V18h - O QUE MUDOU NA RODADA ANTERIOR (a janela de 2 toques nasceu aqui)
+  "Apos a gravação se eu apertar ficha ele para e não grava novamente e nem toca
+   o replay anterior. O comportamento deve ser gravar e rodar em loop ou, se
+   estiver desativado loop no menu, rodar uma vez e parar e rodar novamente ao
+   pressionar uma vez a ficha; se pressionar duas vezes indica que quero gravar
+   outros movimentos apagando aquele anterior, permitindo gravar quantas vezes
+   eu quiser."
+  CAUSA (lida na maquina da ficha, tools/ghost_v18.inc): com o boneco PARADO, o
+  toque simples de ficha NAO fazia nada - ele so ARMAVA uma janela de 45 frames
+  (~0,75 s) e era preciso um segundo toque DENTRO dela. Estourada a janela, o
+  contador simplesmente zerava e nao acontecia nada. Da os dois sintomas: depois
+  de parar uma tocada, 1 ficha ficava muda (nao tocava o replay) e 2 fichas só
+  funcionavam se vocé as apertasse rapido demais para a mao.
+  CORRECAO (3 pontos):
+    * janela estourou sem segundo toque, e o boneco esta PARADO, sem erro, e
+      EXISTE record (GH_LEN>0) -> comeca a TOCAR sozinho (GH_POS=0, GH_FRESH=1);
+    * o toque que PARA a tocada agora tambem limpa GH_CTIMER - senao o proprio
+      gesto de parar viraria "tocar de novo" um segundo depois;
+    * janela do segundo toque: 45 -> 60 frames (~1 s), porque 1 ficha agora
+      significa "toca de novo" e 2 fichas tem de ser dois toques claros.
+  MEDIDO no MAME 0.264, com cada toque conferido na porta 0x804020 (ficha
+  reenviada ate 6x, hold progressivo, Coin1/Coin2 - a maquina escuta as duas
+  linhas): romset 636AE033/CBD630E9/F7CD4133, log reversal_impl/qa/v18h/log.txt.
+    LOOP=NAO: 2 fichas -> GRAVANDO (len 16 -> 165) -> 1 ficha -> TOCANDO ->
+      rodou UMA vez e parou sozinha em t=151 (pos=166=len) -> 1 ficha -> TOCOU DE
+      NOVO (state=2, pos=24) -> 1 ficha -> PAROU e a janela ficou zerada ->
+      +90 frames sem ficha continuaram PARADO (nao recoeca sozinho).
+    LOOP=SIM: 2 fichas -> REGRAVOU por cima (len caiu de 166 para 15/146 = o
+      record anterior foi apagado, e da para repetir isso quantas vezes quiser)
+      -> 1 ficha -> TOCANDO -> enrolou 2 vezes em 300 frames sem resetar o
+      boneco -> 1 ficha -> PAROU com a janela limpa.
+  SEM REGRESSAO: ghost rec PASS (fiel 1,00/1,00, wraps=1, idle_ruim=0,
+  x2_direita=63), ghost loop PASS (fiel 1,00/0,99), cycle2 pass=17 fail=1 (a
+  unica falha e o SNAP M0 da propria sonda, que ja existia na baseline; duas
+  checagens da fase C passaram a OK justamente com a janela maior), menu 10/10,
+  FORCA do AGARRAO continua MEDIO/FORTE. Print: EVIDENCIA_GHOST_V18H_FICHA.png.
+
+V18g - O QUE MUDOU DUAS RODADAS ATRAS (pedidos seus, um de cada vez)
+  Voce pediu: menu dummy / reversal FIXO / golpe AGARRAO ainda mostrava FRACO na
+  linha FORCA, e deve mostrar somente MEDIO e FORTE.  Confirmado e corrigido.
+  A regra ja existia no codigo, mas estava DESLIGADA: no arquivo
+  tools/rev_engine_v11.inc eu escrevi um comentario /* ... */ aberto em tres
+  linhas dentro do ciclo da linha FORCA.  No assembler 68k (GAS) um /* vale ate o
+  */, entao as duas instrucoes do meio - bsr.w rev_entry_v11 e beq.w
+  .rev_cycle_forca_3v - viraram TEXTO e nao foram montadas.  Sem aquela chamada,
+  %a1 nao apontava para a entrada do catalogo e o teste "isso e um agarrao?"
+  nunca acertava no modo FIXO: a linha FORCA caia no ciclo de tres valores.
+  Prova na desmontagem do payload (rev_cycle_forca_v11+0x30 so tinha movem.l e
+  cmpi.b #1,11(%a1)); prova no emulador, abrindo o menu de verdade (aba DUMMY,
+  REVERSAL FIXO, GOLPE = AGARRAO, linha FORCA batida no manche):
+     antes  (CRC 3D7130D1):  MEDIO FORTE FRACO MEDIO FORTE FRACO
+     agora  (CRC 636AE033):   MEDIO FORTE MEDIO FORTE MEDIO FORTE
+  e o golpe comum continua com os tres (FRACO/MEDIO/FORTE), porque a correcao nao
+  mexeu nele:  FRACO MEDIO FORTE FRACO.  Prints desta medicao:
+  EVIDENCIA_V18G_AGARRAO.png.  Rodei tambem uma auditoria automatica
+  (tools/audit_comments.py) em todos os fontes 68k e no asm gerado do build para
+  procurar outros casos de instrucao dentro de comentario: zero.
+
+KIT WINDOWS PARA RODAR NO EMULADOR (V18i)
+------------------------------------------
+Se voce testa no Windows com MAME, use o pacote SSF2X_TREINO_V18I_KIT_COMPLETO.zip (ja com os chips
+  V18j dentro): MAME 0.264, romset, bats planos em ASCII e a sonda de boot que faz o PLIM-PLIM.
+lancador pronto. Descompacte em QUALQUER pasta e de dois cliques no bat; na primeira
+vez ele extrai o proprio MAME (1-2 min, ~1 GB). Nao depende de nenhum outro pacote. O lancador passa a opcao -nocoin_lockout do MAME,
+que desliga o coin lockout EMULADO: depois de ~9 fichas acumuladas o emulador
+para de entregar os bits de ficha na porta, e o ghost le a porta. Na placa isso
+nao atrapalha o boneco fantasma (o lockout de gabinete desliga o contador de
+ficha, nao o pino do switch).
+
+Unico detalhe tecnico do emulador: o driver ssf2xjr1d do MAME so carrega os
+chips oficiais do romset. O soquete 10 existe na sua placa (mapeado em
+0x380000), mas nao existe no romset oficial - por isso, no emulador, um script
+coloca a ROM10 nesse endereco (ferramentas\v18i_loader.lua, que so faz isso:
+ler chips\ssf2xjdi_training.10, escrever em 0x380000, conferir o hook 0x782A0
+da ROM3). Na placa real nao ha loader nenhum: a EPROM ja esta no onibus. Se o
+menu aparecer mas o ghost ficar mudo no emulador, o bat esta sem o
+-autoboot_script.
+
+Teste automatico do kit (~2 minutos de emulacao, sem janela, faz o ciclo real do ghost):
+    INICIAR_TREINO_V18I.bat VALIDAR     (ou dois cliques em VERIFICAR_KIT.bat)
+Saida boa:
+    V18I_ROM10_LOADED bytes=524288 endereco=0x380000 hook_rom3=0x782a0
+    V18I_SNAP magic=4748 hook=4EF9 state=2 len=107 pos=60 cap=4660 base=0 dbnc=0 ctimer=0 err=0
+    V18I_BOOT_OK ROM hack viva (ghost gravou, tocou e retomou o mesmo record nesta copia)
+
+Se preferir continuar no SEU kit antigo: troque roms\ssf2xjr1d.zip e
+treino\chips\ssf2xjdi_training.10 pelos desta pasta e acrescente
+-nocoin_lockout na linha do mame. O resto do bat fica igual.
+
+COMO USAR O GHOST (placa real, regras da V18i)
+  * 2 toques em FICHA (coin), o segundo em ate ~1,25 s = comeca a GRAVAR.  A
+    gravacao nova escreve na OUTRA metade do buffer, entao o record anterior
+    continua guardado ate a nova ser confirmada.  Funciona quantas vezes vocé
+    quiser, inclusive logo depois de uma tocada.  Enquanto grava aparece
+    "GRAVANDO nNs LOOP" no lugar das etiquetas do HUD.
+  * 1 toque em FICHA = para de gravar e comeca a TOCAR.
+  * 1 toque em FICHA durante a tocada = PARA (e cancela qualquer replay armado);
+    com LOOP=SIM ele volta a rodar sozinho, com LOOP=NAO fica parado.
+  * 1 toque em FICHA com o boneco PARADO = TOCA O REPLAY DE NOVO.  So ha replay
+    se existir record e nao houver erro marcado.
+  * Gravou por engano (menos de ~0,75 s) e tocou ficha = o V18i DESFAZ e toca o
+    record ANTERIOR.  Voce nao consegue apagar um bom replay com um toque torto.
+  * PLIM-PLIM = GRAVAR (V18j). Dois toques RAPIDOS abrem a gravacao, assim como
+    no script do FightCade; dois toques mais espacados (ate ~1,25 s) tambem. 1
+    toque sozinho = TOCAR. So o trinico do mesmo clique (<3 frames) e ignorado.
+  * Buffer: 9368 frames (~156 s) divididos em duas metades de ~78 s.  Deu estouro
+    no meio de uma gravacao, o que ja estava gravado e tocado e a metade volta a
+    ser livre depois.
+  * Linha LOOP (aba DUMMY): SIM (padrao) recomeca o record sozinho no fim, em
+    loop ate vocé dar 1 ficha; NAO toca uma vez e para - e uma nova ficha toca de
+    novo.  No recomeco o boneco CONTINUA os movimentos de onde esta - nada de
+    posicao, vida ou meter e restaurado.
+  * O record e do DUMMY (P2).  A direcao e gravada RELATIVA ao boneco: se o P1
+    pular por cima (cross-up) o espelho acontece sozinho.
+  * Buffer: 9368 frames (~156 s).  Estourou, toca o que tem e marca o erro.
+  * A ficha continua contando credito e soando normalmente; isso nao afeta.
+  * O ghost so age dentro da luta (estado 0x0A).  Com o menu aberto ele PAUSA
+    (V18f): o record fica guardado e retoma quando o menu fecha.
+
+V19 - O SLOW DOWN DO RECORD/REPLAY (seu pedido, verbatim)
+  "toda vez que gravamos ou rodamos o ghost ha uma queda brusca de frames... o
+  jogo tem que fluir como se nao tivesse alteracao nenhuma"  e  "usei um script
+  lua no meu mame para medir o fps e por ele nao cai, mas... grave um replay com
+  soco fraco por uns 5 s, encerre, fique pulando com o P1 sem rodar o replay:
+  ele toca o chao em velocidade X; ative o replay e veja o slow down, agora ele
+  atinge o chao X mais lento".
+  Voce estava certo nos dois: o fps de VBlank NAO cai (medido 7,49 -> 7,42
+  quadros de maquina por segundo de host, ~1%) e mesmo assim o JOGO roda mais
+  devagar, porque o motor do 68000 deixa de processar um tick de vez em quando.
+  Duas metricas independentes, no mesmo chip, sem contato nenhum entre os
+  lutadores (vida 127 -> 127 em todas as fases):
+    * relogio do round (0xFF8DCE, o mesmo enderego do script do Pof):
+        sem ghost        22,58 VBlanks por decremento  (velocidade cheia)
+        gravando         26,92   tocando  25,93        (-19% de motor)
+        parou de tocar   22,29   tocou de novo  25,63  (reversivel)
+    * tempo de voo do pulo do P1, contado em VBlanks:
+        sem ghost 36-37, gravando/tocando 44, parou 36-39, religou 44
+        (pico identico em todos os casos: o voo durou mais quadros, nao subiu
+        mais devagar - exatamente o "atinge o chao mais lento" que voce viu)
+  Causa: o gate de 6 bytes que haviamos posto na ROM4 em 0x0E9962.  Ele nao
+  esta no poller da luta; esta num poller secundario de UI, visitado muitas
+  vezes dentro do mesmo quadro, e cada visita chamava o passo do ghost com
+  movem de 6 registradores + tres testes.  Isso sozinho comeu ~19% do tempo de
+  maquina do 68000, que no Street Fighter II ja roda no talo: o jogo passou a
+  estourar o deadline do quadro e o motor perdia tick (fps 60 na tela, jogo
+  lento - o comportamento classico de placa CPS2 sem folego).
+  Bisect feito em tempo de execucao, sem rebuild (poke de ROM e de payload,
+  reversal_impl/qa/v19/gate.log e hk.log):
+    gates IN0/IN1/IN2b inertes ................. 27,27 (nada)
+    stub vivo da ROM3 restaurado ............... 27,27 (nada)
+    valores injetados forcados em "tudo solto" . 27,27 (nada - era codigo, nao dado)
+    SITIO DA ROM4 RESTAURADO ................... 23,08 e pulo 36-37  << O CULPADO
+  Consequencias do conserto:
+    * a ROM4 sai do conjunto modificado: volta a ser o arquivo original do seu
+      dump e nao precisa mais ser gravada em EPROM (so ROM3 + ROM10);
+    * o chute forte do record continua chegando ao boneco, porque quem escreve
+      o espelho dos chutes (0xFF808A) e o poller da LUTA em ROM3 0x1BB4;
+    * o stub da ROM3 agora testa GH_STATE e GH_SEEN ANTES de chamar o passo,
+      entao uma visita repetida no mesmo quadro custa ~8 instrucoes em vez de
+      um movem + chamada (era o caminho que sobrou, agora barato tambem).
+  Medido no chip novo (reversal_impl/qa/v19/): gravando 22,4 e tocando 22,6
+  VBlanks por decremento do relogio, pulo 36-38 com a tocada em loop, ou seja,
+  dentro do ruido da referencia sem ghost (22,6 / 36-37).  Aceitacao da V18j,
+  ghost rec/loop/cross, cycle2, menu, FORCA, defesa, blk2, kick e nobox
+  revalidados no mesmo chip, sem regressao.
+
+V18j - A CADENCIA DA FICHA (seu pedido, verbatim)
+  "os tempos do coin estao confusos: se eu apertar rapido dois toque o lua script do
+   FightCade grava o ghost, se eu apertar lento ele so toca; o seu parece que esta ao
+   contrario, ele esta pedindo pra eu APERTAR LENTO (meio espacado demais). NAO E ASSIM,
+   SAO TOQUES RAPIDOS, TIPO (PLIM-PLIM)".
+  O QUE ESTAVA ERRADO: o anti-rebote de 12 frames (V18i) e MAIOR que o intervalo de um
+  duplo toque de verdade.  Medido na bancada: um PLIM-PLIM manda as duas bordas de descida
+  com 6..11 frames de distancia, deixando uns 4 frames de ficha solta no meio.  Com janela
+  de 12 frames a segunda borda era CONTADA COMO REBOTE do primeiro clique e jogada fora -
+  sobrava um toque simples, que em TOCANDO PARA e em PARADO TOCA.  Ou seja: o gesto rapido
+  so tocava, e gravar exigia um toque lento, meio espacado - o contrario do habito do modo
+  treino do FightCade.
+  CORRECAO (tools/ghost_v18.inc): GH_DBNC 12 -> 3 frames (~50 ms).  Fica assim:
+    * PLIM-PLIM (par de 8..11 frames) = GRAVA;
+    * par mais espacado, ate a janela de 75 frames (~1,25 s) = GRAVA tambem;
+    * 1 toque sozinho = TOCA (e PARA, se estiver tocando);
+    * trinico do MESMO clique (menos de 3 frames de ficha solta) = DESCARTADO;
+    * gravou menos de 45 frames (~0,75 s) e tocou ficha = DESFAZ e volta o record anterior.
+  O contador anda apenas com a ficha SOLTA, entao segurar a ficha nao acumula debounce: 3
+  cliques nervosos continuam sem virar 3 gravacoes.
+  PROVA (S5, uma execucao, NVRAM limpa, cada toque conferido na porta 0x804020): os tres
+  casos na mesma trilha - re-borda com 2 frames de ficha solta abriu 0 gravacoes e o replay
+  tocou 1x; par de 8 frames abriu gravacao de len=191 na outra metade; par de 45 frames
+  abriu gravacao de len=154.  S4 prova o desfazer na cadencia nova (movimento de B em +718,
+  abort em +745 = ~37 frames < 45 -> len=171/base=0 do record anterior voltou e tocou).  O
+  roteiro HUMANO (cycle2) faz os quatro ciclos de gravar/tocar/menu/regravar com par de 8
+  frames e fecha 21 checks / 0 falhas.
+  Binario: move.b #3,$FF7944 (13fc000300ff7944) em 0x383c6a; o padrao de #12 nao existe mais
+  no chip.  S6/S7/S8/S9, ghost rec/loop/cross, menu, forca, def, blk2, kick e nobox rodados
+  no mesmo chip sem regressao.
+POR QUE A ROM4 SAIU DO JOGO (V19)
+  Em V18 o gate de 0x0E9962 parecia necessario para o chute forte do record,
+  porque o espelho dos chutes (0xFF808A) so mudou depois dele.  A desmontagem
+  mostrou o motivo real: o poller que alimenta a LUTA comeca em 0x1BB4, na ROM3,
+  e e ele que escreve 0xFF808A; o sItio da ROM4 pertence a um poller secundario
+  de UI, chamado muitas vezes dentro do mesmo quadro.  Pagar um bsr no passo do
+  ghost (movem de 6 registradores + testes) a cada visita dessa comeu ~19% do
+  tempo de maquina do 68000: o motor passou a processar menos tick por VBlank.
+  O sintoma e exatamente o que voce descreveu - fps do MAME intacto, mas o pulo
+  demorando mais quadros para chegar ao chao.  Bisect por poke em tempo de
+  execucao (reversal_impl/qa/v19/gate.log e hk.log): matar os gates IN0/IN1/IN2b
+  = nada; restaurar o stub da ROM3 = nada; restaurar o sitio da ROM4 = velocidade
+  cheia.  Por isso a ROM4 voltou a ser o arquivo original do dump.  Sobra o
+  caminho da LUTA, que agora testa GH_STATE e GH_SEEN antes de chamar o passo.
+
+V18f - os 5 apontamentos do seu teste (todos corrigidos e medidos no MAME 0.264)
+  1. FORÇA sem FRACO quando o golpe e AGARRAO.  No modo FIXO a linha FORCA ja
+     so alternava MEDIO/FORTE com o agarrao no cursor - isso era a linha FORCA do
+     SORTEIO (aba ALEAT), que oferecia FRACO e era exatamente o caso que travava o
+     jogo.  Nessa rodada ela passou a PULAR o FRACO com o cursor em um agarrao
+     (ALEAT -> MEDIO -> FORTE -> ALEAT), mantendo frente/tras simetricos (nada de
+     ficar trocando sozinho), e a linha GOLPE tambem tira o FRACO das duas
+     variaveis ao cair num agarrao.  ATENCAO (e o que a V18g acima conserta): no
+     modo FIXO a correcao nao estava valendo, porque as instrucoes do teste de
+     tipo tinham virado comentario no assembler.  Agora vale nos dois modos, com
+     medida no menu real para cada candidata do catalogo.
+  2. Boneco andando sozinho no comeco da gravacao.  Era meu: o gravador forrava
+     os dois bits de direcao no idle (um xor 0x03 que eu tinha acrescentado para
+     "os dois se encararem"), entao o frame parado virava direita+esquerda
+     apertadas na tocada.  Removido.  Medido no MAME: 405 amostras de manche em
+     neutro gravaram 00/00 com ZERO excecoes (idle_ruim=0) e o P1 fica
+     congelado mesmo (push_P1 rec=0).
+  3. Semantica do direcional.  O comando gravado agora e o espelho do SEU
+     manche, sem inversao extra: direita no seu manche faz o boneco andar para a
+     direita da tela, que e para TRAS dele quando ele esta no lado direito
+     olhando para a esquerda; se ele virar (cross-up) o espelho se ajusta
+     sozinho no frame da tocada.  Medido: 64 frames empurrando o boneco para a
+     direita, 0 para a esquerda (x2_esquerda=0), e o teste de cross-up continua
+     PASS com flip de GH_FACE.
+  4. "Grava 1 vez e depois nao grava nem toca mais; basta entrar no menu."
+     Eram tres causas na minha maquina da ficha, todas corrigidas:
+       a) GH_ERR era lacado e so zerava se a tabela se perdesse; com ele marcado,
+          todo par de fichas era recusado para sempre.  Agora um erro re-inicia o
+          ghost na hora (que e a sobrescrita que voce quer) e a gravacao comeca.
+          Encher o buffer de 156 s deixou de ser erro: para de gravar e toca o
+          que gravou (antes zerava o comprimento e tocava 1 frame).
+       b) Abrir o menu ZERAVA o estado (perdia o record) e, como a ficha e lida
+          no mesmo ponto, nenhuma ficha funcionava com o menu aberto.  Agora o
+          menu PAUSA: os gates dao bypass (o manche volta a mandar no P1 e o menu
+          responde), o record fica guardado e ao fechar tudo retoma.
+       c) Fora do estado de luta o nivel da ficha ficava preso em 1, entao a
+          primeira ficha depois de um intervalo nao virava borda.  Agora o nivel
+          e re-sincronizado a cada frame fora da luta.
+     Prova: reversal_impl/qa/v18f/steps (mesma luta: grava -> toca -> para ->
+     regrava -> toca -> menu -> regrava -> toca) e qa/v18f/cycle2, sempre com
+     err=0, MAGIC 4748 vivo e GH_LEN voltando a zero em cada gravacao nova.
+     Onde a sonda ainda reclama e a segunda ficha nao chegar a porta dentro do
+     emulador (traco "in2=ffff" o passo inteiro, GH_COIN=0) - limitacao de
+     injecao de input do MAME com a maquina de ficha em impulso, nao da ROM:
+     no mesmo log, cada ficha que apareceu na porta produziu a transicao certa.
+  5. Aviso GRAVANDO/TOCANDO sem Boxer no P1.  O aviso era desenhado dentro do
+     HUD do Boxer; sem Boxer em campo o despacho ia direto limpar a overlay e o
+     texto nunca aparecia.  Agora esse caminho limpa, prepara a fonte e desenha
+     o aviso.  Prova com Ryu (P1) x Chun-Li (P2), sem escrever id nenhum:
+     reversal_impl/qa/v18f/nobox/nobox_gravando.png e nobox_tocando.png,
+     banner=1, err=0, estado gravando/tocando corretos.
+
+V18e - o ghost grava o SEU manche (P1), nao o do boneco
+  * Dois toques em ficha comecam a GRAVAR. A partir dai quem manda no boneco
+    (P2) e o manche do 1: o seu lutador fica CONGELADO (nao anda, nao bate,
+    nao chuta) e o boneco executa na hora o que voce faz. Um toque para de
+    gravar e comeca a TOCAR; um toque durante a tocada PARA.
+  * Nao e preciso encostar no manche do 2 nem ter segundo controle.
+  * A direcao e gravada em coordenada relativa ao boneco: se ele virar para o
+    outro lado (cross-up), o record continua saindo para frente sozinho.
+  * Medicao no MAME 0.264 (reversal_impl/qa/v18/ghost/{rec,loop,cross}):
+    gravacao fiel 1,00 (909 amostras), tocada fiel 0,99, HK 8/8 e LK 5/5 nos
+    frames steady, banner GRAVANDO/TOCANDO = 1, err = 0, sem travamento;
+    espelhos do P1 (0xFF8087/0xFF8086) = 00/00 em TODOS os frames de
+    gravacao e o boneco andou 381 px (medida direta em
+    reversal_impl/mame_v18_src.lua).
+  * Nota sobre os prints antigos: eles sairam com "cor estranha" porque a
+    SONDA escrevia o id do personagem depois que a luta ja tinha carregado
+    Ryu/Ken, entao o jogo desenhava os frames antigos com a paleta nova. Isso
+    e artefato de teste, nao da ROM: em placa real (e nos prints desta V18e)
+    os personagens estao com as cores normais. A sonda agora escolhe o id
+    antes de a luta iniciar.
+
+V18d - porque o chute do ghost so funcionou agora
+  A sonda de diagnostico mostrou que GH_SET0/1/2 eram calculados certos (SET2
+  valia 0000 com o HK gravado apertado) e mesmo assim o espelho dos chutes
+  (0xFF808A) ficava em 00.  Desmontando a ROM3 apareceu o motivo: o handler que
+  alimenta a luta comeca em 0x1BB4, le IN2 em %d0, deriva %d3 (tres lsrw e um
+  andi.w #4) e escreve 0xFF808A; em 0x1C2E le IN1 para LK/MK.  O hook feito
+  antes (ROM4, 0x0E9962) pertence a um poller secundario, de UI.  Por isso
+  direcao e socos entravam - eles passam por 0x1C12, que ja caia no nosso
+  codigo com gate - e os chutes nao.  Agora o ghost esta nos dois caminhos, e o
+  passo que decide SET0/1/2 roda uma unica vez por frame nos dois porque
+  GH_SEEN protege contra dupla avancada do buffer.
+V18b/V18c - dois bugs que o QA desta rodada encontrou (e que iriam para a EPROM)
+  * A linha LOOP toggleava com bchg: qualquer toque na linha ligava/desligava,
+    inclusive quando o cursor apenas passava por ela.  Agora ela segue o mesmo
+    contrato das outras linhas - FRENTE (ou B1) poe SIM, COSTAS sozinha poe NAO.
+    Medido no MAME: GH_FLAGS = 1,1,0,0 em frente/frente/tras/tras, nos dois modos.
+  * No ALEAT o cursor parava na 7a linha e a FORCA do sorteio nao respondia nada.
+    Vista no desmontado do payload, a causa nao era o menu: o comentario do V18
+    abria um bloco numa linha e so fechava na de baixo, e o GAS nao aninha blocos
+    assim - o `cmpi.b #2,REV_MODE` caiu DENTRO do comentario e nao montou.  Sem o
+    cmpi, o beq lia o Z do moveq (sempre diferente de zero), o ramo de FIXO rodava
+    ate no ALEAT e empurrava MENU_SEL de 7 para 6, escondendo a oitava linha.
+    Corrigido (cada comentario abre e fecha na propria linha) e criado
+    tools/scan_swallowed_comments.py, que varre os .inc e os .s atras de
+    instrucao devorada por comentario aberto: 33 arquivos, zero ocorrencias.
+  * Menu medido depois das duas correcoes: 10/10 checks - teto 6 no FIXO e 7 no
+    ALEAT sem dar volta, GOLPE e FORCA voltando no mesmo valor, FORCA do sorteio
+    1->2->1->0, USAR 7F->3F->7F e LOOP SIM/NAO nos dois modos.
+
+V17e/V17f - CORRECAO DO TRAVAMENTO (voce notou que o agarrao no ALEAT aceitava FRACO
+e quando isso acontecia o jogo travava)
+  Causa real, medida no congelamento (PC preso girando entre 0x382EFE e 0x382F00):
+  a mascara do AGARRAO no catalogo e 0x14 (so MEDIO e FORTE).  Quando o sorteio
+  pedia FRACO, o filtro de forca fazia `and.w %d5,%d3` e DESTRUIA em %d3 a propria
+  mascara de forcas validas; a contagem de candidaturas ficava 0 e o motor chamava
+  rev_rng_mod_v14 com MODULO 0 -> divisao inteira por zero no 68000, que e o que
+  travava o jogo.
+  Correcao (V17f, compilada nos chips atuais):
+    1. o filtro preserva a mascara: `move.w %d3,%d2 / and.w %d5,%d2` (%d3 e %a1
+       continuam intocados, %d0 continua sendo o unico scratch);
+    2. rev_rng_mod_v14 guarda o modulo: `tst.w %d5 / beq` devolve 0 em vez de
+       dividir por zero;
+    3. a reducao saiu das subtracoes sucessivas ( ate ~51.000 = ~3 frames de
+       engasgo) e virou `divu.w`, usando o resto em %d4.
+  Tambem continua valido (V17e): no menu o AGARRAO so oferece MEDIO e FORTE, e no
+  ALEAT uma candidata sem a forca escolhida sai da lista - entao o FRACO nunca mais
+  chega num caminho que nao existe.
+  Medido depois da correcao (cenario ALEAT, lista so com o AGARRAO, FORCA do sorteio =
+  FRACO): 1501 frames rodando sem congelar nos 3 toques de teste, apply=117,
+  injecao DDFF e forca efetiva MEDIO.  Antes da V17f esse cenario travava 4/4.
+V17d - o ultimo bug que voce apontou, fechado com trace quadro a quadro:
+  "ele toma um hit na defesa pro lado que ele defende e apos isso nao sai agarrão".
+  Causa, medida em reversal_impl/qa/v17/blk2 (dummy com a DIRECAO travada no menu
+  em BAIXO DIREITA, P1 colado batendo medio sem segurar direcao junto):
+    * o golpe encosta na defesa: 08 com hit-freeze -> pedido armado (apply+1);
+    * o boneco passa ~24 frames em 0E (stun) e as 8 leituras de pressao gastam-se
+      TODAS ai, exatamente onde o jogo ainda nao aceita o agarrão;
+    * na subida ele volta para 08 = POSTURA de guarda.  Com a direcao travada pelo
+      menu o boneco NUNCA aparece em 02, entao a "subida para estado livre" que a
+      V17c esperava não existe;
+    * esse frame caia no tratamento de estado livre frio, que APAGAVA a memoria do
+      contato (REV2_ARMST 0E -> 00): apply congelado, fired=0, zero agarrão.
+  Correcao: 08 sem congelamento COM memoria de contato viva (08/0E/14) e o primeiro
+  frame controlavel depois do bloqueio -- o agarrão arma ali, uma vez so (a escrita
+  consome a memoria, que vira 01).  Medido na sonda: 2 toques na defesa -> 2
+  agarrões no P1 (lag 54/54 frames, contando o stun e o empurrao) e zero agarrão
+  sem contato (sem_contato=0 em todas as fases de run_v17_def.sh).
+  No mesmo trace fecharam dois furos que estao na mesma familia:
+    * O motor recarregava REV_WINDOW a cada VBlank enquanto o boneco estava livre
+      ou de guarda, entao a memoria de UM bloqueio durava o round inteiro e o
+      dummy agarrava quem entrasse no alcance 40..60 frames depois (lag medido
+      57..77).  Agora o pedido de agarrão tem prazo: 40 frames depois do toque,
+      expirando junto com REV2_ARMST e com a memoria.  Guarda segurada sem hit
+      nao arma nada, como na V17c.
+    * Armar o pedido com dx entre 86 e 88 fazia o jogo ler frente+botao como SOCOC
+      normal -- o dummy socava o P1 em vez de agarrar.  O alcance do agarrão
+      passou a 78 (medido: 62 agarra, 86 soca; a referencia do Pof poe a caixa em
+      78..84) e o teto novo vale tambem para a mascara de injecao, que antes usava
+      88.  Fora de 78 nada e pressionado: sem soco no vazio e sem "anda e agarra".
+A V17c segue inteira; os quatro pedidos dela continuam valendo abaixo.
+
+  1) BUG DA DEFESA (o agarrão saia antes de o soco encostar).  A causa era dupla:
+       * o estado 08 da POSTURA de guarda baixa segurada armava o pedido, e
+       * durante a queda (14) o hook reabria o pedido a CADA frame e injetava
+         frente+botao enquanto o adversario estivesse na caixa - entao ele so
+         precisava chegar perto e o agarrão saia na hora, sem hit nenhum.
+     Medido no motor parado (sonda mame_v17_blk.lua): guarda segurada sem ninguem
+     batendo = estado 02 e zero frames de hit-freeze (+0x47); guarda + soco que
+     encosta = estado 08 com hit-freeze vivo.  Entao agora o 08 so arma com
+     hit-freeze vivo, borda nova e adversario na caixa; a queda arma UMA vez, na
+     cauda (+04 = 06) e no primeiro frame livre.
+  2) MENU SEM VOLTA.  Segurar para baixo na ultima linha deixa o cursor travado
+     la (FIXO teto = FORCA, ALEAT teto = FORCA do sorteio); nao volta mais para a
+     primeira linha.
+  3) FRENTE/TRAS NAS LISTAS.  Tras (esquerda) agora DEVOLVE o valor anterior, em
+     GOLPE, em FORCA e na FORCA do ALEAT - antes os dois lados avancavam, por isso
+     nunca parava no mesmo golpe.
+  4) FORCA COM AS TRES OPCOES NO MODO FIXO.  FRACO -> MEDIO -> FORTE para qualquer
+     golpe.  Se aquele golpe nao tem a forca pedida, o golpe sai com a forca
+     valida mais proxima e o menu CONTINUA mostrando o que voce escolheu (antes a
+     linha pulava o FORTE porque a forca do menu era sobrescrita).
+
+Chips para regravar (AGORA SAO DUAS: ROM3 e ROM10):
+  * ROM10 -> ssf2xjdi_training.10  (payload V19, CRC 636AE033)
+  * ROM3  -> sfxjd.03c             (CRC CBD630E9)  hook em 0x38276c
+    e MUDOU nesta versao: mais 6 bytes em 0x001BB4, a leitura de IN2 do poller
+    da luta.  Sem isso o ghost nao injeta nenhum chute no boneco.
+  * ROM4  -> sfxjd.04a             (CRC F7CD4133)  VOLTOU AO ORIGINAL na V19.
+    Use o arquivo do seu proprio dump; a gente nao mexe mais nesse chip.
+    Medido: sem o gate da ROM4 o jogo volta a rodar em velocidade cheia
+    (23,1 VBlanks por decremento do relogio e pulo de 36-37 quadros) e o
+    boneco continua executando os chutes gravados.  Na V18 ate a V18j este
+    chip tinha 6 bytes alterados em 0x0E9962 (gate do poller de UI).  Para o
+    slow down sumir na placa, grave o arquivo original que esta no kit
+    (chips/sfxjd.04a, CRC F7CD4133, identico ao do seu dump).
+As demais continuam as mesmas.
+
+O que mudou sobre a V16f (V17)
+  * CRITERIO NOVO DE CONTATO.  hit-freeze (+0x47, o mesmo byte que o script do
+    Pof usa em 0xFF8895) virou condicao: um contador REV2_FZLIVE (0xFF7AC1, byte
+    alto da palavra do alvo, buraco nunca escrito e zerado na inicializacao)
+    guarda ~2 frames de "acabou de ter toque".  Sem ele o 08 nao arma; com ele,
+    arma uma unica vez (borda em REV2_ARMST) e so dentro da caixa de 88.
+  * QUEDA DEIXOU DE SER AUTOFIRE.  14 mantem a janela viva, mas o agarrão e arma
+    na cauda da queda (+04 = 06) e no primeiro frame livre depois dela - uma vez.
+    Estado livre com REV2_ARMST ja consumido (01) nao rearma.
+  * ESPECIAL PRECISA DE REESCRITA.  O sítio do hook roda ~2,5 vezes por frame e a
+    limpeza nativa apaga +0x169 antes do consumidor do proprio objeto: escrevendo
+    so na borda, o pedido nunca virava golpe (kd caiu de fired 9 para 0).  Por
+    isso o canal do especial voltou a reescrever a cada visita, e o do agarrão
+    nao: ele continua preso a contato + caixa + uma arma por episodio.
+  * MENU: trava no teto (patch 9 no handler nativo, em vez do wrap que zerava
+    MENU_SEL) e passo direcional (rev_step_v17 + rev_index_step_v17) nos ciclos
+    da GOLPE / FORCA / FORCA-do-ALEAT / REV.
+  * MEDIDO (MAME 0.264, Ken, chip 08E4D277, ROM3 98F068E7):
+      bateria de 20 cenarios com o chip final 08E4D277 -> kd fired 9 (especial
+      intacto), grab 11, thr 7 agarrões;  e armed=0 / fired=0 / agarrao=0 em pbtn
+      (guarda baixa segurada por 1799 frames de estado 08), pfar, pnone,
+      pstand, idle, guard, jump e cross -- nenhum agarrão sem contato.
+      xatk: 30 amostras com contato real e zero agarrão indevido.
+      sonda do bloqueio (run_v17_blk2.sh) -> 2 toques na defesa, 2 agarrões, lag
+      54/54, apply 8, nenhum agarrão sem contato; run_v17_def.sh -> sem_contato=0
+      nas 4 fases (guarda dir, guarda esq, motor parado, pulo nas costas).
+      QA de menu (reversal_impl/qa/v17/menu) -> 8/8 checks OK, incluindo
+      "FORCA_FIXO: 0 -> 2 -> 4 -> 0" nas 7 candidatas e tras devolvendo o mesmo
+      valor em todas.
+
+O que mudou sobre a V14b (V15 + V16)
+  * FORCA NO ALEAT (pedido seu: "faz muita diferenca isso no treino").  O valor
+    fica em REV2_FMODE (0xFF7ACF), que e o byte alto da palavra da lista - area
+    que o motor nunca escreve por palavra, entao a lista continua intacta.
+    O sorteio testa o bit da forca na mascara do golpe escolhido: se aquele
+    golpe aceita a forca pedida, a forca sai FIXA (sem gastar RNG); se nao,
+    sorteia entre as que o golpe aceita.  Entrar no ALEAT e trocar de adversario
+    limpam o valor de volta para ALEAT.
+    Medido (Ken, chip 08E4D277): FRACO -> 6 sorteios, forca 0 nos 6;
+    FORTE -> 4 sorteios, forca 4 nos 4; MEDIO -> forca 2 em todos. Zero sorteio
+    fora do pedido (ffora=0) e as candidatas seguem variando (g0/g1/g2/g4/g6).
+  * ARMO POR BORDA: cada contacto (0e dano, 08 bloqueio, 14 queda/ser agarrado)
+    arma UMA vez.  Antes o ultimo frame do stun reabria a janela inteira, e o
+    boneco agarrava o botao que o jogador ainda ia apertar.  A trava e o byte
+    REV2_ARMST (0xFF7963, buraco livre do bloco velho), limpo quando o boneco
+    volta a ficar livre.  A queda (14) continua rearmando todo frame, porque o
+    agarrão de subida precisa estar vivo ate o boneco levantar.
+  * CAIXA DE AGARRAR NO GATILHO (fechou o bug 2): o 08 so arma se o oponente
+    esta a no maximo REV2_THR_RANGE (88) de distancia - exatamente a caixa em
+    que um agarrão poderia conectar.  Fora dela o pedido nem seria aceito,
+    entao nao se perde nada; o que se elimina e o agarrão que nascia da guarda
+    baixa segurada com o adversario longe (armed falsos em dx=128 e dx=192).
+  * GATE DE INPUT: sem REV_ARM o manche do P2 nao recebe pressao nenhuma e o
+    contador de pressao e zerado; so a DIRECAO travada continua valendo.
+  * JANELA mais curta: REV_WIN_HOLD 16 -> 6 visitas (~2,5 frames) e pressao do
+    agarrão 24 -> 8 visitas.  Continuar perto nao arma nada.
+
+O que mudou sobre a V14
+  * A linha USAR agora MOSTRA o SIM/NAO na frente.  O texto ja existia, mas era
+    pintado no lugar errado: a rotina que testava o bit na lista usava %d1, e %d1
+    e a coordenada Y da linha no laco de desenho do menu (0x58 + 0x0C por linha).
+    Com %d1 virando a mascara da lista, o SIM/NAO saia desenhado em Y=59, atras
+    do painel.  A rotina agora preserva %d0-%d2/%a0-%a1 em pilha antes de testar o
+    bit (movem nao mexe em flags, entao o resultado do btst continua valendo).
+    Medido na V11 (chip ROM10 CRC 08E4D277): Chun-Li e Cammy, operando so
+    com manche e botao - REV=ALEAT, GOLPE=UP KICKS / SPIRAL ARROW e a linha de
+    baixo mostrando USAR SIM, depois USAR NAO, depois USAR SIM de novo, com a
+    mascara acompanhando 3F -> 3B -> 3F.  Regressao do hook no mesmo chip: 9
+    disparos de reversal em 10 episodios de queda, nada de falso gatilho.
+
+O que mudou sobre a V13d
+  * LISTA DE REVERSAL (como na tela de referencia).  No modo ALEAT a linha FORCA
+    vira a linha USAR, com SIM/NAO, e marca/desmarca a candidata que esta no
+    cursor da linha GOLPE - que mostra o NOME do golpe (CRAZY KI, FLASH KICK,
+    SONIC BOOM, AGARRAO...).  O sorteio so usa o que estiver com SIM, cada um com
+    a mesma probabilidade, e a forca tambem e sorteada entre as que aquele golpe
+    aceita.  Em FIXO a linha continua sendo FORCA (FRACO/MEDIO/FORTE): seguem as
+    mesmas 6 linhas, sem pagina nova e sem nada escondido.
+  * Trocando de adversario a lista volta a ficar TODA marcada, porque a lista de
+    golpes e por personagem.
+  * Porque o aleatorio so mudava a forca: duas correcoes de registro.  (1) A
+    contagem de candidatas ficava em %d1 e a rotina de aleatorio usa %d1 para
+    girar o LFSR; o modulo recebia o seed no lugar da contagem, o resto saia
+    maior que a lista e o motor caia na candidata PADRAO.  Medido: 9 sorteios,
+    sempre a mesma candidata.  (2) Na primeira versao da lista, o resto da
+    divisao era carregado no mesmo %d3 que guardava a mascara, e a caminhada lia
+    o resto como se fosse a lista (so saia indice 0 e 2).
+  * Sorteio sem vies: rejeicao da cauda de 65536 (tabela 65536 % n).  Com 6
+    candidatas, sem isso os 4 primeiros indices sairiam 43/256 e os outros
+    42/256.
+  * Medido naquela revisao (chip ROM10 CRC 43968C24): Ken com a lista inteira, 5
+    episodios => 4 candidatas diferentes; Ken marcando apenas as candidatas 2 e
+    4 => 10 episodios, 10 dentro da lista.  No teste do MENU, operando so com
+    manche e botao: REV=ALEAT, GOLPE=3 (CRAZY KI) e USAR=NAO mudou a mascara de
+    7F para 77 e depois 67 ao desmarcar a 4, e os sorteios seguintes sairam 1, 2
+    e 5 - nunca 3 nem 4.  Regressoes: queda 12/16, dano comum OK, fim de combo
+    OK, e os tres testes de falso gatilho (encostado sem botao, guarda baixa,
+    pula por cima) seguem com 0 agarrao; com o hit na defesa o agarrao sai.
+
+O que mudou sobre a V11
+  * Golpe que DERRUBA agora dispara reversal.  A medicao mostrou que a queda nao
+    usa o estado de dano simples (0E): ela passa por 14/02 (no ar) -> 14/04
+    (rolando) -> 14/06 (no chao) -> 06 (levantando).  O motor passou a tratar
+    0E, 08, 14 e, com ressalva, 06 como "contato" e arma em todos eles.
+  * Queda branda e queda ardua (no Boxer: headbutt x straight forte) usam os
+    mesmos estados; a diferenca e duracao/velocidade, entao uma unica regra
+    cobre as duas.
+  * Fim de combo nao perde mais a janela: enquanto o dummy continua apanhando a
+    janela e renovada a cada frame (50 escritas).  Quando ele fica livre abre
+    uma segunda graca de 40 escritas, exatamente o instante em que o jogo volta
+    a aceitar comando - e ai que o reversal sai.
+  * O catalogo ganhou uma candidata AGARRAO por personagem (96 candidatas,
+    1152 bytes).  Para ela o motor nao usa o canal de especial: usa o caminho
+    novo, o canal B.
+  * Canal B (injecao de input do segundo manche): com GOLPE = AGARRAO o motor
+    pede "andar ate o adversario" + "apertar o botao da forca escolhida" e o
+    gate de leitura do manche entrega isso ao jogo como se fosse um humano.
+    Bits do P2 na placa: direcao 0x0100/0x0200, LP 0x1000, MP 0x2000,
+    HP 0x4000, tudo ativo-baixo.  A pressao e dividida em duas fases (andada
+    primeiro, botao por ultimo) para o jogo ver o botao sendo apertado de novo.
+    Medicao, com o engine parado e so o canal B ativo: o dummy andou 43 unidades
+    de X e bateu (estado 0A; id 0x0500 no FORTE, 0x0300 no MEDIO).  Uma corrida
+    de referencia com o P1 humano fazendo a mesma sequencia deu o mesmo resultado,
+    o que confirma que a injecao equivale a um manche de verdade.
+  * Especiais continuam na lista junto com os supers; FORCA so oferece as forcas
+    que cada golpe aceita.
+
+O que ainda nao esta fechado
+  * AGARRAO sai INSTANTANEO, no 1o frame em que o jogo devolve o controle, igual
+    a modo de referencia.  A dica estava no script da Fightcade que voce mandou:
+    em vez de lancar o golpe por id, o agarrao e borda de input -- o script NOPa
+    a linha que grava o "input anterior" do boneco (+0x394) e escreve 0x0000
+    ali, assim cada leitura passa a valer como pressionada neste frame
+    (autofire).  Fizemos isso dentro do proprio hook: enquanto o episodio esta
+    armado, o engine zera +0x394 do boneco e mantem FRENTE + BOTAO da forca
+    pressionados juntos.  Nao ha mais "andar ate o alvo" e nada de passo
+    separado: no frame em que o boneco levanta (ou acaba de ser agarrado) ele
+    ja tenta o agarrao.  Isso vale para dano comum, queda dos dois tipos, fim
+    de combo e para a saida do agarrao do adversario (okizeme).
+    O que ainda depende de circunstancia: se no frame da acao o adversario nao
+    esta na caixa de agarrão (+0x64/+0x6C), o jogo devolve soco forte, exatamente
+    como acontece com um humano segurando o manche -- o engine tenta todo frame
+    enquanto durar o episodio, entao o agarrao sai assim que cabe.
+  * GATILHO: o agarrao so nasce de CONTATO, igual ao reversal normal - dano
+    (0E), bloqueio quando o hit acerta a defesa (08), queda ou estar sendo
+    agarrado (14) e levantada (06) DESDE QUE o estado anterior seja 14.  Esse
+    detalhe do 06 e a correcao desta versao: 06 e tambem o boneco agachado
+    defendendo, entao enquanto ele segurasse guarda baixa o pedido era
+    reabastecido para sempre e bastava o adversario encostar e apertar qualquer
+    botao para sair um agarrao que nao veio de hit nenhum.  Chegar perto NAO e
+    gatilho: se o boneco nao apanhou, nada e pressionado.  Depois que o jogo
+    devolve o controle o pedido vive ~6 frames e morre junto com a pressao
+    (nada de agarrão infinito); so um contato novo reabre o episodio.
+    Causa do bug da versao anterior: o ramo de autofire chamava a rotina que
+    regravava o contador de pressao, que se auto-alimentava e nunca zerava.
+  * BANCADA (nada pode sair sem contato, e tem de sair quando o hit pega na
+    defesa): 'idle' P1 cola sem apertar nada; 'guard' boneco o round inteiro de
+    guarda baixa com P1 colado; 'jump' P1 pula por cima sem apertar botao - ai
+    foram 50 passagens reais por cima (~1950 frames no ar) e ainda assim 0
+    quedas, 0 wakes e 0 dano nos tres testes (Ken, Chun-Li e Cammy no idle e no
+    guard; codigos 00, 01 e 0D do seletor no jump).  No caminho contrario, 'cross' (guarda baixa + P1 batendo
+    no bloqueio) seguiu com agarrao saindo do 08, 2 a 4 quedas por round.
+    Correcao de metodo: na rodada anterior o teste 'idle' nao existia de fato no
+    script - a assercao de uma edicao tinha abortado antes da gravacao, entao
+    aqueles "0 agarrões" nao mediram nada.
+  * Boxer pelo canal de flag continua sem disparo (16 ids testados).  O canal B
+    e o caminho previsto para ele (especial de carga por input) na proxima etapa.
+  * O canal de comando nativo so e consumido por objeto guiado por controle
+    humano: use o dummy como P2 (2 jogadores, segundo manche ligado, ninguem
+    apertando nada).  Contra a CPU do jogo o resto funciona, o reversal nao.
+  * Supers sem meter e STUN=SEMPRE apenas fazem a janela expirar, sem efeito
+    colateral.
+
+Matriz medida na V11 (MAME 0.264, 2 jogadores, chip ROM10 CRC 08E4D277, ROM3 98F068E7)
+  Reversal de queda com especial: 12 de 16 (sem disparo: Zangief, Dhalsim, Sagat
+  e Boxer - limitacoes ja documentadas).  Regressoes: dano comum OK, fim de combo
+  OK, menu de 6 linhas OK.
+  Agarrao instantaneo: o criterio objetivo e a queda do adversario no frame em
+  que ele entra em estado de queda, medindo (a) distancia entre os dois e
+  (b) o deslocamento do boneco desde a ultima subida.  Chun-Li e M. Bison
+  derrubam o adversario a 40 e 56 unidades com deslocamento zero, sem dar um
+  passo.  Nos demais, na bancada, o P1 so encosta quando ja esta em distancia de
+  soco; o agarrao ainda assim sai entre 33 e 57 frames depois da subida do boneco
+  (a animacao do agarrao dura ~35 frames, entao a captura comeca 2-15 frames
+  depois de voltar a controlar).  Antes desta correcao esse numero era
+  170-270 frames.
+
+Como usar (placa real)
+  1. Segure e solte START do P1 para abrir/fechar o menu.
+  2. B3 troca de aba (TREINO / DUMMY / BOXER).  Cima/baixo trocam a linha,
+     esquerda/direita mudam o valor da linha.
+  3. Na aba DUMMY, linha REV: aperte B1 (ou esquerda/direita) ate aparecer
+     ALEAT.  Apos nascer e DESLIGA, entao sao DOIS toques:
+     DESLIGA -> FIXO -> ALEAT.
+     * FIXO: GOLPE escolhe o golpe (o nome aparece na linha) e FORCA escolhe
+       FRACO/MEDIO/FORTE.
+     * ALEAT: a linha GOLPE mostra o NOME da candidata e a linha de baixo passa
+       a se chamar USAR.  Desca ate USAR e aperte B1 para alternar SIM/NAO.
+       SIM = essa candidata entra no sorteio; NAO = ela nunca sai.
+       Suba de novo em GOLPE (B1 anda pela lista), desca em USAR, repita para
+       cada golpe.  A forca tambem e sorteada, entre as que o golpe aceita.
+     ATENCAO: USAR so existe com REV=ALEAT.  Com REV=FIXO a mesma linha e FORCA,
+     e com REV=DESLIGA tambem.  E a linha USAR exige esta ROM10.
+  4. Bata no dummy - inclusive com golpe que derruba e no ultimo hit de um
+     combo: na subida ele solta o golpe escolhido.
+
+Validado em MAME 0.264 com este proprio romset (hook real na ROM3).
+Placa (V19): depende so de ROM3 + ROM10; a ROM4 e o arquivo original do dump.

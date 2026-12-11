@@ -1,0 +1,30 @@
+{
+  "version": 9,
+  "status": "MAME_QA_PASS_PHYSICAL_BOARD_PENDING",
+  "rom10_sha256": "6c6bed5f4ea8c6af41af6edae30700ce32a1b13df64062014a591b503f7f4292",
+  "rom10_crc32": "4FE3568A",
+  "rom10_bytes": 524288,
+  "base_v8_final_unchanged": true,
+  "only_rom10_changed": true,
+  "changed_video_bytes": 136,
+  "ui_input_validation": "PASS",
+  "native_share_readback_frames": 68,
+  "native_active_objects_min_per_bank": [
+    185,
+    185
+  ],
+  "native_marker702_preserved": true,
+  "video_write_proof_method": "Exact instruction/byte whitelist plus physical-share and framebuffer readback; remapped write taps are not used as proof",
+  "all_eight_directions_and_capture": "PASS",
+  "hud_and_menu_pixel_continuity": "60 frames each",
+  "rendered_hud_10_and_12": "PASS",
+  "original_six_regression_tests": "PASS",
+  "true_native_combos_with_safe_refill": "PASS",
+  "bank_swaps": 346,
+  "bank_latch_crossings": 0,
+  "max_bank_swap_scanlines": 17,
+  "native_ticks_per_100_video_frames_in_hud_timing_probe": 121,
+  "emulator": "MAME 0.264 Linux ARM64, sound none; no Windows binary execution",
+  "physical_board": "NOT YET CONFIRMED by the user; candidate to address V8 black menu",
+  "reversal_feature": "DEFERRED / NOT IMPLEMENTED"
+}

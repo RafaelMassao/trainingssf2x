@@ -135,6 +135,24 @@ mkdir -p "$DST/docs/delivery"
 for d in delivery/*/; do
   [ -f "$d/README.md" ] && cp "$d/README.md" "$DST/docs/delivery/$(basename "$d").md"
 done
+# 2026-12-11: a arvore e regenerada do zero, entao o que so existe no repositorio
+# morre no snapshot seguinte.  O snapshot anterior apagou docs/V91_CAIXAS_ZERO.md,
+# docs/delivery/v91/* e as fotos da rodada real.  Cinto: caderno do workdir, texto
+# e imagem de cada entrega (os BINARIOS de ROM continuam fora, por definicao).
+cp docs/*.md "$DST/docs/" 2>/dev/null || true
+for d in delivery/*/; do
+  n=$(basename "$d")
+  for f in "$d"*.txt "$d"*.md "$d"*.png "$d"*.json; do
+    [ -f "$f" ] && cp "$f" "$DST/docs/delivery/${n}__$(basename "$f")" 2>/dev/null || true
+  done
+  for f in "$d"evidence/*; do
+    [ -f "$f" ] && cp "$f" "$DST/docs/delivery/${n}_evid_$(basename "$f")" 2>/dev/null || true
+  done
+done
+for f in docs/evidence/*; do
+  [ -f "$f" ] && cp "$f" "$DST/docs/evidence/$(basename "$f")" 2>/dev/null || true
+done
+
 echo "=== arvore montada ==="
 du -sh "$DST"
 find "$DST" -type f | wc -l

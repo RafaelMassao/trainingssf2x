@@ -21,6 +21,12 @@ CHIP="${V51_CHIP:-/tmp/chip_v49a.bin}"
 NF="${V51_NF:-600}"
 
 med(){ local tag=$1 romp=$2
+  # V93: cada execucao precisa de cfg/nvram ZERADOS.  Medido em
+  # 2026-12-10: o MESMO chip byte a byte (063E2518) dava 40/41/42/42 com
+  # tag herdada e 41/41/42/42 com tag nova -- o estado da placa (nvram +
+  # cfg) desloca a fase 0000 em 1 MED e o rec em +8.  Sem zerar, a
+  # comparacao candidato x controle nao vale nada.
+  rm -rf "$Q/cfg$tag" "$Q/nvram$tag"
   mkdir -p "$Q/cfg$tag" "$Q/nvram$tag"
   ( cd "$Q" && env V37_CHIP="$CHIP" V38_TAG="$tag" V38_FASES="${V54_FASES:-00,10,01,11}" \
     V38_NF="$NF" V38_CHAR="${V51_CHAR:-10}" \

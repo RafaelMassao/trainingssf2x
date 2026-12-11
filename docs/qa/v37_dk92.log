@@ -1,0 +1,11 @@
+dk92 chip /home/ubuntu/work/ssf2x_analysis/delivery/v91_rom10_caixas_zero/ssf2xjdi_training.10
+dk92 inicio
+dk92 LUTA 3454 SHA[ffff ffff ffff ffff ffff ffff ffff ffff]
+dk92 n=300 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk92 n=600 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk92 n=900 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk92 n=1200 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk92 n=1800 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk92 n=2100 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk92 n=2400 SHA[ffff ffff ffff ffff ffff ffff ffff ffff] estado=000a HUD=1
+dk92 FIM n=2400 estado=000a

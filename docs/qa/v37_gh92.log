@@ -1,0 +1,13 @@
+gh92 chip /home/ubuntu/work/ssf2x_analysis/delivery/v91_rom10_caixas_zero/ssf2xjdi_training.10
+gh92 inicio
+gh92 LUTA 3454
+gh92 gravando       st=1 flags=01 err=0 banner=1 len=25 pos=24 prev=0 x2=571
+gh92 gravando       st=1 flags=01 err=0 banner=1 len=55 pos=54 prev=0 x2=571
+gh92 gravando       st=1 flags=01 err=0 banner=1 len=75 pos=74 prev=0 x2=571
+gh92 tocando        st=2 flags=01 err=0 banner=1 len=96 pos=28 prev=0 x2=557
+gh92 tocando        st=2 flags=01 err=0 banner=1 len=96 pos=68 prev=0 x2=567
+gh92 tocando        st=2 flags=01 err=0 banner=1 len=96 pos=32 prev=0 x2=490
+gh92 depois-2toque  st=0 flags=01 err=0 banner=0 len=96 pos=63 prev=0 x2=490
+gh92 regravando     st=1 flags=01 err=0 banner=1 len=35 pos=34 prev=0 x2=472
+gh92 fim            st=1 flags=01 err=0 banner=1 len=55 pos=54 prev=0 x2=472
+gh92 VEREDITO st_final=1 banner_visto=1 len=55 shots=7 >>> GHOST VIVO <<<

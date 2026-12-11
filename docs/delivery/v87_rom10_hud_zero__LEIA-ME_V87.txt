@@ -1,0 +1,15 @@
+V87 - HUD com payload zero (so ROM10)
+
+Arquivo: ssf2xjdi_training.10  (512 KB, CRC32 8F66E5ED)
+Onde instalar: so o soquete 10 da placa / arquivo na pasta ssf2xjr1d.
+ROM3 sfxjd.03c (CBD630E9), ROM4 e os 4 EPROMs de graficos: NAO mudam.
+
+O que mede:
+st87b          VIVO estado=000a fora=0 maxstuck=0 
+rp87b          VIVO estado=000a resets=0 
+mrec-rec87b    estado=000a 
+dk87b          estado=000a 
+mc87b          estado=000a 
+fk87b          estado=000a 
+mf87b          estado=000a 
+p87b           estado=000a 

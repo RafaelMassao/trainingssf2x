@@ -1,0 +1,39 @@
+V10 - reversal nativo (piloto Ken)
+
+MUDANÇA ESTRUTURAL IMPORTANTE: diferente das versões anteriores, este build
+altera DOIS chips. Você precisa regravar:
+
+  * ROM3  -> sfxjd.03c  (novo hook de 6 bytes em CPU 0x782A0)
+  * ROM10 -> ssf2xjdi_training.10  (payload V10)
+
+ROM4 (sfxjd.04a) continua idêntica à que você já gravou. Não troque a ROM4.
+As demais (05..09, 11..27) também ficam como estão.
+
+O que é novo
+  * Aba DUMMY ganhou a quarta linha "REV": DESLIGA / FIXO / ALEAT.
+    Como o orçamento de sprites do menu é 81, a aba mostra 3 linhas por vez e
+    desce uma linha quando o cursor chega em REV (mesmo comportamento de rolagem
+    de catálogo planejado na base).
+  * Quando o P2 (Ken) leva golpe ou bloqueia, o motor escreve o pedido no canal
+    nativo (+0x169/+0x16A/+0x16B) logo depois da limpeza do jogo, no mesmo frame.
+    O jogo decide a execução: sai especial na recuperação, sem congelar ninguém.
+  * FIXO mantém o pedido atual (padrão Shoryuken médio). ALEAT sorteia entre as
+    9 combinações de Hadouken/Hurricane/Shoryuken usando um LFSR próprio.
+  * Nada muda para o P1, nada escreve contadores de carga e o pedido é
+    cancelado ao abrir o menu ou sair da luta.
+
+Status de validação (MAME 0.264, romset deste pacote, hook real na ROM3)
+  * Menu: a aba DUMMY mostra STUN/POS/DIR; com o cursor na linha de REV a janela
+    desce e mostra POS/DIR/REV. O botão nessa linha cicla DEslIGA/FIXO/ALEAT e
+    grava REV_MODE (0-1-2-0) na RAM. TREINO e BOXER continuam iguais e nao existe
+    quarta aba.
+  * Motor (P2 = Ken): com REV desligado nenhum disparo (fired=0); FIXO dispara na
+    recuperacao (estado 0E -> 0C, id em +0x88) e o P1 perde vida; UMA libera um
+    disparo por rearmao; ALEAT sorteia id e forca. Revalidado depois de abrir e
+    fechar o menu (epis=4, fired=3).
+  * Conhecido: com STUN=SEMPRE o dummy fica stunado e a janela de 50 frames do
+    reversal expira sem executar; fica para a V11.
+  * Placa: ainda depende da sua regravação de ROM3 + ROM10.
+  * Boxer: o canal de flag nativo não responde (nenhum dos 16 ids testados
+    disparou). Para o Boxer o caminho é outro (injeção de input do P2), tratado
+    na próxima etapa. Por isso o piloto atual atende somente o Ken.

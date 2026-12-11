@@ -1,0 +1,44 @@
+SSF2X AVALAUNCH V9 — MENU COMO SOBREPOSIÇÃO DO HUD
+CANDIDATA TESTADA NO MAME; CONFIRMAÇÃO NA PLACA AINDA PENDENTE.
+
+PARA A SUA PLACA, JÁ EQUIPADA COM AS ROMs 3 E 4 DE TREINO:
+Atualize somente a ROM 10 com EPROM_ROM10/ssf2xjdi_training.10.
+As ROMs 3 e 4 continuam byte a byte iguais à v8 e à instalação v3 anterior.
+Formato da ROM 10 idêntico ao usado antes: arquivo físico de 524288 bytes,
+sem header, já no byte order de gravação. CRC32 4FE3568A.
+SHA256 6c6bed5f4ea8c6af41af6edae30700ce32a1b13df64062014a591b503f7f4292
+
+O QUE MUDOU:
+Só 136 bytes no caminho gráfico do menu. Retirados o apagamento dos sprites
+nativos, a desativação do cenário e os dois blocos grandes de fundo opaco.
+O menu aparece sobre o cenário, com a fonte branca/verde e contorno preto
+já usados pelo HUD. Nesta candidata o menu não tem fundo opaco nem checker.
+HUD e sua tarja cinza permanecem iguais. Controles, opções, oito direções,
+combate, recoil, stun e reposição segura de vida não foram modificados.
+Reversões continuam adiadas e não foram incluídas.
+
+CONTROLES:
+Durante a luta, segure START P1 por aproximadamente 1 segundo e SOLTE.
+Cima/baixo navegam; esquerda/direita alteram valores. Cima na primeira linha
+vai às guias; esquerda/direita escolhem a guia, baixo retorna às opções.
+B1 altera/confirma; B2 fecha; B3 avança a guia.
+DUMMY > DIRECAO: B1 entra em SEGURE MANCHE; direção P1 + B1 confirma.
+Manche neutro + B1 retorna a LIVRE. B2 cancela a captura sem fechar o menu.
+Ficha só concede créditos.
+
+PARA ATUALIZAR O PACOTE MAME WINDOWS QUE VOCÊ JÁ TEM:
+Feche o emulador. Extraia este ZIP DENTRO da pasta do pacote existente,
+no nível de INICIAR_TREINO.bat, aceitando substituir os arquivos.
+Abra INICIAR_TREINO.bat. Não há emulador novo neste ZIP e nenhuma pasta
+config é substituída; seus controles/configurações ficam preservados.
+O loader em treino é apenas para o MAME mapear a ROM 10. A placa não usa Lua:
+menu, HUD e treinamento são código nativo 68000 na ROM.
+
+VALIDAÇÃO:
+MAME 0.264 Linux ARM64, sem som: menu/saída/input neutro, 8 direções,
+captura confirmar/cancelar/neutro, posições, NUNCA/SEMPRE stun, combos reais
+com recuo e reposição apenas segura, HUD 10/12 e 60 frames reais de menu
+sem perda do texto. O cenário ficou visível e o marcador de sprites foi
+preservado em ambos os bancos. O Windows .exe não foi executado aqui.
+Isso NÃO é confirmação de correção na placa; a candidata precisa do seu
+retorno sobre a apresentação física. A v8 anterior foi preservada.

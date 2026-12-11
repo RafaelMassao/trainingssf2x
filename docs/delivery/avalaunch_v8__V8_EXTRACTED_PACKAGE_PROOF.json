@@ -1,0 +1,59 @@
+{
+  "rom10_sha256": "7dbe6fb024741c431c468c1daf8c99412304f8293129e3470d40324f79d17d10",
+  "v7_rom10_sha256": "f95d10635b2ab03a23a62b052cee9234ed367e491d3987427025a36a353a1f5d",
+  "rom10_crc32": "4d7cbbd7",
+  "v7_rom10_crc32": "03e0278b",
+  "romset_changed_members_vs_v7": [
+    "ssf2xjdi_training.10"
+  ],
+  "archive_sha256": "cecd1eb5937e045240526aa92f16fe79dfe5eec93d08c5d4d4a659071374260b",
+  "zip_crc_pass": true,
+  "nested_romset_crc_pass": true,
+  "zip_contains_cfg_or_eeprom": false,
+  "extracted_over_full_windows_v4_copy": true,
+  "path_with_spaces": "/tmp/SSF2X v8 validacao Windows com espacos",
+  "existing_config_files_preserved": 3,
+  "preserved_config_files": [
+    "validacao_cfg/default.cfg",
+    "validacao_cfg/ssf2xjr1d.cfg",
+    "validacao_nvram/ssf2xjr1d/eeprom"
+  ],
+  "bundled_ui_validator_passed": true,
+  "bundled_loader_invoked_by_ui": true,
+  "bundled_v8_monitor_invoked_by_ui": true,
+  "optional_direction_validator_members": [
+    "fontes/validators/mame_v8_direction_validate.lua"
+  ],
+  "optional_direction_validator_executed": false,
+  "mame_command": [
+    "/usr/games/mame",
+    "ssf2xjr1d",
+    "-rompath",
+    "/tmp/SSF2X v8 validacao Windows com espacos/roms;/tmp/SSF2X v8 validacao Windows com espacos/dependencia_HLE_SEM_SOM_NAO_GRAVAR",
+    "-cfg_directory",
+    "/tmp/SSF2X v8 validacao Windows com espacos/_qa_v8_linux/cfg",
+    "-nvram_directory",
+    "/tmp/SSF2X v8 validacao Windows com espacos/_qa_v8_linux/nvram",
+    "-autoboot_script",
+    "/tmp/SSF2X v8 validacao Windows com espacos/treino/validar_controles.lua",
+    "-autoboot_delay",
+    "0",
+    "-nothrottle",
+    "-video",
+    "none",
+    "-sound",
+    "none",
+    "-skip_gameinfo",
+    "-seconds_to_run",
+    "120"
+  ],
+  "execution_platform": "Linux MAME 0.264",
+  "windows_executable_tested": false,
+  "windows_bat_tested": false,
+  "board_tested": false,
+  "v8_stage_path_assumption": "/home/ubuntu/work/ssf2x_analysis/windows_v8_update_build",
+  "v8_final_snapshot_path_assumption": "/home/ubuntu/work/ssf2x_analysis/prototypes/ssf2xjr1/training_menu_avalaunch_v8_validated",
+  "stage_created_by_verifier": false,
+  "final_snapshot_created_by_verifier": false,
+  "final_zip_created_by_verifier": false
+}

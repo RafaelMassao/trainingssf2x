@@ -1,7 +1,0 @@
-luta ok; rajada de 20 fotos com troca de golpes
-<stdin>:15: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
-<stdin>:18: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
-fotos=20  brilho[inicio=135.1 fim=135.5 min=134.3 max=135.9]  QUEDA=0.4
-diff_painel: mediana=3.88 max=5.49  fotos com delta>12=0/19  ALTERR=0
-estados: estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a estado=000a DISTINTOS=1
-VEREDITO: APROVADO (sem flicker, sem escurecimento, sem reset)

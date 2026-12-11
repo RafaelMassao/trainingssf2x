@@ -1,0 +1,9 @@
+p92 chip /home/ubuntu/work/ssf2x_analysis/delivery/v91_rom10_caixas_zero/ssf2xjdi_training.10 524288B
+p92 inicio
+p92 LUTA 3521
+p92 p0 n=63 PLOW=88 estado=000a
+p92 p10 n=93 PLOW=72 estado=000a
+p92 p20 n=123 PLOW=88 estado=000a
+p92 p30 n=153 PLOW=80 estado=000a
+p92 p40 n=183 PLOW=96 estado=000a
+p92 FIM shots=45 n=195
