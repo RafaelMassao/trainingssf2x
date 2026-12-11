@@ -230,3 +230,69 @@ saída antecipada (sem montar KBUF), e encolher os `movem` de entrada/`.v38_pal`
 | ZD2+PALDIV16 | `8120BEC6` | `/tmp/chip_v96_zp16.bin` |
 
 Git: `3144c92` pushado (probe nova, V95/V96, docs). Entrega segue **`063E2518`**.
+
+---
+
+# PERNA V99/V100 (mesma sessão) — o quadro é o REBUILD
+
+## Medidas novas (cinto B, fases isoladas, rodadas idênticas)
+
+| chip | CRC32 | 0100 | 1100 | honesto? |
+|---|---|---|---|---|
+| ctrl | 063E2518 | 42 | 43 | sim |
+| **INLINE (V99: chave fundida, sem KBUF no acerto)** | **B0FADAFF** | 42 | 43 | sim |
+| INLINE+PALDIV8 | 9F58044F | 42 | **42** | sim |
+| INLINE+skip porteiros (SKIP&1) | 517AA2DD | 42 | - | sonda |
+| INLINE+skip K1..K4 (SKIP&2) | B87AEE48 | 47* | - | (*d3/d5 lixo→miss total) |
+| INLINE+delta-forçado zero (SKIP&8) | 3E5DFADC | 42 | - | não |
+| INLINE+skip bbox/pack (SKIP&16) | 58294D22 | 42 | - | meio-tela sim |
+| INLINE+8+16 (SKIP&24) | 6C5D53E7 | 42 | - | não |
+| fM1/fM2 (rebuild todo quadro) | 6A1AD73D/51DEA78C | 48/47 | 48/47 | sim |
+| ck (chave crua .v88_ck) | 684DBEC6 | 43 | 44 | sim |
+
+## Síntese decisiva
+
+- INLINE tem os MESMOS contadores do ctrl (exato=1088 desloca=72 miss=8 stores=10,
+  rec=233 til=59648) e mesmo hash final B=141d1768/80, nzB_soma=9360, cheios=117.
+  O diff por quadro diverge só nos quadros de transição de pose (32,35..38):
+  reconstrução fresca vs espelho do cache — geometria do cache defasava 1 quadro.
+- SKIP&8/16 não mexem no MED ⇒ nem o translado nem as conferências de bbox são
+  o quadro. SKIP&1 também não.INLINE=42 e d2=41 ⇒ **o quadro são os ~8 REBUILDS
+  da janela do pulo** (a pose muda de verdade; fm1=rebuild-todo-quadro=48 marca o
+  custo unitário ~2800 ciclos: +7 MED com ~600 rebuilds ⇒ ~8 rebuilds = +1).
+- Consequência: para 41 honesto tem que restar ~1 reconstrução por pulo. O caminho
+  é **cache por PASSADA** (5 segmentos por lutador com carimbo da chave): numa
+  mudança de animação, reconstruir só as passadas cujo carimbo divergiu; as
+  demais são copiadas do espelho (cópia é provadamente grátis, d1/ZD2).
+- Custo hoje por bloco: HDR=48 + 104 registros × 8 = 880 B em 0xff7100/0xff7470.
+  Projeto de memória V100 SEM nova RAM: NREC 104→96 (BLK=48+96*8=816, P2 em
+  0xff7440, fim 0xff7770 < buraco 0xff77f0 ✓), e carimbos de passada em
+  GH_V86_HDR+48.. (5×(7 longs + word cnt)=160 B... CABE? 48+160+96*8=976 > 880-48.
+  Alternativa: carimbo por passada = 2 longs (K0' com byte de golpe mascarado +
+  misc) = 5×(8+2)=50 B → 48+50+96*8=870 ≤ 880 ✓).
+
+## Instrumento V100 (em construção agora)
+
+- Knob `GH_V100_PROBE` em tools/v37_boxes.inc (padrão 0; gate 063E2518 tem de
+  continuar de pé): RAM no buraco 0xff77f0..0xff77fd (V96 morto, endereços são
+  os mesmos mas só escritos com PROBE=1):
+  MD=77f0 (byte: bit i = longo i da chave divergiu no miss; bit7=FLAG inválida),
+  MFR=77f2 (word: misses no quadro), PP=77f4..f8 (5 bytes: máx de registros por
+  passada), SNAP=77fa (long: snapshot de %d4 entre passadas).
+- Lua (reversal_impl/mame_v48_engine4.lua, bloco V86_SEQ ~linha 307): com
+  env V100_STATS=1 anexa ` md=%02x mfr=%d pp=a,b,c,d,e` na linha V86S e limpa
+  MD/MFR via prog:write_u8/write_u16 a cada quadro amostrado.
+- Pergunta que o probe responde: nos ~8 misses do pulo, QUAIS dos 7 longs mudam
+  (só K0? K0+K5? K6 sozinho?) e quantos registros tem cada passada. Com isso o
+  V100 final reconstrói só o necessário.
+
+## Estado de arquivos
+
+- tools/v37_boxes.inc = base + V92..V99 + probes SKIP&8/16 aplicados (gate ✓ com
+  tudo zero). v99_build.sh aceita SKIP (5º arg). v99_skip_patch.py aplica os bits
+  1/2/4; bits 8/16 entraram por edição direta (se o inc for restaurado do repo,
+  REAPLICAR: python3 tools/v99_patch.py && python3 tools/v99_skip_patch.py &&
+  editar de novo os bits 8/16 — ou commitar o estado atual primeiro).
+- Git: último commit e02cf1d pushado ANDES dos chips V99; pendente commit com
+  v99_patch/v99_skip_patch/v99_build/v96_seq + docs desta perna.
+- Chips: /tmp/chip_v99_{in,in8,s1,s2,s4,s8,s16,s24}.bin.
