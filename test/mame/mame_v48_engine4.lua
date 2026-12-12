@@ -138,7 +138,9 @@ local function abre(i)
   prog:write_u8(0xff7f3e, nd)
   prog:write_u8(0xff7d10, tonumber(os.getenv('V38_NOWRITE') or '0'))
   prog:write_u8(0xff7a20, tonumber(os.getenv('V38_ABL') or '0'))
-  prog:write_u8(0xff7a24, tonumber(os.getenv('V38_ABL2') or '0'))   -- V59: knobs extras   -- V54: maquina de ablacao
+  prog:write_u8(0xff7a24, tonumber(os.getenv('V38_ABL2') or '0'))
+  prog:write_u32(0xff7bdc, tonumber(os.getenv('V100_ABL') or '0'))
+  prog:write_u8(0xff7be0, tonumber(os.getenv('V100_DEAD') or '0'))  -- DEAD  -- V100 ABL   -- V59: knobs extras   -- V54: maquina de ablacao
   tasks_dump(st.i)
   say(string.format('%s FASE %s(%s) HUD=%d HIT=%d SKIPPAL=%d SKIPDRAW=%d\n', TAG, c, NOMES[c] or '?', h, t, pl, dr))
 end
@@ -158,11 +160,32 @@ local function fecha()
   -- RAM (0xFFFFFFFF) e isso mesmo ja diferencia os dois builds.
   if tonumber(os.getenv('V86_STATS') or '0') ~= 0 then
     local function q(a) return prog:read_u32(a) end
+    local PSB = tonumber(os.getenv('V100_PS') or '0') ~= 0
+    local b1, b2, fo, co = 0x00ff7100, 0x00ff7470, 46, 44
+    if PSB then b1, b2, fo, co = 0x00ff7100, 0x00ff7470, 62, 60 end
     say(string.format('%s V86 %s exato=%d desloca=%d miss=%d grande=%d overflow=%d stores=%d | ass=%04x/%04x nrec=%d/%d\n',
         TAG, s.c, q(0x00ff7d60), q(0x00ff7d64), q(0x00ff7d68), q(0x00ff7d6c),
-        q(0x00ff7d70), q(0x00ff7d74), prog:read_u16(0x00ff7100 + 46),
-        prog:read_u16(0x00ff7470 + 46), prog:read_u16(0x00ff7100 + 44),
-        prog:read_u16(0x00ff7470 + 44)))
+        q(0x00ff7d70), q(0x00ff7d74), prog:read_u16(b1 + fo),
+        prog:read_u16(b2 + fo), prog:read_u16(b1 + co),
+        prog:read_u16(b2 + co)))
+    if PSB then
+      -- internals do cache por passada: mask/mark do ultimo try + contagens
+      say(string.format('%s V100PS %s emask=%d mark=%d cnts=%d,%d,%d,%d,%d | cnts2=%d,%d,%d,%d,%d | par=%d/%d che=%d/%d K0=%d K1=%d K2=%d K3=%d K4=%d FL=%d PU=%d MO=%d AM=%d K6=%d m31=%d mout=%d inv=%d clamp=%d st500=%d st501=%d abl=%d ablok=%d fast=%d\n',
+        TAG, s.c, prog:read_u32(0x00ff7b24), prog:read_u16(0x00ff7b34),
+        prog:read_u8(b1 + 48), prog:read_u8(b1 + 49), prog:read_u8(b1 + 50),
+        prog:read_u8(b1 + 51), prog:read_u8(b1 + 52),
+        prog:read_u8(b2 + 48), prog:read_u8(b2 + 49), prog:read_u8(b2 + 50),
+        prog:read_u8(b2 + 51), prog:read_u8(b2 + 52),
+        prog:read_u32(0x00ff7b40), prog:read_u32(0x00ff7b44),
+        prog:read_u32(0x00ff7b48), prog:read_u32(0x00ff7b4c),
+        prog:read_u32(0x00ff7b60), prog:read_u32(0x00ff7b64), prog:read_u32(0x00ff7b68),
+        prog:read_u32(0x00ff7b6c), prog:read_u32(0x00ff7b70), prog:read_u32(0x00ff7b74),
+        prog:read_u32(0x00ff7b78), prog:read_u32(0x00ff7b7c), prog:read_u32(0x00ff7b80),
+        prog:read_u32(0x00ff7b84), prog:read_u32(0x00ff7b88), prog:read_u32(0x00ff7b8c),
+        prog:read_u32(0x00ff7b60+48), prog:read_u32(0x00ff7b60+52),
+        prog:read_u32(0x00ff7b60+56), prog:read_u32(0x00ff7b60+60),
+        prog:read_u32(0x00ff7bdc), prog:read_u32(0x00ff7b60+64), prog:read_u32(0x00ff7b60+68)))
+    end
   end
   -- V86-DEBUG (ENV V86_DUMP=1): o que ha de fato no pool das caixas no fim da
   -- fase, e se os registradores de apoio estao coerentes.  Decisivo para
@@ -219,7 +242,7 @@ local function fecha()
     say(string.format('%s V86DUMP %s pool_naozero=%d PLOW=%d PBEG=%06x SUSE=%d ass=%04x/%04x nrec=%d/%d kbuf=%08x,%08x | %s\n',
         TAG, s.c, n, w(0x00ff7fb8), prog:read_u32(0x00ff7d78), prog:read_u32(0x00ff7d80),
         prog:read_u16(0x00ff7100 + 46), prog:read_u16(0x00ff7470 + 46),
-        prog:read_u16(0x00ff7100 + 44), prog:read_u16(0x00ff7470 + 44),
+        prog:read_u16(0x00ff7100 + 44), prog:read_u16(0x00ff7470 + 44),  -- dump classico (PS usa a linha V86/V100PS)
         prog:read_u32(0x00ff7d28), prog:read_u32(0x00ff7d30), table.concat(o, ' ')))
   end
     -- throughput: decrementos reais do cronometro em N quadros.  Saudavel = o
@@ -305,7 +328,17 @@ emu.register_frame_done(function()
     -- diz SE a diferenca do acumulado e "caixa sumiu" (nz menor) ou apenas
     -- "pose adiantada/atrasada" (nz igual, traco deslocado junto).
     if tonumber(os.getenv('V86_SEQ') or '0') ~= 0 then
-      say(string.format('%s V86S %s f=%d h=%08x nzB=%d\n', TAG, st.c, st.n, hb, nz[2]))
+      local extra = ''
+      if tonumber(os.getenv('V100_STATS') or '0') ~= 0 then
+        extra = string.format(' md=%02x mfr=%d pp=%d,%d,%d,%d,%d',
+          prog:read_u8(0x00ff77f0), prog:read_u16(0x00ff77f2),
+          prog:read_u8(0x00ff77f4), prog:read_u8(0x00ff77f5),
+          prog:read_u8(0x00ff77f6), prog:read_u8(0x00ff77f7),
+          prog:read_u8(0x00ff77f8))
+        prog:write_u8(0x00ff77f0, 0)
+        prog:write_u16(0x00ff77f2, 0)
+      end
+      say(string.format('%s V86S %s f=%d h=%08x nzB=%d%s\n', TAG, st.c, st.n, hb, nz[2], extra))
     end
     -- V96: nao basta o hash do ultimo quadro.  "Minimo de registros nao-zero por
     -- quadro amostrado" e a prova de que NENHUM traco sumiu em nenhum instante;

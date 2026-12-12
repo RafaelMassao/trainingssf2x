@@ -18,7 +18,7 @@ setsed(){ sed -Ei "s/(\.equ[[:space:]]+$1,[[:space:]]+)[0-9]+/\1$2/" "$BK"
             || { echo "ERRO sed $1=$2"; exit 9; }; }
 setzero(){ for s in GH_V92_MEMO GH_V92_HIT GH_V92_RAW GH_V93_FORCE GH_V93_HALFSH GH_V93_OFF \
                         GH_V94_SLIM GH_V94_ZD GH_V95_PALDIV GH_V96_ZD2 GH_V97_FMISS \
-                        GH_V98_UNRL GH_V99_INLINE GH_V99_SKIP; do setsed "$s" 0; done; }
+                        GH_V98_UNRL GH_V99_INLINE GH_V99_SKIP GH_V100_P GH_V100_PROBE GH_V100_SK234; do setsed "$s" 0; done; }
 for p in 92 93 94 95 96 97 98 99; do python3 tools/v${p}_patch.py >/dev/null 2>&1 || true; done
 python3 tools/v99_skip_patch.py >/dev/null 2>&1 || true
 grep -q GH_V99_INLINE "$BK" || { echo "ERRO: patch V99 nao aplicado"; exit 9; }

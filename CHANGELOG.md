@@ -311,3 +311,26 @@ coexistem nesse momento — comportamento idêntico ao da V42, deixado como est�
   (41 HUD + 41 caixas = 43 juntos) e o proximo objeto de medida.
 - Ferramentas: `tools/v94_build.sh`, `tools/v94_diag.sh` (reabre as ablacoes da
   chave no cinto correto), `tools/v93_base.sh`.  Doc: `docs/V93_FILA_E_CURVA.md`.
+
+
+## 2026-12-12 (V102 g6/g7) - snapshot fiel das caixas: 42/42 sem flicker real
+- Familia V102: snapshot de pose (probe no topo do frame + gravador condicional) para
+  as caixas.  Gate do `v100_build.sh` recalibrado para `D4D106E5` (o BK carrega os
+  fixes do ps9 fora das guardas; zero-build nao e mais `063E2518`).
+- **Bug raiz do fast=0 (g1)**: FP cresceu a 48 B/lutador mas FP2 ficou em FP1+40 =>
+  YTMR/COLL do P1 pisavam em L8/w0C do P2 todo quadro; o gravador corrompia o proprio
+  snapshot.  Bissect g1e/f/g + intersecao provaram; fix `v102_pack.py` (FP compacto,
+  40 B; no g7: COLL em +24, FP1=0xff7dc0, FP2=0xff7de8).
+- **Flicker real reprova congelamento ingenuo** (f8/g1h: delta painel 17.9, ALTERR 5-8):
+  o painel do boxer reescrito todo quadro congela atrasado.  Fix g6: gate
+  `tst.b GH_V37_HUDON / bne normal` no topo do probe (HUD ligado => V102 e no-op de
+  2 instrucoes) + `GH_V40_COLL` no snapshot (super/efeito invalida o freeze no mesmo
+  quadro) + unroll x4 virou knob `GH_V102_UNRL`.
+- g7 = g6 menos FLAG1 no probe.  MED (2 rodadas, mesmo estagio): 0100=42, 1100=42,
+  0000=41; fast-hits 510/511.  Flicker real APROVADO nos dois modos (3.67 com HUD;
+  4.52 so caixas, ALTERR=0).  v96_seq limpo; rodada real OK; v89 OK; v90 ids 01/04 OK
+  (id 10 falha identico ao baseline - golden velho).
+- ROM10 `A4180FAF` md5 `4a21dffe...`; entrada do payload byte a byte identica a V91
+  (hook ROM3 `0x782A0 -> jmp 0x382794` vale; so regrava a EPROM 10).
+- Entrega: `delivery/v102_rom10_caixas_g7/`.  Documentacao completa da perna em
+  `docs/V94_ESTADO_SESSAO.md` (secao PERNA 2026-12-12 noite).

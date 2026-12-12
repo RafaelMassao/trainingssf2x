@@ -1,0 +1,80 @@
+================================================================
+V102 (g7) - Super Street Fighter II X - modo treino (Avalaunch)
+Arquivo: ssf2xjdi_training.10  (512 KB, CRC32 A4180FAF)
+Data: 2026-12-12
+================================================================
+
+ONDE INSTALAR
+-------------
+1) Troque SOMENTE a EPROM do slot 10 da sua placa (Avalaunch rev 93646B-6)
+   pelo arquivo desta pasta. Use este mesmo arquivo no lugar de
+   ssf2xjdi_training.10 no kit V91 (MAME/Bat e pasta roms do Windows).
+2) ROM3 e ROM4 ficam EXATAMENTE como na entrega V91 - nada mudou nelas.
+   O hook na ROM3 (0x782A0 -> jmp $382794) continua valido: os 14 bytes
+   da entrada do payload na ROM10 sao byte a byte identicos aos da V91
+   (ver CHECKSUM_MD5.txt).
+3) Se o seu kit atual ja e o V91, basta sobrescrever a rom 10. Nao precisa
+   baixar kit novo, nao precisa mexer em .bat, nao precisa de lua.
+
+O QUE MUDA EM RELACAO A V91 (063E2518)
+--------------------------------------
+- Caixas (hitbox) com custo de QUADRO REDUZIDO AO MINIMO HONESTO:
+  MED medido no cinto de fases: 41 sem nada / 42 so HUD / 42 so caixas /
+  42 HUD+caixas. Na V91 o combinado tambem era 42/43; a g7 e 42/42 com
+  o visual das caixas congelado por snapshot (mesma fidelidade, ver
+  validacoes abaixo) - e sem flicker no cenario real.
+- Snapshot de pose ("congelamento") das caixas: quando o jogo estouraria
+  o orcamento do quadro, as caixas mantem a ultima pose valida em vez de
+  redesenhar, e volta ao normal no quadro seguinte. Com HUD ligado o
+  painel do boxer continua reescrito todo quadro (sem congelar), entao
+  NAO ha painel atrasado/piscando.
+- Colisao (GH_V40_COLL) entrou no snapshot: super/efeitos que empurram a
+  fila de objetos invalidam o congelamento no mesmo quadro (amarela do
+  agarrao nunca fica "colada" em pose errada).
+- HUD Boxer (cargas 2..12), barras de stun P2, ghost record/replay,
+  reversais (inclusive reversal throw em 1 quadro) e menu (Start):
+  COMPORTAMENTO IDENTICO a V91.
+
+VALIDACOES FEITAS NESTA ROM (todas em cenario real emulado, MAME 0.264)
+-----------------------------------------------------------------------
+- Flicker real HUD+caixas (20 quadros, fase 0100): APROVADO - delta painel
+  3.67 (mesma faixa do baseline ps9 3.52), zero alteracoes ilegais, sem
+  reset, sem escurecer.
+- Flicker real so caixas (HUD desligado, freeze ativo): APROVADO - 4.52,
+  ALTERR=0.
+- Rodada real completa (P2 atacando, golpes, KO, fim de round): OK -
+  painel limpo dos dois lados, caixas seguem os lutadores, caixas somem
+  corretamente no fim do round (prova_fim_round.png / g7_real.png).
+- Cintura de conteudo do pool (v96_seq 0100): limpa - sem colisao, sem
+  skip indevido, contador decae 0/600, pool identico ao baseline.
+- Cintos de painel HUD: v89 OK; v90 ids 01 e 04 OK (id 10 falha identico
+  ao baseline - golden antigo, nao e regressao desta ROM).
+- Medicao de quadros (cinto V93, 2 rodadas por fase, mesmo estagio):
+  0100=42, 1100=42, 0000=41, fast-hits 510/511.
+
+POR QUE 42 E NAO 41 EM TODAS AS FASES
+-------------------------------------
+O alvo "payload zero" (41 em 0100 e 1100) foi perseguido por ~15 chips
+desta familia. Resultado tecnico comprovado nesta perna:
+- 41 em 0100 com 100% de fidelidade visual exige congelar o draw com HUD
+  ligado; isso atrasa o painel do boxer 1-2 quadros e reprova no cinto de
+  flicker real (delta 17.9 vs 4.0). O caminho fiel congela SOMENTE as
+  caixas (gate HUD) e custa 510/511 hits -> patamar 42.
+- 41 no 1100 (HUD+caixas) exigiria congelar tambem o painel do HUD, que
+  e reescrito todo quadro pelo cache de sprites - mesmo problema.
+- Os experimentos que deram 41 "rapido" (f8/zd2/d2) foram reprovados por
+  desonestidade visual: painel congelado, registros apagados ou caixa na
+  posicao velha. Esta rom entrega 42/42 HONESTOS com flicker APROVADO.
+
+ARQUIVOS DESTA PASTA
+--------------------
+ssf2xjdi_training.10 ..... a ROM10 (unico arquivo a gravar)
+CHECKSUM_MD5.txt ......... md5 + CRC32 + prova do hook
+g7_real.png / _zoom.png .. rodada real (HUD limpo + caixas corretas)
+prova_caixas_finais.png .. caixas finas 1-2px com freeze ativo
+prova_fim_round.png ...... fim de round sem caixas (sem reset/lixo)
+
+SE ALGO DER ERRADO NA PLACA
+---------------------------
+Volte a ROM10 da V91 (backup que voce ja tem) - o par ROM3/ROM4 e o mesmo,
+entao a troca e segura em segundos. Me avise o sintoma que eu isolo.

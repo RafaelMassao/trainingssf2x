@@ -17,7 +17,7 @@ while [ $# -ge 2 ]; do
   chip=$1; lbl=$2; shift 2
   tag="v55#i${ID}_${lbl}_${FASE}"
   log="$A/reversal_impl/qa/v37/v55_i${ID}_${lbl}_${FASE}.log"
-  V86_DUMP=1 V86_SEQ=1 V86_STATS=1 V96_STATS=1 V51_CHIP="$chip" V51_CHAR=10 \
+  V86_DUMP=1 V86_SEQ=1 V86_STATS=1 V96_STATS=1 V100_STATS=${V100_STATS:-0} V51_CHIP="$chip" V51_CHAR=10 \
     V54_FASES="$FASE" timeout 900 bash tools/v54_med.sh "$tag" >/dev/null 2>&1
   echo "== $lbl  ($chip) log=$log"
   grep -h -E "V86HASH|V86NZ|V86ACC|V96ST| RES " "$log" 2>/dev/null | sed 's/^[^ ]* //'

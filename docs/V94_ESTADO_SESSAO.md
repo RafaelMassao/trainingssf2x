@@ -296,3 +296,195 @@ Git: `3144c92` pushado (probe nova, V95/V96, docs). Entrega segue **`063E2518`**
 - Git: último commit e02cf1d pushado ANDES dos chips V99; pendente commit com
   v99_patch/v99_skip_patch/v99_build/v96_seq + docs desta perna.
 - Chips: /tmp/chip_v99_{in,in8,s1,s2,s4,s8,s16,s24}.bin.
+
+---
+
+# V100 (perna 2026-12-11/12) — SK=1 PROVOU: rebuild parcial compra o quadro
+
+- Probe GH_V100_PROBE (chip honesto, contadores == ctrl): misses do pulo em 0100 têm
+  máscara md: {bit0=K0, bit5=K5} na decolagem, {K0} no meio, {K5} na aterrissagem.
+  K5 empacota mode|flip<<8|amarela<<16|push<<24. Registros POR PASSADA (max):
+  [p0=0, p1=24, p2=8, p3=8, p4=0] (passadas: 0=golpe 1=vulneros×3 2=empurrao
+  3=agarravel 4=alcance; tabela GH_V37_TBL, nº da passada = WORD +8).
+- Knob novo GH_V100_SK234=1 (PROBE de viabilidade; CONTEÚDO FALSO — omite
+  agarravel/alcance): rebuild só passadas 0..2 → **0100 = 41** (cinto 3 rodadas:
+  sk_med.log), stores=10 miss=8 nrec=24/24. Ou seja: o quadro restante do 0100 é o
+  burst dos 8 REBUILDS de 40 registros; 24 registros por rebuild cabem na folga.
+- KNob GH_V100_P (inútil) NUNCA usar=1: corrompia RAM do jogo (cursor %a2
+  avançava CNT total, escrevia fora do bloco; rec/til caíam; MED sem sentido).
+- Projeto V100-PS (implementando): cache com CARIMBOS POR PASSADA no bloco:
+  HDR v2: X0=0 Y0=4 S0=8 S1=24 S2=40 S3=56 S4=72 (16B cada: 3 longs de stamp +
+  low byte do 4o long = CNT da passada), BBOX=88, CNT=96, FLAG=98, registros
+  desde 104, NREC=97, BLK=880 inalterado (P1 0xff7100 P2 0xff7470 fim 0xff77f0 ✓).
+  Stamps: S0=(K0,K1,K5) S1=(K0,K1,flip) S2=(K0,K1,push) S3=(K4,K6,mode)
+  S4=(K2,K3,amarela) — flip/push/mode/amarela = K5&mask (andi.l no KBUF+28).
+  Acerto rápido = 5×3 cmp.l (vs 7 hoje, +~45c invisível). Miss: máscara NEED
+  (bits p0..p4); se todas → rebuild cheio (caminho atual); senão: copia
+  segmentos a manter p/ SCRATCH 0xff7800 (≤128B), pré-semeia BB com bbox+%d6,
+  rebuild por passada com %d6=(pos−X0) transladando cópias (emit p/ fila+espelho,
+  ~30c/reg), grava stamps novos só das reconstruídas, X0/Y0/BBOX/CNT/FLAG como
+  hoje. Overflow/edge → fallback rebuild cheio (FLAG+1). Knob GH_V100_PS; PS=0
+  gate 063E2518 intacto. Validação: cinto + v96_seq dif por quadro vs def
+  (conteúdo deve ser IDÊNTICO todo quadro — hash por quadro igual).
+
+## PS v2 em andamento (2026-12-12, sessão seguinte)
+
+- v2 = campos ÚNICOS no bloco: STAMP 8..47 = K0,K1,K2,K3,K4,FL,PU,MO,AM,K6
+  (10 longs; FL/PU/MO/AM = mascaras de K5 espelhadas em GH_V100_KB15=0xff7bc0,
+  montadas no fim de .v86_key).  CNTS1=48 (5 bytes, contagem por passada),
+  BBOX1=52, CNT1=60, FLAG1=62, registros desde HDR=64, NREC=102,
+  GH_V100_RAM=0xff7100 (mesma base histórica; P2=+880, fim 0xff77f0 exato).
+  Conferencia: 10 cmp + ori de DEPENDENCIAS (K0/K1→7, K2/K3→16, K4→8, FL→3,
+  PU→5, MO→9, AM→17, K6→8).  Acerto: mesmas guardas de .v86_t_move (BBOX1).
+  Miss: um faz cp1 (prefixos OFFS 6 longs) + copia p/ SCR 0xff7800 as passadas
+  a manter + emit (lutador p/ refazer; copia transladada por DLT p/ manter;
+  contagens no CNTS1 do bloco) + store (union do bbox velho+delta com BB,
+  copia 10 stamps, X0/Y0, assinatura como V86).  RAM OFFS=0xff7b00:
+  0..23 prefixos, 24 DX 28 DY 32 DLT 36 EMASK 40 SCRP 44 MSAV 48 PFX 52 MARK
+  (word) 56 FSAV; HIS=0xff7b60 12 longs (K0,K1,K2,K3,K4,FL,PU,MO,AM,K6,m31,mout);
+  PART1/2=0xff7b40/44 FULL1/2=0xff7b48/4c; FLD=0xff7b50.
+- Chips: ps(v1) 79F9236E (layout estourava BLK: P2 em 0xff70a0+880 pisava P1 →
+  MED 43/45, abandonado), ps2 09563B88 (v1 compacto stride12, 44/44 — conferencia
+  de 15 longs + E2 pesado no caminho quente), ps3 E0AF529D (v2; 43, mas P2 nunca
+  gravava CNTS no cheio → risco silencioso), ps4 D2A7EB88 (cheio grava CNTS +
+  contadores par/che; MED 43, par=8/0 che=37/1), ps5 07D06E77 (fld um-shot —
+  inutil), ps6 515B37F4 (HIS: K0=4 PU=4 MO=4 K6=4 m31=0 mout=8 ⇒ SO 8 misses
+  passaram pela conferencia; ~36-37 FULL sem hist!).  ctrl 063E2518 42/43.
+- MISTÉRIO ATUAL: miss=44 no total mas hist só 8 ⇒ 36 misses chegam no
+  GH_V100_FLAG1 INVALIDO (ou via bad1f, que tb não incrementa hist) — preciso
+  diferencial: HIS+48 = ramo FLAG-invalido, HIS+52 = ramo bad1f (clamp/bbox).
+  Se for bad1f: store está devolvendo a501 sempre (por que? union do bbox ou
+  C2/C3) → consertar origem.  Se FLAG inválido: achar quem apaga +62.
+- Medições: `V100_PS=1` DEVE estar exportado no ambiente do v93_med.sh (a lua
+  troca b1/b2/fo/co e imprime V100PS só com ele).  Sem V100_PS=1 a linha V86 lê
+  offsets do bloco antigo → ass/nrec falsos (armadilha em que caí uma vez).
+- Ferramentas: tools/v100_ps_patch.py (v1; o transform v2 foi aplicado inline
+  nos dois arquivos — .inc e patcher — entao o patcher reconstrói v2 a partir
+  de um .inc limpo? NÃO: ele ancora no texto v1!  Para reconstruir do zero é
+  preciso antes rodar o patcher v1 (guarda GH_V100_PSFIX) — mas as strings v1
+  já viraram v2 no patcher… em resumo: o patcher atual NÃO reproduz v2 a partir
+  do .inc pré-PS; o registro canônico é o próprio tools/v37_boxes.inc, que
+  passa no gate 063E2518 com todos os knobs em 0.  Validar com v100_build.sh.)
+
+## V102 quadro rapido (2026-12-12, madrugada)
+
+- FIX CRITICO ps9: o store PS nunca gravava BBOX1 no bloco (heranca do layout
+  v1->v2; so X0/Y0 eram persistidos). 1o frame assina a500, 2o try passa na
+  conferencia, cai na guarda de bbox (lenha LIXEIRA em +52) => bad1f => cheio
+  todo quadro (clamp=36). Gravando BB->BBOX1 no store (2 move.l antes da
+  assinatura): **ps9 515B37F4->AA47AB5F? nao: chip ps9 = AA47AB5F com fix**;
+  MED 0100=42, 1100=42 (3 rodadas), miss=8 (so parciais do pulo), clamp=0.
+- Mapa de custo por knobs de fase no ps9: 0000=41, 0100=42, 0110(PAL fora)=42,
+  0101(DRAW fora)=42, 0111=41 => PAL e DRAW, cada um sozinho, estouram a
+  margem (~410-800 ciclos; margem fina!). ABL (filtro de passada em
+  .v37_e_loop, GH_V100_ABL compiled + RAM 7bdc) com cache saudavel: 40->32
+  registros nao mudam nada => custo NAO e numero de registros. ZCP=1 (copiar
+  1 registro no exato em vez de 40; pool persiste!): 42 => custo NAO e copia.
+- NOUM=1 (pula os dois jsr .v100_um): 42 ainda; NOUM+PALDIV8/4: **41** =>
+  caminho cheio do um (key 400 + 10cmp 260 + guards + tail-por-lutador ~700
+  POR LUTADOR) estoura sozinho; paleta (~460) estoura sozinha.
+- CHIPS: ctrl 063E2518 42/43 | ps9 AA47AB5F 42/42 (BBOX1 fix; PS puro) |
+  abl7 23B70E00 (ABL+HIS+64) | z1 97B79461 (ZCP=1) | dead AD23B979 |
+  pd8 0B5783A8 (NOUM+PALDIV8=41 sem box) | nu2 63D7A78E | ps11 E99A8DE8
+  (PALDIV4+PS=42/43 — PALDIV PIORA 1100) | f1 3B87925C (V102 XOR: 42/43,
+  XOR dos campos longos 0/6/A/10/1A sobre-triggera por churn de bytes vizinhos
+  e NAO e sound (cancelamento dx=-dy)) | **f2 DF354761 (V102v2: campos exatos
+  cmp 1A/6/A/12/3 por lutador + FLAG dupla + heartbeat pal/64 + PEND; FP em
+  0xff7dc0/dd4, PEND 7be4, PALCNT 7be8)** — medir a seguir.
+- Knobs novos no v100_build.sh: pos9=ABL pos10=ZCP pos11=DEADK pos12=NOTAIL
+  pos13=NOUM pos14=FAST. Lua: envs V100_ABL (long em 7bdc, LSB=passada),
+  V100_DEAD (byte 7be0); linha V100PS ganhou inv/clamp/st500/st501/abl/ablok/
+  fast (HIS+48,+52,+56,+60,+64 abl-hits,+68 fast-hits).
+- LIGOES: btst em memoria testa BYTE do endereco (bit0=MSB do byte!): use
+  +3 e 7-passada. Labels dentro de bloco .if mort0 DUPLICAM labels do codigo
+  vivo e reroteiam branches (o sze0 matou o cache inteiro sem erro). pkill em
+  comando composto e rejeitado INTEIRO (nada roda). v93_med.sh quer V100_PS=1
+  exportado para a lua PS-aware.
+
+---
+
+# PERNA 2026-12-12 (noite) — V102 v5.1/g6/g7: o bug do overlap e o 42/42 limpo
+
+## Gate recalibrado
+- `tools/v100_build.sh` esperava zero=`063E2518`, mas o BK (tools/v37_boxes.inc)
+  carrega sondas/stamps/fix do ps9 FORA das guardas em zero => zero-build virou
+  **D4D106E5** (delta morfológico ~12 bytes em 0x2EE). Sed no script; todos os
+  builds desta perna passaram no gate D4D106E5.
+- Entrega V91 `063E2518` continua intocada em delivery/.
+
+## Matriz de isolamento (knobs: PROBE=0 INLINE=0 PALDIV p PS=1 FAST=f)
+| chip | receita | 0100 | 1100 | fast | flicker real |
+|------|---------|------|------|------|--------------|
+| ps9  | baseline fiel | 42 | 42 | - | APROVADO 3.52/ALTERR=0 |
+| f10  | ps9+PALDIV2 sem probe/unroll | 42 | 42 | - | APROVADO 4.02/ALTERR=0 |
+| f8   | probe v4 topo 6 campos + unroll | 41 | 43 | 511 | REPROVADO 17.85/ALTERR=5 |
+| g1   | probe v5 pos-gates 12 campos | 43 | 44 | 0 | - |
+| g1e/f/g | g1 bissect campos | 43 | - | 0 | - |
+| g1h  | v5.1 compacto pos-gates | 42 | 43 | 511 | REPROVADO 17.93/ALTERR=8 |
+| g2   | v6 topo com portoes 12 campos | 43 | 44 | 508 | - |
+| g3/g4| v6.1 lean (8 campos) | 43 | 43 | 509 | - |
+| g5   | = g4 com FAST=0 (controle) | 42 | 43 | 0 | APROVADO 3.89 |
+| **g6** | **f8 + gate-HUD + COLL + unroll knob** | **42** | **42** | **510** | **APROVADO 3.67/4.52 (hud0)** |
+| **g7** | **g6 - FLAG1 no probe** | **42** | **42** | **510** | **APROVADO 3.67/4.52 (hud0)** |
+| g6b  | g6 sem unroll | 42 | 44 | 510 | - |
+
+## BUG RAIZ do fast=0 no v5 (g1)
+FP1=0xff7dc0 cresceu para 48B (12 campos) mas FP2 ficou em 0xff7de8=FP1+40:
+FP1+40 (YTMR) e FP1+44 (COLL) = exatamente FP2+0 (L8 long) e FP2+4 (w0C word).
+O gravador escrevia P1, depois P2 por CIMA, e ainda corrompia o proprio P2+0.
+Probe lia lixo => miss todo quadro => fast=0. NAO era campo "quente".
+Fix v5.1 (tools/v102_pack.py): bytes empacotados (+16 flip,+17 modo,+18 ytmr),
+COLL em +36, 40B/lutador; depois renumerado no g6: COLL em +24, FP2=0xff7de8.
+
+## Por que o congelamento piscava no cenario REAL (f8/g1h reprovados)
+1. Painel do boxer reescrito pelo PS-cache todo quadro: congelar o draw congela
+   o painel => delta_painel 17.9 vs 4.0, ALTERR 5-8. FIX: gate `tst.b
+   GH_V37_HUDON (0xff7f06) / bne .v102_normal` no topo do probe. Com HUD ligado
+   o V102 vira no-op (2 instrucoes) => flicker identico ao ps9.
+2. Efeitos/supers empurram a fila do jogo para dentro do pool: sem COLL no
+   snapshot a amarela congelava. FIX: `move.l GH_V40_COLL,%d0 / cmp.l FP1+24`
+   no probe + gravador grava COLL. Colisao => miss => redesenha => saida_off
+   limpa OK. O gate QGUARD quadro-a-quadro continua no caminho normal.
+3. Menu aberto / fora de luta / KO: campos estaticos congelariam caixas na
+   tela. FIX dupla: gates MENU_OPEN + cmpi #0x000a,0x00ff8008 (via saida_off que
+   zera OK: qualquer quadro sem caixas impede o congelamento do seguinte).
+   TESTADO no print da rodada real: fim de roda com confete = sem caixas.
+
+## Custos MEDidos (insight final)
+- 0100=41 exige ~512/512 hits. Qualquer miss a mais ANTES do pulo custa +1 MED
+  (g4: 509 hits -> 43; g6/g7: 510 -> 42; f8: 511 -> 41 mas sem protecoes).
+- Os 2 misses restantes do g7 estao distribuidos (tirar P2 posx OU COLL sobe
+  para 511 mas MED NAO muda - ja saturado no patamar 42).
+- Unroll x4 da copia (V102D): necessario COM o V102 (sem ele 1100=44 no g6b!),
+  virou knob GH_V102_UNRL (=1 no BK g7). Sem V102 (f10), unroll nao precisa.
+- Probe pos-gates (v5) nunca chega a 41 no 0100: paga paleta+gates todo quadro.
+
+## Estado dos arquivos (fim da perna)
+- BK tools/v37_boxes.inc = **inc_g7.inc** (promovido).
+- Backups: /tmp/inc_g6.inc, /tmp/inc_g7.inc (BONS), /tmp/inc_g1.inc,
+  /tmp/inc_g1b.inc (v5.1), /tmp/inc_g2..g5.inc, /tmp/inc_f8/f10/f19.inc.
+- Chip: /tmp/chip_v102_g7.bin CRC32 **A4180FAF** md5
+  4a21dffeef733f3de9e769eb00eb39fb (512KB = imagem ROM10 completa).
+  Entrada do payload em offset de arquivo 0x2794 = `e748e060...` IDENTICA a V91
+  => hook ROM3 0x782A0->jmp 0x382794 CONTINUA VALIDO; so regrava ROM10.
+- Scripts novos: tools/g1_bisect.sh, tools/g1_keep.sh, tools/v102_pack.py,
+  tools/v102_top.py, tools/v102_lean.py, tools/v102_g6.py.
+- Cintos do g7: v96_seq 0100 limpo (coll=0/0 skips=0 DEC=0/600 nzB=7085);
+  v91_rodada_real OK (estado=000a estavel; foto: HUD limpo, caixas finas
+  corretas - azul hurt, verde empurrao, branco agarravel no chao);
+  v89_hud_check VEREDITO OK; v90_hud_check id01/id04 OK, id10 falha IGUAL em
+  ps9/f10 (golden obsoleto p/ esse personagem, nao-regressao).
+- Proxima perna: fechar 1100=41 (burst do HUD) e varrer personagens.
+
+## Comandos da perna (reprodutores)
+```
+cp /tmp/inc_g7.inc tools/v37_boxes.inc
+bash tools/v100_build.sh /tmp/chip_v102_g7.bin 0 0 2 0 0 0 1 0 0 0 0 0 1   # A4180FAF
+V100_PS=1 V93_RODADAS=3 V93_FASES="0100,1100,0000" V93_STATS=1 bash tools/v93_med.sh <chip> <tag>
+bash tools/v83_flick_real.sh <chip>                                        # HUD=1 HIT=1
+bash tools/v83_flick_real.sh <chip> "roms_v55gfx;dependencia_HLE_SEM_SOM_NAO_GRAVAR" 20 0 1
+V100_PS=1 V96_STATS=1 bash tools/v96_seq.sh 0100 <chip> g7
+bash tools/v91_rodada_real.sh <chip> g7_real
+bash tools/v89_hud_check.sh <chip> g7
+bash tools/v90_hud_check.sh <chip> 01 g7
+```

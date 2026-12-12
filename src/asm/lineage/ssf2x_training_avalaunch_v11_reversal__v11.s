@@ -6115,6 +6115,8 @@ gh_v49_tail_v49:
         um registrador de dados (%d7 aqui).
    ===================================================================== */
 
+        .equ    GH_V102_UNRL,   1           /* 1 = copia desenrolada x4         */
+        .equ    GH_V37_HUDON,   0x00ff7f06  /* 0xff7f06: painel boxer ligado    */
         .equ    GH_V37_HIT_ON,  0x00ff7f37  /* 0 = desligado                 */
         .equ    GH_V37_SENT,    0x00ff7f3b  /* sentinela 0xA5 "ja iniciei"   */
 /* V36 - rastro do QUADRO ANTERIOR: quantos registros da fila de overlay
@@ -6481,7 +6483,7 @@ gh_v49_tail_v49:
         .equ    GH_V96_ZD2,     0           /* V96: pula a copia com prova        */
         .endif
         .ifndef GH_V95_PALDIV
-        .equ    GH_V95_PALDIV,  0           /* V95: repinta a paleta 1 em N      */
+        .equ    GH_V95_PALDIV,  2           /* V95: repinta a paleta 1 em N      */
         .endif
         .ifndef GH_V94_SLIM
         .equ    GH_V94_SLIM,    0           /* V94: copia so da coordenada       */
@@ -6492,11 +6494,63 @@ gh_v49_tail_v49:
         .ifndef GH_V93_HALFSH
         .equ    GH_V93_HALFSH,  0           /* V93: 0=tudo 1=metade 6=zero       */
         .endif
+        .ifndef GH_V100_SK234
+        .equ    GH_V100_SK234, 0
+        .endif
+        .ifndef GH_V100_P
+        .equ    GH_V100_P, 0
+        .endif
+        .ifndef GH_V100_PROBE
+        .equ    GH_V100_PROBE, 0
+        .equ    GH_V100_PS,     1           /* GH_V100_PSFIX KNOB: 1 = carimbo por passada */
+        .equ    GH_V100_RAM,    0x00ff7100  /* base v2 == base historica; P2 = +GH_V86_BLK */
+        .equ    GH_V100_STAMP,  8           /* v2: 10 longs unicos K0..K4,FL,PU,MO,AM,K6   */
+        .equ    GH_V100_CNTS1,  48          /* 5 bytes: registros por passada              */
+        .equ    GH_V100_BBOX1,  52
+        .equ    GH_V100_CNT1,   60
+        .equ    GH_V100_FLAG1,  62
+        .equ    GH_V100_HDR,    64          /* registros comecam aqui (cap 102)            */
+        .equ    GH_V100_NREC,   102
+        .equ    GH_V100_KB15,   0x00ff7bc0  /* 4 longs: mascaras de K5 (FL,PU,MO,AM)       */
+        .equ    GH_V100_ABLRAM, 0x00ff7bdc  /* sonda: mascara de passadas a ablar */
+        .equ    GH_V100_ABL,      0           /* sonda build: ablar passadas        */
+        .equ    GH_V100_ZCP,      0           /* sonda: copia so K registros no exato */
+        .equ    GH_V100_DEADRAM, 0x00ff7be0  /* sonda: 1=fora corpo 2=fora cauda 3=fora um */
+        .equ    GH_V100_DEADK,    0           /* sonda build: joystick DEAD ativo   */
+        .equ    GH_V100_NOUM,    0           /* sonda build: pula os dois jsr um   */
+        .equ    GH_V102_FP1,    0x00ff7dc0  /* V102: P1 {animptr,posx,posy,flip,  */
+        .equ    GH_V102_FP2,    0x00ff7de8  /* V102: P2 idem (FP1 usa +24)       */
+        .equ    GH_V102_PEND,   0x00ff7be4  /* V102: fim do pool no ultimo draw   */
+        .equ    GH_V102_OK,     0x00ff7bea
+.equ    GH_V102_PALCNT, 0x00ff7be8  /* V102: heartbeat da paleta (byte)   */
+        .equ    GH_V102_FAST,   1           /* sonda build: quadro rapido         */
+        .equ    GH_V100_NOTAIL,  0           /* sonda build: pula saida_draw       */
+        .equ    GH_V100_SCR,    0x00ff7800  /* 768B: segmentos a preservar no parcial      */
+        .equ    GH_V100_OFFS,   0x00ff7b00  /* 6 longs de prefixo + variaveis do emit      */
+        .equ    GH_V100_DX,     0x00ff7b18
+        .equ    GH_V100_DY,     0x00ff7b1c
+        .equ    GH_V100_DLT,    0x00ff7b20
+        .equ    GH_V100_EMASK,  0x00ff7b24
+        .equ    GH_V100_SCRP,   0x00ff7b28
+        .equ    GH_V100_MSAV,   0x00ff7b2c
+        .equ    GH_V100_PFX,    0x00ff7b30
+        .equ    GH_V100_MARK,   0x00ff7b34  /* word 0x7fff = rebuild cheio (sem uniao)     */
+        .equ    GH_V100_PART1,  0x00ff7b40  /* sondas: parciais/cheios por lutador         */
+        .equ    GH_V100_PART2,  0x00ff7b44
+        .equ    GH_V100_FULL1,  0x00ff7b48
+        .equ    GH_V100_FULL2,  0x00ff7b4c
+        .equ    GH_V100_FLD,    0x00ff7b50  /* sonda: vetor de campos que divergiram */
+        .equ    GH_V100_HIS,    0x00ff7b60  /* 12 longs: diffs por campo + m31/outros */
+        .equ    GH_V100_MD,    0x00ff77f0
+        .equ    GH_V100_MFR,   0x00ff77f2
+        .equ    GH_V100_PP,    0x00ff77f4
+        .equ    GH_V100_SNAP,  0x00ff77fa
+        .endif
         .ifndef GH_V99_SKIP
-        .equ    GH_V99_SKIP,    24
+        .equ    GH_V99_SKIP,    0
         .endif
         .ifndef GH_V99_INLINE
-        .equ    GH_V99_INLINE, 1
+        .equ    GH_V99_INLINE, 0
         .endif
         .ifndef GH_V98_UNRL
         .equ    GH_V98_UNRL,   0
@@ -6514,7 +6568,7 @@ gh_v49_tail_v49:
         .equ    GH_V92_HIT,     0           /* V92: sonda, faz a chave e NAO refaz */
         .endif
         .ifndef GH_V92_RAW
-        .equ    GH_V92_RAW,     1           /* V92: chave sem correntes de shift   */
+        .equ    GH_V92_RAW,     0           /* V92: chave sem correntes de shift   */
         .endif
         .equ    GH_V92_MEMO_BASE, 0x00ff7960  /* 8 entradas x 16 B (vao livre)     */
         .equ    GH_V92_MARK,  0x0000A923    /* sentinela de entrada valida        */
@@ -6683,7 +6737,11 @@ gh_v37_boxes_v37:
         .if     GH_V96_ZD2
         beq.w   .v37_vivo
         .else
+        .if     GH_V100_PROBE
+        beq.w   .v37_vivo
+        .else
         beq.s   .v37_vivo
+        .endif
         .endif
         move.b  #0xa5,GH_V37_SENT           /* 1a passada desde o reset       */
         clr.b   GH_V37_HIT_ON               /* a RAM sobe 0xFF: comeca OFF     */
@@ -6705,6 +6763,12 @@ gh_v37_boxes_v37:
         move.w  GH_V40_COLL,GH_V96_COLL
         .endif
 
+        .if     GH_V100_PROBE
+        clr.b   GH_V100_MD
+        clr.w   GH_V100_MFR
+        clr.l   GH_V100_PP
+        clr.w   GH_V100_PP+4
+        .endif
         .if     GH_V95_PALDIV
         move.b  #1,GH_V95_PALCNT            /* V95: 1o quadro chama na hora     */
         .endif
@@ -6730,13 +6794,65 @@ gh_v37_boxes_v37:
                                             /* seguinte deixaria lixo do boot  */
                                             /* desenhado (a RAM sobe 0xFF).    */
 .v37_vivo:
-/* V38: cuida das linhas de paleta ANTES de qualquer decisao.  Com o HITBOX
-   desligado ela so devolve as linhas pintadas (uma vez) e sai; com ele ligado
-   varre um banco da fila do jogo por quadro e, no quadro em que o banco B
-   fecha, realoca e repinta.  Salva e restaura tudo que toca. */
-        tst.b   GH_V40_SKIP_PAL             /* V40d: atribuisao de custo        */
-        beq.s   .v40_pal_on
-        bra.w   .v40_pal_off
+        .if     GH_V102_FAST
+/* V102 v4 - QUADRO RAPIDO SEM DESENHO.  Chaves iguais + blocos assinados +
+   pool vivo (GH_V102_OK zerado por saida_off) => a fila do jogo e o espelho
+   0x709900 continuam com as caixas do ultimo quadro rebuild: pula paleta,
+   setup, conferencia, copia E desenho, saindo por saida_keep (PREV intocado).
+   Ordem dos testes: posy primeiro (pulo muda posy todo quadro => miss em ~70
+   ciclos), depois a chave de geometria do frame (long +8 e word +0C da tabela
+   de animacao; respiracao troca de ponteiro sem trocar ids => hit).          */
+        tst.b   GH_V37_HUDON                /* painel ligado: nunca congele */
+        bne.w   .v102_normal
+        tst.b   GH_V102_OK
+        beq.w   .v102_normal
+        movea.l #GH_V37_PL1,%a6
+        move.w  0x000a(%a6),%d0
+        cmp.w   GH_V102_FP1+12,%d0
+        bne.w   .v102_normal
+        move.l  0x001a(%a6),%a0
+        move.l  0x0008(%a0),%d0
+        cmp.l   GH_V102_FP1,%d0
+        bne.w   .v102_normal
+        move.w  0x000c(%a0),%d0
+        cmp.w   GH_V102_FP1+4,%d0
+        bne.w   .v102_normal
+        move.w  0x0006(%a6),%d0
+        cmp.w   GH_V102_FP1+8,%d0
+        bne.w   .v102_normal
+        move.b  0x0012(%a6),%d0
+        cmp.b   GH_V102_FP1+16,%d0
+        bne.w   .v102_normal
+        move.b  0x0003(%a6),%d0
+        cmp.b   GH_V102_FP1+20,%d0
+        bne.w   .v102_normal
+        movea.l #GH_V37_PL2,%a6
+        move.w  0x000a(%a6),%d0
+        cmp.w   GH_V102_FP2+12,%d0
+        bne.w   .v102_normal
+        move.l  0x001a(%a6),%a0
+        move.l  0x0008(%a0),%d0
+        cmp.l   GH_V102_FP2,%d0
+        bne.w   .v102_normal
+        move.w  0x000c(%a0),%d0
+        cmp.w   GH_V102_FP2+4,%d0
+        bne.w   .v102_normal
+        move.w  0x0006(%a6),%d0
+        cmp.w   GH_V102_FP2+8,%d0
+        bne.w   .v102_normal
+        move.b  0x0012(%a6),%d0
+        cmp.b   GH_V102_FP2+16,%d0
+        bne.w   .v102_normal
+        move.b  0x0003(%a6),%d0
+        cmp.b   GH_V102_FP2+20,%d0
+        bne.w   .v102_normal
+        move.l  GH_V40_COLL,%d0
+        addq.l  #1,GH_V100_HIS+68           /* sonda: quadros rapidos             */
+
+        move.b  #6,GH_V40_BREAD             /* "desenho do quadro" concluido      */
+        bra.w   .v37_saida_keep
+        .endif
+.v102_normal:
 .v40_pal_on:
         move.b  #2,GH_V40_BREAD             /* indo para a rotina de paleta      */
         .if     GH_V95_PALDIV
@@ -6781,6 +6897,10 @@ gh_v37_boxes_v37:
         .endif
         tst.b   GH_V40_SKIP_DRAW            /* V40d: so paleta, sem desenhar    */
         bne.w   .v37_saida                   /* a1 AINDA e o cursor do jogo aqui */
+        .if     GH_V100_DEADK
+        tst.b   GH_V100_DEADRAM             /* sonda: corpo inteiro fora        */
+        bne.w   .v37_saida
+        .endif
                                             /* (o swap para o pool baixo vem     */
                                             /* depois), entao .v37_saida e a      */
                                             /* saida limpa; keep nao devolve a1 */
@@ -6861,12 +6981,63 @@ gh_v37_boxes_v37:
    cruzam: o P1 passa a ficar por cima.  Medido na fase 01 (rec) e no print.
    Registradores: %a2 (base do cache) e %a6 (lutador) sao recarregados a cada
    chamada porque .v37_lutador nao e obrigada a preserva-los. */
+        .if     GH_V100_PS
+        .if     GH_V100_DEADK
+        cmpi.b  #3,GH_V100_DEADRAM          /* sonda: sem um, com resto         */
+        beq.w   .v100_umskip
+        .endif
+        .if     GH_V100_NOUM
+        bra.w   .v100_noumfim
+        .endif
+        movea.l #GH_V100_RAM,%a2
+        movea.l #GH_V37_PL1,%a6
+        jsr     .v100_um
+        movea.l #GH_V100_RAM+GH_V86_BLK,%a2
+        movea.l #GH_V37_PL2,%a6
+        jsr     .v100_um
+.v100_noumfim:
+        .if     GH_V102_FAST
+        tst.b   GH_V37_HUDON              /* com painel o snapshot nao vale */
+        bne.w   .v102_gwfim
+        movea.l #GH_V37_PL1,%a6
+        move.l  0x001a(%a6),%a0
+        move.l  0x0008(%a0),GH_V102_FP1
+        move.w  0x000c(%a0),GH_V102_FP1+4
+        move.w  0x0006(%a6),GH_V102_FP1+8
+        move.w  0x000a(%a6),GH_V102_FP1+12
+        move.b  0x0012(%a6),GH_V102_FP1+16
+        move.b  0x0003(%a6),GH_V102_FP1+20
+        movea.l #GH_V37_PL2,%a6
+        move.l  0x001a(%a6),%a0
+        move.l  0x0008(%a0),GH_V102_FP2
+        move.w  0x000c(%a0),GH_V102_FP2+4
+        move.w  0x0006(%a6),GH_V102_FP2+8
+        move.w  0x000a(%a6),GH_V102_FP2+12
+        move.b  0x0012(%a6),GH_V102_FP2+16
+        move.b  0x0003(%a6),GH_V102_FP2+20
+        move.l  GH_V40_COLL,GH_V102_FP1+24
+        move.l  GH_V40_COLL,GH_V102_FP2+24
+        move.b  #1,GH_V102_OK
+.v102_gwfim:
+        move.b  #1,GH_V102_OK
+        move.b  #64,GH_V102_PALCNT
+        .endif
+        .if     GH_V100_DEADK
+        cmpi.b  #2,GH_V100_DEADRAM          /* sonda: cauda fora (DEAD=2)       */
+        beq.w   .v37_saida
+        .endif
+        .if     GH_V100_NOTAIL
+        bra.w   .v37_saida
+        .endif
+        bra.w   .v37_saida_draw
+        .else
         movea.l #GH_V86_RAM,%a2
         movea.l #GH_V37_PL1,%a6
         jsr     .v86_um
         movea.l #GH_V86_RAM+GH_V86_BLK,%a2
         movea.l #GH_V37_PL2,%a6
         jsr     .v86_um
+        .endif
         bra.w   .v37_saida_draw
         .else
 .v37_passo:
@@ -6924,6 +7095,9 @@ gh_v37_boxes_v37:
    bloco custa duas instrucoes.  Com MIR=0 existe um banco so, nao ha espelho. */
 .v37_saida_off:
         move.b  #5,GH_V40_BREAD             /* quadro sem desenho (off/menu/fora)*/
+        .if     GH_V102_FAST
+        clr.b   GH_V102_OK                  /* pool varrido: proximo quadro cheio */
+        .endif
         .if     GH_V96_ZD2
         move.b  #0,GH_V96_ST1V              /* V96: o rastro foi apagado: os     */
         move.b  #0,GH_V96_ST2V              /*      destinos gravados nao valem  */
@@ -7010,6 +7184,15 @@ gh_v37_boxes_v37:
         move.l  %a3,%d7
         cmp.w   8(%a0),%d7
         bne.w   .v37_e_next
+        .if GH_V100_ABL
+        neg.l   %d7
+        addi.l  #7,%d7                     /* btst em memoria testa BYTE: bit 7-p*/
+        btst.l  %d7,GH_V100_ABLRAM+3       /* sonda: passada ablada nao desenha */
+        beq.s   .v37_e_ok1
+        addq.l  #1,GH_V100_HIS+64          /* sonda: ablacoes aceitas            */
+        bra.w   .v37_e_next
+.v37_e_ok1:
+        .endif
 .v37_e_entrada:
         addq.b  #1,GH_V38_C1
         moveq   #0,%d6
@@ -7994,6 +8177,10 @@ GH_V37_TBL:
    nunca por quadro (o bloco so roda quando EST passa de 1 para 0). */
         clr.w   GH_V86_RAM+GH_V86_FLAG
         clr.w   GH_V86_RAM+GH_V86_BLK+GH_V86_FLAG
+        .if     GH_V100_PS
+        clr.w   GH_V100_RAM+GH_V100_FLAG1
+        clr.w   GH_V100_RAM+GH_V86_BLK+GH_V100_FLAG1
+        .endif
         .endif
         bra.w   .v38_ret
 .v38_on:
@@ -8453,12 +8640,48 @@ gh_v37_menotail_v37:
         lea     GH_V86_HDR(%a2),%a2          /* %a2 = cursor do espelho (PWRITE)  */
         movea.l #0,%a3                       /* passada corrente                 */
 .v86_um_p:
+        .if     GH_V100_SK234
+        move.l  %a3,%d0
+        cmpi.l  #2,%d0
+        bcc.w   .v100_sk_next                /* PROBE: so refaz as passadas 0 e 1   */
+        .endif
+        .if     GH_V100_PROBE
+        move.l  %a2,GH_V100_SNAP
+        .endif
+        .if     GH_V100_P
+        move.l  %a3,%d2
+        cmpi.l  #1,%d2
+        beq.w   .v100_p1
+        cmpi.l  #2,%d2
+        beq.w   .v100_pskip
+        cmpi.l  #3,%d2
+        beq.w   .v100_pskip
+        .endif
         jsr     .v37_lutador                 /* usa %a6 e %a3, avanca %a1 e %d4   */
+        .if     GH_V100_P
+.v100_pskip:
+        .endif
+        .if     GH_V100_PROBE
+        move.l  %a2,%d1
+        sub.l   GH_V100_SNAP,%d1
+        lsr.l   #3,%d1                       /* registros = bytes / 8             */
+        movea.l #GH_V100_PP,%a4
+        cmp.b   (%a4,%a3.w),%d1              /* flags = d1 - mem                  */
+        bcs.s   .v100_pp_next                /* d1 < mem: mantem o maximo         */
+        beq.s   .v100_pp_next                /* d1 = mem: idem                    */
+.v100_pp_upd:
+        move.b  %d1,(%a4,%a3.w)
+.v100_pp_next:
+        .endif
+        .if     GH_V100_SK234
+.v100_sk_next:
+        .endif
         move.l  %a3,%d0
         addq.l  #1,%d0
         movea.l %d0,%a3
         cmpi.l  #5,%d0
         bcs.w   .v86_um_p
+
         clr.b   GH_V86_BB+GH_V86_ACT         /* desliga o coletor                */
         .if     GH_V97_FMISS == 2
         jmp     .v86_um_fim
@@ -8467,6 +8690,17 @@ gh_v37_menotail_v37:
         .endif
 .v86_um_fim:
         rts
+        .if     GH_V100_P
+        .align  2
+.v100_p1:
+        movea.l GH_V86_CURBLK,%a4            /* base real do bloco                  */
+        move.w  GH_V86_CNT(%a4),%d1          /* registros do frame anterior         */
+        lsl.l   #1,%d1                       /* longs = 2 x registros               */
+        lsl.l   #2,%d1                       /* bytes = 4 x longs = 8 x rec         */
+        adda.l  %d1,%a2
+        bra.w   .v100_pskip
+        .endif
+
 
         .align  2
 .v86_try:
@@ -8482,7 +8716,11 @@ gh_v37_menotail_v37:
         move.w  GH_V86_FLAG(%a2),%d1         /* assinatura do bloco (0xA5xx)      */
         andi.w  #0xff00,%d1
         cmpi.w  #0xa500,%d1
+        .if     GH_V100_PROBE
+        bne.w   .v100_flagbad
+        .else
         bne.w   .v86_t_no                    /* nunca gravado / invalido          */
+        .endif
         .if     GH_V88_DIAG & 2
 /* V88 - ablacao 2: pula .v86_key e os sete cmp.l, assume acerto com delta zero
    (desenha os registros gravados na posicao de quando foram gravados). */
@@ -8636,10 +8874,27 @@ gh_v37_menotail_v37:
         .if     GH_V93_FORCE
         bne.w   .v93_for
         .else
+        .if     GH_V100_PROBE
+        bne.w   .v100_kmis
+        .else
         bne.w   .v86_t_miss
+        .endif
         .endif
         dbra    %d5,.v86_t_k
         .endif
+        .endif
+        .if     GH_V100_PROBE
+        bra.w   .v100_after                  /* bypass: o loop exausto CAI aqui   */
+        .align  2
+.v100_flagbad:
+        ori.b   #0x80,GH_V100_MD
+        bra.w   .v86_t_no
+.v100_kmis:
+        moveq   #6,%d1
+        sub.b   %d5,%d1
+        bset    %d1,GH_V100_MD
+        bra.w   .v86_t_miss
+.v100_after:
         .endif
         .if     GH_V93_FORCE
 /* V93 - SONDA: nunca refaz pelo caminho da conferencia.  Reusa o bloco gravado
@@ -8912,6 +9167,9 @@ gh_v37_menotail_v37:
         rts
 .v86_t_miss:
         addq.l  #1,GH_V86_STAT+8
+        .if     GH_V100_PROBE
+        addq.w  #1,GH_V100_MFR
+        .endif
         .if     GH_V92_HIT
 /* V92 - sonda: a chave foi montada e comparada de verdade (o contador de miss
    acima tambem), mas em vez de refazer as cinco passadas nos vamos pelo caminho
@@ -9346,6 +9604,23 @@ gh_v37_menotail_v37:
         or.l    %d1,%d0
         move.l  %d0,GH_V86_KBUF+32           /* K6 porteiros do agarravel           */
         .endif
+        .if     GH_V100_PS
+/* V100 - espelho das mascaras de K5 (4 longs: FL,PU,MO,AM).  O bloco v2 guarda
+   os campos UNICOS e a conferencia deriva a mascara de passadas por OR de
+   dependencias, entao nao ha duplicata de long nem no bloco nem no espelho. */
+        move.l  GH_V86_KBUF+28,%d0
+        andi.l  #0x0000ff00,%d0
+        move.l  %d0,GH_V100_KB15+0
+        move.l  GH_V86_KBUF+28,%d0
+        andi.l  #0xff000000,%d0
+        move.l  %d0,GH_V100_KB15+4
+        move.l  GH_V86_KBUF+28,%d0
+        andi.l  #0x000000ff,%d0
+        move.l  %d0,GH_V100_KB15+8
+        move.l  GH_V86_KBUF+28,%d0
+        andi.l  #0x00ff0000,%d0
+        move.l  %d0,GH_V100_KB15+12
+        .endif
         rts
         .endif
 
@@ -9418,6 +9693,564 @@ gh_v37_menotail_v37:
         move.w  #0xa501,GH_V86_FLAG(%a2)      /* so vale com posicao identica      */
 .v86_st_fim:
         addq.l  #1,GH_V86_STAT+20            /* stores concluidos                 */
+        rts
+        .endif
+
+        .if     GH_V100_PS
+/* =====================================================================
+   V100-PS (GH_V100_PSFIX) — cache com carimbo POR PASSADA.
+   Evidencia da sonda (docs/V94_ESTADO_SESSAO.md): os misses do pulo mudam
+   apenas K0 (frame de anim) e K5 (modo/flip/amarela/empurrao); registros por
+   passada = [golpe 0, vulneros 24, empurrao 8, agarravel 8, alcance 0].  O
+   SK234 (rebuild so das passadas 0/1) fechou 0100=41 => o quadro restante do
+   0100 e o burst dos rebuilds de 40 registros.  Aqui o bloco guarda 5
+   carimbos (15 longs, GH_V100_KB15) e, no miss, refaz apenas as passadas cujo
+   carimbo divergiu; as demais saem do proprio bloco transladadas por %d6
+   (kernel de copia — provadamente barato).  Todas divergem => rebuild cheio
+   (comportamento V91).  Acerto = mesmos 15 cmp.l; translado identico a
+   .v86_t_move.  Contagem por passada mora no 4o long de cada grupo (byte
+   baixo), entao o emit nao precisa recompor offsets.
+   ===================================================================== */
+        .align  2
+.v100_try:
+/* %d0=1 => fila preenchida por copia.  %d0=0 => refazer; mascara dos grupos
+   divergentes (bit i = passada i) fica em GH_V100_EMASK.  Proibidos: %d4,
+   %a1, %a2 (base do bloco), %a3, %a6. */
+        moveq   #0,%d0
+        move.w  GH_V100_FLAG1(%a2),%d1
+        andi.w  #0xff00,%d1
+        cmpi.w  #0xa500,%d1
+        beq.w   .v100_tr_ok
+        .if     GH_V100_PROBE
+        addq.l  #1,GH_V100_HIS+48            /* sonda: FLAG invalido               */
+        .endif
+        move.l  #0x1f,GH_V100_EMASK          /* nunca gravado/invalido: cheio      */
+        move.w  #0x7fff,GH_V100_MARK
+        jsr     .v86_key                     /* KB15 tem de valer para o store     */
+        bra.w   .v100_t_no
+.v100_tr_ok:
+        jsr     .v86_key                     /* KBUF + mascaras KB15               */
+        moveq   #0,%d5                       /* mascara de passadas a refazer      */
+        moveq   #0,%d1                       /* mascara de CAMPOS divergentes      */
+        move.l  GH_V100_STAMP+0(%a2),%d0
+        cmp.l   GH_V86_KBUF+8,%d0            /* K0: g0,g1,g2                        */
+        beq.s   .v100_c1
+        ori.l   #7,%d5
+        addq.l  #1,GH_V100_HIS+0
+.v100_c1:
+        move.l  GH_V100_STAMP+4(%a2),%d0
+        cmp.l   GH_V86_KBUF+12,%d0           /* K1: g0,g1,g2                        */
+        beq.s   .v100_c2
+        ori.l   #7,%d5
+        addq.l  #1,GH_V100_HIS+4
+.v100_c2:
+        move.l  GH_V100_STAMP+8(%a2),%d0
+        cmp.l   GH_V86_KBUF+16,%d0           /* K2: g4                              */
+        beq.s   .v100_c3
+        ori.l   #16,%d5
+        addq.l  #1,GH_V100_HIS+8
+.v100_c3:
+        move.l  GH_V100_STAMP+12(%a2),%d0
+        cmp.l   GH_V86_KBUF+20,%d0           /* K3: g4                              */
+        beq.s   .v100_c4
+        ori.l   #16,%d5
+        addq.l  #1,GH_V100_HIS+12
+.v100_c4:
+        move.l  GH_V100_STAMP+16(%a2),%d0
+        cmp.l   GH_V86_KBUF+24,%d0           /* K4: g3                              */
+        beq.s   .v100_c5
+        ori.l   #8,%d5
+        addq.l  #1,GH_V100_HIS+16
+.v100_c5:
+        move.l  GH_V100_STAMP+20(%a2),%d0
+        cmp.l   GH_V100_KB15+0,%d0           /* FLIP: g0,g1                         */
+        beq.s   .v100_c6
+        ori.l   #3,%d5
+        addq.l  #1,GH_V100_HIS+20
+.v100_c6:
+        move.l  GH_V100_STAMP+24(%a2),%d0
+        cmp.l   GH_V100_KB15+4,%d0           /* EMPURRAO: g0,g2                     */
+        beq.s   .v100_c7
+        ori.l   #5,%d5
+        addq.l  #1,GH_V100_HIS+24
+.v100_c7:
+        move.l  GH_V100_STAMP+28(%a2),%d0
+        cmp.l   GH_V100_KB15+8,%d0           /* MODO: g0,g3                         */
+        beq.s   .v100_c8
+        ori.l   #9,%d5
+        addq.l  #1,GH_V100_HIS+28
+.v100_c8:
+        move.l  GH_V100_STAMP+32(%a2),%d0
+        cmp.l   GH_V100_KB15+12,%d0          /* AMARELA: g0,g4                      */
+        beq.s   .v100_c9
+        ori.l   #17,%d5
+        addq.l  #1,GH_V100_HIS+32
+.v100_c9:
+        move.l  GH_V100_STAMP+36(%a2),%d0
+        cmp.l   GH_V86_KBUF+32,%d0           /* K6: g3                              */
+        beq.s   .v100_g5
+        ori.l   #8,%d5
+        addq.l  #1,GH_V100_HIS+36
+.v100_g5:
+        move.l  %d1,GH_V100_FLD
+        tst.l   %d5
+        beq.s   .v100_g6
+        cmpi.l  #0x1f,%d5
+        bne.s   .v100_g7
+        addq.l  #1,GH_V100_HIS+40
+        bra.s   .v100_g6
+.v100_g7:
+        addq.l  #1,GH_V100_HIS+44
+.v100_g6:
+        tst.l   %d5
+        bne.w   .v100_t_bad
+/* tudo igual: translado legitimo? (mesmas guardas de .v86_t_move) */
+        move.l  GH_V86_KBUF+0,%d2
+        move.l  GH_V86_KBUF+4,%d3
+        sub.l   GH_V86_X0(%a2),%d2           /* dx                                 */
+        sub.l   GH_V86_Y0(%a2),%d3           /* dy                                 */
+        tst.b   GH_V100_FLAG1+1(%a2)         /* clamp => so posicao identica       */
+        bne.w   .v100_bad1f
+        move.w  GH_V100_BBOX1+0(%a2),%d1
+        ext.l   %d1
+        add.l   %d2,%d1
+        bmi.w   .v100_bad1f
+        move.w  GH_V100_BBOX1+2(%a2),%d1
+        ext.l   %d1
+        add.l   %d2,%d1
+        cmpi.l  #383,%d1
+        bgt.w   .v100_bad1f
+        move.w  GH_V100_BBOX1+4(%a2),%d1
+        ext.l   %d1
+        add.l   %d3,%d1
+        bmi.w   .v100_bad1f
+        move.w  GH_V100_BBOX1+6(%a2),%d1
+        ext.l   %d1
+        add.l   %d3,%d1
+        cmpi.l  #223,%d1
+        bgt.w   .v100_bad1f
+        move.l  %d2,%d6                      /* delta empacotado (dx<<16 | dy)     */
+        lsl.l   #8,%d6
+        lsl.l   #8,%d6
+        and.l   #0x0000ffff,%d3
+        or.l    %d3,%d6
+        bra.w   .v100_t_vivo
+.v100_bad1f:
+        .if     GH_V100_PROBE
+        addq.l  #1,GH_V100_HIS+52            /* sonda: clamp/bbox rejeitou         */
+        .endif
+        moveq   #0x1f,%d5
+.v100_t_bad:
+        addq.l  #1,GH_V86_STAT+8             /* miss (comparacao de carimbos)      */
+        move.l  %d5,GH_V100_EMASK
+        moveq   #0,%d0
+        rts
+.v100_t_no:
+        moveq   #0,%d0
+        rts
+/* ---- copia integral (mesma de .v86_t_vivo, enderecos v2) ---- */
+        .align  2
+.v100_t_vivo:
+/* Amarela presa por trava: desconta o timer tambem no caminho de copia
+   (identico a .v86_t_vivo default, que le KBUF). */
+        move.l  GH_V86_KBUF+16,%d1           /* K2 = campo 0x64                    */
+        or.l    GH_V86_KBUF+20,%d1           /* K3 = campo 0x68                    */
+        bne.w   .v100_tick0
+        move.l  GH_V86_KBUF+28,%d1           /* K5: bit 16 = amarela desenhada     */
+        and.l   #0x00ff0000,%d1
+        beq.w   .v100_tick0
+        move.l  %a6,%d1
+        sub.l   #GH_V37_PL1,%d1
+        lsr.l   #8,%d1
+        lsr.l   #2,%d1
+        lsl.l   #4,%d1
+        movea.l #GH_V38_YSAV,%a0
+        adda.l  %d1,%a0
+        subq.b  #1,GH_V38_YTMR(%a0)
+.v100_tick0:
+        moveq   #0,%d5
+        move.w  GH_V100_CNT1(%a2),%d5        /* n registros gravados               */
+        move.l  %d5,%d3
+        tst.l   %d6
+        bne.w   .v100_st1
+        addq.l  #1,GH_V86_STAT+0
+        bra.w   .v100_st2
+.v100_st1:
+        addq.l  #1,GH_V86_STAT+4
+.v100_st2:
+        lea     GH_V100_HDR(%a2),%a0
+        tst.l   %d5
+        beq.w   .v100_t_done
+        .if GH_V100_ZCP
+        cmpi.l  #GH_V100_ZCP,%d5
+        bls.s   .v100_zcp0
+        moveq   #GH_V100_ZCP,%d5
+.v100_zcp0:
+        .endif
+        subq.l  #1,%d5
+        .if     GH_V102_UNRL
+        move.l  %a0,%a3                      /* V102D: copia desenrolada x4        */
+        move.l  %d5,%d1
+        lsr.l   #2,%d1
+        beq.s   .v100_cp1
+        move.l  %d1,%d2
+        subq.l  #1,%d2
+.v100_cp4:
+        move.l  0(%a0),%d1
+        add.l   %d6,%d1
+        move.l  %d1,(%a1)
+        move.l  4(%a0),(%a1)+
+        move.l  8(%a0),%d1
+        add.l   %d6,%d1
+        move.l  %d1,(%a1)
+        move.l  12(%a0),(%a1)+
+        move.l  16(%a0),%d1
+        add.l   %d6,%d1
+        move.l  %d1,(%a1)
+        move.l  20(%a0),(%a1)+
+        move.l  24(%a0),%d1
+        add.l   %d6,%d1
+        move.l  %d1,(%a1)
+        move.l  28(%a0),(%a1)+
+        lea     32(%a0),%a0
+        dbra    %d2,.v100_cp4
+.v100_cp1:
+        and.l   #3,%d5
+        beq.s   .v100_cpfim
+        subq.l  #1,%d5
+.v100_cp0:
+        move.l  (%a0)+,%d1
+        add.l   %d6,%d1
+        move.l  %d1,(%a1)+
+        move.l  (%a0)+,(%a1)+
+        dbra    %d5,.v100_cp0
+.v100_cpfim:
+        .else
+.v100_cp:
+        move.l  (%a0)+,%d1
+        add.l   %d6,%d1
+        move.l  %d1,(%a1)
+        move.l  4(%a0),(%a1)+
+        dbra    %d5,.v100_cp
+        .endif
+        .if GH_V100_ZCP
+        move.w  %d3,%d1
+        subq.w  #GH_V100_ZCP,%d1
+        bls.s   .v100_zcpfim
+        lsl.w   #3,%d1
+        adda.w  %d1,%a0
+        adda.w  %d1,%a1
+.v100_zcpfim:
+        .endif
+        add.w   %d3,%d4
+.v100_t_done:
+        moveq   #1,%d0
+        rts
+/* ---- um lutador ---- */
+        .align  2
+.v100_um:
+/* Entrada/saida iguais a .v86_um: %a1 cursor da fila, %a2 base do bloco, %a6
+   lutador.  No miss refaz so as passadas marcadas; o resto copia do bloco. */
+        jsr     .v100_try
+        tst.l   %d0
+        bne.w   .v100_um_fim
+        move.l  #0x7fff8000,GH_V86_BB        /* minL=+inf, maxR=-inf               */
+        move.l  #0x7fff8000,GH_V86_BB+4      /* minT=+inf, maxB=-inf               */
+        move.b  #1,GH_V86_BB+GH_V86_ACT      /* liga o coletor de bbox             */
+        move.l  %a2,GH_V86_CURBLK
+        move.l  GH_V100_EMASK,%d5
+        cmpi.l  #0x1f,%d5
+        beq.w   .v100_full
+/* ---- parcial: o translado das partes mantidas tem de ser legitimo ---- */
+        tst.b   GH_V100_FLAG1+1(%a2)
+        bne.w   .v100_full
+        move.w  GH_V100_CNT1(%a2),%d1
+        beq.w   .v100_full
+        move.l  GH_V86_KBUF+0,%d2            /* dx agora - X0 gravado              */
+        move.l  GH_V86_KBUF+4,%d3
+        sub.l   GH_V86_X0(%a2),%d2
+        sub.l   GH_V86_Y0(%a2),%d3
+        move.w  GH_V100_BBOX1+0(%a2),%d1
+        ext.l   %d1
+        add.l   %d2,%d1
+        bmi.w   .v100_full
+        move.w  GH_V100_BBOX1+2(%a2),%d1
+        ext.l   %d1
+        add.l   %d2,%d1
+        cmpi.l  #383,%d1
+        bgt.w   .v100_full
+        move.w  GH_V100_BBOX1+4(%a2),%d1
+        ext.l   %d1
+        add.l   %d3,%d1
+        bmi.w   .v100_full
+        move.w  GH_V100_BBOX1+6(%a2),%d1
+        ext.l   %d1
+        add.l   %d3,%d1
+        cmpi.l  #223,%d1
+        bgt.w   .v100_full
+        move.l  %d2,GH_V100_DX
+        move.l  %d3,GH_V100_DY               /* dy assinado ANTES da mascara       */
+        move.l  %d2,%d6
+        lsl.l   #8,%d6
+        lsl.l   #8,%d6
+        and.l   #0x0000ffff,%d3
+        or.l    %d3,%d6
+        move.l  %d6,GH_V100_DLT
+        move.w  #0,GH_V100_MARK              /* store faz uniao do bbox            */
+        cmpa.l  #GH_V100_RAM,%a2
+        bne.s   .v100_pa2
+        addq.l  #1,GH_V100_PART1
+        bra.s   .v100_pa0
+.v100_pa2:
+        addq.l  #1,GH_V100_PART2
+.v100_pa0:
+/* prefixos old: OFFS[i] = registros das passadas 0..i-1 (longs) */
+        movea.l #GH_V100_OFFS,%a4
+        movea.l GH_V86_CURBLK,%a5
+        moveq   #0,%d7
+        movea.l #0,%a3
+.v100_p1:
+        move.l  %a3,%d0
+        lsl.l   #2,%d0
+        move.l  %d7,(%a4,%d0.w)
+        move.l  %a3,%d1
+        move.b  GH_V100_CNTS1(%a5,%d1.w),%d2
+        andi.l  #0xff,%d2
+        add.l   %d2,%d7
+        addq.l  #1,%a3
+        cmpa.l  #5,%a3
+        bcs.s   .v100_p1
+        move.l  %a3,%d0
+        lsl.l   #2,%d0
+        move.l  %d7,(%a4,%d0.w)              /* OFFS[5] = total velho              */
+/* copia para o scratch as passadas a manter (na ordem) */
+        movea.l #GH_V100_SCR,%a5
+        movea.l #0,%a3
+.v100_p2:
+        move.l  %a3,%d0
+        lsl.l   #2,%d0
+        move.l  (%a4,%d0.w),%d2
+        addq.l  #4,%d0
+        move.l  (%a4,%d0.w),%d1
+        sub.l   %d2,%d1                      /* n_i velho                          */
+        beq.s   .v100_p2n
+        move.l  %a3,%d0
+        btst    %d0,%d5
+        bne.s   .v100_p2n
+        movea.l GH_V86_CURBLK,%a0
+        lea     GH_V100_HDR(%a0),%a0
+        move.l  %d2,%d0
+        lsl.l   #3,%d0
+        adda.l  %d0,%a0
+        subq.l  #1,%d1
+.v100_p3:
+        move.l  (%a0)+,(%a5)+
+        move.l  (%a0)+,(%a5)+
+        dbra    %d1,.v100_p3
+.v100_p2n:
+        addq.l  #1,%a3
+        cmpa.l  #5,%a3
+        bcs.s   .v100_p2
+/* emite na ordem 0..4: refaz via .v37_lutador ou copia do scratch transladando.
+   .v37_lutador destroi %d0..%d7 e %a0/%a4/%a5 => tudo que atravessa o jsr
+   mora em GH_V100_OFFS. */
+        lea     GH_V100_HDR(%a2),%a2         /* %a2 = cursor do espelho (PWRITE)   */
+        movea.l #GH_V100_SCR,%a5
+        move.l  %a5,GH_V100_SCRP
+        move.l  #0,GH_V100_PFX
+        movea.l #0,%a3
+.v100_e1:
+        movea.l GH_V100_SCRP,%a5
+        movea.l GH_V86_CURBLK,%a0
+        move.l  %a3,%d1
+        move.b  GH_V100_CNTS1(%a0,%d1.w),%d2
+        andi.l  #0xff,%d2                    /* n velho da passada                */
+        move.l  %d2,%d3
+        move.l  GH_V100_EMASK,%d5
+        move.l  %a3,%d0
+        btst    %d0,%d5
+        bne.s   .v100_ere
+        tst.l   %d2
+        beq.s   .v100_ew                     /* nada a copiar nesta passada       */
+        add.l   %d3,GH_V100_PFX
+        move.l  GH_V100_DLT,%d6
+        subq.l  #1,%d2
+.v100_e2:
+        move.l  (%a5)+,%d0
+        add.l   %d6,%d0
+        move.l  %d0,(%a1)+
+        move.l  %d0,(%a2)+
+        move.l  (%a5)+,(%a1)+
+        move.l  (%a5)+,(%a2)+
+        dbra    %d2,.v100_e2
+        bra.s   .v100_ew
+.v100_ere:
+        move.l  %a2,GH_V100_MSAV
+        jsr     .v37_lutador                 /* usa %a6 e %a3, avanca %a1 e %d4    */
+        move.l  %a2,%d3
+        sub.l   GH_V100_MSAV,%d3
+        lsr.l   #3,%d3                       /* n novo desta passada              */
+        add.l   %d3,GH_V100_PFX
+        movea.l GH_V86_CURBLK,%a0
+        move.l  %a3,%d1
+.v100_ew:
+        move.l  %a5,GH_V100_SCRP
+        move.b  %d3,GH_V100_CNTS1(%a0,%d1.w)   /* contagem nova (byte baixo)   */
+        addq.l  #1,%a3
+        cmpa.l  #5,%a3
+        bcs.w   .v100_e1
+        move.l  GH_V100_PFX,%d0
+        add.w   %d0,%d4                      /* copia nao roda .v46_*: soma a mao  */
+        bra.w   .v100_um_fecho
+/* ---- rebuild cheio (comportamento V91) ---- */
+        .align  2
+.v100_full:
+        cmpa.l  #GH_V100_RAM,%a2
+        bne.s   .v100_fu2
+        addq.l  #1,GH_V100_FULL1
+        bra.s   .v100_fu0
+.v100_fu2:
+        addq.l  #1,GH_V100_FULL2
+.v100_fu0:
+        move.l  #0x1f,GH_V100_EMASK
+        move.w  #0x7fff,GH_V100_MARK
+        lea     GH_V100_HDR(%a2),%a2
+        movea.l #0,%a3
+.v100_fp:
+        move.l  %a2,GH_V100_OFFS+56          /* snapshot do cursor                 */
+        jsr     .v37_lutador
+        move.l  %a2,%d0
+        sub.l   GH_V100_OFFS+56,%d0
+        lsr.l   #3,%d0                       /* registros desta passada           */
+        movea.l GH_V86_CURBLK,%a0
+        move.l  %a3,%d1
+        move.b  %d0,GH_V100_CNTS1(%a0,%d1.w)
+        addq.l  #1,%a3
+        cmpa.l  #5,%a3
+        bcs.s   .v100_fp
+.v100_um_fecho:
+        clr.b   GH_V86_BB+GH_V86_ACT         /* desliga o coletor                  */
+        jmp     .v100_store
+.v100_um_fim:
+        rts
+/* ---- fecha o bloco v2 ---- */
+        .align  2
+.v100_store:
+/* O emit ja escreveu registros (fila+espelho) e as contagens por passada.
+   Aqui: nrec, carimbos vivos -> bloco, X0/Y0, bbox (no parcial, uniao com o
+   velho transladado, porque as partes mantidas nao passaram pelo coletor) e a
+   assinatura. */
+        movea.l GH_V86_CURBLK,%a4
+        move.l  %a2,%d5
+        sub.l   %a4,%d5
+        sub.l   #GH_V100_HDR,%d5
+        lsr.l   #3,%d5
+        movea.l %a4,%a2                      /* %a2 := base do bloco               */
+        cmpi.l  #GH_V100_NREC,%d5
+        bls.w   .v100_sgo
+        addq.l  #1,GH_V86_STAT+16            /* estourou a capacidade              */
+.v100_soff:
+        clr.w   GH_V100_FLAG1(%a2)
+        rts
+.v100_sgo:
+        tst.l   %d5
+        beq.w   .v100_soff
+        move.w  %d5,GH_V100_CNT1(%a2)
+        cmpi.l  #64,%d5
+        bls.s   .v100_sn0
+        addq.l  #1,GH_V86_STAT+12
+.v100_sn0:
+        tst.w   GH_V100_MARK
+        bne.w   .v100_sbb                    /* cheio: nada mantido, bbox fresco   */
+        move.l  GH_V100_DX,%d0
+        move.l  GH_V100_DY,%d1
+        move.w  GH_V100_BBOX1+0(%a2),%d2     /* minL = min(oldL+dx, BB)            */
+        ext.l   %d2
+        add.l   %d0,%d2
+        move.w  GH_V86_BB+0,%d3
+        ext.l   %d3
+        cmp.l   %d3,%d2
+        bls.s   .v100_u0
+        move.l  %d3,%d2
+.v100_u0:
+        move.w  GH_V100_BBOX1+2(%a2),%d3     /* maxR = max(oldR+dx, BB)            */
+        ext.l   %d3
+        add.l   %d0,%d3
+        move.w  GH_V86_BB+2,%d6
+        ext.l   %d6
+        cmp.l   %d6,%d3
+        bge.s   .v100_u1
+        move.l  %d6,%d3
+.v100_u1:
+        move.w  GH_V100_BBOX1+4(%a2),%d6     /* minT = min(oldT+dy, BB)            */
+        ext.l   %d6
+        add.l   %d1,%d6
+        move.w  GH_V86_BB+4,%d7
+        ext.l   %d7
+        cmp.l   %d7,%d6
+        bls.s   .v100_u2
+        move.l  %d7,%d6
+.v100_u2:
+.v100_u2:
+        move.w  GH_V100_BBOX1+6(%a2),%d7     /* maxB = max(oldB+dy, BB)            */
+        ext.l   %d7
+        add.l   %d1,%d7
+        move.w  GH_V86_BB+6,%d0              /* dx nao serve mais: %d0 livre       */
+        ext.l   %d0
+        cmp.l   %d0,%d7
+        bge.s   .v100_u3
+        move.l  %d0,%d7
+.v100_u3:
+        move.w  %d2,GH_V86_BB+0
+        move.w  %d3,GH_V86_BB+2
+        move.w  %d6,GH_V86_BB+4
+        move.w  %d7,GH_V86_BB+6
+.v100_sbb:
+/* carimbos vivos -> bloco (passo 12 -> 16; o byte +12 de cada grupo ja contem
+   a contagem gravada pelo emit e nao e tocada aqui) */
+        move.l  GH_V86_KBUF+8,GH_V100_STAMP+0(%a2)
+        move.l  GH_V86_KBUF+12,GH_V100_STAMP+4(%a2)
+        move.l  GH_V86_KBUF+16,GH_V100_STAMP+8(%a2)
+        move.l  GH_V86_KBUF+20,GH_V100_STAMP+12(%a2)
+        move.l  GH_V86_KBUF+24,GH_V100_STAMP+16(%a2)
+        move.l  GH_V100_KB15+0,GH_V100_STAMP+20(%a2)
+        move.l  GH_V100_KB15+4,GH_V100_STAMP+24(%a2)
+        move.l  GH_V100_KB15+8,GH_V100_STAMP+28(%a2)
+        move.l  GH_V100_KB15+12,GH_V100_STAMP+32(%a2)
+        move.l  GH_V86_KBUF+32,GH_V100_STAMP+36(%a2)
+        move.l  GH_V86_KBUF+0,GH_V86_X0(%a2)
+        move.l  GH_V86_KBUF+4,GH_V86_Y0(%a2)
+/* BUG (heranca v1->v2): a copia BB -> BBOX do bloco sumiu quando o
+   layout virou STAMP; o try le GH_V100_BBOX1 e nunca ninguem gravou ali.
+   Gravamos agora, com o BB FINAL (depois da uniao do parcial). */
+        move.l  GH_V86_BB+0,GH_V100_BBOX1+0(%a2)
+        move.l  GH_V86_BB+4,GH_V100_BBOX1+4(%a2)
+/* assinatura: mesmo teste da V86 (bbox dentro da tela e C2==C3) */
+        move.w  GH_V86_BB+0,%d1
+        ext.l   %d1
+        bmi.w   .v100_snosh
+        move.w  GH_V86_BB+2,%d1
+        ext.l   %d1
+        cmpi.l  #383,%d1
+        bgt.w   .v100_snosh
+        move.w  GH_V86_BB+4,%d1
+        ext.l   %d1
+        bmi.w   .v100_snosh
+        move.w  GH_V86_BB+6,%d1
+        ext.l   %d1
+        cmpi.l  #223,%d1
+        bgt.w   .v100_snosh
+        move.b  GH_V38_C2,%d1
+        cmp.b   GH_V38_C3,%d1
+        bne.w   .v100_snosh
+        addq.l  #1,GH_V100_HIS+56            /* sonda: stores a500                 */
+        move.w  #0xa500,GH_V100_FLAG1(%a2)
+        bra.w   .v100_sfim
+.v100_snosh:
+        addq.l  #1,GH_V100_HIS+60            /* sonda: stores a501                 */
+        move.w  #0xa501,GH_V100_FLAG1(%a2)
+.v100_sfim:
+        addq.l  #1,GH_V86_STAT+20            /* stores concluidos                  */
         rts
         .endif
 
