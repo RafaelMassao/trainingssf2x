@@ -334,3 +334,13 @@ coexistem nesse momento — comportamento idêntico ao da V42, deixado como est�
   (hook ROM3 `0x782A0 -> jmp 0x382794` vale; so regrava a EPROM 10).
 - Entrega: `delivery/v102_rom10_caixas_g7/`.  Documentacao completa da perna em
   `docs/V94_ESTADO_SESSAO.md` (secao PERNA 2026-12-12 noite).
+
+## 2026-12-12 (V102b g8) - caixas solo no piso: 41, e HUD solo 41; combinado 42
+- `tools/v102_g8.py` (sobre g7): probe com par posx+posy num so `cmp.l` (campos
+  adjacentes em 6(a6)) e COLL como `cmp.w` do word baixo (bit 15 distingue os dois
+  bancos do pool); gravador espelha os dobs.  ~26 ciclos/quadro de hit a menos.
+- CRC `2C354E82`.  MED 2 rodadas: 0000=41 | 1000=41 | **0100=41** | 1100=42.
+  fast 0100: 576 (g7: 510).  Flicker real APROVADO nos dois modos (4.00/3.69,
+  ALTERR=0); v96_seq limpo; rodada real OK (fotos na entrega); v89 OK, v90 id01 OK.
+- A/B com g7 reconstruida: transitorio de fim de round identico (nao-regressao).
+- Entrega: `delivery/v102b_rom10_caixas_g8/ssf2xjdi_training.10` - so regrava ROM10.

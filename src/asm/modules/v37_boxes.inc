@@ -894,8 +894,8 @@ gh_v37_boxes_v37:
         tst.b   GH_V102_OK
         beq.w   .v102_normal
         movea.l #GH_V37_PL1,%a6
-        move.w  0x000a(%a6),%d0
-        cmp.w   GH_V102_FP1+12,%d0
+        move.l  0x0006(%a6),%d0             /* g8: posx+posy num long so       */
+        cmp.l   GH_V102_FP1+8,%d0
         bne.w   .v102_normal
         move.l  0x001a(%a6),%a0
         move.l  0x0008(%a0),%d0
@@ -904,9 +904,6 @@ gh_v37_boxes_v37:
         move.w  0x000c(%a0),%d0
         cmp.w   GH_V102_FP1+4,%d0
         bne.w   .v102_normal
-        move.w  0x0006(%a6),%d0
-        cmp.w   GH_V102_FP1+8,%d0
-        bne.w   .v102_normal
         move.b  0x0012(%a6),%d0
         cmp.b   GH_V102_FP1+16,%d0
         bne.w   .v102_normal
@@ -914,8 +911,8 @@ gh_v37_boxes_v37:
         cmp.b   GH_V102_FP1+20,%d0
         bne.w   .v102_normal
         movea.l #GH_V37_PL2,%a6
-        move.w  0x000a(%a6),%d0
-        cmp.w   GH_V102_FP2+12,%d0
+        move.l  0x0006(%a6),%d0             /* g8: posx+posy num long so       */
+        cmp.l   GH_V102_FP2+8,%d0
         bne.w   .v102_normal
         move.l  0x001a(%a6),%a0
         move.l  0x0008(%a0),%d0
@@ -924,17 +921,14 @@ gh_v37_boxes_v37:
         move.w  0x000c(%a0),%d0
         cmp.w   GH_V102_FP2+4,%d0
         bne.w   .v102_normal
-        move.w  0x0006(%a6),%d0
-        cmp.w   GH_V102_FP2+8,%d0
-        bne.w   .v102_normal
         move.b  0x0012(%a6),%d0
         cmp.b   GH_V102_FP2+16,%d0
         bne.w   .v102_normal
         move.b  0x0003(%a6),%d0
         cmp.b   GH_V102_FP2+20,%d0
         bne.w   .v102_normal
-        move.l  GH_V40_COLL,%d0
-        cmp.l   GH_V102_FP1+24,%d0
+        move.w  GH_V40_COLL+2,%d0           /* g8: word baixo basta (bancos   */
+        cmp.w   GH_V102_FP1+24,%d0          /* diferem no bit 15 do baixo)     */
         bne.w   .v102_normal
         addq.l  #1,GH_V100_HIS+68           /* sonda: quadros rapidos             */
 
@@ -1092,20 +1086,18 @@ gh_v37_boxes_v37:
         move.l  0x001a(%a6),%a0
         move.l  0x0008(%a0),GH_V102_FP1
         move.w  0x000c(%a0),GH_V102_FP1+4
-        move.w  0x0006(%a6),GH_V102_FP1+8
-        move.w  0x000a(%a6),GH_V102_FP1+12
+        move.l  0x0006(%a6),GH_V102_FP1+8   /* g8: posx+posy juntos            */
         move.b  0x0012(%a6),GH_V102_FP1+16
         move.b  0x0003(%a6),GH_V102_FP1+20
         movea.l #GH_V37_PL2,%a6
         move.l  0x001a(%a6),%a0
         move.l  0x0008(%a0),GH_V102_FP2
         move.w  0x000c(%a0),GH_V102_FP2+4
-        move.w  0x0006(%a6),GH_V102_FP2+8
-        move.w  0x000a(%a6),GH_V102_FP2+12
+        move.l  0x0006(%a6),GH_V102_FP2+8   /* g8: posx+posy juntos            */
         move.b  0x0012(%a6),GH_V102_FP2+16
         move.b  0x0003(%a6),GH_V102_FP2+20
-        move.l  GH_V40_COLL,GH_V102_FP1+24
-        move.l  GH_V40_COLL,GH_V102_FP2+24
+        move.w  GH_V40_COLL+2,GH_V102_FP1+24
+        move.w  GH_V40_COLL+2,GH_V102_FP2+24
         move.b  #1,GH_V102_OK
 .v102_gwfim:
         move.b  #1,GH_V102_OK

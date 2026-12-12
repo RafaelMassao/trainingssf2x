@@ -488,3 +488,19 @@ bash tools/v91_rodada_real.sh <chip> g7_real
 bash tools/v89_hud_check.sh <chip> g7
 bash tools/v90_hud_check.sh <chip> 01 g7
 ```
+
+## g8 (subiu acima da g7): sondagem dobrada fecha 0100 no piso
+- tools/v102_g8.py sobre /tmp/inc_g7.inc: posx+posy = UM cmp.l (6(a6) cobre o par;
+  FP+8=posx FP+12=posy), COLL = UM cmp.w em GH_V40_COLL+2 (bancos 0x700000/0x708000
+  diferem no bit 15 do word baixo => word igual jamais esconde troca de banco);
+  gravador espelha os dobs (24->20 stores).
+- CRC **2C354E82** (md5 e4faca04776b075012a6c1ccc710a872), hook byte a byte == V91.
+- MED (2 rodadas): 0000=41, 1000=41 (HUD solo gratuito), **0100=41 (caixas solo no
+  piso - meta alcancada)**, 1100=42. fast 0100 = 576 (era 510 na g7; +66 hits com o
+  COLL em word baixo => jitter do high word nao devia contar como muda de pose).
+- Flicker real: HUD+caixas APROVADO 4.00/ALTERR=0; so caixas APROVADO 3.69/ALTERR=0
+  (reexecucao deterministica 3.70->3.69). v96_seq limpo (skips=0 coll=0/0 DEC=0/600,
+  B=9ec79b4b/61). v89 OK; v90 id01 OK.
+- A/B fim de round: g7b (rebuild do mesmo BK g7, CRC A4180FAF confirmada) mostra as
+  MESMAS fotos transitorias de vitoria => nao-regressao.
+- Entrega final: delivery/v102b_rom10_caixas_g8/ (g7 fica como historico).

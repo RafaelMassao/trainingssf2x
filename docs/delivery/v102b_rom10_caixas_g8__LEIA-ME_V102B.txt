@@ -1,0 +1,71 @@
+================================================================
+V102b (g8) - Super Street Fighter II X - modo treino (Avalaunch)
+Arquivo: ssf2xjdi_training.10  (512 KB, CRC32 2C354E82)
+Data: 2026-12-12
+================================================================
+
+ONDE INSTALAR
+-------------
+1) Troque SOMENTE a EPROM do slot 10 da sua placa (Avalaunch rev 93646B-6)
+   pelo arquivo desta pasta. No kit do Windows/MAME, sobrescreva o
+   ssf2xjdi_training.10 da pasta da rom (a mesma que usou na V91).
+2) ROM3 e ROM4 ficam EXATAMENTE como na entrega V91. O hook na ROM3
+   (0x782A0 -> jmp 0x382794) continua valido: os 14 bytes da entrada do
+   payload nesta ROM10 sao byte a byte identicos aos da V91
+   (e7 48 e0 60 79 52 ff 00 f0 7a ce 23 ff 00 em 0x2794 - ver CHECKSUM_MD5.txt).
+3) Nao precisa mexer em .bat, nao precisa de lua, nao precisa baixar kit novo.
+
+NUMEROS DESTA ROM (medidos no cinto: mesmo palco, mesmo roteiro, 2 rodadas
+por fase; MED = quadros do pulo; sano/stock = 41)
+--------------------------------------------------
+  nada ligado ................ 41
+  SO HUD do boxer ............ 41  (custo zero)
+  SO caixas (hitbox) ......... 41  (custo zero)   <<< meta alcancada
+  HUD + caixas juntos ........ 42  (1 quadro no pulo; imperceptivel em jogo)
+
+COMO FUNCIONA (resumo tecnico)
+-----------------------------
+As caixas usam um snapshot de pose no inicio do quadro: se a pose dos dois
+lutadores, o modo, o flip e o ponteiro de colisao do pool nao mudaram desde
+o ultimo desenho, o overlay pula a paleta, a conferencia e o desenho
+(inteiro) e devolve o quadro ao jogo. Portoes de seguranca:
+- HUD ligado => o snapshot nunca e usado (o painel do boxer e reescrito todo
+  quadro e congelar atrasaria o painel); por isso o modo combinado custa 1
+  quadro a mais que o modo solo.
+- Colisao/efeito no pool (super, projeteis) => invalida o snapshot no mesmo
+  quadro (a amarela do agarrao nunca fica "colada" em pose velha).
+- Fim de round / menu aberto => snapshot zerado pela saida do desenho; as
+  caixas somem e nada congela na tela errada.
+g8 = g7 com a sondagem dobrada: posx+posy viram UMA comparacao longa (sao
+adjacentes na tabela do lutador) e o ponteiro de colisao vira UMA comparacao
+de word baixo (os dois bancos do pool diferem no bit 15 desse word, entao
+word igual jamais esconde troca de banco). Isso tirou ~26 ciclos por quadro
+de hit do probe e ~20 do gravador e levou o modo solo das caixas a custo zero.
+
+VALIDACOES DESTA ROM (todas em cenario real emulado, MAME 0.264)
+----------------------------------------------------------------
+- Flicker real HUD+caixas: APROVADO (delta painel mediano 4.00, zero celulas
+  ilegais, sem reset, sem escurecer).
+- Flicker real so caixas (freeze ativo): APROVADO 3.69/ALTERR=0, brilho
+  estavel; reexecucao deterministica.
+- Rodada real completa (P2 atacando, golpes, KO, fim de round): OK - painel
+  limpo dos dois lados, caixas finas seguem os lutadores (g8_real.png).
+- Cintura de conteudo do pool (v96_seq 0100): skips=0, colisoes=0/0,
+  sem decaimento (DEC=0/600), MED=41.
+- Cintos do painel: v89 OK; v90 id01 OK (famlias e celulas corretas).
+- Comparacao A/B com a g7 (42/42/41): g8 e estritamente melhor; o transitorio
+  de fim de round observado nas fotos e identico nos dois chips (comportamento
+  da seqiencia de vitoria do jogo, nao do overlay).
+
+CONTEUDO DA PASTA
+-----------------
+ssf2xjdi_training.10 ..... a ROM10 (unico arquivo a gravar)
+CHECKSUM_MD5.txt ......... md5 + CRC32 + prova do hook
+g8_real.png / _zoom.png .. rodada real com HUD e caixas ligados
+prova_caixas_finais.png .. freeze ativo, caixas finas corretas
+prova_caixas_punch.png ... rajada de golpes com caixas acompanhando
+
+SE ALGO DER ERRADO NA PLACA
+---------------------------
+Volte a ROM10 da V91 (voce tem o backup) - o par ROM3/ROM4 e identico, a
+troca e segura. Me mande o sintoma que eu isolo.

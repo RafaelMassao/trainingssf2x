@@ -6847,6 +6847,8 @@ gh_v37_boxes_v37:
         cmp.b   GH_V102_FP2+20,%d0
         bne.w   .v102_normal
         move.l  GH_V40_COLL,%d0
+        cmp.l   GH_V102_FP1+24,%d0
+        bne.w   .v102_normal
         addq.l  #1,GH_V100_HIS+68           /* sonda: quadros rapidos             */
 
         move.b  #6,GH_V40_BREAD             /* "desenho do quadro" concluido      */

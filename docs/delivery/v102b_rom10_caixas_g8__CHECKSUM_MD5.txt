@@ -1,0 +1,11 @@
+# V102b (g8) - ssf2xjdi_training.10 (ROM10)
+# CRC32 (zlib, arquivo inteiro) = 2C354E82
+# Tamanho = 524288 bytes
+# CPU 0x382794 == offset de arquivo 0x2794:
+#   e7 48 e0 60 79 52 ff 00 f0 7a ce 23 ff 00  (identico a V91 => hook ROM3 valido)
+
+e4faca04776b075012a6c1ccc710a872  ssf2xjdi_training.10
+c1bfa5d81cc044eca07b81fa3013e592  g8_real.png
+a9aef64579e77bc42aa5253785557734  g8_real_zoom.png
+b7a13aee71244bcf8fdc94d36573419e  prova_caixas_finais.png
+272140322d6423b19b3efcae41ecf33e  prova_caixas_punch.png
